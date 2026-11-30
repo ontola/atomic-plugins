@@ -581,7 +581,7 @@
     ],
     "https://atomicdata.dev/properties/shortname": "todonna",
     "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/integrations/properties/enabled": false,
     "https://atomicdata.dev/properties/name": "Todonna",
     "https://atomicdata.dev/properties/description": "Keep simple to-do and shopping lists in your Atomic drive.",
     "https://atomicdata.dev/integrations/properties/version": "0.1.0",
