@@ -680,9 +680,9 @@
     "https://atomicdata.dev/integrations/properties/enabled": true,
     "https://atomicdata.dev/properties/name": "Focus",
     "https://atomicdata.dev/properties/description": "Organize tasks into workspaces and lists, with deadlines, notes and completion.",
-    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://focus.pondersource.com/atomic/focus-0.1.0.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-QO193AeZfL6pkWMmBodrk84c5PoHY2ogGcL/M0ZNnRNNBwwj0waWfpPRfBKT23ta",
+    "https://atomicdata.dev/integrations/properties/version": "0.2.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/solid-focus/e67e008283ce62338472cdea4f29a590989107e5/atomic/focus-0.2.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-go3IoNTCsBziQWXsJjbi5xzE5YNQnl1REBeiVNtJvkPJCn1e0X4ym/P4cncUd5Uu",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Task",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks"
   },

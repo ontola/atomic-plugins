@@ -81,7 +81,8 @@ const EXTERNAL_MODULE_BASES = Object.freeze({
   'media-kraken': 'https://media-kraken.pondersource.com/atomic/',
   sharesome: 'https://sharesome.pondersource.com/atomic/',
   umai: 'https://umai.pondersource.com/atomic/',
-  focus: 'https://focus.pondersource.com/atomic/',
+  focus:
+    'https://raw.githubusercontent.com/pondersource/solid-focus/e67e008283ce62338472cdea4f29a590989107e5/atomic/',
   'inbox-rs': 'https://inbox-rs.pondersource.com/atomic/',
   hyperdraft: 'https://hyperdraft.pondersource.com/atomic/',
   savr: 'https://savr.pondersource.com/atomic/',
