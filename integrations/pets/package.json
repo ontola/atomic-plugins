@@ -17,5 +17,10 @@
     "sandboxTests": [
       "plugins::pets_tests::demo_pets_are_proposed_in_the_real_sandbox"
     ]
+  },
+  "pnpm": {
+    "overrides": {
+      "js-yaml": "~4.3.2"
+    }
   }
 }

@@ -62,8 +62,12 @@
   },
   "pnpm": {
     "overrides": {
-      "js-yaml": "~4.3.1",
-      "postcss": ">=8.5.23"
+      "js-yaml": "~4.3.2",
+      "postcss": ">=8.5.23",
+      "proxy-addr": "^2.0.8",
+      "body-parser": "^1.20.9",
+      "qs": "^6.16.1",
+      "path-to-regexp": "^0.1.13"
     }
   }
 }
