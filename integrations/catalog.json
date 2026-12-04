@@ -189,7 +189,7 @@
     ],
     "https://atomicdata.dev/properties/shortname": "google-keep",
     "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/integrations/properties/enabled": false,
     "https://atomicdata.dev/properties/name": "Google Keep",
     "https://atomicdata.dev/properties/emoji": "📝",
     "https://atomicdata.dev/properties/description": "Sync your Google Keep notes and lists with a table in your drive, both ways, while the app is open.",
@@ -384,8 +384,8 @@
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
     ],
     "https://atomicdata.dev/properties/shortname": "pets",
-    "https://atomicdata.dev/integrations/properties/experimental": false,
-    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": false,
     "https://atomicdata.dev/properties/name": "Pets",
     "https://atomicdata.dev/properties/emoji": "🐾",
     "https://atomicdata.dev/properties/description": "A demo drive app: connect the Pets demo provider and import its pets into a table.",
@@ -421,43 +421,6 @@
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-2TJpf6UAo2+4bc4M4Xz8uBB16daHf0FDg2apni18SfcvbP+dAZ9Kfe+5w9b9hgAF"
   },
   {
-    "https://atomicdata.dev/properties/localId": "open-cloud-mesh",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "open-cloud-mesh",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Open Cloud Mesh",
-    "https://atomicdata.dev/properties/description": "Receive files shared over Open Cloud Mesh 1.5 by servers you allow: signed shares are fetched into a folder you pick, and acknowledged.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Experimental. Receiving only, with legacy shared-secret access to absolute WebDAV URIs; no sending, WebDAV serving, token exchange or invites. The received file is a copy taken when the share arrives. Needs a host with plugin routes at read-write; not tested against a real Nextcloud or ownCloud server.",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
-  },
-  {
-    "https://atomicdata.dev/properties/localId": "fediverse",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "fediverse",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Fediverse",
-    "https://atomicdata.dev/properties/description": "One ActivityPub actor for your drive: others can find it, follow it, receive your posts and reply.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "WebFinger and NodeInfo discovery; public posts under a folder you choose as an outbox; follows accepted automatically and kept as resources; posts you publish delivered to followers, signed by a key the server holds; replies to your posts stored as Messages.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified beyond one opt-in round trip (follow, Accept, a post, a reply, unfollow) with each of Mastodon 4.7.3 and Akkoma 3.20.1 on loopback with test certificates (Akkoma names the actor without a non-default port: the host routes WebFinger only for acct: resources); GoToSocial cannot follow it yet (per-actor inboxes, signed key fetches). Needs an atomic-server with auth: atomic routes, the signer's inbox in request.caller and WebFinger rels (branch claude/plugin-fediverse-host, in pin candidate16) and plugin routes at read-write. Delivers only to HTTPS shared inboxes at /inbox, to at most 100 inboxes per post; no Update or Delete of posts, no media, no account migration.",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
-  },
-  {
     "@id": "https://atomicdata.dev/integrations/catalog/willow-drop",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
@@ -473,50 +436,6 @@
     "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified: up to 1,000 entries and 5,000,000 bytes (5 MB) per drop; sandbox fuel use per entry has not been measured. Only drops written by willow25 0.7.9 have been tested. Capabilities with delegations and partial payloads are refused, and an imported entry does not remove existing rows whose path it prunes. Timestamps are read as the Willow data model recommends (TAI microseconds since J2000); willow25 0.7.9, via hifitime, reads the same value 86,432.184 s later, which is being reported upstream. The raw timestamp is kept alongside.",
     "https://atomicdata.dev/integrations/properties/keywords": "willow willow25 meadowcap drop sideload earthstar p2p local-first import",
     "https://atomicdata.dev/integrations/properties/version": "0.1.0"
-  },
-  {
-    "@id": "https://atomicdata.dev/integrations/remotestorage",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "remotestorage",
-    "https://atomicdata.dev/properties/name": "remoteStorage",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/description": "Use this drive as a remoteStorage server: apps you approve per category (read, or read and write) store their documents as Atomic Files in a folder you choose, and anyone can read what they put under /public/.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "WebFinger discovery for name@<installation host>, the OAuth implicit grant through AtomicServer's consent page with per-category r/rw scopes, GET/HEAD/PUT/DELETE with ETags, If-Match and If-None-Match, JSON-LD folder listings, public documents without a token, CORS for browser apps. Also imports JSON text exports as reviewed text documents.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified in production: up to 1,000 documents per storage (every listing and write reads them all), 16 MiB per document; no byte ranges, no token in query parameters, no PKCE code flow. An app is not told when you deny access. A preconditioned write is checked just before it is applied, not inside the commit. Needs a server built with the plugin-routes feature at --plugin-routes read-write with a routes origin, and an AtomicServer that includes the claude/plugin-remotestorage-host changes (atomic-server 59ddfe7 or later).",
-    "https://atomicdata.dev/integrations/properties/keywords": "remotestorage unhosted webfinger oauth storage sync",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.0",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
-  },
-  {
-    "@id": "https://atomicdata.dev/integrations/catalog/willow",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "willow",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Willow export",
-    "https://atomicdata.dev/properties/emoji": "🌳",
-    "https://atomicdata.dev/properties/description": "Serve selected public resources as a Willow'25 drop whose entries the server signs with this installation's own subspace key, in a communal namespace you choose.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "One public URL answers the drop: each selected resource's chosen properties as a JSON-AD payload at path prefix plus subject, timestamped by its last commit (microseconds of TAI since J2000), with a communal Meadowcap capability and the server's Ed25519 signature. Unchanged resources give the same bytes.",
-    "https://atomicdata.dev/integrations/properties/events": "Anyone who fetches the URL gets the drop as it is then. No live Willow sync (WGPS), no network access and no secrets.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified: up to 32 resources and 32 properties, 65,536-byte payloads. Needs a server built with plugin routes at read-write, and host support that is not in a released server yet. Only public resources and communal namespaces; no owned namespaces, delegations or live sync.",
-    "https://atomicdata.dev/integrations/properties/keywords": "willow willow25 meadowcap drop sideload export p2p local-first",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.0",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
   },
   {
     "https://atomicdata.dev/properties/localId": "learning",
@@ -548,7 +467,7 @@
     "https://atomicdata.dev/properties/name": "Google Keep View",
     "https://atomicdata.dev/properties/emoji": "☑️",
     "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/integrations/properties/enabled": false,
     "https://atomicdata.dev/properties/description": "A familiar card and checklist view for imported Keep lists and synced notes, with unchecked items first.",
     "https://atomicdata.dev/integrations/properties/capabilities": "Shows imported checklist tables with their own text and boolean Checked or Done columns, as well as the Google Keep sync app’s notes. Preserves Position and nesting where present. Search notes and items, switch grid/list layout, expand completed items and follow the host theme. On a checklist table, Allow editing lets you tick its actual Checked or Done column.",
     "https://atomicdata.dev/integrations/properties/events": "Install Google Keep View separately from the Google Keep connection app and open it once after importing notes. It discovers compatible tables and makes itself available under Add view on them. Reopen or Refresh after another import. Table subscriptions refresh rows; no provider calls or background sync.",
