@@ -411,6 +411,10 @@ jobs:
         working-directory: atomic-server/browser
         run: pnpm install --frozen-lockfile
 
+      - name: Build @tomic/utils
+        working-directory: atomic-server/browser
+        run: pnpm --filter @tomic/utils build
+
       # A plugin that bundles published npm packages (notion: syncables and
       # devonian; pets: syncables) pins them in its own package.json and
       # pnpm-lock.yaml and has them installed in its own folder, so the
@@ -573,6 +577,10 @@ jobs:
       - name: Install JS dependencies
         working-directory: atomic-server/browser
         run: pnpm install --frozen-lockfile
+
+      - name: Build @tomic/utils
+        working-directory: atomic-server/browser
+        run: pnpm --filter @tomic/utils build
 
       # A lane that declares devonian `paths` in lanes.json imports the
       # `devonian` package from source (e.g. issue-tracker's
@@ -843,7 +851,7 @@ jobs:
       # between them, so the package has to be built here. tsup, a few seconds.
       - name: Build @tomic/lib
         working-directory: atomic-server/browser
-        run: pnpm --filter @tomic/lib build
+        run: pnpm --filter @tomic/lib... build
 
       - name: Download the server binary
         uses: actions/download-artifact@v4
