@@ -94,7 +94,11 @@ export async function install(
       { 'Content-Type': 'application/json' },
       { method, body: jsonBody },
     );
-    const response = await fetch(secretUrl, { method, headers, body: jsonBody });
+    const response = await fetch(secretUrl, {
+      method,
+      headers,
+      body: jsonBody,
+    });
     if (!response.ok) throw new Error('Could not store Notion credential');
   }
 
