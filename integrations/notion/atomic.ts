@@ -80,7 +80,7 @@ export async function install(
   if (typeof token === 'string') {
     const secretUrl = `${store.getServerUrl()}/plugin-secret`;
     // `/plugin-secret` takes only a version 2 signature (atomic-server#1832).
-    const body = JSON.stringify({
+    const jsonBody = JSON.stringify({
       drive,
       plugin: plugin.subject,
       name: 'notion',
@@ -92,9 +92,9 @@ export async function install(
       secretUrl,
       store.getAgent()!,
       { 'Content-Type': 'application/json' },
-      { method, body: body },
+      { method, body: jsonBody },
     );
-    const response = await fetch(secretUrl, { method, headers, body: body });
+    const response = await fetch(secretUrl, { method, headers, body: jsonBody });
     if (!response.ok) throw new Error('Could not store Notion credential');
   }
 
