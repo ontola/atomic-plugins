@@ -155,11 +155,11 @@
     "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, connect Google Calendar through the host's consent bar and choose a calendar. It syncs when opened and on Sync now; Send sends the reviewed edits. Nothing runs while the app is closed.",
     "https://atomicdata.dev/integrations/properties/limitation": "One calendar per table, up to 25,000 events per scan. Recurring events (series and instances) and cancelled events are not imported; an imported event cancelled in Google is reported, never deleted. No creating or deleting events in Google. On a table that isn't the app's own, rows are never deleted (Allow editing doesn't cover it) and the table's existing rows are not uploaded. Waits for the stable ontology domain. Mock-tested only: not yet verified against a live Google account.",
     "https://atomicdata.dev/integrations/properties/keywords": "google calendar events agenda week month schedule drive app two-way review",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.2",
+    "https://atomicdata.dev/integrations/properties/version": "0.3.3",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Event",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Events",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/calendar/0.3.2/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-n7ZsDzZd12auROdJND0P7VEOKoEjsITs24bmQ5wTInXF2qFug4VIrvY+LyONzQdY"
+    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/calendar/0.3.3/ui.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-Vkv/+bmUR9zYgBD40sNTVw9zwXY/h8Bc5FXYtFDw9VyCQ11S7yaYl157ddkF/7H9"
   },
   {
     "https://atomicdata.dev/properties/localId": "todoist",
@@ -176,11 +176,11 @@
     "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps and connect Todoist through the host's consent bar. Tasks refresh whenever the app is opened and on Sync now. Nothing runs while the app is closed.",
     "https://atomicdata.dev/integrations/properties/limitation": "Read-only: the proxy's Todoist access is data:read, so closing, editing or creating a task here is not sent to Todoist, and a local edit to an imported column is overwritten at the next sync. Active tasks only: a task completed before the first import is never imported. A task gone from the active list is never assumed completed: when Todoist's by-id check answers 404 or fails, the row keeps its last known values and says so. Added as a view of another Issue table, the app imports nothing. One account per app. Waits for the stable ontology domain. Declared, and tested against a synthetic fixture only: not verified against a live Todoist account (#46), including what Todoist answers by id for a completed task.",
     "https://atomicdata.dev/integrations/properties/keywords": "todoist tasks todo projects issues read-only drive app",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.0",
+    "https://atomicdata.dev/integrations/properties/version": "0.3.1",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Issue",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Issues",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/todoist/0.3.0/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-D2ZK9Jdtxmjg61MOPcqmpO29Z13mieObEDt3mY/PQ//RZ9WdheVxz8b5HlQ9SPj9"
+    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/todoist/0.3.1/ui.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-c3nWrpfUNckLV3P7056p9YkLjDdjfIps3uNTowb7dR4aYd38gLbYZM7+Z3NTmx0D"
   },
   {
     "https://atomicdata.dev/properties/localId": "google-keep",
@@ -218,11 +218,11 @@
     "https://atomicdata.dev/integrations/properties/events": "Upload an MT940 or camt.053 statement when you need it, on the importer's Import tab or from the Money app. No bank token and no live bank connection; nothing runs in the background.",
     "https://atomicdata.dev/integrations/properties/limitation": "MT940 (up to 512 KB) and camt.053 XML (up to 5 MB) files only, up to 500 transactions per file. No CSV or PDF, no payment initiation or live bank sync; bank-specific formats may need additional support. Installed from Drive apps, the Money app imports statements into its own table of the shared Bank transaction class; on another table of that class, or to save a category or note on the importer's table, it first needs you to allow it to edit the table. Waits for the stable ontology domain. Declared, and tested with synthetic statement files only at this version.",
     "https://atomicdata.dev/integrations/properties/keywords": "bank bunq banking finance accounting statement mt940 camt camt.053 iso20022 xml sepa import swift",
-    "https://atomicdata.dev/integrations/properties/version": "0.4.6",
+    "https://atomicdata.dev/integrations/properties/version": "0.4.7",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Bank transaction",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bank transactions",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/money/0.4.6/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-0E72FPeJt5Nsb/hUYlm2SPVUuiZXKljMkhR2rHx+4vrIIeX20h/I+W0pcRwJtC5u"
+    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/money/0.4.7/ui.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-TOC5yN0QgAGIhMuOF8S4BJZhvs4cxnAt9sSmm8zC5nal8oldaKJsaJpdBAR047P9"
   },
   {
     "https://atomicdata.dev/properties/localId": "moneybird",

@@ -9,6 +9,9 @@
 import { mount } from './app.js';
 import type { ViewArgs } from './store.js';
 
+import { withOpenResource } from '../../sync-status/open-resource.js';
+
 export async function view({ root, store }: ViewArgs): Promise<void> {
+  store = withOpenResource(store);
   await mount(root, store);
 }

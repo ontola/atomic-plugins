@@ -444,6 +444,15 @@ test.describe('GitHub issues drive app', () => {
     // start its sync itself, as it does when the view opens.
     const appUrl = page.url();
     await app.getByRole('button', { name: 'Connection menu' }).click();
+
+    if (process.env.ATOMIC_EXTENDED_APP_ACTIONS_E2E !== '1') {
+      await expect(
+        app.getByRole('menuitem', { name: 'Disconnect GitHub' }),
+      ).toHaveCount(0);
+
+      return;
+    }
+
     await app.getByRole('menuitem', { name: 'Disconnect GitHub' }).click();
     await expect(status).toContainText('Not connected', { timeout: 30_000 });
     expect((await mine())[0].delegations).toEqual([]);

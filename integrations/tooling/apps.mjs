@@ -433,7 +433,9 @@ export function publishedProblems(ref, base = root) {
       if (
         RETIRED_APPS.has(id) &&
         !existsSync(resolve(base, 'apps', id)) &&
-        !appEntries(readCatalog(base)).some(entry => entry[terms.shortname] === id)
+        !appEntries(readCatalog(base)).some(
+          entry => entry[terms.shortname] === id,
+        )
       )
         continue;
 

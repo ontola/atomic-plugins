@@ -95,9 +95,9 @@ const I = 'https://atomicdata.dev/integrations/properties/';
  * they reuse, and the folder `integrations/<base>/` whose app they build.
  */
 export const VERSIONS = {
-  calendar: 'usertest-12',
+  calendar: 'usertest-13',
   'issue-tracker': 'usertest-11',
-  money: 'usertest-10',
+  money: 'usertest-11',
 };
 const APPS = {
   calendar: {

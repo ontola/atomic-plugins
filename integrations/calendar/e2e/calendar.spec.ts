@@ -444,6 +444,16 @@ test.describe('calendar drive app: responsive and theme (#89 C13)', () => {
     await app
       .getByRole('button', { name: /, Room \d+, Synthetic calendar/ })
       .click();
+
+    if (process.env.ATOMIC_EXTENDED_APP_ACTIONS_E2E !== '1') {
+      await expect(
+        app.getByRole('button', { name: 'Open in Google Calendar ↗' }),
+      ).toHaveCount(0);
+      expect(await rowsOf(page)).toHaveLength(3);
+
+      return;
+    }
+
     await app
       .getByRole('dialog')
       .getByRole('button', { name: 'Open in Google Calendar ↗' })
