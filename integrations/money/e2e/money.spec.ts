@@ -1154,7 +1154,7 @@ async function publishBundle(page: Page): Promise<string> {
   await expect(
     page
       .getByRole('main')
-      .getByRole('heading', { name: 'New plugin', level: 1 }),
+      .getByRole('heading', { name: 'New app', level: 1 }),
   ).toBeVisible({ timeout: 45_000 });
   await page.evaluate(async source => {
     const store = window.store!;

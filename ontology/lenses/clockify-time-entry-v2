@@ -61,7 +61,7 @@
     "Clockify needs every mapped field, so a description, start or end missing from the table leaves the provider value unchanged (absent: keep).",
     "Moving the start or end leaves timeInterval.duration as it was; the provider recomputes it, and the code lens does not update it either."
   ],
-  "implementation": "devonian/examples/clockify/lens/algebra.ts",
+  "implementation": "integrations/tooling/clockify-lens/lens/algebra.ts",
   "examples": [
     {
       "source": {
