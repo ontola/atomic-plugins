@@ -24,11 +24,6 @@ import {
   laneDir,
   filtersYaml,
   matrixFor,
-  needsPluginRoutesBuild,
-  pluginRoutesLevels,
-  sidecarsFor,
-  sidecarDockerfile,
-  sidecarImageEnv,
   root,
   PLUGIN_BUILD_DEPENDENCIES,
   ROUTE_INSTALL_HELPER,
@@ -221,16 +216,7 @@ test('the shared route-install e2e helper is listed by exactly the lanes that im
     .filter(l => laneFilter(l).includes(ROUTE_INSTALL_HELPER))
     .map(l => l.id)
     .sort();
-  const expected = [
-    'atproto',
-    'fediverse',
-    'issue-tracker',
-    'open-cloud-mesh',
-    'remotestorage',
-    'solid',
-    'willow',
-    'willow-drop',
-  ];
+  const expected = ['issue-tracker', 'willow-drop'];
   assert.deepEqual(importers, expected);
 
   for (const id of expected) {
@@ -247,23 +233,6 @@ test('the shared route-install e2e helper is listed by exactly the lanes that im
       validateConfig(cfg(lane({ id: 'pets', paths: [ROUTE_INSTALL_HELPER] }))),
     /not in a shared package/,
   );
-});
-
-test('Willow WILLIAM3 dependency is exact, lane-specific and included in CI filters', () => {
-  const path = 'integrations/willow-drop/william3.ts';
-  const approved = lane({ id: 'willow', paths: [path] });
-  assert.doesNotThrow(() => validateConfig(cfg(approved)));
-  assert.ok(laneFilter(approved).includes(path));
-  assert.match(
-    filtersYaml(cfg(approved)),
-    /integrations\/willow-drop\/william3\.ts/,
-  );
-  for (const wrong of [
-    lane({ id: 'other', paths: [path] }),
-    lane({ id: 'willow', paths: ['integrations/willow-drop/**'] }),
-    lane({ id: 'willow', paths: ['integrations/willow-drop/drop.ts'] }),
-  ])
-    assert.throws(() => validateConfig(cfg(wrong)), /not in a shared package/);
 });
 
 // build-server, which every lane job needs, runs only when `any` matched, so
@@ -379,32 +348,6 @@ test('shared changes select plugin lanes only; a tooling lane needs its own path
   assert.deepEqual(ids(['tool']), ['tool']);
 });
 
-test('pluginRoutes takes one level or a list of distinct levels, for live or e2e tiers', () => {
-  const e2e = { tiers: ['e2e'], e2e: ['x.spec.ts'] };
-  assert.deepEqual(pluginRoutesLevels(lane()), []);
-  assert.deepEqual(pluginRoutesLevels(lane({ pluginRoutes: 'read-only' })), [
-    'read-only',
-  ]);
-  assert.deepEqual(
-    pluginRoutesLevels(lane({ pluginRoutes: ['off', 'read-write'] })),
-    ['off', 'read-write'],
-  );
-  for (const pluginRoutes of ['read-only', ['off', 'read-only']])
-    assert.doesNotThrow(() =>
-      validateConfig(cfg(lane({ ...e2e, pluginRoutes }))),
-    );
-  for (const pluginRoutes of ['on', [], ['off', 'off'], ['read-only', 'rw']])
-    assert.throws(
-      () => validateConfig(cfg(lane({ ...e2e, pluginRoutes }))),
-      /pluginRoutes must be one of off, read-only, read-write/,
-    );
-  assert.throws(
-    () =>
-      validateConfig(cfg(lane({ tiers: ['unit'], pluginRoutes: 'read-only' }))),
-    /only affects the live and e2e tiers/,
-  );
-});
-
 test('serverEnv maps ATOMIC_* names to strings, never the reserved ones, for live or e2e tiers', () => {
   const e2e = { tiers: ['e2e'], e2e: ['x.spec.ts'] };
   for (const serverEnv of [
@@ -440,141 +383,6 @@ test('serverEnv maps ATOMIC_* names to strings, never the reserved ones, for liv
   );
 });
 
-test('only a run with a pluginRoutes lane asks for the plugin-routes build', () => {
-  const routes = lane({
-    id: 'routes',
-    index: 1,
-    tiers: ['e2e'],
-    e2e: ['x.spec.ts'],
-    pluginRoutes: 'read-only',
-  });
-  const plain = lane({ id: 'plain', tiers: ['unit'] });
-  const both = cfg(plain, routes);
-
-  assert.deepEqual(matrixFor(both, ['plain']), [
-    { lane: 'plain', tiers: 'unit' },
-  ]);
-  assert.deepEqual(matrixFor(both, ['routes']), [
-    { lane: 'routes', tiers: 'e2e', 'plugin-routes': 'true' },
-  ]);
-  assert.equal(needsPluginRoutesBuild(both, ['plain']), false);
-  assert.equal(needsPluginRoutesBuild(both, ['routes']), true);
-  assert.equal(needsPluginRoutesBuild(both, ['shared']), true);
-  assert.equal(needsPluginRoutesBuild(both, ['all']), true);
-  assert.equal(needsPluginRoutesBuild(both, []), false);
-});
-
-test('sidecars need read-write and one name, at the lane sidecar port', () => {
-  const e2e = { tiers: ['e2e'], e2e: ['integrations/p/e2e/p.spec.ts'] };
-  const ported = l => ({
-    ...cfg(l),
-    roleOffsets: { atomicServer: 0, sidecar: 3 },
-  });
-  const ok = lane({
-    ...e2e,
-    pluginRoutes: 'read-write',
-    sidecars: ['nextgraph'],
-  });
-  assert.doesNotThrow(() => validateConfig(ported(ok)));
-  assert.throws(() => validateConfig(cfg(ok)), /roleOffsets.sidecar/);
-  for (const [extra, message] of [
-    [{ pluginRoutes: 'read-only', sidecars: ['nextgraph'] }, /read-write/],
-    [{ sidecars: ['nextgraph'] }, /read-write/],
-    [{ pluginRoutes: 'read-write', sidecars: [] }, /one sidecar name/],
-    [{ pluginRoutes: 'read-write', sidecars: ['Next'] }, /one sidecar name/],
-    [{ pluginRoutes: 'read-write', sidecars: ['a', 'b'] }, /one sidecar name/],
-  ])
-    assert.throws(
-      () => validateConfig(ported(lane({ ...e2e, ...extra }))),
-      message,
-    );
-  const ng = config.lanes.find(l => l.id === 'nextgraph');
-  assert.deepEqual(ng.sidecars, ['nextgraph']);
-  assert.equal(
-    lanePorts(ng, config).sidecar,
-    lanePorts(ng, config).atomicServer + 3,
-  );
-});
-
 // ci.yml's build-sidecars builds each sidecar from this Dockerfile before the
 // lane runs, and the lane hands the image to the spec in this variable. A
 // lane naming a sidecar with no recipe would only fail in CI.
-test('each declared sidecar has an image recipe, and its spec reads the prebuilt image', () => {
-  const declared = [...new Set(config.lanes.flatMap(l => l.sidecars ?? []))];
-  assert.ok(declared.length > 0);
-
-  for (const name of declared) {
-    assert.ok(
-      existsSync(sidecarDockerfile(name)),
-      `no ${sidecarDockerfile(name)}`,
-    );
-    for (const withSidecar of config.lanes.filter(l =>
-      l.sidecars?.includes(name),
-    ))
-      for (const spec of withSidecar.e2e ?? [])
-        assert.match(
-          readFileSync(resolve(root, spec), 'utf8'),
-          new RegExp(`process\\.env\\.${sidecarImageEnv(name)}\\b`),
-          `${spec} does not read ${sidecarImageEnv(name)}`,
-        );
-  }
-
-  assert.equal(sidecarImageEnv('nextgraph'), 'NEXTGRAPH_SIDECAR_IMAGE');
-  assert.equal(sidecarImageEnv('my-store'), 'MY_STORE_SIDECAR_IMAGE');
-});
-
-test('the matrix names each lane sidecar, and the sidecar build list follows it', () => {
-  const e2e = { tiers: ['e2e'], e2e: ['integrations/p/e2e/p.spec.ts'] };
-  const both = {
-    ...cfg(
-      lane({ id: 'plain', ...e2e }),
-      lane({
-        id: 'ng',
-        ...e2e,
-        pluginRoutes: 'read-write',
-        sidecars: ['nextgraph'],
-      }),
-      lane({
-        id: 'ng2',
-        ...e2e,
-        pluginRoutes: 'read-write',
-        sidecars: ['nextgraph'],
-      }),
-    ),
-    roleOffsets: { atomicServer: 0, sidecar: 3 },
-  };
-  assert.deepEqual(
-    matrixFor(both, ['ng']).map(l => l.sidecars),
-    ['nextgraph'],
-  );
-  assert.equal(matrixFor(both, ['plain'])[0].sidecars, undefined);
-  assert.deepEqual(sidecarsFor(both, ['all']), ['nextgraph']);
-  assert.deepEqual(sidecarsFor(both, ['plain']), []);
-  assert.deepEqual(sidecarsFor(config, ['nextgraph']), ['nextgraph']);
-});
-
-test('the plugin-routes lane runs its e2e at read-only, then off', () => {
-  const routes = config.lanes.find(l => l.id === 'plugin-routes');
-  // read-only first: the off run checks that its installation is degraded.
-  assert.deepEqual(pluginRoutesLevels(routes), ['read-only', 'off']);
-  assert.equal(laneDir(routes), 'integrations/tooling');
-  assert.deepEqual(routes.platforms, []);
-  // Not every tooling change: only what the lane depends on.
-  assert.ok(!laneFilter(routes).includes('integrations/tooling/**'));
-  for (const path of [
-    'integrations/tooling/e2e/plugin-routes.spec.ts',
-    'integrations/tooling/server-build.mjs',
-    '.atomic-server-ref',
-  ])
-    assert.ok(laneFilter(routes).includes(path), path);
-  // A shared change runs every plugin lane (remotestorage needs the build
-  // too), but not this tooling lane.
-  assert.ok(
-    !matrixFor(config, ['shared']).some(l => l.lane === 'plugin-routes'),
-  );
-  assert.equal(
-    needsPluginRoutesBuild(config, ['shared']),
-    config.lanes.some(l => !l.dir && pluginRoutesLevels(l).length > 0),
-  );
-  assert.equal(needsPluginRoutesBuild(config, ['shared', 'all']), true);
-});

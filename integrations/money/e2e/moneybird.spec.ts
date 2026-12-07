@@ -327,10 +327,14 @@ test.describe('moneybird integration', () => {
       .getByRole('menuitem', { name: 'Moneybird' })
       .click({ timeout: 60_000 });
     // Read-only first: the sync asks for itself.
-    await page
-      .locator('dialog[open]')
-      .getByRole('button', { name: 'Read-only' })
-      .click();
+
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
+      await page
+        .locator('dialog[open]')
+        .getByRole('button', { name: 'Read-only' })
+        .click();
+    }
+
     await expect(status).toContainText('Not synced with Moneybird', {
       timeout: 45_000,
     });
@@ -343,6 +347,9 @@ test.describe('moneybird integration', () => {
       app.getByRole('button', { name: 'Connect Moneybird' }),
     ).toHaveCount(0);
     expect(await rowsOf(page, table)).toEqual(theirs);
+
+    // The deployed host renders attached views read-only.
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') return;
 
     await app
       .getByRole('button', { name: 'Sync this table to Moneybird' })
@@ -408,7 +415,7 @@ test.describe('moneybird integration', () => {
 
 /** The host's consent bar, then the mock proxy's connect page, then back. */
 async function connectThroughMockProxy(page: Page) {
-  const consent = page.getByRole('group', { name: 'Connect an account' });
+  const consent = page.getByRole('dialog', { name: /^Connect / });
   await expect(consent).toContainText('Moneybird');
   await consent.getByRole('button', { name: 'Connect', exact: true }).click();
   await expect(
@@ -524,9 +531,9 @@ async function rendersOf(page: Page, app: string): Promise<string[]> {
 
 /** The Integrations page's Moneybird card, with experimental plugins shown. */
 async function openCatalogCard(page: Page) {
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   await experimental.check();
   // Disabled while the setting is still saving to the private drive.

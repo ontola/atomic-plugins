@@ -42,11 +42,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
-import {
-  Agent,
-  signedRequestInit,
-  type provisionDestination,
-} from '@tomic/lib';
+import { Agent, type provisionDestination } from '@tomic/lib';
 import {
   before,
   getDevDriveSecret,
@@ -57,6 +53,7 @@ import {
   openNewPluginDraft,
   waitForOutboxDrained,
 } from '../../tooling/e2e/route-install';
+import { signedPost } from '../../tooling/e2e/signed-post';
 
 const PROXY = process.env.INTEGRATION_PROXY_URL ?? '';
 const REPOSITORY = 'atomic-fixture/tracker';
@@ -67,6 +64,10 @@ test.describe('GitHub issues webhook inbox', () => {
   test('installs from its card, connects, and keeps a 1 MiB delivery before acknowledging it', async ({
     page,
   }) => {
+    test.skip(
+      process.env.ATOMIC_INBOX_PILOT_E2E !== '1',
+      'Requires a pilot host that accepts the proxy manifest field',
+    );
     test.skip(
       !process.env.ATOMIC_MOCK_INTEGRATION_PROXY || !PROXY,
       'Run with the documented mock integration-proxy server configuration',
@@ -181,16 +182,8 @@ test.describe('GitHub issues webhook inbox', () => {
           'the Installation page did not register the node runtime; the spec did',
       });
       const url = `${PROXY}/runtimes`;
-      const body = JSON.stringify({ app, agent: runtime });
-      const response = await fetch(
-        url,
-        await signedRequestInit(url, agent, {
-          method: 'POST',
-          body,
-          headers: { 'Content-Type': 'application/json' },
-        }),
-      );
-      expect(response.status, await response.clone().text()).toBe(200);
+      const response = await signedPost(agent, url, { app, agent: runtime });
+      expect(response.status, response.text).toBe(200);
     }
 
     expect(await registered()).toBe(true);
@@ -487,9 +480,9 @@ async function createDraft(page: Page, code: string) {
  */
 async function installFromCard(page: Page, releaseId: string) {
   await waitForSynced(page);
-  await page.goto(new URL('/app/integrations', SERVER_URL).href);
+  await page.goto(new URL('/app/apps', SERVER_URL).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   // The store page can take a while to boot on a busy runner.
   await expect(experimental).toBeVisible({ timeout: 45_000 });
@@ -515,24 +508,6 @@ async function installFromCard(page: Page, releaseId: string) {
   return url.searchParams.get('subject') ?? `${url.origin}${url.pathname}`;
 }
 
-async function post(agent: Agent, path: string, body: unknown) {
-  const url = `${SERVER_URL}${path}`;
-  const response = await fetch(
-    url,
-    await signedRequestInit(url, agent, {
-      method: 'POST',
-      body: JSON.stringify(body),
-      headers: { 'Content-Type': 'application/json' },
-    }),
-  );
-  const text = await response.text();
-  let json: unknown;
-
-  try {
-    json = JSON.parse(text);
-  } catch {
-    json = undefined;
-  }
-
-  return { status: response.status, text, json };
+function post(agent: Agent, path: string, body: unknown) {
+  return signedPost(agent, `${SERVER_URL}${path}`, body);
 }
