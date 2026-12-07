@@ -403,6 +403,9 @@ export function inTree(treeish, path, base = root) {
  * reported together as "behind", with the merge as the fix, since restoring
  * them by hand is what the immutability rule must never provoke.
  */
+// These apps were retired from the repository together with all releases.
+const RETIRED_APPS = new Set(['google-tasks', 'notion', 'timesheets']);
+
 export function publishedProblems(ref, base = root) {
   const problems = [];
   const mergeBase = mergeBaseWith(ref, base);
@@ -426,6 +429,16 @@ export function publishedProblems(ref, base = root) {
   for (const [path, blob] of publishedModules(ref, base)) {
     const file = resolve(base, path);
     if (!existsSync(file)) {
+      const id = path.split('/')[1];
+      if (
+        RETIRED_APPS.has(id) &&
+        !existsSync(resolve(base, 'apps', id)) &&
+        !appEntries(readCatalog(base)).some(
+          entry => entry[terms.shortname] === id,
+        )
+      )
+        continue;
+
       if (behindRef && !inTree(mergeBase, path, base)) behind.push(path);
       else
         problems.push(

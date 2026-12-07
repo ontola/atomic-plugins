@@ -305,6 +305,21 @@ single test, so that says nothing about isolation. Making specs independent
 would mean a mock proxy and fixture namespace per test; until a lane does
 that, leave `PLAYWRIGHT_WORKERS` unset for its e2e tier.
 
+### Attached-view write tests
+
+The production `develop` pin supports reading rows from attached views
+and writing an app's own data. It does not expose grants to write rows
+in somebody else's table. The usual lanes exercise the supported paths
+against that pin. To exercise the attached-view grant and write flows
+with a host that implements those grants, opt in:
+
+```sh
+ATOMIC_EXTERNAL_ROW_WRITES_E2E=1 node integrations/tooling/run-lane.mjs calendar --tier e2e
+```
+
+The same flag applies to Google Keep View, Issue Tracker, Money and
+Timesheets.
+
 ## 4. Mock fixtures per platform
 
 **Done:** the registry, the migration of the four existing platforms, and

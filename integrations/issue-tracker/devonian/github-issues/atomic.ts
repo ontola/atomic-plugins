@@ -8,7 +8,7 @@ import {
   ensureSchema,
   findSchema,
   pluginSchema,
-  signedRequestInit,
+  signRequest,
   taskSchema,
   readConnectionSubjects,
 } from '@tomic/lib';
@@ -135,20 +135,21 @@ export async function install(
   if (token) {
     const url = `${store.getServerUrl()}/plugin-secret`;
     // `/plugin-secret` takes only a version 2 signature (atomic-server#1832).
-    const response = await fetch(
+    const jsonBody = JSON.stringify({
+      drive,
+      plugin: plugin.subject,
+      name: 'github',
+      value: `Bearer ${token}`,
+      origins: ['https://api.github.com'],
+    });
+    const method = 'POST';
+    const headers = await signRequest(
       url,
-      await signedRequestInit(url, store.getAgent()!, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          drive,
-          plugin: plugin.subject,
-          name: 'github',
-          value: `Bearer ${token}`,
-          origins: ['https://api.github.com'],
-        }),
-      }),
+      store.getAgent()!,
+      { 'Content-Type': 'application/json' },
+      { method, body: jsonBody },
     );
+    const response = await fetch(url, { method, headers, body: jsonBody });
     if (!response.ok)
       throw new Error('Could not store GitHub credential on AtomicServer');
   }
@@ -157,7 +158,7 @@ export async function install(
     row: rowClass.subject,
     status: status.subject,
     number: number.subject,
-    body: body.subject,
+    body: jsonBody.subject,
   });
   await plugin.save();
   const pinned = await pinPluginRelease(store, {
@@ -173,7 +174,7 @@ export async function install(
     rowClass: rowClass.subject,
     status: status.subject,
     number: number.subject,
-    body: body.subject,
+    body: jsonBody.subject,
     arrival: arrival.subject,
     tags,
   };

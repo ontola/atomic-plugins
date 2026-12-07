@@ -7,7 +7,12 @@
  *
  *   node integrations/tooling/run-lane.mjs ontology --tier e2e
  *
- * Needs atomic-server candidate22 (`7dab1ce`) or later: behind the
+ * The catalog-serving scenarios run against deployed-host pins. The host
+ * scenarios additionally require the candidate-only Pieces demo:
+ *
+ *   ATOMIC_LENS_DEMO_E2E=1 node integrations/tooling/run-lane.mjs ontology --tier e2e
+ *
+ * On atomic-server candidate22 (`7dab1ce`) or later, behind the
  * split-pieces flag (localStorage `atomic.experimental.split-pieces`), it
  * loads the catalog release named by localStorage `lens-catalog-url` (by
  * default the published
@@ -127,10 +132,7 @@ for (const r of RELEASES) {
       await before({ page }, testInfo);
     });
 
-    test('Connect offers an integration through a catalog lens, and its frame gets the lens', async ({
-      page,
-    }) => {
-      test.setTimeout(180_000);
+    test('serves the release and its Todoist lens', async ({ page }) => {
       expect(LENS['@id']).toBe(`${BASE}/lenses/${r.lens}`);
       expect((LENS.mapping as { version: number }).version).toBe(
         r.mappingVersion,
@@ -147,6 +149,26 @@ for (const r of RELEASES) {
       }, RELEASE);
       expect(release.status).toBe(200);
       expect(release.body.lenses).toContain(LENS['@id']);
+
+      const servedLens = await page.evaluate(async url => {
+        const res = await fetch(url, {
+          headers: { Accept: 'application/json' },
+        });
+
+        return { status: res.status, body: JSON.parse(await res.text()) };
+      }, LENS['@id']);
+      expect(servedLens.status).toBe(200);
+      expect(servedLens.body).toEqual(LENS);
+    });
+
+    test('Connect offers an integration through a catalog lens, and its frame gets the lens', async ({
+      page,
+    }) => {
+      test.skip(
+        process.env.ATOMIC_LENS_DEMO_E2E !== '1',
+        'Requires a candidate host with the Pieces demo',
+      );
+      test.setTimeout(180_000);
 
       // The tester entry seeds the demo, which mints `piece-kind`, and lands
       // on its Hours table.

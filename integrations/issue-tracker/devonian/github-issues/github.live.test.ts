@@ -8,7 +8,7 @@ import {
   core,
   ensureSchema,
   pluginSchema,
-  signedRequestInit,
+  signRequest,
   planVerdict,
   planHostFromStore,
   applyPlan,
@@ -89,14 +89,15 @@ it.skipIf(process.env.ATOMIC_LIVE_GITHUB_REPO !== repository)(
       const url = serverUrl + path;
       // `/plugin-run` and `/plugin-trigger` take only a version 2 signature
       // (atomic-server#1832), and each signature once: sign every call.
-      const res = await fetch(
+      const jsonBody = JSON.stringify(body);
+      const method = 'POST';
+      const headers = await signRequest(
         url,
-        await signedRequestInit(url, agent, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        }),
+        agent,
+        { 'Content-Type': 'application/json' },
+        { method, body: jsonBody },
       );
+      const res = await fetch(url, { method, headers, body: jsonBody });
       if (!res.ok)
         throw new Error(`${path}: ${res.status} ${await res.text()}`);
 

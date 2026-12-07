@@ -95,11 +95,9 @@ const I = 'https://atomicdata.dev/integrations/properties/';
  * they reuse, and the folder `integrations/<base>/` whose app they build.
  */
 export const VERSIONS = {
-  calendar: 'usertest-12',
+  calendar: 'usertest-13',
   'issue-tracker': 'usertest-11',
-  money: 'usertest-10',
-  notion: 'usertest-15',
-  timesheets: 'usertest-18',
+  money: 'usertest-11',
 };
 const APPS = {
   calendar: {
@@ -118,8 +116,6 @@ const APPS = {
     row: ['Issue', 'Issues'],
   },
   money: { base: 'money', row: ['Transaction', 'Transactions'] },
-  notion: { base: 'notion', row: ['Page', 'Pages'] },
-  timesheets: { base: 'timesheets', row: ['Time entry', 'Time entries'] },
 };
 
 /**
@@ -131,8 +127,6 @@ export const SAMPLE_VERSION = 'sample-4';
 const SAMPLES = {
   calendar: { provider: 'Google Calendar', name: 'Google Calendar' },
   'issue-tracker': { provider: 'GitHub', name: 'GitHub issues' },
-  timesheets: { provider: 'Clockify', name: 'Clockify timesheets' },
-  notion: { provider: 'Notion', name: 'Notion' },
 };
 
 /**

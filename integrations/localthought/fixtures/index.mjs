@@ -22,7 +22,7 @@
  */
 import googleCalendar from '../../calendar/fixtures/google-calendar/scenario.mjs';
 // Synthetic, not recorded: see google-tasks/fixtures/google-tasks/synthetic.mjs.
-import googleTasks from '../../google-tasks/fixtures/google-tasks/scenario.mjs';
+import googleTasks from './google-tasks/scenario.mjs';
 // Synthetic, not recorded: see google-keep/fixtures/google-keep/synthetic.mjs.
 import googleKeep from '../../google-keep/fixtures/google-keep/scenario.mjs';
 import githubIssues from '../../issue-tracker/fixtures/github-issues/scenario.mjs';
@@ -30,9 +30,9 @@ import githubIssues from '../../issue-tracker/fixtures/github-issues/scenario.mj
 import todoist from '../../issue-tracker/fixtures/todoist/scenario.mjs';
 // Synthetic, not recorded: see money/fixtures/moneybird/synthetic.mjs.
 import moneybird from '../../money/fixtures/moneybird/scenario.mjs';
-import notion from '../../notion/fixtures/notion/scenario.mjs';
+import notion from './notion/scenario.mjs';
 import pets from '../../pets/fixtures/pets/scenario.mjs';
-import clockify from '../../timesheets/fixtures/clockify/scenario.mjs';
+import clockify from './clockify/scenario.mjs';
 
 export const fixtures = {
   clockify,

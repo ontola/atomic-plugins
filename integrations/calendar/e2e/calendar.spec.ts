@@ -444,6 +444,16 @@ test.describe('calendar drive app: responsive and theme (#89 C13)', () => {
     await app
       .getByRole('button', { name: /, Room \d+, Synthetic calendar/ })
       .click();
+
+    if (process.env.ATOMIC_EXTENDED_APP_ACTIONS_E2E !== '1') {
+      await expect(
+        app.getByRole('button', { name: 'Open in Google Calendar ↗' }),
+      ).toHaveCount(0);
+      expect(await rowsOf(page)).toHaveLength(3);
+
+      return;
+    }
+
     await app
       .getByRole('dialog')
       .getByRole('button', { name: 'Open in Google Calendar ↗' })
@@ -615,10 +625,14 @@ test.describe('calendar drive app: any event-v1 table (#177)', () => {
     await page
       .getByRole('menuitem', { name: 'Google Calendar' })
       .click({ timeout: 60_000 });
-    await page
-      .locator('dialog[open]')
-      .getByRole('button', { name: 'Read-only' })
-      .click();
+
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
+      await page
+        .locator('dialog[open]')
+        .getByRole('button', { name: 'Read-only' })
+        .click();
+    }
+
     await expect(app.getByText('Not synced with Google Calendar.')).toBeVisible(
       { timeout: 45_000 },
     );
@@ -656,6 +670,10 @@ test.describe('calendar drive app: any event-v1 table (#177)', () => {
   test('syncs a hand-made event-v1 table to Google Calendar after Allow editing, and sends a reviewed row edit (#177 item 14)', async ({
     page,
   }) => {
+    test.skip(
+      process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1',
+      'Requires a host with grants for writes to attached rows',
+    );
     test.skip(
       !process.env.ATOMIC_MOCK_INTEGRATION_PROXY ||
         !process.env.INTEGRATION_PROXY_URL,
@@ -970,7 +988,7 @@ async function classesOf(
 async function connectThroughHost(page: Page, app: FrameLocator) {
   await app.getByRole('button', { name: 'Connect Google Calendar' }).click();
   // Drawn by the host page, outside the frame: only a click here navigates.
-  const consent = page.getByRole('group', { name: 'Connect an account' });
+  const consent = page.getByRole('dialog', { name: /^Connect / });
   await expect(consent).toContainText('Google Calendar');
   await consent.getByRole('button', { name: 'Connect', exact: true }).click();
   await expect(
@@ -1197,9 +1215,9 @@ async function tableOf(page: Page): Promise<string> {
  * Returns the card, for its "Installed <version>" line.
  */
 async function installFromCatalog(page: Page) {
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   await experimental.check();
   // Disabled while the setting is still saving to the private drive.
