@@ -1,7 +1,13 @@
+import { snapshotLimits, type SnapshotLimits } from './snapshot-limits.js';
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { nodeHash } from '../postgres/json-graph.js';
 import { safeUrl } from '../cli/auth.js';
+import type { ReadLimits } from '../read/pages.js';
+
+export type FileInventorySource =
+  | { provider: 'dropbox' | 'google-drive'; tokenFile: string }
+  | { provider: 'icloud-drive'; directory: string };
 
 export interface CollectionConfig {
   platform: string;
@@ -13,6 +19,18 @@ export interface CollectionConfig {
   bindings: Record<string, string>;
   query: Record<string, string>;
   pollSeconds: number;
+  readLimits?: Partial<
+    Pick<ReadLimits, 'maxRecords' | 'maxRequests' | 'timeoutMs'>
+  >;
+  snapshotLimits?: SnapshotLimits;
+  fileInventory?: FileInventorySource;
+  /** Explicitly configured local OpenAPI service, outside IAP authentication. */
+  local?: { url: string; tokenFile: string };
+  notifications?: {
+    source: string;
+    parameters: Record<string, string>;
+    events: string[];
+  };
   /** Explicit provider writes; replacement also permits permanent retirement. */
   writes?: { enabled: true; allowReplacement?: boolean };
 }
@@ -58,6 +76,41 @@ function strings(value: unknown): Record<string, string> {
       throw new Error('Bindings and query values must be strings');
   return result as Record<string, string>;
 }
+function readLimits(
+  value: unknown,
+): NonNullable<CollectionConfig['readLimits']> {
+  const limits: NonNullable<CollectionConfig['readLimits']> = {};
+  for (const [key, limit] of Object.entries(object(value))) {
+    if (
+      (key !== 'maxRecords' && key !== 'maxRequests' && key !== 'timeoutMs') ||
+      typeof limit !== 'number' ||
+      !Number.isSafeInteger(limit) ||
+      limit < 1 ||
+      limit > 2_147_483_647
+    )
+      throw new Error('Invalid collection readLimits');
+    limits[key] = limit;
+  }
+  return limits;
+}
+function fileInventory(value: unknown, base: string): FileInventorySource {
+  const settings = object(value);
+  switch (settings.provider) {
+    case 'dropbox':
+    case 'google-drive':
+      return {
+        provider: settings.provider,
+        tokenFile: resolve(base, text(settings.tokenFile, 'tokenFile')),
+      };
+    case 'icloud-drive':
+      return {
+        provider: settings.provider,
+        directory: resolve(base, text(settings.directory, 'directory')),
+      };
+    default:
+      throw new Error('Invalid fileInventory provider');
+  }
+}
 export async function loadDaemonConfig(file: string): Promise<DaemonConfig> {
   const data = object(JSON.parse(await readFile(file, 'utf8')));
   if (
@@ -70,16 +123,77 @@ export async function loadDaemonConfig(file: string): Promise<DaemonConfig> {
   const seen = new Set<string>();
   const collections = data.collections.map((item: unknown) => {
     const c = object(item);
+    const files =
+      c.fileInventory === undefined
+        ? undefined
+        : fileInventory(c.fileInventory, base);
+    if (
+      files &&
+      [
+        'platform',
+        'connection',
+        'document',
+        'collection',
+        'bindings',
+        'query',
+        'notifications',
+        'writes',
+        'local',
+      ].some((key) => Object.hasOwn(c, key))
+    )
+      throw new Error(
+        'fileInventory defines a read-only collection with its own provider and source',
+      );
+    let local: CollectionConfig['local'];
+    if (c.local !== undefined) {
+      const settings = object(c.local);
+      const url = new URL(text(settings.url, 'local URL'));
+      if (
+        url.protocol !== 'http:' ||
+        url.hostname !== '127.0.0.1' ||
+        url.pathname !== '/' ||
+        url.search ||
+        url.hash ||
+        url.username ||
+        url.password
+      )
+        throw new Error(
+          'Local connector URL must be an HTTP origin on 127.0.0.1',
+        );
+      local = {
+        url: url.origin,
+        tokenFile: resolve(base, text(settings.tokenFile, 'local token file')),
+      };
+      if (c.notifications !== undefined)
+        throw new Error('Local connectors use polling');
+    }
+    const account = label(c.account, 'account');
+    const name = label(c.name, 'collection name');
     const collection: CollectionConfig = {
-      platform: label(c.platform, 'platform'),
-      account: label(c.account, 'account'),
-      name: label(c.name, 'collection name'),
-      connection: text(c.connection, 'connection'),
-      document: resolve(base, text(c.document, 'document')),
-      collection: text(c.collection, 'metadata collection'),
-      bindings: strings(c.bindings),
+      platform: files?.provider ?? label(c.platform, 'platform'),
+      account,
+      name,
+      connection: files
+        ? 'file-inventory:' + files.provider + ':' + account + ':' + name
+        : text(c.connection, 'connection'),
+      document: files
+        ? 'builtin:file-inventory'
+        : resolve(base, text(c.document, 'document')),
+      collection: files ? 'files' : text(c.collection, 'metadata collection'),
+      bindings:
+        files?.provider === 'icloud-drive'
+          ? { root: files.directory }
+          : strings(c.bindings),
       query: strings(c.query),
       pollSeconds: Number(c.pollSeconds ?? 300),
+      ...(files ? { fileInventory: files } : {}),
+      ...(c.snapshotLimits === undefined
+        ? {}
+        : { snapshotLimits: snapshotLimits(c.snapshotLimits) }),
+      ...(local ? { local } : {}),
+      ...(c.readLimits === undefined
+        ? {}
+        : { readLimits: readLimits(c.readLimits) }),
     };
     if (
       !Number.isSafeInteger(collection.pollSeconds) ||
@@ -87,6 +201,23 @@ export async function loadDaemonConfig(file: string): Promise<DaemonConfig> {
       collection.pollSeconds > 86400
     )
       throw new Error('pollSeconds must be 0 (webhooks only), or 5 to 86400');
+    if (c.notifications !== undefined) {
+      const notice = object(c.notifications);
+      const source = label(notice.source, 'notification source');
+      if (
+        !Array.isArray(notice.events) ||
+        !notice.events.length ||
+        notice.events.length > 32
+      )
+        throw new Error('Notifications require 1–32 event names');
+      collection.notifications = {
+        source,
+        parameters: strings(notice.parameters),
+        events: notice.events.map((value) =>
+          label(value, 'notification event'),
+        ),
+      };
+    }
     if (c.writes !== undefined) {
       const writes = object(c.writes);
       if (
@@ -110,7 +241,7 @@ export async function loadDaemonConfig(file: string): Promise<DaemonConfig> {
     return collection;
   });
   const issuer = safeUrl(
-    text(data.issuer ?? 'https://localthought.io', 'issuer'),
+    text(data.issuer ?? 'https://integrations.atomic.place', 'issuer'),
   );
   if (issuer.pathname !== '/' || issuer.search)
     throw new Error('Issuer must be an origin');

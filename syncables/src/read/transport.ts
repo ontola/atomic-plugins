@@ -5,6 +5,13 @@
  * fetch-shaped. Nothing under `src/read/` calls `fetch` itself.
  */
 
+/** A temporary interrupted exchange, with no provider or credential detail. */
+export class TransientReadError extends Error {
+  constructor() {
+    super('Local Thought request failed (network, timeout or redirect)');
+  }
+}
+
 export type ListMethod = 'GET' | 'POST';
 export type HttpMethod = ListMethod | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -21,6 +28,8 @@ export type HttpMethod = ListMethod | 'PUT' | 'PATCH' | 'DELETE';
  *   or source read, or resolving an unknown outcome), which must be fresh;
  * - `write`: a create, update, delete or follow-up;
  * - `inbox`: a webhook inbox consumer request.
+ * - `navigation`: a declared source detail GET for a collection Link.
+ * - `principal`: the authenticated principal lookup; must use current credentials.
  */
 export type RequestPurpose =
   | 'list'
@@ -30,7 +39,9 @@ export type RequestPurpose =
   | 'zone'
   | 'precondition'
   | 'write'
-  | 'inbox';
+  | 'inbox'
+  | 'principal'
+  | 'navigation';
 
 export interface TransportRequest {
   /** Absolute URL under the document's `servers[0].url`. */

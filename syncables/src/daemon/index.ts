@@ -23,3 +23,6 @@ export {
   RECURSIVE_FORMAT,
 } from './recursive-atomic.js';
 export type { RecursiveAtomicProjection } from './recursive-atomic.js';
+
+export { startBrowserServer } from './browser-server.js';
+export type { BrowserCollection, BrowserServer } from './browser-server.js';

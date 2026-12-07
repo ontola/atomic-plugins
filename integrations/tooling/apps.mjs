@@ -72,6 +72,30 @@ export const moduleUrl = (id, version) =>
 const MODULE_PATH =
   /^apps\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z][0-9A-Za-z.+-]*\/ui\.js$/;
 
+/** Versioned releases built and tested in each app's source repository. */
+const EXTERNAL_MODULE_BASES = Object.freeze({
+  litewrite: 'https://litewrite.pondersource.com/atomic/',
+  todonna:
+    'https://raw.githubusercontent.com/pondersource/todonna/2326c60da93694178bb5eb2c3e14500c2018061c/atomic/',
+  inspektor: 'https://inspektor.pondersource.com/atomic/',
+  'media-kraken': 'https://media-kraken.pondersource.com/atomic/',
+  sharesome: 'https://sharesome.pondersource.com/atomic/',
+  umai: 'https://umai.pondersource.com/atomic/',
+  focus:
+    'https://raw.githubusercontent.com/pondersource/solid-focus/e67e008283ce62338472cdea4f29a590989107e5/atomic/',
+  'inbox-rs': 'https://inbox-rs.pondersource.com/atomic/',
+  hyperdraft: 'https://hyperdraft.pondersource.com/atomic/',
+  savr: 'https://savr.pondersource.com/atomic/',
+  marco: 'https://marco.pondersource.com/atomic/',
+  'solid-memo':
+    'https://raw.githubusercontent.com/pondersource/solid-memo/8307f53dd394dfc64e1a3eaa8f790f44f3e3bc2f/atomic/',
+  webmarks: 'https://webmarks.pondersource.com/atomic/',
+});
+
+export const hasExternalModule = id => Object.hasOwn(EXTERNAL_MODULE_BASES, id);
+const externalModuleUrl = (id, version) =>
+  `${EXTERNAL_MODULE_BASES[id]}${id}-${version}.js`;
+
 export const integrityOf = bytes =>
   `sha384-${createHash('sha384').update(bytes).digest('base64')}`;
 
@@ -170,6 +194,19 @@ export function staticProblems(entry, base = root) {
     problems.push(`${id}: app entry needs a version`);
   if (!/^sha384-[A-Za-z0-9+/]+={0,2}$/.test(entry[terms.integrity] ?? ''))
     problems.push(`${id}: app-module-integrity must be a sha384 SRI hash`);
+
+  if (hasExternalModule(id)) {
+    if (typeof version === 'string' && version) {
+      if (!MODULE_PATH.test(modulePath(id, version)))
+        problems.push(`${id}: version ${version} cannot be a URL path segment`);
+      else if (entry[terms.module] !== externalModuleUrl(id, version))
+        problems.push(
+          `${id}: app-module is ${entry[terms.module]}, expected ${externalModuleUrl(id, version)}`,
+        );
+    }
+
+    return problems;
+  }
 
   if (version && !MODULE_PATH.test(modulePath(id, version)))
     problems.push(`${id}: version ${version} cannot be a URL path segment`);
@@ -405,12 +442,42 @@ export function publishedProblems(ref, base = root) {
   return problems;
 }
 
+/** Check the published release without following a redirect to another origin. */
+async function checkExternalRelease(entry, fetchModule) {
+  const id = entry[terms.shortname];
+  const url = entry[terms.module];
+
+  try {
+    const response = await fetchModule(url, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(15_000),
+      headers: { Origin: 'https://atomic.place' },
+    });
+    if (!response.ok) return `${id}: ${url} returned HTTP ${response.status}`;
+    if (response.headers.get('access-control-allow-origin') !== '*')
+      return `${id}: ${url} must allow downloads from any Atomic host`;
+    const text = await response.text();
+    if (Buffer.byteLength(text) > 4 * 1024 * 1024)
+      return `${id}: ${url} exceeds Atomic's 4 MiB bundle limit`;
+    const actual = integrityOf(text);
+    if (actual !== entry[terms.integrity])
+      return `${id}: ${url} is ${actual}, the catalog pins ${entry[terms.integrity]}`;
+  } catch (error) {
+    return `${id}: could not fetch ${url}: ${error.message}`;
+  }
+}
+
 /**
  * All problems with the apps: per entry, `staticProblems` and a fresh build
  * that must equal the committed module; the shape of everything under apps/;
  * and, when `published` names a ref, that none of its version files changed.
  */
-export async function check({ base = root, published, install = true } = {}) {
+export async function check({
+  base = root,
+  published,
+  install = true,
+  fetchModule = fetch,
+} = {}) {
   const problems = [];
 
   for (const entry of appEntries(readCatalog(base))) {
@@ -418,6 +485,13 @@ export async function check({ base = root, published, install = true } = {}) {
     problems.push(...found);
     if (found.length) continue;
     const id = entry[terms.shortname];
+
+    if (hasExternalModule(id)) {
+      const problem = await checkExternalRelease(entry, fetchModule);
+      if (problem) problems.push(problem);
+      continue;
+    }
+
     const path = modulePath(id, entry[terms.version]);
     const { integrity } = await buildApp(id, base, { install });
     if (integrity !== entry[terms.integrity])
@@ -450,13 +524,16 @@ export async function write({
   published,
   install = true,
 } = {}) {
+  if (hasExternalModule(only))
+    throw new Error(`${only} is published from its own repository`);
+
   const catalog = readCatalog(base);
   const onMain = published ? publishedModules(published, base) : new Map();
   const builds = [];
 
   for (const entry of appEntries(catalog)) {
     const id = entry[terms.shortname];
-    if (only && id !== only) continue;
+    if (hasExternalModule(id) || (only && id !== only)) continue;
     const version = entry[terms.version];
     const path = modulePath(id, version);
     if (!MODULE_PATH.test(path))

@@ -81,6 +81,28 @@ pub fn signed_request_for_url(
     build(agent, method, path, url, body, unique_now_ms())
 }
 
+/// A signed request presenting `connection_key` (any `x-connection-key`
+/// value, or none) instead of the test connections' key.
+pub fn signed_request_with_key(
+    state: &AppState,
+    agent: &Agent,
+    method: &str,
+    path: &str,
+    body: Vec<u8>,
+    connection_key: Option<&str>,
+) -> axum::http::Request<axum::body::Body> {
+    let url = crate::signature::signed_url(&state.base_url, path);
+    build_with_key(
+        agent,
+        method,
+        path,
+        &url,
+        body,
+        unique_now_ms(),
+        connection_key,
+    )
+}
+
 fn build(
     agent: &Agent,
     method: &str,
@@ -89,15 +111,54 @@ fn build(
     body: Vec<u8>,
     timestamp_ms: u64,
 ) -> axum::http::Request<axum::body::Body> {
+    build_with_key(
+        agent,
+        method,
+        path,
+        url,
+        body,
+        timestamp_ms,
+        Some(&test_connection_key()),
+    )
+}
+
+fn build_with_key(
+    agent: &Agent,
+    method: &str,
+    path: &str,
+    url: &str,
+    body: Vec<u8>,
+    timestamp_ms: u64,
+    connection_key: Option<&str>,
+) -> axum::http::Request<axum::body::Body> {
     let mut builder = axum::http::Request::builder()
         .method(method)
         .uri(path)
         .header("content-type", "application/json")
         .extension(BodyCopy(body.clone()));
-    for (name, value) in crate::signature::test_headers(agent, method, url, timestamp_ms, &body) {
+    // By default every signed test request presents the key test
+    // connections are sealed under, as a client that holds it would;
+    // routes that need no key ignore it.
+    for (name, value) in crate::signature::test_headers_with_key(
+        agent,
+        method,
+        url,
+        timestamp_ms,
+        &body,
+        connection_key,
+    ) {
         builder = builder.header(name, value);
     }
     builder.body(axum::body::Body::from(body)).unwrap()
+}
+
+/// The `x-connection-key` value (`k1.` form) for connections made by
+/// `Security::create_connection`.
+pub fn test_connection_key() -> String {
+    format!(
+        "k1.{}",
+        crate::security::ConnectionKey::for_tests().to_base64_for_tests()
+    )
 }
 
 /// Distinct per call, so two otherwise identical requests signed in the same
@@ -105,6 +166,49 @@ fn build(
 pub fn unique_now_ms() -> u64 {
     static OFFSET: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     crate::now_ms() - 60_000 + OFFSET.fetch_add(1, std::sync::atomic::Ordering::SeqCst) % 60_000
+}
+
+/// Synthetic OAuth registrations with a different environment prefix per
+/// fixture, so tests never rotate another test's or an operator's registration.
+pub struct OAuthTestEnvironment {
+    pub platform: String,
+    prefix: String,
+    previous: std::collections::BTreeMap<String, Option<std::ffi::OsString>>,
+}
+
+impl OAuthTestEnvironment {
+    pub fn new() -> Self {
+        static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let platform = format!(
+            "client-binding-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        );
+        Self {
+            prefix: crate::config::Config::provider_env_prefix(&platform).unwrap(),
+            platform,
+            previous: Default::default(),
+        }
+    }
+
+    pub fn set(&mut self, suffix: &str, value: &str) {
+        let name = format!("{}_{}", self.prefix, suffix);
+        self.previous
+            .entry(name.clone())
+            .or_insert_with(|| std::env::var_os(&name));
+        std::env::set_var(name, value);
+    }
+}
+
+impl Drop for OAuthTestEnvironment {
+    fn drop(&mut self) {
+        for (name, previous) in &self.previous {
+            match previous {
+                Some(value) => std::env::set_var(name, value),
+                None => std::env::remove_var(name),
+            }
+        }
+    }
 }
 
 /// The same request again, headers and all. Only for requests built by this

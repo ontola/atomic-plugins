@@ -5,6 +5,7 @@ import type {
   NativeValue,
 } from './atomic-tables.js';
 import { canonicalProjectionJson } from './atomic-projection-contract.js';
+import { escapePointer } from './json-pointer.js';
 import { nodeHash } from '../postgres/json-graph.js';
 
 export interface OwnedListProfile {
@@ -46,7 +47,7 @@ const pointer = (path: string[]): string =>
   path.length
     ? '/' +
       path
-        .map((part) => part.replace(/~/g, '~0').replace(/\//g, '~1'))
+        .map(escapePointer)
         .join('/')
     : '';
 const record = (value: unknown): value is Record<string, unknown> =>

@@ -1,6 +1,87 @@
 # overlays
 OpenAPI Overlay files that complete existing OpenAPI files with Pagination Schemes and other additions
 
+## Canonical GitHub provider ID
+
+`catalog/2026-11-19-github.json` selects the canonical provider ID `github`.
+It differs from `2026-11-19-collection-navigation.json` only in that entry's
+`name`: all 17 provider profiles, OpenAPI pins, overlay order and query
+selections are otherwise identical. The visible document title remains
+GitHub, with the same principal, Organizations, Repositories, Issues and pull
+requests, and comments metadata.
+
+The new catalog contains no `github-issues` provider entry or compatibility
+alias. Existing dated catalogs and revision overlays stay immutable. The
+maintainer explicitly chose uninstall/reinstall for the existing installation;
+there is no provider-ID migration. Switching an integration proxy's catalog
+is a separate deployment choice; this addition changes no default or running
+service. No Syncables release is needed.
+
+The fixture generator accepts exact catalog IDs without provider-specific
+aliases. Historical defaults remain unchanged; select this profile explicitly:
+
+```sh
+python3 overlays/tests/generate_identity_catalog_fixtures.py \
+  --catalog overlays/catalog/2026-11-19-github.json --platform github \
+  --output /tmp/github-catalog-fixtures
+```
+
+## Catalog collection navigation
+
+`catalog/2026-11-19-collection-navigation.json` preserves every other platform
+of `2026-11-18-syncables-apps.json` and selects an explicit GitHub read-navigation
+profile: it omits the legacy mutation/owner-path CRUD overlay, retaining the
+existing builtin read model and canonical path aliases, then adds one immutable
+navigation overlay and the org-repository page-size selection. Old catalogs
+and their mutation profiles remain unchanged. It retains numeric organization
+and repository identities. `githubOrganization.references.byLogin` binds the
+record's `login` to a non-enumerable `githubOrganizationAddress` resource at
+`/orgs/{org}`. The documented detail GET's successful response has an ordinary
+OpenAPI Response Link binding its returned `login` to `GET /orgs/{org}/repos`.
+`organizationRepositories` is a CRUD collection of `githubRepository`, with
+fixed `type: all`, its normal pagination scheme and stable numeric item IDs.
+The address resource supplies transport routing only; it is not another stored
+organization or an asserted authenticated principal. A public repository-detail
+address `/repos/{owner}/{repo}` also links its actual response's numeric `id`
+to the single canonical Issues collection. The new profile has one canonical
+Issues collection and one canonical issue-comments collection, avoiding duplicate
+owner/name and numeric child tables. Documented public GETs and their existing
+canonical aliases have explicit anonymous security alternatives; `/user`,
+`/user/orgs` and `/user/repos` remain authenticated.
+
+The canonical repository collection is presented as **Issues and pull requests**,
+matching GitHub's REST Issues API. Its schema retains the optional
+`pull_request` object, so a stored row can distinguish a pull request from an
+ordinary issue. The generic reader stores both; no provider-specific filter
+removes pull requests.
+
+The chain uses existing CRUD Reference Objects and OAS Response Link Objects;
+no new relationship extension is introduced. See
+[endpoint and semantic evidence](tests/COLLECTION_NAVIGATION_PROVENANCE.md).
+Composition and synthetic consumer tests validate the declarations. No live
+account read, proxy default change or deployment is implied.
+
+## GitHub collection discovery
+
+The opt-in catalog `catalog/2026-11-18-syncables-apps.json` preserves all 17
+providers and existing selections from `2026-11-16-storage-metadata.json`,
+including GitHub's CRUD Causality v2 overlay. It appends the GitHub discovery
+and read-model OpenAPI Overlays. The read model declares CRUD Causality collections
+`githubOrganizations`, `githubRepositories` and `repositoryIssues`, with
+Pagination Schemes metadata. Issues define a complete history read with
+`state: all` and a stable numeric `repository_id` binding. The catalog
+selection chooses `per_page: 100` for all three list operations; page size
+is a consumer choice, separate from provider behavior.
+Existing dated catalogs and overlays remain unchanged.
+
+A client reads the proxy's composed OpenAPI document normally. The published
+`syncables/browser` reader can discover these collections and select one with
+`collectionNames`; supplying `repository_id` reads only the selected issue
+tracker. Atomic Server keeps its storage mapping, UI and permission checks.
+There is no separate metadata package or runtime client-side overlay patch.
+An integration proxy opts in by selecting this dated catalog through
+`CATALOG_PATH`.
+
 ## Where this lives and how it is published
 
 This folder was migrated from the standalone `localthought/overlays`
@@ -18,7 +99,7 @@ https://ontola.github.io/atomic-plugins/overlays/<path>
 
 Each dated catalog under `catalog/` lists each platform's overlays by those
 URLs. The integration proxy's default `CATALOG_PATH` is
-`https://ontola.github.io/atomic-plugins/overlays/catalog/2026-10-29-google-keep-writes.json`
+`https://ontola.github.io/atomic-plugins/overlays/catalog/2026-11-16-syncables-github.json`
 in current source (unreleased); proxy 0.2.4, and localthought.io's explicit
 `CATALOG_PATH`, use `catalog/2026-10-02.json`. Before this
 migration every overlay URL was pinned to a `localthought/overlays` commit
@@ -1820,3 +1901,18 @@ it with its pinned OAD, in either order with each Box pagination overlay a
 dated catalog selects (v3 in the newest, `catalog/2026-10-12-tasks-box-pages.json`;
 v2 and v1 in older ones), checks the buckets and their operations, and classifies
 a synthetic `429`. No provider was called.
+
+## Integration-proxy review and GraphQL direction
+
+See the [2026-11-06 catalog audit](INTEGRATION_PROXY_AUDIT.md) for selected
+overlay gaps and the [GraphQL implementation plan](GRAPHQL_PLAN.md) for
+pinned schemas, operation authorization and collection-reader support.
+
+`catalog/2026-11-06-overlay-fixes.json` is an opt-in candidate based on
+`2026-10-30-production-keep-writes.json`. It preserves all base platforms and
+selections, replacing GitHub Issues CRUD v1 with v2 and Notion pagination v1
+with v3, and adding Notion pages completeness (which requires pagination v3).
+The Notion reader regression demonstrates that capped pages retain their
+records but cannot be marked complete. Existing dated catalogs and the proxy
+source default remain unchanged. Runtime rollout still requires selecting the
+candidate explicitly and using a reader supporting the incomplete marker.

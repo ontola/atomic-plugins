@@ -12,10 +12,14 @@ import {
   syncCollection,
   SyncRetryError,
 } from '../../../src/daemon/sync.js';
+import { ConnectionGrantAuthError } from '../../../src/daemon/sync-errors.js';
 import { DaemonRunner, jobStatuses } from '../../../src/daemon/runner.js';
 import { itemSubject, type DaemonConfig } from '../../../src/daemon/config.js';
 import type { Session } from '../../../src/cli/auth.js';
-import type { Transport } from '../../../src/read/transport.js';
+import {
+  TransientReadError,
+  type Transport,
+} from '../../../src/read/transport.js';
 import type { OpenApiDocument } from '../../../src/openapi/types.js';
 const database = process.env.SYNCABLES_TEST_DATABASE_URL;
 const prefix = 'daemon-runtime-' + randomUUID();
@@ -110,7 +114,10 @@ describe.skipIf(!database)(
         directories.map((dir) => rm(dir, { recursive: true, force: true })),
       );
     });
-    async function setup(incremental = false): Promise<{
+    async function setup(
+      incremental = false,
+      sourceDocument = document(incremental),
+    ): Promise<{
       config: DaemonConfig;
       store: PostgresHistoryStore;
       prepared: Awaited<ReturnType<typeof prepareCollection>>;
@@ -123,7 +130,7 @@ describe.skipIf(!database)(
       const directory = await mkdtemp(join(tmpdir(), 'syncables-runtime-'));
       directories.push(directory);
       const file = join(directory, 'source.json');
-      await writeFile(file, JSON.stringify(document(incremental)));
+      await writeFile(file, JSON.stringify(sourceDocument));
       const config: DaemonConfig = {
         version: 1,
         owner: prefix + randomUUID(),
@@ -297,7 +304,7 @@ describe.skipIf(!database)(
         read(async () =>
           ++calls === 1
             ? response(JSON.stringify(pages[0]))
-            : response('unavailable', 503),
+            : response('unavailable', 500),
         ),
       ).rejects.toThrow();
       await expect(
@@ -318,7 +325,7 @@ describe.skipIf(!database)(
         h.sync(async () =>
           ++requests === 1
             ? response('{"items":[{"id":"b"}],"next":"page-2"}')
-            : response('unavailable', 503),
+            : response('unavailable', 500),
         ),
       ).rejects.toThrow();
       expect(requests).toBe(2);
@@ -340,6 +347,32 @@ describe.skipIf(!database)(
         h.sync(async () => response('{"items":[{"id":9007199254740993}]}')),
       ).rejects.toThrow('unsafe numeric');
       expect(await h.store.head(h.prepared.scope)).toBe(first.revision);
+    });
+    it('reconciles a notification gap with a full bootstrap instead of its saved delta token', async () => {
+      const h = await setup(true);
+      await h.sync(async () =>
+        response('{"items":[{"id":"old"}],"checkpoint":"old-token"}'),
+      );
+      const fresh = await syncCollection({
+        prepared: h.prepared,
+        archive,
+        store: h.store,
+        auth: {
+          owner: h.config.owner,
+          connection: 'test-connection',
+          authorizationContext: 'grant-1',
+        },
+        forceFull: true,
+        upstream: async ({ url }) => {
+          expect(url.searchParams.has('since')).toBe(false);
+          return response('{"items":[{"id":"new"}],"checkpoint":"new-token"}');
+        },
+      });
+      expect(fresh.strategy).toBe('bootstrap');
+      expect(fresh.records).toBe(1);
+      expect(await h.store.context(h.prepared.scope)).toMatchObject({
+        syncToken: 'new-token',
+      });
     });
     it('publishes terminal incremental tokens with data, applies tombstones, and bootstraps after 410 or a new grant', async () => {
       const h = await setup(true);
@@ -375,6 +408,74 @@ describe.skipIf(!database)(
         return response('{"items":[],"checkpoint":"new-grant"}');
       }, 'grant-2');
     });
+    it('publishes a continuation checkpoint atomically with its records', async () => {
+      const h = await setup();
+      const doc = h.prepared.document;
+      doc.paths['/entries/continue'] = {
+        post: { operationId: 'continueEntries', responses: {} },
+      };
+      doc.components!.paginationSchemes!.pages = {
+        type: 'pageToken',
+        autoDetect: false,
+        'x-syncables-incremental': true,
+        continuation: {
+          operationId: 'continueEntries',
+          request: { bodyFields: { cursor: { role: 'cursor' } } },
+          hasMoreField: 'more',
+        },
+        response: {
+          envelope: { itemsField: 'items' },
+          bodyFields: { cursor: { role: 'nextCursor' } },
+        },
+      };
+      const initial = await h.sync(async ({ url }) => {
+        expect(url.pathname).toBe('/entries');
+        return response('{"items":[{"id":"a"}],"more":false,"cursor":"t1"}');
+      });
+      expect(initial).toMatchObject({ strategy: 'bootstrap', records: 1 });
+      await expect(
+        h.sync(async () => response('{"items":[],"more":false}')),
+      ).rejects.toThrow('nonempty cursor');
+      expect(await h.store.head(h.prepared.scope)).toBe(initial.revision);
+      const continued = vi.fn<Transport>(async ({ url, method, body }) => {
+        expect(url.pathname).toBe('/entries/continue');
+        expect(method).toBe('POST');
+        expect(JSON.parse(body!)).toEqual({ cursor: 't1' });
+        if (continued.mock.calls.length === 1) return response('', 502);
+        if (continued.mock.calls.length === 2) throw new TransientReadError();
+        return response('{"items":[{"id":"b"}],"more":false,"cursor":"t2"}');
+      });
+      const delta = await h.sync(continued);
+      expect(continued).toHaveBeenCalledTimes(3);
+      expect(
+        (
+          await archive.pool.query(
+            'SELECT sequence,status,outcome FROM syncables_cache.attempts WHERE owner=$1 AND run=$2 ORDER BY sequence',
+            [h.config.owner, delta.run],
+          )
+        ).rows,
+      ).toEqual([
+        { sequence: 0, status: 502, outcome: 'response' },
+        { sequence: 1, status: null, outcome: 'error' },
+        { sequence: 2, status: 200, outcome: 'response' },
+      ]);
+      expect(delta).toMatchObject({ strategy: 'delta', records: 2 });
+      expect(await h.store.context(h.prepared.scope)).toMatchObject({
+        syncToken: 't2',
+      });
+      h.prepared.source.readLimits = { maxRequests: 1 };
+      const unavailable = vi.fn<Transport>(async () => {
+        throw new TransientReadError();
+      });
+      await expect(h.sync(unavailable)).rejects.toThrow(
+        'Read exceeds 1 requests',
+      );
+      expect(unavailable).toHaveBeenCalledTimes(1);
+      expect(await h.store.head(h.prepared.scope)).toBe(delta.revision);
+      expect(await h.store.context(h.prepared.scope)).toMatchObject({
+        syncToken: 't2',
+      });
+    }, 15_000);
     it('retains an exhausted provider retry deadline and never retries a declared blocked response', async () => {
       const h = await setup();
       const start = Date.now();
@@ -394,6 +495,286 @@ describe.skipIf(!database)(
       const transport = vi.fn<Transport>(async () => response('', 403));
       await expect(h.sync(transport)).rejects.toMatchObject({ blocked: true });
       expect(transport).toHaveBeenCalledTimes(1);
+    });
+    it('sends both pages of a declared POST list through the approved proxy connection', async () => {
+      const sourceDocument = document();
+      sourceDocument.servers = [{ url: 'https://api.example/v2' }];
+      sourceDocument.paths = {
+        '/entries': {
+          post: {
+            'x-pagination': [{ scheme: 'pages' }],
+            responses: { '200': { description: 'Entries' } },
+          },
+        },
+        '/entries/continue': {
+          post: {
+            operationId: 'continueEntries',
+            responses: { '200': { description: 'More entries' } },
+          },
+        },
+      };
+      sourceDocument.components = {
+        paginationSchemes: {
+          pages: {
+            type: 'pageToken',
+            autoDetect: false,
+            'x-syncables-incremental': true,
+            response: {
+              envelope: { itemsField: 'items' },
+              bodyFields: { cursor: { role: 'nextCursor' } },
+            },
+            continuation: {
+              operationId: 'continueEntries',
+              request: { bodyFields: { cursor: { role: 'cursor' } } },
+              hasMoreField: 'has_more',
+            },
+          },
+        },
+        crudResources: {
+          entry: {
+            identity: {
+              urlTemplate: '/entries/{entryId}',
+              bindings: { entryId: { field: 'id' } },
+            },
+            collections: {
+              entries: {
+                urlTemplate: '/entries',
+                envelope: { itemsField: 'items' },
+                listMethod: 'POST',
+                listBody: { path: '', recursive: true },
+              },
+            },
+          },
+        },
+      };
+      const h = await setup(false, sourceDocument);
+      const initialSession = {
+        issuer: h.config.issuer,
+        accessToken: 'invented',
+        sessionId: 'first-session',
+      };
+      let currentSession = initialSession;
+      let continuationSession = { ...initialSession, accessToken: 'refreshed' };
+      const fetchImpl = vi.fn<typeof fetch>(async (input) => {
+        switch (new URL(String(input)).pathname) {
+          case '/connections':
+            return Response.json({
+              owner: h.config.owner,
+              connections: [
+                { connection_id: 'test-connection', platform: 'example' },
+              ],
+            });
+          case '/proxy/test-connection/example/v2/entries':
+            currentSession = continuationSession;
+            return Response.json({
+              items: [{ id: 'first' }],
+              cursor: 'page-2',
+              has_more: true,
+            });
+          case '/proxy/test-connection/example/v2/entries/continue':
+            return Response.json({
+              items: [{ id: 'second' }],
+              cursor: 'done',
+              has_more: false,
+            });
+          default:
+            return new Response(null, { status: 404 });
+        }
+      });
+      const grant = 's1.c2VhbGVk';
+      const auth = {
+        session: async () => currentSession,
+        authorizationContext: vi.fn(async () => 'legacy-context'),
+        connectionGrant: vi.fn(async () => grant),
+      };
+      const runner = new DaemonRunner(
+        h.config,
+        archive,
+        h.store,
+        auth,
+        fetchImpl,
+      );
+      await runner.initialize();
+      expect((await runner.sync())[0]).toMatchObject({
+        result: { records: 2 },
+      });
+      expect(auth.connectionGrant.mock.calls).toEqual([
+        ['test-connection', initialSession],
+        ['test-connection', continuationSession],
+      ]);
+      expect(auth.authorizationContext).not.toHaveBeenCalled();
+      expect(
+        new Headers(fetchImpl.mock.calls[0][1]?.headers).has(
+          'x-connection-key',
+        ),
+      ).toBe(false);
+      expect(
+        fetchImpl.mock.calls.slice(1).map(([url, init]) => {
+          const headers = new Headers(init?.headers);
+          return {
+            url,
+            method: init?.method,
+            body: JSON.parse(String(init?.body)),
+            contentType: headers.get('content-type'),
+            authorization: headers.get('authorization'),
+            grant: headers.get('x-connection-key'),
+          };
+        }),
+      ).toEqual([
+        {
+          url: h.config.issuer + '/proxy/test-connection/example/v2/entries',
+          method: 'POST',
+          body: { path: '', recursive: true },
+          contentType: 'application/json',
+          authorization: 'Bearer invented',
+          grant,
+        },
+        {
+          url:
+            h.config.issuer +
+            '/proxy/test-connection/example/v2/entries/continue',
+          method: 'POST',
+          body: { cursor: 'page-2' },
+          contentType: 'application/json',
+          authorization: 'Bearer refreshed',
+          grant,
+        },
+      ]);
+
+      const published = await h.store.head(h.prepared.scope);
+      const checkpoint = await h.store.context(h.prepared.scope);
+      expect(published).toBeDefined();
+      expect(checkpoint).toMatchObject({
+        authorizationContext: initialSession.sessionId,
+        syncToken: 'done',
+      });
+
+      currentSession = initialSession;
+      continuationSession = {
+        ...continuationSession,
+        sessionId: 'replacement-session',
+      };
+      auth.connectionGrant.mockClear();
+      fetchImpl.mockClear();
+      const [interrupted] = await runner.sync([], undefined, false, true);
+      expect(interrupted.result).toBeUndefined();
+      expect(interrupted.error).toContain('Authorization needs attention');
+      expect(auth.connectionGrant.mock.calls).toEqual([
+        ['test-connection', initialSession],
+      ]);
+      expect(
+        fetchImpl.mock.calls.map(([url]) => new URL(String(url)).pathname),
+      ).toEqual(['/connections', '/proxy/test-connection/example/v2/entries']);
+      expect(await h.store.head(h.prepared.scope)).toBe(published);
+      expect(await h.store.context(h.prepared.scope)).toEqual(checkpoint);
+    });
+    it('records sanitized connection grant failures as authorization errors', async () => {
+      const h = await setup();
+      const fetchImpl = vi.fn<typeof fetch>(async () =>
+        Response.json({
+          owner: h.config.owner,
+          connections: [
+            { connection_id: 'test-connection', platform: 'example' },
+          ],
+        }),
+      );
+      const error = new ConnectionGrantAuthError('expired');
+      const runner = new DaemonRunner(
+        h.config,
+        archive,
+        h.store,
+        {
+          session: async (): Promise<Session> => ({
+            issuer: h.config.issuer,
+            accessToken: 'invented',
+          }),
+          authorizationContext: async (): Promise<string> => 'grant-session',
+          connectionGrant: async (): Promise<string> => {
+            throw error;
+          },
+        },
+        fetchImpl,
+      );
+      await runner.initialize();
+      expect((await runner.sync())[0].error).toBe(error.message);
+      expect((await jobStatuses(archive, h.config.owner))[0]).toMatchObject({
+        error_kind: 'auth',
+        last_error: error.message,
+      });
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+      expect(await h.store.head(h.prepared.scope)).toBeUndefined();
+    });
+    it('records attempts, unchanged successful syncs and distinct failures, preserving success until scope changes', async () => {
+      const h = await setup();
+      let discoveryStatus = 200;
+      const runner = new DaemonRunner(
+        h.config,
+        archive,
+        h.store,
+        {
+          session: async () => ({
+            issuer: h.config.issuer,
+            accessToken: 'invented',
+          }),
+          authorizationContext: async () => 'invented-grant',
+        },
+        async (input) =>
+          String(input).endsWith('/connections')
+            ? Response.json(
+                {
+                  owner: h.config.owner,
+                  connections: [
+                    { connection_id: 'test-connection', platform: 'example' },
+                  ],
+                },
+                { status: discoveryStatus },
+              )
+            : Response.json({ items: [{ id: 'unchanged' }] }),
+      );
+      await runner.initialize();
+      expect((await runner.sync())[0].result).toBeDefined();
+      const first = (await jobStatuses(archive, h.config.owner))[0];
+      expect(first.last_attempt_at).toBeInstanceOf(Date);
+      expect(first.last_success_at).toBeInstanceOf(Date);
+      await archive.pool.query(
+        "UPDATE syncables_cache.daemon_jobs SET last_success_at='2001-01-01' WHERE owner=$1",
+        [h.config.owner],
+      );
+      expect((await runner.sync())[0].result).toBeDefined();
+      const success = (await jobStatuses(archive, h.config.owner))[0];
+      expect(success.last_success_at!.getTime()).toBeGreaterThan(
+        new Date('2001-01-01').getTime(),
+      );
+      discoveryStatus = 500;
+      await runner.sync();
+      const failed = (await jobStatuses(archive, h.config.owner))[0];
+      expect(failed.error_kind).toBe('sync');
+      expect(failed.last_failure_at).toBeInstanceOf(Date);
+      expect(failed.last_success_at).toEqual(success.last_success_at);
+      discoveryStatus = 401;
+      await runner.sync();
+      expect((await jobStatuses(archive, h.config.owner))[0].error_kind).toBe(
+        'auth',
+      );
+      discoveryStatus = 200;
+      await runner.sync();
+      const recovered = (await jobStatuses(archive, h.config.owner))[0];
+      expect(recovered.error_kind).toBeNull();
+      expect(recovered.last_error).toBeNull();
+      await runner.initialize();
+      expect(
+        (await jobStatuses(archive, h.config.owner))[0].last_success_at,
+      ).toEqual(recovered.last_success_at);
+      h.config.collections[0].query = { filter: 'changed' };
+      await runner.initialize();
+      expect((await jobStatuses(archive, h.config.owner))[0]).toMatchObject({
+        state: 'pending',
+        revision: null,
+        last_attempt_at: null,
+        last_success_at: null,
+        last_failure_at: null,
+        error_kind: null,
+      });
     });
     it('deduplicates inbox delivery across restart, retains a hint arriving during a fetch, and serializes competing readers', async () => {
       const h = await setup();

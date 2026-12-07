@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { DAEMON_HELP } from '../daemon/help.js';
+import { validateInteractiveGrantOptions } from '../daemon/interactive-grant.js';
 import { deviceLogin, listConnections, probeApi } from './auth.js';
 import {
   addConnection,
@@ -29,9 +30,10 @@ Backend options:
   remotestorage: --address user@host --module MODULE
 
 auth-test performs device login and lists provider connections. With --path it
-also tests a read-only provider API request. Tokens remain in memory and are
-never printed or saved. Device flow depends on atomic-plugins#565; endpoint
-overrides are available until its discovery contract is deployed.
+also tests a read-only provider API request when the issuer needs no separate
+connection-key grant. The default issuer is https://integrations.atomic.place;
+use persistent login and import-connection-grant for its provider reads.
+Tokens remain in memory and are never printed or saved.
 
 Replication commands save/list non-secret configuration only. Authentication
 and runtime replication for all three backends are NOT implemented yet.
@@ -40,6 +42,24 @@ Remote replication and range-window coverage follow in later stages.
 `;
 
 async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  if (
+    args[0] === 'import-connection-grant' &&
+    !(args.length === 2 && args[1] === '--help')
+  ) {
+    if (
+      args.length !== 3 ||
+      args[1] !== '--config' ||
+      !args[2] ||
+      args[2].startsWith('--')
+    )
+      throw new Error(
+        'Use syncables import-connection-grant --config FILE with JSON on stdin',
+      );
+    const { daemonCommand } = await import('../daemon/commands.js');
+    await daemonCommand([args[0]], { config: args[2] });
+    return;
+  }
   const options: Record<string, { type: 'string' | 'boolean' }> =
     Object.fromEntries(
       [
@@ -82,6 +102,7 @@ async function main(): Promise<void> {
         'signer-file',
         'reader',
         'peer-port',
+        'browser-port',
         'braid-port',
         'braid-origin',
         'braid-view',
@@ -89,21 +110,40 @@ async function main(): Promise<void> {
         'input',
         'edit-id',
         'created-id',
+        'directory',
+        'connector-port',
+        'source-collection',
+        'source-path',
       ].map((key) => [key, { type: 'string' as const }]),
     );
+  options.photos = { type: 'boolean' };
   options.write = { type: 'boolean' };
+  options.manage = { type: 'boolean' };
   options.owned = { type: 'boolean' };
   options.help = { type: 'boolean' };
   options.archive = { type: 'boolean' };
   options.interactive = { type: 'boolean' };
+  options['connection-grant-stdin'] = { type: 'boolean' };
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options,
   });
   const string = (key: string): string | undefined =>
     typeof values[key] === 'string' ? (values[key] as string) : undefined;
+  validateInteractiveGrantOptions(positionals[0], values);
   if (values.help || !positionals.length) {
     process.stdout.write(HELP + DAEMON_HELP);
+    return;
+  }
+  if (positionals[0] === 'macos') {
+    const { macosCommand } = await import('../macos/command.js');
+    await macosCommand(values);
+    return;
+  }
+  if (positionals[0] === 'ui') {
+    if (positionals.length !== 1) throw new Error('Unexpected UI arguments');
+    const { browserCommand } = await import('../daemon/browser-command.js');
+    await browserCommand(values);
     return;
   }
   if (positionals[0] === 'braid') {
@@ -114,6 +154,7 @@ async function main(): Promise<void> {
   }
   if (
     [
+      'copy',
       'create',
       'edit',
       'delete',
@@ -132,6 +173,7 @@ async function main(): Promise<void> {
       'atomic-peer',
       'status',
       'browse',
+      'file-duplicates',
       'resource',
       'history',
       'tag',
@@ -180,9 +222,7 @@ async function main(): Promise<void> {
     throw new Error('Unknown command; run syncables --help');
   const clientId = string('client-id');
   if (!clientId)
-    throw new Error(
-      'Supply the public --client-id published by atomic-plugins#565',
-    );
+    throw new Error('Supply the public --client-id registered by the issuer');
   const scope = string('scope');
   const deviceEndpoint = string('device-endpoint');
   const tokenEndpoint = string('token-endpoint');
@@ -203,7 +243,7 @@ async function main(): Promise<void> {
     );
   const session = await deviceLogin(
     {
-      issuer: string('issuer') ?? 'https://localthought.io',
+      issuer: string('issuer') ?? 'https://integrations.atomic.place',
       clientId,
       ...(scope ? { scope } : {}),
       ...(deviceEndpoint ? { deviceEndpoint } : {}),

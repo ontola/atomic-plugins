@@ -207,12 +207,12 @@ no provider API call:
 
 ```sh
 node build/src/cli/main.js auth-test \
-  --issuer https://localthought.io --client-id syncables-cli \
+  --issuer https://integrations.atomic.place --client-id syncables-cli \
   --scope 'connections:read proxy:read'
 ```
 
 Open the complete approval link printed by the CLI and compare its user code
-with the terminal. At `localthought.io/device`, click **Continue to owner
+with the terminal. At `integrations.atomic.place/device`, click **Continue to owner
 approval** to open the configured local bridge, normally
 `http://127.0.0.1:11873/`. The public `/device` page is an instruction/link page,
 not a form; the local bridge has the **User code** input and **Review request**
@@ -229,7 +229,7 @@ For the previously tested `ontola/usertest-findings` repository, change:
 | Config field                 | Value for the real GitHub test                  |
 | ---------------------------- | ----------------------------------------------- |
 | `owner`                      | `owner` from connection discovery               |
-| `issuer`                     | `https://localthought.io`                       |
+| `issuer`                     | `https://integrations.atomic.place`             |
 | `clientId`                   | `syncables-cli`                                 |
 | `collections[0].connection`  | Approved `github-issues` connection ID          |
 | `collections[0].account`     | `ontola` (local account label)                  |
@@ -254,20 +254,27 @@ cli() {
   node build/src/cli/main.js "$@" \
     --config "$HOME/.local/share/syncables-live/config.json"
 }
-cli sync --collections github-issues/ontola/usertest-findings --interactive \
+cli login
+# Import an owner-issued sealed grant as described below before the first read.
+cli sync --collections github-issues/ontola/usertest-findings \
   --message "First snapshot of the real repository"
 cli browse github-issues/ontola/usertest-findings
 cli history --collection github-issues/ontola/usertest-findings
 ```
 
-This fetches the configured collection, not just one page. To check access
-before that full fetch, use `auth-test --path` as shown in the [CLI guide](cli.md).
-`--interactive` uses a fresh approval for each foreground process. After the
-first successful read, use `cli login` to save a separately approved session in
-macOS Keychain and run `cli sync`/`cli daemon` without `--interactive`.
+Before the first read, import a sealed grant for the saved device session as
+described in [Commands and credential lifecycle](#commands-and-credential-lifecycle).
+This fetches the configured collection, not just one page. For a bounded first
+read, set the collection's `readLimits.maxRecords` and `readLimits.maxRequests`
+in the private config. An incomplete read retains the previous published
+snapshot. `auth-test` lists approved connections without provider access;
+its `--path` probe cannot use imported IAP grants. Use the persistent login for
+IAP reads, since `--interactive` creates a separate session each time.
 
 Paths in the config resolve relative to the config file. Restart the foreground
-daemon after editing its config or composed documents. Each collection has:
+daemon after editing its config or composed documents. For Dropbox, Google Drive
+and iCloud Drive, see [File inventories](file-inventory.md). Each OpenAPI
+collection has:
 
 | Field                   | Meaning                                                                                               |
 | ----------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -278,6 +285,7 @@ daemon after editing its config or composed documents. Each collection has:
 | `bindings`              | Explicit parent path variables; this pilot does not recursively discover accounts/parents.            |
 | `query`                 | Declared query parameters. Fixed collection values and paging/checkpoint controls cannot be replaced. |
 | `pollSeconds`           | Default 300; 5–86400 for polling, 0 for initial fetch plus webhook/manual triggers.                   |
+| `readLimits`            | Optional `maxRecords`, `maxRequests` and `timeoutMs` overrides.                                         |
 
 `workspaceDirectory` selects the ordinary working-folder root, defaulting to
 `./workspace` relative to the config. For example, Keep notes appear at
@@ -289,14 +297,27 @@ Existing repositories and their worktrees are not modified by migration.
 Config changes to owner, connection, collection definition, bindings or query
 create a separate
 data scope and bootstrap it. Changing a local label or poll interval does not
-change source identity. This pilot caps config at 100 collections, each read
-at 5,000 records/1,000 requests/120 seconds, each response at 8 MiB and a
-snapshot at 16 MiB. Incomplete reads retain the previous published snapshot.
+change source identity. Config supports up to 100 collections. OpenAPI reads default to 5,000
+records, 1,000 requests and 120 seconds. Each response is capped at 8 MiB
+and each OpenAPI snapshot at 16 MiB. Incomplete reads retain the previous published snapshot.
 
-On macOS, with the existing approval bridge running:
+## Commands and credential lifecycle
+
+The default issuer is `https://integrations.atomic.place` when `issuer` is
+omitted. Explicit HTTPS and loopback HTTP issuers remain supported. Existing
+LocalThought sessions and connection IDs are not migrated or replayed at IAP.
+To migrate, create the provider connection at IAP, set `issuer` and its new
+connection ID in the private config, run a fresh `login`, and import an
+owner-issued grant for that session. Keep existing local history and data;
+changing the connection creates a new source scope. Keychain credentials and
+grants remain bound to their exact issuer and device session.
+
+On macOS, with the existing approval bridge running, log in, import the grant
+as described below, then run the reads:
 
 ```sh
 syncables login --config /absolute/path/config.json
+# Import the owner-issued sealed grant before syncing.
 syncables sync --config /absolute/path/config.json
 syncables sync --config /absolute/path/config.json --collections github-issues/work/issues
 syncables daemon --config /absolute/path/config.json
@@ -313,7 +334,65 @@ response requires another explicit login, even if Keychain refuses deletion.
 A foreground in-memory grant cannot unblock stale saved credentials. `logout` removes local credentials and
 revokes the device session; revocation failure is reported. No owner key is
 requested. Persistent credential storage on other operating systems is deferred;
-`--interactive` remains available for foreground experiments.
+plain `--interactive` remains available for compatible test issuers that need no
+separate connection-key grant. IAP foreground reads can instead use
+`sync --interactive --connection-grant-stdin` as described below.
+
+### Foreground owner-to-client grant handoff
+
+An owner-side broker can launch `sync --interactive --connection-grant-stdin`
+with a pipe connected to stdin. Select exactly one remote connection with
+`--collections`; several collections using that same connection/platform are
+allowed. After a new browser-approved, read-only device login, stderr emits one
+line beginning `SYNCABLES_CONNECTION_GRANT_BINDING ` followed by JSON containing
+only `version`, `issuer`, `owner`, `clientId`, `sessionId`, `connectionId` and
+`platform`. The broker uses that public binding to obtain an owner-issued sealed
+grant, then pipes the matching eight-field import envelope into the waiting
+process. Input is limited to 8 KiB and 30 seconds after that binding is emitted;
+raw keys, expired grants and mismatched bindings fail before provider dispatch.
+
+This mode stores the opaque grant and device tokens in process memory only and
+never reads or writes Keychain. It attempts to revoke its own new device session
+on success or failure and drops its in-memory grant references. Revocation
+failure is reported; an interrupted process cannot guarantee issuer cleanup.
+Use a finite-lived grant. The existing persistent session and its permissions
+are unchanged. No owner key or grant belongs in arguments, environment variables,
+config, files or logs. The package does not implement an owner-side producer.
+
+The flag is accepted only with `--interactive` on `sync` or `send`; local sources,
+mixed connections, `--write` and `--manage` are rejected. For `send`, the existing
+fresh browser approval explicitly requests write permission; see
+[provider writes](daemon-writes.md). No background daemon or persistent write
+session is enabled by this handoff.
+
+IAP requires a sealed connection-key grant in addition to device approval.
+Approve the connection during persistent `syncables login`. The owner must
+issue the grant separately: the device authorization endpoints do not return
+one. Pipe the JSON from
+the trusted owner-side grant producer directly to
+`syncables import-connection-grant --config FILE`. The command reads one
+version-1 object from standard input, up to 8 KiB within 30 seconds:
+
+```json
+{
+  "version": 1,
+  "issuer": "https://integrations.atomic.place",
+  "owner": "atomic:agent:OWNER_ID",
+  "clientId": "CLIENT_ID",
+  "sessionId": "CURRENT_DEVICE_SESSION_ID",
+  "connectionId": "APPROVED_CONNECTION_ID",
+  "grant": "s1.SEALED_GRANT",
+  "expiresAt": 1795046400
+}
+```
+
+`expiresAt` is an integer Unix timestamp in seconds. Use the sealed grant's
+expiry, within 30 days of import. The issuer, owner, client and session must
+match the saved device login, and the issuer must list the connection for that
+session. Each grant has its own Keychain item, tied to that session and
+connection. A refreshed OAuth access token keeps the same session. A new
+device login needs a fresh import. Keep the grant out of command arguments,
+environment variables, config, and files.
 
 The daemon runs in the foreground until SIGINT/SIGTERM. A second daemon for
 the owner refuses to start. One-shot and daemon reads share collection locks;
@@ -324,7 +403,7 @@ installation, IPC/attaching to a running job, and service management are deferre
 ## Add a Google Keep trial
 
 Use the same daemon and private config directory. A Google Keep provider
-connection must already exist at `localthought.io`, under the same Atomic owner
+connection must already exist at `integrations.atomic.place`, under the same Atomic owner
 as your GitHub connection. The device approval page must offer it for selection.
 Google Keep API access is for a Google Workspace account; use the account that
 owns the notes you intend to read. The CLI's `connections:read proxy:read`
@@ -337,7 +416,7 @@ Keep" off. If the platform is unavailable or OAuth configuration is missing,
 the authenticated local worker must finish the provider setup first: Keep API
 enabled, Workspace authorization, the `OAUTH_GOOGLE_KEEP_CLIENT_ID` and
 `OAUTH_GOOGLE_KEEP_CLIENT_SECRET` server settings, redirect
-`https://localthought.io/oauth/google-keep/callback`, and a catalog containing
+`https://integrations.atomic.place/oauth/google-keep/callback`, and a catalog containing
 `google-keep`. Preserve existing platforms when selecting a catalog. No owner
 key or Google client secret belongs in the daemon config. This guide does not
 establish that the deployed Keep setup has been completed.
@@ -377,23 +456,15 @@ connection placeholder with the approved `google-keep` connection ID:
 }
 ```
 
-To probe one page before importing the account's full note collection, approve
-the Keep connection for this command (select it explicitly with `--connection`
-if you approve multiple connections):
+Before importing the account's full note collection, set
+`query.pageSize` to `"1"` and `readLimits` to
+`{"maxRecords":1,"maxRequests":1}` for a bounded first check. Complete a fresh
+persistent login selecting Keep, then import an owner-issued sealed grant for
+that connection and session. A successful device login alone does not establish
+Google API access. Using the real `cli` helper defined above, fetch and inspect:
 
 ```sh
-node build/src/cli/main.js auth-test \
-  --issuer https://localthought.io --client-id syncables-cli \
-  --scope 'connections:read proxy:read' \
-  --path '/v1/notes?pageSize=1'
-```
-
-This prints status and response size, not note contents. A successful device
-login alone does not establish successful Google API access. Using the real
-`cli` helper defined above, fetch and inspect:
-
-```sh
-cli sync --collections google-keep/workspace/notes --interactive \
+cli sync --collections google-keep/workspace/notes \
   --message "First read-only Google Keep snapshot"
 cli browse google-keep/workspace/notes --filter '/title="My test list"'
 cli history --collection google-keep/workspace/notes
@@ -438,7 +509,7 @@ bytes in catalog order. The composition test requires the example to equal
 that result exactly.
 
 For a second history entry, make an intentional change to a chosen issue/note
-in its provider UI, then rerun that collection's `cli sync --interactive` with
+in its provider UI, then rerun that collection's `cli sync` with
 a new `--message`. The daemon observes that change; it never performs it.
 Inspect `cli history ITEM_ID --collection ...` and use `--at FULL_COMMIT_ID`
 to compare the old and new local resources. After Keychain login, omit
@@ -678,3 +749,89 @@ owner signing authority and readers. Direct target-drive mirrors,
 remoteStorage, NextGraph, Jazz and atproto destinations remain planned, as do
 outgoing writes/outbox and promotion of the local copy to an authoritative
 source. The existing replication destination commands save configuration only.
+
+## Local data browser
+
+Run `syncables ui --config FILE` to inspect accepted local snapshots in your
+browser, with collection navigation, search, paginated records and source JSON.
+See [setup, usage and limits](daemon-browser.md). The browser never fetches
+provider data or sends edits.
+
+## SyncD with Integrations Atomic Place (IAP)
+
+SyncD keeps collection selections, imported records, history and work items on
+this device. IAP holds provider credentials and grants. The control panel uses
+IAP's grant API without receiving provider credentials. These additions require
+the matching proxy source from the SyncD/IAP management change; the published
+0.4.1 proxy does not implement management device scopes or `/manage`.
+
+Start the local control panel with a fresh, explicit management approval:
+
+```sh
+node build/src/cli/main.js ui --config YOUR-CONFIG.json --manage
+```
+
+`--manage` always uses a foreground, in-memory session, including on macOS.
+It leaves the daemon's ordinary Keychain session alone. Approve
+`connections:manage` for selected connections and `sessions:manage` for
+account-wide IAP session visibility/revocation. Neither grants provider data
+reads or writes. SyncD also requests its normal connection-discovery/read
+permissions. Existing sync sessions never acquire management authority on
+refresh. Without `--manage`, the panel can display read-only connection status;
+management actions require an appropriately approved session.
+
+Open the printed private localhost link, then **Connections & sessions**.
+The embedded IAP page lists selected provider connections, app delegations
+and IAP client sessions. You can revoke an app, grant access to an app agent,
+disconnect a provider connection or revoke a client session. Disconnecting
+provider access keeps previously saved local snapshots. Revoking the panel's
+own session requires another login. New provider connections still use the
+existing provider consent/owner-hub flow and require fresh selection approval.
+This panel does not implement an Ontola account login or replace that owner hub.
+
+The iframe holds no credential. It sends structured actions to the parent;
+SyncD verifies the frame origin/window and calls an allowlisted local API using
+the private localhost token. The local API requires the exact browser Origin
+and a JSON body, rejects arbitrary URLs/methods, and keeps IAP tokens in the
+Node process. IAP checks permissions, selected connections and ownership again.
+Other clients can use the same API over CORS or embed the same `/manage` page;
+see `integration-proxy/MANAGEMENT.md`.
+
+### Change notifications while the laptop sleeps
+
+For IAP, enable `WEBHOOKS_ENABLED=true` and
+`WEBHOOK_NOTIFICATIONS_ONLY=true`. A verified delivery is routed using catalog
+metadata, then its provider body is discarded before persistence. IAP retains
+only routing metadata, delivery identity and a fixed `{"notification":true}`
+hint, with the existing bounded leases, retention and gap reporting. This is
+not an archive of provider changes. The operator must configure the platform's
+shared hook and secret, and the catalog must declare its delivery/access rules.
+No new public endpoint is opened on the laptop.
+
+A collection can opt into a notification source declared by its composed
+OpenAPI document, for example these **invented** metadata names:
+
+```json
+"notifications": {
+  "source": "project",
+  "parameters": { "project": "example-project" },
+  "events": ["changed"]
+}
+```
+
+Run `syncables login --config FILE` again after adding notifications, so the
+owner can explicitly approve `notifications:consume` for those connections.
+Then run `syncables daemon --config FILE`. The daemon subscribes and polls
+IAP outbound, remembers its subscription locally, and records a durable work
+item before acknowledging a hint. Startup, expiry and gaps cause a complete
+reconciliation, ignoring an existing incremental sync token; failed reads do
+not acknowledge reconciliation. Normal provider requests still need
+`proxy:read`. Polling can remain enabled as a fallback. Restart the daemon
+after changing configuration. Subscription settings remain in the local config;
+this version does not offer a browser form for editing them.
+
+Notification-only mode is bound to its inbox database. Switching retention
+mode is refused, and a new notification-only database must not contain old raw
+payloads. Use a fresh inbox for the cutover, as agreed for IAP; do not run old
+proxy binaries against it, because they do not enforce this policy. Sessions,
+provider applications, DNS and production rollout are separate deployment work.

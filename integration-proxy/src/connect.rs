@@ -68,6 +68,10 @@ pub struct OAuthContext {
     /// Random value also stored in a cookie, binding the callback to the
     /// browser that approved the consent screen.
     pub binding: String,
+    /// The registration used by the authorization start. Older sealed contexts
+    /// omit this and use the configured legacy registration at callback time.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client_id: Option<String>,
 }
 
 /// What a handoff code redeems to.
@@ -370,6 +374,7 @@ fn consent_page(
     problem: Option<&str>,
 ) -> Response {
     let request = &consent.request;
+    let help_path = format!("/oauth/{}/help", request.platform);
     let mut response = protected((
         jar,
         Html(templates::render_platform_connect(
@@ -378,7 +383,15 @@ fn consent_page(
             &destination_label(target),
             &consent.csrf,
             match scheme {
-                crate::providers::SecurityScheme::OAuth(_) => templates::ConnectKind::OAuth,
+                crate::providers::SecurityScheme::OAuth(provider) => {
+                    match &provider.authorization_help {
+                        Some(help) => templates::ConnectKind::OAuthWithHelp {
+                            summary: &help.summary,
+                            path: &help_path,
+                        },
+                        None => templates::ConnectKind::OAuth,
+                    }
+                }
                 crate::providers::SecurityScheme::ApiKey(scheme) => {
                     templates::ConnectKind::ApiKey(templates::ApiKeyHelp {
                         description: scheme.description.as_deref(),
@@ -867,13 +880,9 @@ pub async fn authorize(
             let context = OAuthContext {
                 request: consent.request.clone(),
                 binding: random(),
+                client_id: None,
             };
-            let Ok(sealed_context) =
-                security.seal(&serde_json::to_vec(&context).unwrap(), OAUTH_CONTEXT_AAD)
-            else {
-                return error("Could not start connection");
-            };
-            let url = match oauth::begin(&state, &consent.request.platform, sealed_context).await {
+            let url = match oauth::begin(&state, &consent.request.platform, &context).await {
                 Ok(url) => url,
                 Err(()) => return error("Could not start platform authorization"),
             };
@@ -971,11 +980,28 @@ async fn labelled_handoff(
 struct Redemption {
     code: String,
     code_verifier: String,
+    /// Chosen by the client: 32 random bytes, base64url, unpadded.
+    connection_id: String,
+    /// `k1.<key>`: the key the credential is sealed under. Not kept.
+    connection_key: String,
+}
+
+/// Whether `value` is a well-formed connection id: 32 bytes as unpadded
+/// base64url, in its one canonical spelling.
+pub(crate) fn valid_connection_id(value: &str) -> bool {
+    value.len() == 43
+        && URL_SAFE_NO_PAD
+            .decode(value)
+            .is_ok_and(|bytes| bytes.len() == 32 && URL_SAFE_NO_PAD.encode(bytes) == value)
 }
 
 /// `POST /connect/redeem`, signed (Atomic v2) by the key that will own the
-/// connection. Body `{"code", "code_verifier"}`; answers
-/// `{"connection_id", "platform", "owner"}`.
+/// connection. Body `{"code", "code_verifier", "connection_id",
+/// "connection_key"}`; answers `{"connection_id", "platform", "owner"}`.
+///
+/// The client chooses the connection id (it needs the id to derive the
+/// key) and supplies the key the credential is sealed under. The proxy
+/// keeps the sealed credential and forgets the key.
 pub async fn redeem(
     State(state): State<AppState>,
     method: Method,
@@ -1009,11 +1035,31 @@ async fn redeem_inner(
     let security = state.security.as_ref().ok_or(ApiError::Unavailable)?;
     let owner = crate::signature::authenticate(state, security, method, uri, headers, body).await?;
     crate::check_access(state, &owner).await?;
-    let request: Redemption = serde_json::from_slice(body)
-        .map_err(|_| ApiError::BadRequest("body must be {\"code\", \"code_verifier\"}"))?;
+    let request: Redemption = serde_json::from_slice(body).map_err(|_| {
+        ApiError::BadRequest(
+            "body must be {\"code\", \"code_verifier\", \"connection_id\", \"connection_key\"}",
+        )
+    })?;
+    // Everything the client chose is checked before the handoff is spent,
+    // so a malformed or taken id costs nothing.
+    if !valid_connection_id(&request.connection_id) {
+        return Err(ApiError::BadRequest(
+            "connection_id must be 32 random bytes as unpadded base64url (43 characters)",
+        ));
+    }
+    let key = crate::connection_key::parse_raw(&request.connection_key).ok_or(
+        ApiError::BadRequest("connection_key must be k1.<32 bytes as unpadded base64url>"),
+    )?;
     let challenge = pkce_challenge(&request.code_verifier).ok_or(ApiError::InvalidHandoff)?;
     if request.code.len() != 43 {
         return Err(ApiError::InvalidHandoff);
+    }
+    if security
+        .connection_exists(&request.connection_id)
+        .await
+        .map_err(|_| ApiError::Unavailable)?
+    {
+        return Err(ApiError::ConnectionExists);
     }
     let envelope = security
         .take_handoff(&request.code, &challenge)
@@ -1025,17 +1071,22 @@ async fn redeem_inner(
         .and_then(|plaintext| serde_json::from_slice(&plaintext).ok())
         .ok_or(ApiError::InvalidHandoff)?;
     let credential = serde_json::to_vec(&handoff.credential).map_err(|_| ApiError::Internal)?;
-    let connection_id = security
+    security
         .create_labelled_connection(
+            &request.connection_id,
             &handoff.platform,
             owner.as_str(),
             &credential,
+            &key,
             handoff.label.as_deref(),
         )
         .await
-        .map_err(owner_write_error)?;
+        .map_err(|error| match error {
+            crate::security::CreateError::Exists => ApiError::ConnectionExists,
+            crate::security::CreateError::Other(error) => owner_write_error(error),
+        })?;
     let mut answer = serde_json::json!({
-        "connection_id": connection_id,
+        "connection_id": request.connection_id,
         "platform": handoff.platform,
         "owner": owner.as_str(),
     });
@@ -1145,6 +1196,53 @@ mod tests {
         } else {
             assert!(body.contains("not available"));
         }
+    }
+
+    #[tokio::test]
+    #[ignore = "downloads the pinned OAD sources; set the fixture Google Drive OAuth variables"]
+    async fn drive_metadata_catalog_allows_consent_and_only_the_declared_reads() {
+        let mut s = state(None);
+        s.catalog = crate::catalog::Catalog::load_checked_in_file(
+            &s.http_client,
+            "catalog/2026-11-18-storage-metadata.json",
+        )
+        .await
+        .unwrap();
+        assert_eq!(s.catalog.names().len(), 17);
+        let provider = Provider::configured(&s.catalog, "google-drive").unwrap();
+        assert_eq!(
+            provider.provider.scopes,
+            ["https://www.googleapis.com/auth/drive.metadata.readonly"]
+        );
+        for path in [
+            "/drive/v3/files",
+            "/drive/v3/changes",
+            "/drive/v3/changes/startPageToken",
+        ] {
+            assert!(
+                s.catalog.allows("google-drive", "GET", path).is_some(),
+                "{path}"
+            );
+        }
+        for (method, path) in [
+            ("GET", "/drive/v3/about"),
+            ("GET", "/drive/v3/files/example"),
+            ("POST", "/drive/v3/files"),
+            ("POST", "/drive/v3/changes/watch"),
+        ] {
+            assert!(
+                s.catalog.allows("google-drive", method, path).is_none(),
+                "{method} {path}"
+            );
+        }
+        let request = Request {
+            platform: "google-drive".into(),
+            redirect_uri: "http://127.0.0.1:48889/callback".into(),
+            ..request()
+        };
+        let (status, body) = get_body(s, &connect_uri(&request)).await;
+        assert_eq!(status, StatusCode::OK);
+        assert!(body.contains("http://127.0.0.1:48889"));
     }
 
     async fn get_body(s: AppState, uri: &str) -> (StatusCode, String) {
@@ -1463,13 +1561,25 @@ mod tests {
         }
     }
 
+    /// A redeem body as a client sends it: a fresh random connection id and
+    /// the key the tests' signed requests present.
+    fn redeem_body(code: &str, verifier: &str) -> String {
+        serde_json::json!({
+            "code": code,
+            "code_verifier": verifier,
+            "connection_id": random(),
+            "connection_key": crate::test_support::test_connection_key(),
+        })
+        .to_string()
+    }
+
     async fn redeem_as(
         s: &AppState,
         agent: &Agent,
         code: &str,
         verifier: &str,
     ) -> axum::response::Response {
-        let body = serde_json::json!({"code": code, "code_verifier": verifier}).to_string();
+        let body = redeem_body(code, verifier);
         crate::router(s.clone())
             .oneshot(signed_request(
                 s,
@@ -1574,7 +1684,7 @@ mod tests {
             .unwrap();
         assert_eq!(record.owner, owner.id());
         let credential: crate::proxy::StoredCredential =
-            serde_json::from_slice(&record.credential).unwrap();
+            serde_json::from_slice(&security.credential_for_tests(&record)).unwrap();
         let crate::proxy::StoredCredential::ApiKey {
             key,
             scheme,
@@ -2321,7 +2431,7 @@ mod tests {
                 .unwrap()
                 .unwrap();
             let credential: crate::proxy::StoredCredential =
-                serde_json::from_slice(&record.credential).unwrap();
+                serde_json::from_slice(&security.credential_for_tests(&record)).unwrap();
             match (username, credential) {
                 (None, crate::proxy::StoredCredential::HttpBearer { token, scheme, .. }) => {
                     assert_eq!(token, "good-token");
@@ -3144,12 +3254,15 @@ mod tests {
             .unwrap();
         assert_eq!(record.owner, owner.id());
         let credential: crate::proxy::StoredCredential =
-            serde_json::from_slice(&record.credential).unwrap();
+            serde_json::from_slice(&security.credential_for_tests(&record)).unwrap();
         assert!(matches!(
             credential,
             crate::proxy::StoredCredential::NoCredential { ref provider } if provider == "pets"
         ));
-        assert!(!String::from_utf8_lossy(&record.credential).contains("unexpected-secret"));
+        assert!(
+            !String::from_utf8_lossy(&security.credential_for_tests(&record))
+                .contains("unexpected-secret")
+        );
     }
 
     #[tokio::test]
@@ -3174,10 +3287,7 @@ mod tests {
                 axum::http::Request::builder()
                     .method("POST")
                     .uri("/connect/redeem")
-                    .body(axum::body::Body::from(
-                        serde_json::json!({"code": code, "code_verifier": "a".repeat(43)})
-                            .to_string(),
-                    ))
+                    .body(axum::body::Body::from(redeem_body(&code, &"a".repeat(43))))
                     .unwrap(),
             )
             .await
@@ -3186,7 +3296,7 @@ mod tests {
         assert_eq!(body_json(unsigned).await["error"], "missing_signature");
 
         // Signed with the legacy did:ad:agent spelling: owner is canonical.
-        let body = serde_json::json!({"code": code, "code_verifier": "a".repeat(43)}).to_string();
+        let body = redeem_body(&code, &"a".repeat(43));
         let mut legacy = signed_request(&s, &owner, "POST", "/connect/redeem", body.into_bytes());
         legacy.headers_mut().insert(
             crate::signature::AGENT_HEADER,
@@ -3221,6 +3331,83 @@ mod tests {
             .unwrap();
         let response = redeem_as(&s, &owner, &code, &"a".repeat(43)).await;
         assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+    }
+
+    #[tokio::test]
+    #[ignore = "requires TEST_DATABASE_URL; CI runs with --include-ignored"]
+    async fn postgres_redeem_uses_the_clients_id_and_key_and_keeps_neither_key() {
+        use crate::security::ConnectionKey;
+        let security = crate::test_support::security().await;
+        let s = state(Some(security.clone()));
+        let code = handoff(
+            &security,
+            &request(),
+            crate::proxy::StoredCredential::ApiKey {
+                placement: None,
+                scheme: None,
+                provider: "github-issues".into(),
+                key: "redeem-secret".into(),
+            },
+        )
+        .await
+        .unwrap();
+        let owner = Agent::new(25);
+        let verifier = "a".repeat(43);
+        let key = ConnectionKey::from_bytes([7; 32]);
+        let raw = format!("k1.{}", key.to_base64_for_tests());
+        let send = |id: String, connection_key: String| {
+            let body = serde_json::json!({
+                "code": code,
+                "code_verifier": verifier,
+                "connection_id": id,
+                "connection_key": connection_key,
+            })
+            .to_string();
+            crate::router(s.clone()).oneshot(signed_request(
+                &s,
+                &owner,
+                "POST",
+                "/connect/redeem",
+                body.into_bytes(),
+            ))
+        };
+        // Malformed ids and keys, and a taken id, are refused before the
+        // handoff is spent.
+        let taken = security
+            .create_connection("github-issues", &owner.id(), b"{}")
+            .await
+            .unwrap();
+        let padded = format!("{}=", random());
+        for (id, connection_key, status, error) in [
+            ("short".to_owned(), raw.clone(), 400, "bad_request"),
+            (padded, raw.clone(), 400, "bad_request"),
+            (random(), "k2.x".to_owned(), 400, "bad_request"),
+            (random(), key.to_base64_for_tests(), 400, "bad_request"),
+            (taken, raw.clone(), 409, "connection_exists"),
+        ] {
+            let response = send(id, connection_key).await.unwrap();
+            assert_eq!(response.status().as_u16(), status);
+            assert_eq!(body_json(response).await["error"], error);
+        }
+        let id = random();
+        let response = send(id.clone(), raw).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(body_json(response).await["connection_id"], id);
+        let record = security.load_connection(&id).await.unwrap().unwrap();
+        assert!(security.open_credential(&record, &key).is_some());
+        assert!(security
+            .open_credential(&record, &ConnectionKey::for_tests())
+            .is_none());
+        let stored: String = crate::security::tests::admin()
+            .await
+            .query_one(
+                "SELECT envelope FROM agent_connections WHERE connection_id = $1",
+                &[&id],
+            )
+            .await
+            .unwrap()
+            .get(0);
+        assert!(!stored.contains("redeem-secret"));
     }
 
     #[tokio::test]
@@ -3350,6 +3537,259 @@ mod tests {
             .any(|(k, v)| k == "error" && v == "access_denied"));
         assert!(!target.query_pairs().any(|(k, _)| k == "connection_code"));
         assert_eq!(cancelled.headers()[header::CACHE_CONTROL], "no-store");
+    }
+
+    /// Both new and pre-binding pending authorizations survive client rotation
+    /// while retaining state, cookie, PKCE and handoff ownership checks.
+    #[tokio::test]
+    #[ignore = "requires TEST_DATABASE_URL; CI runs with --include-ignored"]
+    async fn postgres_pending_authorization_keeps_its_registration_across_rotation() {
+        async fn start(s: &AppState, platform: &str) -> (String, String) {
+            let mut request = request();
+            request.platform = platform.into();
+            let consent = Consent {
+                request,
+                csrf: random(),
+                expires: crate::now_secs() + 600,
+            };
+            let jar = PrivateCookieJar::new(s.key.clone()).add(private_cookie(
+                CONSENT_COOKIE,
+                serde_json::to_string(&consent).unwrap(),
+            ));
+            let response = authorize(
+                State(s.clone()),
+                None,
+                jar,
+                HeaderMap::new(),
+                Form(Approval {
+                    csrf: consent.csrf,
+                    api_key: None,
+                    username: None,
+                }),
+            )
+            .await;
+            let cookie = set_cookie(&response, "platform_oauth").unwrap();
+            let destination = continue_page(response).await;
+            let state = destination
+                .query_pairs()
+                .find(|(k, _)| k == "state")
+                .unwrap()
+                .1
+                .into_owned();
+            let client = destination
+                .query_pairs()
+                .find(|(k, _)| k == "client_id")
+                .unwrap()
+                .1
+                .into_owned();
+            let expected = crate::providers::Provider::configured(&s.catalog, platform)
+                .unwrap()
+                .client_id;
+            assert_eq!(client, expected);
+            (state, cookie)
+        }
+        let mut registration = crate::test_support::OAuthTestEnvironment::new();
+        registration.set("CLIENT_ID", "old-client");
+        registration.set("CLIENT_SECRET", "old-secret");
+        registration.set("CLIENT_AUTH_METHOD", "client_secret_basic");
+        let requests = std::sync::Arc::new(tokio::sync::Mutex::new(Vec::new()));
+        let recorded = requests.clone();
+        let upstream=axum::Router::new().route("/token",axum::routing::post(move |headers: HeaderMap,body: Bytes|{
+            let recorded=recorded.clone();async move {
+                let form:std::collections::HashMap<_,_>=url::form_urlencoded::parse(&body).into_owned().collect();
+                assert_eq!(form.get("grant_type").map(String::as_str),Some("authorization_code"));
+                assert_eq!(form.get("code_verifier").map(String::len),Some(43));
+                recorded.lock().await.push((headers.get(header::AUTHORIZATION).and_then(|v|v.to_str().ok()).map(str::to_owned),form));
+                Json(serde_json::json!({"access_token":"synthetic-access","refresh_token":"synthetic-refresh","expires_in":3600}))
+            }
+        }));
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let upstream_url = format!("http://{}", listener.local_addr().unwrap());
+        let server = tokio::spawn(async move { axum::serve(listener, upstream).await.unwrap() });
+        let security = crate::test_support::security().await;
+        let mut s = state(Some(security.clone()));
+        s.test_upstream = Some(upstream_url.clone());
+        s.catalog = crate::catalog::Catalog::from_test_document(
+            &registration.platform,
+            serde_json::json!({
+                "servers":[{"url":upstream_url}],"components":{"securitySchemes":{"oauth":{"type":"oauth2","flows":{"authorizationCode":{
+                    "authorizationUrl":"https://auth.example/authorize","tokenUrl":"https://auth.example/token","scopes":{"read":"Read"}
+                }}}}},"security":[{"oauth":["read"]}],"paths":{"/items":{"get":{}}}
+            }),
+            serde_json::json!({}),
+        );
+        let pending = start(&s, &registration.platform).await;
+        let cancelled = start(&s, &registration.platform).await;
+        let foreign = start(&s, &registration.platform).await;
+        registration.set("CLIENT_ID", "new-client");
+        registration.set("CLIENT_SECRET", "new-secret");
+        registration.set("CLIENT_AUTH_METHOD", "client_secret_post");
+        registration.set("LEGACY_CLIENT_ID", "old-client");
+        registration.set("PREVIOUS_CLIENTS",&serde_json::json!([
+            {"client_id":"old-client","client_secret":"old-secret","client_auth_method":"client_secret_basic"}
+        ]).to_string());
+        // Browser binding and one-use state still precede registration lookup/exchange.
+        let path = format!(
+            "/oauth/{}/callback?state={}&code=synthetic-code",
+            registration.platform, foreign.0
+        );
+        let rejected = crate::router(s.clone())
+            .oneshot(
+                axum::http::Request::builder()
+                    .uri(&path)
+                    .body(axum::body::Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(rejected.status(), StatusCode::BAD_REQUEST);
+        let replay = crate::router(s.clone())
+            .oneshot(
+                axum::http::Request::builder()
+                    .uri(path)
+                    .header(header::COOKIE, foreign.1)
+                    .body(axum::body::Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(replay.status(), StatusCode::BAD_REQUEST);
+        assert!(requests.lock().await.is_empty());
+        let cancelled = crate::router(s.clone())
+            .oneshot(
+                axum::http::Request::builder()
+                    .uri(format!(
+                        "/oauth/{}/callback?state={}&error=access_denied",
+                        registration.platform, cancelled.0
+                    ))
+                    .header(header::COOKIE, cancelled.1)
+                    .body(axum::body::Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(cancelled.status(), StatusCode::SEE_OTHER);
+        assert!(cancelled.headers()[header::LOCATION]
+            .to_str()
+            .unwrap()
+            .contains("error=access_denied"));
+        assert!(requests.lock().await.is_empty());
+        let active = start(&s, &registration.platform).await;
+        // A pending context from a pre-binding deployment is still readable and
+        // resolves through the explicit, retained legacy registration.
+        let legacy_state = random();
+        let binding = random();
+        let mut legacy_request = request();
+        legacy_request.platform = registration.platform.clone();
+        let context = serde_json::json!({"request":legacy_request,"binding":binding});
+        security
+            .store_connect_state(
+                &legacy_state,
+                &crate::security::ConnectState {
+                    platform: registration.platform.clone(),
+                    verifier: random(),
+                    context: security
+                        .seal(&serde_json::to_vec(&context).unwrap(), OAUTH_CONTEXT_AAD)
+                        .unwrap(),
+                },
+            )
+            .await
+            .unwrap();
+        let legacy_response = (
+            PrivateCookieJar::new(s.key.clone()).add(private_cookie(PROVIDER_COOKIE, binding)),
+            StatusCode::NO_CONTENT,
+        )
+            .into_response();
+        let legacy = (
+            legacy_state,
+            set_cookie(&legacy_response, "platform_oauth").unwrap(),
+        );
+        for ((provider_state, cookie), expected) in [
+            (pending, "old-client"),
+            (active, "new-client"),
+            (legacy, "old-client"),
+        ] {
+            let response = crate::router(s.clone())
+                .oneshot(
+                    axum::http::Request::builder()
+                        .uri(format!(
+                            "/oauth/{}/callback?state={provider_state}&code=synthetic-code",
+                            registration.platform
+                        ))
+                        .header(header::COOKIE, cookie)
+                        .body(axum::body::Body::empty())
+                        .unwrap(),
+                )
+                .await
+                .unwrap();
+            assert_eq!(response.status(), StatusCode::SEE_OTHER);
+            let destination =
+                Url::parse(response.headers()[header::LOCATION].to_str().unwrap()).unwrap();
+            assert_eq!(
+                destination.origin().ascii_serialization(),
+                "https://hub.example"
+            );
+            let code = destination
+                .query_pairs()
+                .find(|(k, _)| k == "connection_code")
+                .unwrap()
+                .1
+                .into_owned();
+            let response = redeem_as(&s, &Agent::new(125), &code, &"a".repeat(43)).await;
+            assert_eq!(response.status(), StatusCode::OK);
+            let body = body_json(response).await;
+            let record = security
+                .load_connection(body["connection_id"].as_str().unwrap())
+                .await
+                .unwrap()
+                .unwrap();
+            let credential: crate::proxy::StoredCredential = serde_json::from_slice(
+                &security
+                    .open_credential(&record, &crate::security::ConnectionKey::for_tests())
+                    .unwrap(),
+            )
+            .unwrap();
+            match credential {
+                crate::proxy::StoredCredential::OAuth {
+                    client_id,
+                    access_token,
+                    refresh_token,
+                    ..
+                } => {
+                    assert_eq!(client_id.as_deref(), Some(expected));
+                    assert_eq!(access_token, "synthetic-access");
+                    assert_eq!(refresh_token.as_deref(), Some("synthetic-refresh"));
+                }
+                _ => panic!("expected OAuth credential"),
+            }
+            let (auth, form) = requests.lock().await.pop().unwrap();
+            assert_eq!(
+                form.get("redirect_uri").unwrap(),
+                &format!(
+                    "https://proxy.example/oauth/{}/callback",
+                    registration.platform
+                )
+            );
+            if expected == "old-client" {
+                assert_eq!(
+                    auth,
+                    Some(format!(
+                        "Basic {}",
+                        base64::Engine::encode(
+                            &base64::engine::general_purpose::STANDARD,
+                            b"old-client:old-secret"
+                        )
+                    ))
+                );
+                assert!(!form.contains_key("client_id"));
+                assert!(!form.contains_key("client_secret"));
+            } else {
+                assert!(auth.is_none());
+                assert_eq!(form.get("client_id").unwrap(), "new-client");
+                assert_eq!(form.get("client_secret").unwrap(), "new-secret");
+            }
+        }
+        server.abort();
     }
 
     /// The whole flow a data browser runs, against a mocked provider:

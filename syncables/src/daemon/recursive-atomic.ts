@@ -6,6 +6,7 @@ import {
   type GraphValue,
   type JsonGraph,
 } from '../postgres/json-graph.js';
+import { escapePointer, unescapePointer } from './json-pointer.js';
 import { SOURCE_ID, SOURCE_JSON } from './sync.js';
 
 export const RECURSIVE_FORMAT = 'syncd-braid-atomic-v1';
@@ -13,8 +14,6 @@ export const ATOMIC = 'https://atomicdata.dev/properties/';
 export const META = 'urn:syncables:atomic:v1:';
 const C = 'https://atomicdata.dev/classes/';
 const D = 'https://atomicdata.dev/datatypes/';
-const escapePointer = (key: string): string =>
-  key.replaceAll('~', '~0').replaceAll('/', '~1');
 const record = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
 const integerLexeme = (text: string): boolean => {
@@ -96,8 +95,7 @@ export function recursiveAtomicProjector(options: {
   const schemaRows: Record<string, Value> = {};
   const id = (path: string): string => atomicSchemaId(documentHash, path);
   const label = (path: string): string =>
-    path.split('/').at(-1)?.replaceAll('~1', '/').replaceAll('~0', '~') ||
-    resource;
+    unescapePointer(path.split('/').at(-1) ?? '') || resource;
   const putProperty = (
     subject: string,
     name: string,

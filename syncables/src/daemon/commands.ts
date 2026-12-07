@@ -16,7 +16,15 @@ import {
 } from './config.js';
 import { validateCommitMessage } from './git-store.js';
 import { DaemonAuth, KeychainCredentials } from './auth.js';
+import { readConnectionGrant } from './connection-grants.js';
+import {
+  interactiveGrantConnection,
+  validateInteractiveGrantOptions,
+  withInteractiveConnectionGrant,
+} from './interactive-grant.js';
 import { DaemonRunner, jobStatuses } from './runner.js';
+import { inventoryFiles } from './file-inventory.js';
+import { findFileDuplicates, type FileLocation } from './file-duplicates.js';
 import {
   SOURCE_ID,
   SOURCE_JSON,
@@ -147,11 +155,25 @@ export async function daemonCommand(
 ): Promise<void> {
   const string = (key: string): string | undefined =>
     typeof values[key] === 'string' ? (values[key] as string) : undefined;
-  const config = await loadDaemonConfig(
-    requireValue(string('config'), 'config'),
-  );
   const command = positionals[0];
+  validateInteractiveGrantOptions(command, values);
+  const configPath = requireValue(string('config'), 'config');
+  const config = await loadDaemonConfig(configPath).catch((error: unknown) => {
+    if (command === 'import-connection-grant')
+      throw new Error('Could not load the daemon configuration');
+    throw error;
+  });
   const message = string('message');
+  const stdinConnection = values['connection-grant-stdin']
+    ? interactiveGrantConnection(
+        selectedCollections(
+          config,
+          command === 'send'
+            ? [requireValue(string('collection'), 'collection')]
+            : (string('collections')?.split(',') ?? []),
+        ),
+      )
+    : undefined;
   if (message !== undefined) {
     if (command !== 'sync' && command !== 'daemon')
       throw new Error('--message is supported by sync and daemon only');
@@ -161,6 +183,32 @@ export async function daemonCommand(
     throw new Error('--subject is supported by history only');
   if (string('projection-contract') !== undefined && command !== 'atomic-peer')
     throw new Error('--projection-contract is supported by atomic-peer only');
+  if (command === 'import-connection-grant') {
+    if (
+      positionals.length !== 1 ||
+      Object.keys(values).some((key) => key !== 'config')
+    )
+      throw new Error(
+        'Use syncables import-connection-grant --config FILE with JSON on stdin',
+      );
+    if (process.stdin.isTTY)
+      throw new Error('Pipe connection grant JSON through stdin');
+    const grant = await readConnectionGrant(process.stdin);
+    const archive = localArchive();
+    try {
+      await archive.initialize();
+      const auth = new DaemonAuth(
+        config,
+        archive,
+        new KeychainCredentials(config),
+      );
+      await auth.importConnectionGrant(grant);
+      write({ connectionGrant: 'imported' });
+    } finally {
+      await archive.close();
+    }
+    return;
+  }
   const archive = localArchive();
   const store = new PostgresHistoryStore(
     archive.pool,
@@ -184,6 +232,41 @@ export async function daemonCommand(
         values,
         controller.signal,
       );
+      return;
+    }
+    if (command === 'file-duplicates') {
+      if (positionals.length !== 1)
+        throw new Error('Unexpected command arguments');
+      const selectors = string('collections')?.split(',') ?? [];
+      const locations: FileLocation[] = [];
+      const inventories: { collection: string; revision: string | null }[] = [];
+      for (const source of selectedCollections(config, selectors)) {
+        if (!source.fileInventory) {
+          if (selectors.length)
+            throw new Error(
+              'Select fileInventory collections for file-duplicates',
+            );
+          continue;
+        }
+        const { scope } = await prepareCollection(config.owner, source);
+        const revision = await store.head(scope);
+        inventories.push({
+          collection: alias(source),
+          revision: revision ?? null,
+        });
+        if (!revision) continue;
+        for (const file of inventoryFiles(
+          await store.list(scope, revision),
+        ).values())
+          locations.push({
+            collection: alias(source),
+            provider: source.fileInventory.provider,
+            file,
+          });
+      }
+      if (!inventories.length)
+        throw new Error('No fileInventory collections configured');
+      write({ inventories, ...findFileDuplicates(locations) });
       return;
     }
     if (command === 'atomic-peer') {
@@ -446,6 +529,35 @@ export async function daemonCommand(
             );
         }
       }
+    }
+    if (command === 'sync' && stdinConnection) {
+      const selectors = string('collections')?.split(',') ?? [];
+      const results = await withInteractiveConnectionGrant(
+        {
+          config,
+          archive,
+          connection: stdinConnection,
+          write: false,
+          input: process.stdin,
+          report: (message) => process.stderr.write(message + '\n'),
+        },
+        async (auth) => {
+          const runner = new DaemonRunner(
+            config,
+            archive,
+            store,
+            auth,
+            globalThis.fetch,
+            message,
+          );
+          await runner.initialize();
+          return runner.sync(selectors, controller.signal);
+        },
+      );
+      write(results);
+      if (results.some((result) => result.error) || controller.signal.aborted)
+        process.exitCode = 1;
+      return;
     }
     const auth = new DaemonAuth(
       config,

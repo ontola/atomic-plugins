@@ -3,6 +3,65 @@
 Releases of the `atomic-integration-proxy` crate. Earlier releases are
 described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
 
+## Unreleased
+
+- OAuth connections and pending authorizations bind the client ID that issued
+  them. Operators can retain previous registrations and an explicit legacy
+  fallback while rotating the active client, without sending old refresh tokens
+  with new client credentials. See the README's OAuth client rotation notes.
+
+- Authorized expired-connection reads can distinguish missing renewal
+  credentials, provider refusal and unavailable renewal via an optional fixed
+  `reason`. HTTP 401 and `credential_refresh_failed` remain unchanged; provider
+  responses and credentials are never returned.
+
+- Catalog-declared work-account guidance appears before OAuth sign-in. A
+  reusable help page offers a copyable administrator request with the public
+  client ID and actual scopes, plus instructions to reconnect after approval.
+  See ADMIN_APPROVAL.md.
+
+- Read-only device sessions can call POST operations explicitly declared as
+  collection lists or their cursor continuations in the trusted catalog.
+  Other POST operations still require write scope.
+
+Breaking: every client must change, and existing connections must be made
+again.
+
+- Provider credentials are sealed under a key the client holds, not under
+  `ENCRYPTION_KEY`. A copy of the database and the server configuration no
+  longer opens them. See SECURITY.md, "Client-held connection keys".
+- `/connect/redeem` takes `connection_id` (chosen by the client) and
+  `connection_key` (`k1.<key>`); a taken id is `409 connection_exists`.
+- Requests that use a credential send `x-connection-key`: the key (`k1.`),
+  or a key grant (`s1.`, HPKE-encrypted to the key from the new
+  `GET /connection-key-grants/key`) naming the caller. The header is bound
+  into the v2 signature as a sixth line. New errors:
+  `401 connection_key_required`, `403 invalid_connection_key`.
+- `/agents/transfer` can re-seal connections under new keys
+  (`connection_keys`); `409 refresh_in_progress` while one is refreshing.
+- Webhook hook cleanup waits for a request that presents the managing
+  connection's key, and fails visibly after 7 days (was 30).
+- No migration: connections stored before this release answer
+  `403 invalid_connection_key`; their owners connect again.
+
+## 0.4.3 (2026-11-11)
+
+- Use the official Atomic mark on the landing and consent pages and as the
+  favicon.
+
+## 0.4.2 (2026-11-09)
+
+- Explicit device permissions for selected-connection delegation/disconnection,
+  account-wide owner session management, and selected-connection notification
+  consumption. Existing/default device grants remain read-only and refresh
+  cannot widen authority.
+- Reusable credential-free `/manage` iframe and `/management.mjs` renderer,
+  integrated with SyncD's local control panel. See MANAGEMENT.md.
+- Opt-in `WEBHOOK_NOTIFICATIONS_ONLY=true` discards verified provider bodies
+  before retention. The receiver stores routing metadata and fixed change hints;
+  its database is bound to that retention mode. Use a fresh inbox for cutover
+  and never run older binaries that ignore this policy against it.
+
 ## 0.4.1 (2026-10-29)
 
 - Device sessions support an independently approved `proxy:write` scope for

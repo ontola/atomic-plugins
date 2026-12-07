@@ -1,6 +1,6 @@
 {
   "name": "syncables",
-  "version": "0.26.0",
+  "version": "0.32.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ontola/atomic-plugins.git",
@@ -26,10 +26,15 @@
     "./daemon": {
       "types": "./build/src/daemon/index.d.ts",
       "default": "./build/src/daemon/index.js"
+    },
+    "./graphql": {
+      "types": "./build/src/graphql/reader.d.ts",
+      "default": "./build/src/graphql/reader.js"
     }
   },
   "files": [
-    "build/src"
+    "build/src",
+    "native-macos"
   ],
   "engines": {
     "node": ">= 22.11"

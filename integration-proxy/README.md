@@ -65,6 +65,11 @@ atomic-request-v2
 {lowercase hex SHA-256 of the body; e3b0c442…b855 when empty}
 ```
 
+A request that carries `x-connection-key` (below) signs a sixth line, the
+lowercase hex SHA-256 of that header's value, so the key it presents cannot
+be swapped or removed without the signer. Without the header the message is
+the five lines above, unchanged.
+
 The proxy accepts version 2 only; a missing or different version header is
 refused, never retried as v1. The agent must be `atomic:agent:` of the public
 key header. The timestamp must be within ±5 minutes of the proxy's clock, and
@@ -77,7 +82,52 @@ It is never rebuilt from the `Host` header: behind a TLS-terminating reverse
 proxy or platform router the process sees plain HTTP. Clients sign the URL they fetch (`new URL(u).href`).
 `BASE_URL` must therefore be exactly the public origin clients use.
 
+### Connection keys (client-held)
+
+The proxy keeps each connection's provider credential sealed
+(XChaCha20-Poly1305) under a 256-bit **connection key that only the client
+holds**. A request that uses the credential presents the key in
+`x-connection-key`, in one of two forms:
+
+```text
+x-connection-key: k1.<base64url, unpadded: the 32 key bytes>
+x-connection-key: s1.<base64url, unpadded: enc || ciphertext>
+```
+
+- `k1` is the key itself, for the owner and software the owner runs.
+- `s1` is a **key grant**: the key encrypted to this proxy with HPKE
+  (RFC 9180) base mode, DHKEM(X25519, HKDF-SHA256), HKDF-SHA256,
+  AES-256-GCM, `info` = `integration-proxy-connection-key-grant-v1`, empty
+  `aad`; `enc` is 32 bytes. The plaintext is
+  `{"v":1,"connection_id","sub","key","exp"?}`: `sub` is the agent that may
+  present it, `key` the base64url key, `exp` optional Unix seconds. The
+  holder cannot read the key. `GET /connection-key-grants/key` gives the
+  public key (`{"kem","kdf","aead","info","public_key"}`, `public_key` 32
+  bytes base64url); it is derived from `ENCRYPTION_KEY` and stays the same
+  while that does.
+
+Which `sub` a grant must name: the signer for an owner, delegate or webhook
+consumer; the runtime's own agent or its app for a runtime; the
+capability's `app` for a frame (not the frame's temporary key); the owner
+for a device session.
+
+The key never authorises anything. Authentication, standing (owner,
+delegation, runtime, capability, device scope), the access policy and the
+catalog checks run first, exactly as before; only then is the key resolved
+and the credential opened. The proxy keeps no copy of the key: it is used
+for that request, and to re-seal a refreshed OAuth token under the same key.
+How a client derives or stores its keys is up to the client; one way is
+HKDF over the owner's Ed25519 signature of a fixed per-connection message,
+which needs no storage but changes with the agent key (see
+`/agents/transfer`).
+
 ### Routes
+
+Work accounts that need administrator review can use the public
+`GET /oauth/{provider}/help` page linked before sign-in. It offers a copyable
+request with public app details and exact scopes, and explains how to retry
+after approval. See [ADMIN_APPROVAL.md](ADMIN_APPROVAL.md) for the declarative
+provider metadata and privacy boundaries.
 
 With `WEBHOOKS_ENABLED=true` only (Webhook Deliveries and Webhook
 Subscriptions, `openapi-extensions/spec/`):
@@ -154,15 +204,22 @@ Subscriptions, `openapi-extensions/spec/`):
   handoff is not a credential: it is single-use, valid five minutes, and
   bound to the PKCE challenge.
 - `POST /connect/redeem` — **signed**; body
-  `{"code": "<handoff>", "code_verifier": "<PKCE verifier>"}`; answers
-  `{"connection_id", "platform", "owner", "label"?}`. The signer becomes the
-  owner. `label` is there when an API-key platform's key check gave one.
-  A wrong verifier does not burn the handoff.
+  `{"code": "<handoff>", "code_verifier": "<PKCE verifier>", "connection_id":
+  "<32 random bytes, base64url, unpadded>", "connection_key": "k1.<key>"}`;
+  answers `{"connection_id", "platform", "owner", "label"?}`. The client
+  chooses the connection id (ids are not secret) and the key; the proxy
+  seals the credential under the key and does not keep it. The signer
+  becomes the owner. `label` is there when an API-key platform's key check
+  gave one. A wrong verifier, a malformed id or key, and an id that is
+  taken (`409 connection_exists`) do not burn the handoff.
+- `GET /connection-key-grants/key` — the public key key grants are
+  encrypted to (see "Connection keys").
 - `ANY /proxy/{connection_id}/{platform}/{path}` — **signed** by the owner, a
   delegated app agent, or a registered runtime of a delegated app; or carrying
   a frame capability (below), or an opt-in Local Thought device access token
-  for approved GET/HEAD reads (DEVICE_AUTH.md). The proxy attaches the provider
-  credential,
+  for approved GET/HEAD reads (DEVICE_AUTH.md). Every caller also presents
+  the connection key in `x-connection-key` (see "Connection keys"). The proxy
+  attaches the provider credential,
   refreshing an expiring OAuth token (one refresh in flight per connection),
   and forwards only catalog-allowlisted methods and paths. The caller's
   `Authorization` and `x-atomic-*` headers are never forwarded: an
@@ -200,7 +257,7 @@ Subscriptions, `openapi-extensions/spec/`):
   signer. `DELETE /runtimes/{agent}` removes it. A runtime can use every
   connection its app is delegated.
 - `POST /agents/transfer` — **signed by the old agent**; body `{"to",
-  "proof"}` moves the signer's connections and runtimes to the agent `to`
+  "proof", "connection_keys"?}` moves the signer's connections and runtimes to the agent `to`
   and retires the signer (key rotation, #410). `proof` is `to`'s Ed25519
   signature (base64, either alphabet) over
   `integration-proxy-agent-transfer-v1\n{old id}\n{new id}\n{proxy origin}\n{this request's x-atomic-timestamp}`,
@@ -213,8 +270,14 @@ Subscriptions, `openapi-extensions/spec/`):
   longer verify. `409 transfer_blocked` while the old agent has open
   webhook subscriptions; `409 transfer_conflict`, with nothing moved, when
   the new agent already has a runtime with the same agent. `200`
-  `{"from", "to", "connections", "runtimes"}` (the counts moved). Only for a
-  key the user still holds: see SECURITY.md, "Key rotation".
+  `{"from", "to", "connections", "runtimes", "rekeyed"}` (the counts moved).
+  `connection_keys`, `{"<connection id>": {"from": "k1.<key>", "to":
+  "k1.<key>"}}` (at most 1000), re-seals those connections under new keys in
+  the same transaction, for clients whose keys derive from the agent key; a
+  connection that is not the old agent's or does not open with `from`
+  moves nothing (`403 invalid_connection_key`), and one whose token is being
+  refreshed answers `409 refresh_in_progress` (retry). Only for a key the
+  user still holds: see SECURITY.md, "Key rotation".
 - `GET /healthz` — `200 ok` when the database answers.
 
 Delegations and runtimes are read on every proxied request, so removing one
@@ -245,13 +308,26 @@ replay). On `401 capability_expired` the frame asks its page for a new one.
 
 ### Errors
 
+An expired OAuth connection still answers `401 credential_refresh_failed` when
+renewal fails. After authorization and a successful connection-key check, that
+error can also include a fixed `reason`: `missing_refresh_token`,
+`provider_refused`, or `unavailable`. These describe the known failure category,
+not credential values or a provider's free-form error. For example:
+
+```json
+{"error":"credential_refresh_failed","reason":"missing_refresh_token","message":"this connection has no renewal credentials; review the provider's authorization requirements before reconnecting"}
+```
+
+Clients can retain their existing handling of `error`. Other errors and renewal
+paths that cannot be classified omit `reason`; its absence establishes no cause.
+
 Signed endpoints answer errors as JSON, `{"error": "<code>", "message": "<text>"}`:
 
 | Status | `error` |
 | --- | --- |
-| 401 | `missing_signature`, `unsupported_signature_version`, `invalid_agent`, `agent_key_mismatch`, `stale_timestamp`, `bad_signature`, `replayed`, `unsupported_authorization` (e.g. a retired `Bearer` connection code), `invalid_capability`, `capability_expired`, `capability_too_long`, `wrong_audience`, `capability_key_mismatch`, `credential_refresh_failed` (connect again), `invalid_transfer_proof` |
-| 403 | `not_owner`, `not_delegated`, `capability_scope`, `platform_mismatch`, `access_denied`, `agent_retired` |
-| 409 | `transfer_blocked`, `transfer_conflict` |
+| 401 | `missing_signature`, `unsupported_signature_version`, `invalid_agent`, `agent_key_mismatch`, `stale_timestamp`, `bad_signature`, `replayed`, `unsupported_authorization` (e.g. a retired `Bearer` connection code), `invalid_capability`, `capability_expired`, `capability_too_long`, `wrong_audience`, `capability_key_mismatch`, `credential_refresh_failed` (connect again), `invalid_transfer_proof`, `connection_key_required` (no `x-connection-key` where the credential is needed) |
+| 403 | `not_owner`, `not_delegated`, `capability_scope`, `platform_mismatch`, `access_denied`, `agent_retired`, `invalid_connection_key` (malformed, a grant for another caller, connection or proxy, expired, or not this connection's key) |
+| 409 | `transfer_blocked`, `transfer_conflict`, `connection_exists`, `refresh_in_progress` |
 | 404 | `unknown_connection` (deleted, idle-expired, or never existed: connect again) |
 | 400 | `bad_request`, `invalid_handoff` |
 | 429 | `provider_quota`, from `/proxy/…` only, with `Retry-After` in seconds: the proxy's own requests to the platform are at a quota the provider counts on the proxy's address (`x-throttling`; see "Pacing under provider quotas") |
@@ -297,7 +373,7 @@ Nothing in the process reads `.env` files; export the variables, or load a
 | `BASE_URL` | no | Public URL of the proxy, e.g. `https://localthought.io`. Defaults to `http://localhost:8080`. Used for OAuth callback URLs, as the prefix of every signed URL, and (its origin) as a capability's `aud`. Must be exactly what clients use. |
 | `PORT` | no | Port to listen on. Defaults to `8080`. |
 | `SESSION_SECRET` | no; set it in production | Secret for the short-lived consent and OAuth-binding cookies. If unset, a random key is generated at startup (with a warning in the log), and a consent screen open during a restart must be started again. Instances behind one name must share it. |
-| `CATALOG_PATH` | no | Local path or HTTPS URL for the catalog JSON. Defaults to `https://ontola.github.io/atomic-plugins/overlays/catalog/2026-10-29-google-keep-writes.json`, this repository's `overlays/catalog/2026-10-29-google-keep-writes.json` as GitHub Pages publishes it from `main` (0.2.4 defaults to `catalog/2026-10-02.json`). |
+| `CATALOG_PATH` | no | Local path or HTTPS URL for the catalog JSON. Defaults to `https://ontola.github.io/atomic-plugins/overlays/catalog/2026-11-16-syncables-github.json`, this repository's `overlays/catalog/2026-11-16-syncables-github.json` as GitHub Pages publishes it from `main` (0.2.4 defaults to `catalog/2026-10-02.json`). |
 | `DATABASE_URL` | yes | PostgreSQL connection URL. See the TLS note below. |
 | `ENCRYPTION_KEY` | yes | Base64url-encoded, random 32-byte key for sealed provider credentials. Changing it makes every stored connection unreadable. |
 | `REVOKED_SUBJECTS` | no | Comma-separated agent ids (any accepted spelling) the default access policy refuses. |
@@ -313,6 +389,7 @@ Nothing in the process reads `.env` files; export the variables, or load a
 | `WEBHOOK_INBOX_MAX_BYTES` | no | The deployment's inbox budget in bytes, payloads plus a stated per-row overhead. Defaults to `1073741824` (1 GiB); at least `268435456` (the per-owner budget). Read only with `WEBHOOKS_ENABLED=true`: with the inbox off it is ignored, even when invalid. Unreleased. |
 | `TRUST_FORWARDED_FOR` | no; `heroku` on Heroku | Where the key-check limit and the webhook per-network limit (`WEBHOOK_INGRESS_LIMIT_PER_NETWORK`) find the client address: `none` (default) uses the TCP peer and ignores `X-Forwarded-For`; `heroku` (synonym `rightmost`) uses only the right-most `X-Forwarded-For` entry, which Heroku's router (or one reverse proxy in front) appends, and never an entry to its left; when that entry is missing or not an address, one shared bucket. Set `heroku` only behind such a proxy: without one, a client writes that entry itself. Unreleased. |
 | `OAUTH_<PLATFORM>_CLIENT_ID`, `OAUTH_<PLATFORM>_CLIENT_SECRET`, `OAUTH_<PLATFORM>_CLIENT_AUTH_METHOD` | per OAuth platform | See below. |
+| `OAUTH_<PLATFORM>_PREVIOUS_CLIENTS`, `OAUTH_<PLATFORM>_LEGACY_CLIENT_ID` | when rotating an OAuth registration | Retained registrations and the fixed fallback for old unbound connections and pending authorizations; see [OAuth client rotation](#oauth-client-rotation-unreleased). |
 
 OAuth credentials are provider-specific. For a catalog platform named
 `google-calendar`, configure `OAUTH_GOOGLE_CALENDAR_CLIENT_ID` and
@@ -380,16 +457,24 @@ scope). The initial integration imports contacts; supply the administration ID
 from the Moneybird account when connecting. OAuth tokens without `expires_in`
 remain usable until revoked; tokens with an expiry use the normal refresh flow.
 
-[`overlays/catalog/2026-10-29-google-keep-writes.json`](../overlays/catalog/2026-10-29-google-keep-writes.json) in this repository
+[`overlays/catalog/2026-11-16-syncables-github.json`](../overlays/catalog/2026-11-16-syncables-github.json) in this repository
 (migrated from the former `localthought/overlays` repository) is the source of
 the integration catalog. GitHub Pages publishes `overlays/` from `main` at
 `https://ontola.github.io/atomic-plugins/overlays/`, and the proxy defaults to
-the `catalog/2026-10-29-google-keep-writes.json` there; set `CATALOG_PATH` to another HTTPS URL or to a
+the `catalog/2026-11-16-syncables-github.json` there; set `CATALOG_PATH` to another HTTPS URL or to a
 local fixture for development. Each platform names one pinned OpenAPI document
 (in `localthought/` or `ontola/openapi-directory`, at a commit) and zero or more Overlay
 Specification documents, each served from that same Pages folder. At startup
 the proxy downloads those HTTPS sources, applies each overlay's `update`
 actions in the listed order, and keeps the resulting YAML in memory.
+
+The opt-in `catalog/2026-11-18-syncables-apps.json` retains the 17-provider
+`2026-11-16-storage-metadata.json` baseline and its GitHub CRUD v2 metadata,
+then adds GitHub discovery and declared GitHub
+organization, repository and canonical Issues collections for clients using
+the Syncables selected-collection reader. Select it explicitly with
+`CATALOG_PATH`. The default remains unchanged so existing read-all clients
+do not silently start traversing repositories and their issues.
 
 This source default retains the previous auth-profiles catalog's nine entries
 and adds Google Keep with a refreshed OAD and auth, pagination and CRUD overlays.
@@ -575,6 +660,7 @@ private and may change in any release:
 | `build_app(&Config) -> Result<axum::Router, Error>` | Loads the catalog, connects to PostgreSQL, returns the router (CORS and tracing layers included), with the default `EnvAccessPolicy`. |
 | `build_app_with_access(&Config, Arc<dyn AccessPolicy>)` | The same, admitting connection owners through a custom policy (e.g. a SaaS account and tier lookup). |
 | `AccessPolicy`, `Access`, `AllowAll`, `EnvAccessPolicy` | The admission check asked about every owner; `AllowAll` for a self-hosted proxy. |
+| `AccessPolicy::record_transfer`, `ProxyTransfer` | Optional hook for request and response body byte counts from completed provider exchanges. It identifies the connection owner, including for delegated calls. An embedding service can store the counts. |
 | `AgentId`, `parse_agent_id` | A parsed agent id; `as_str()` is the canonical `atomic:agent:` form. |
 | `serve(Config) -> Result<(), Error>` | `build_app`, then bind `0.0.0.0:{PORT}` and serve, recording each request's peer address (`into_make_service_with_connect_info::<SocketAddr>()`) for the key-check limit. A caller that serves `build_app`'s router itself should do the same; without it, and without a trusted `X-Forwarded-For`, all clients share one limit. |
 | `TrustForwardedFor`, `DEFAULT_KEY_CHECK_LIMIT_PER_HOUR` | `Config::trust_forwarded_for` and the default of `Config::key_check_limit_per_hour`. Unreleased. |
@@ -611,7 +697,7 @@ cd integration-proxy && cargo publish --dry-run
 git tag integration-proxy-v0.1.1 && git push origin integration-proxy-v0.1.1
 ```
 
-Only `src/`, `static/index.html`, `static/logo.png`, `Cargo.toml`,
+Only `src/`, `static/index.html`, `static/logo.svg`, `Cargo.toml`,
 `Cargo.lock`, `README.md`, `CHANGELOG.md`, `SECURITY.md` and `LICENSE` are packaged
 (`cargo package --list` shows the exact list). `tests/` fixtures are not, so
 `cargo test` only works from a checkout of this repository.
@@ -790,6 +876,63 @@ require no scopes; unsupported authentication combinations fail closed.
 When that metadata is absent, the proxy retains `client_secret_post` for compatibility, except when a referenced token or refresh operation requires HTTP Basic authentication: it then uses `client_secret_basic`. Explicit overrides must still be supported by the metadata and token operations; an invalid override is an error, not a request to auto-select.
 
 For example, Notion advertises only `client_secret_basic`, so its `_CLIENT_AUTH_METHOD` setting can be omitted. For `["private_key_jwt", "none", "client_secret_basic"]`, the proxy skips the unimplemented JWT method and chooses `none`. Array order is this proxy's default-selection policy, not an assertion of provider preference or the client's registered method. Set the override when your client registration requires a different advertised method. Public clients use `none` and do not load or send a secret; confidential methods require `_CLIENT_SECRET`. Missing credentials cause an error and do not trigger selection of another method. Authorization uses S256 PKCE unless trusted metadata explicitly declares PKCE unsupported.
+
+### OAuth client rotation (unreleased)
+
+New OAuth credentials record the client ID used for their code exchange inside
+the credential's existing encrypted envelope. Pending authorizations bind the
+selected client ID in their existing sealed browser context too. The callback
+and later renewal use that registration, even when new connections now use a
+different active client. The proxy still opens credentials only after caller,
+access-policy, connection-key and platform checks; it stores no connection key.
+
+The existing `_CLIENT_ID`, `_CLIENT_SECRET` and `_CLIENT_AUTH_METHOD` settings
+select the active registration for new authorizations. To retain older clients,
+set `_PREVIOUS_CLIENTS` to a JSON array of registrations. Each entry has only
+`client_id`, optional `client_secret`, and required `client_auth_method`. For
+example, using placeholder values for a generic platform named `example`:
+
+```sh
+OAUTH_EXAMPLE_CLIENT_ID=new-client
+OAUTH_EXAMPLE_CLIENT_SECRET=replace-with-new-client-secret
+OAUTH_EXAMPLE_LEGACY_CLIENT_ID=old-client
+OAUTH_EXAMPLE_PREVIOUS_CLIENTS='[{"client_id":"old-client","client_secret":"replace-with-old-client-secret","client_auth_method":"client_secret_post"}]'
+```
+
+Each retained method must be compatible with the provider's current declared
+token operations and supported methods. A public client uses `none` and omits
+its secret; confidential methods require a nonempty secret. The registry permits
+at most 16 retained clients and 64 KiB of JSON. Unknown fields, duplicate IDs,
+an entry shadowing the active client, or invalid registration data make this
+provider unavailable with fixed errors that never include the input values.
+Keep this secret-bearing setting in private deployment configuration, outside
+the catalog, source control, URLs and logs.
+
+Connections and pending contexts created before client binding lack an ID.
+`_LEGACY_CLIENT_ID` selects their original registration and must name either the
+active or a retained client. A nonempty retained registry requires this explicit
+legacy fallback. With no rotation settings, old data retains the existing
+active-client behavior. After a successful legacy renewal, the proxy records
+the selected ID while resealing with the same request-supplied connection key.
+A present but unknown ID never falls back to another registration or sends a
+refresh token upstream.
+
+The legacy fallback assumes those unbound records used that one registration.
+If registrations were already mixed before binding existed, their issuers
+cannot be inferred from old records; owners reconnect when the original
+registration is unknown.
+
+Deploy this build to every instance before rotating registrations. Capture the
+old ID in `_LEGACY_CLIENT_ID` while it is still active, then atomically install
+the new active pair and retain the old pair/method in `_PREVIOUS_CLIENTS` before
+restarting. Keep the legacy fallback unchanged while any pre-binding rows or
+pending flows can remain, and retain old registration secrets while their
+connections need renewal. Older binaries ignore these binding semantics: a
+rollback after rotation must account for both old and newly issued connections,
+not merely replace the executable. This configuration does not change scopes,
+provider grants or stored ownership, and does not revoke or reconnect users.
+
+### Supported authentication metadata
 
 The proxy implements a bounded subset of
 **x-oauth-authentication-details**. It reads inline

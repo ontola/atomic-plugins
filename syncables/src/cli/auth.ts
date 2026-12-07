@@ -1,5 +1,11 @@
 /** Device-flow scaffold. Tokens live only for the duration of auth-test. */
-import type { Transport, TransportRequest } from '../read/transport.js';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { gatewayRetryDelay, readRetryBackoff } from '../read/gateway-retry.js';
+import {
+  TransientReadError,
+  type Transport,
+  type TransportRequest,
+} from '../read/transport.js';
 export interface AuthOptions {
   issuer: string;
   clientId: string;
@@ -84,22 +90,38 @@ function text(value: unknown, name: string): string {
   return value;
 }
 
+const INTERRUPTED_EXCHANGE = new Set([
+  'ECONNRESET',
+  'ECONNREFUSED',
+  'EPIPE',
+  'ETIMEDOUT',
+  'EAI_AGAIN',
+  'UND_ERR_SOCKET',
+  'UND_ERR_CONNECT_TIMEOUT',
+  'UND_ERR_HEADERS_TIMEOUT',
+  'UND_ERR_BODY_TIMEOUT',
+]);
+
+function requestError(error: unknown, timedOut: boolean): Error {
+  const code = (error as { cause?: { code?: unknown } } | null)?.cause?.code;
+  if (timedOut || (typeof code === 'string' && INTERRUPTED_EXCHANGE.has(code)))
+    return new TransientReadError();
+  return new Error(
+    'Local Thought request failed (network, timeout or redirect)',
+  );
+}
+
 async function request(
   fetchImpl: typeof fetch,
   url: string,
   init: RequestInit,
+  signal: AbortSignal = AbortSignal.timeout(10_000),
 ): Promise<Response> {
   // Never follow redirects carrying a token, device code or client state.
   try {
-    return await fetchImpl(url, {
-      ...init,
-      redirect: 'error',
-      signal: AbortSignal.timeout(10_000),
-    });
-  } catch {
-    throw new Error(
-      'Local Thought request failed (network, timeout or redirect)',
-    );
+    return await fetchImpl(url, { ...init, redirect: 'error', signal });
+  } catch (error) {
+    throw requestError(error, signal.aborted);
   }
 }
 
@@ -269,17 +291,49 @@ export async function deviceLogin(
 export async function listConnections(
   session: Session,
   fetchImpl: typeof fetch = globalThis.fetch,
+  retryTemporaryFailures = false,
 ): Promise<{ owner: string; connections: Connection[] }> {
-  const response = await request(
-    fetchImpl,
-    new URL('/connections', session.issuer).href,
-    {
-      method: 'GET',
-      headers: { authorization: `Bearer ${session.accessToken}` },
-    },
-  );
+  const url = new URL('/connections', session.issuer).href;
+  const init = {
+    method: 'GET',
+    headers: { authorization: `Bearer ${session.accessToken}` },
+  };
+  const retryDeadline = Date.now() + 20_000;
+  let response: Response;
+  for (let retries = 0; ; retries += 1) {
+    const canRetry = retryTemporaryFailures && retries < 3;
+    try {
+      response = await request(fetchImpl, url, init);
+    } catch (error) {
+      const delay = readRetryBackoff(retries);
+      if (
+        !canRetry ||
+        !(error instanceof TransientReadError) ||
+        Date.now() + delay >= retryDeadline
+      )
+        throw error;
+      await sleep(delay);
+      continue;
+    }
+    const now = Date.now();
+    const delay = canRetry
+      ? gatewayRetryDelay(
+          response.status,
+          retries,
+          now,
+          response.headers.get('retry-after') ?? undefined,
+          response.headers.get('date') ?? undefined,
+        )
+      : undefined;
+    if (delay === undefined || now + delay >= retryDeadline) break;
+    await response.body?.cancel();
+    await sleep(delay);
+  }
   if (!response.ok)
-    throw new Error(`Connection discovery refused (HTTP ${response.status})`);
+    throw Object.assign(
+      new Error(`Connection discovery refused (HTTP ${response.status})`),
+      { status: response.status },
+    );
   const result = await json(response);
   if (!Array.isArray(result.connections))
     throw new Error('Missing connections array');
@@ -316,35 +370,74 @@ export function proxyRequest(
   return { url, method: 'GET', headers: {}, purpose: 'item' };
 }
 
+export function isSealedConnectionGrant(value: unknown): value is string {
+  // Match the integration proxy's sealed grant header limit.
+  return (
+    typeof value === 'string' &&
+    value.length <= 2048 &&
+    /^s1\.[A-Za-z0-9_-]+$/u.test(value)
+  );
+}
+
 export function proxyReadTransport(
   session: Session,
   connection: Connection,
   fetchImpl: typeof fetch = globalThis.fetch,
+  connectionGrant?: string,
 ): Transport {
   const prefix = proxyPrefix(connection);
   return async (input) => {
+    // Only the reader can issue a list POST. The proxy separately checks
+    // whether the catalog authorizes that operation for the device grant.
+    const read =
+      (input.method === 'GET' && input.body === undefined) ||
+      (input.method === 'POST' && input.purpose === 'list');
     if (
-      input.method !== 'GET' ||
-      input.body !== undefined ||
+      !read ||
       input.url.origin !== session.issuer ||
+      input.url.username ||
+      input.url.password ||
+      input.url.hash ||
       !input.url.pathname.startsWith(prefix)
     )
       throw new Error(
         'Read-only transport request escapes the approved connection',
       );
-    const response = await request(fetchImpl, input.url.href, {
-      method: 'GET',
-      headers: {
-        ...input.headers,
-        authorization: `Bearer ${session.accessToken}`,
+    const headersForProxy = new Headers(input.headers);
+    headersForProxy.set('authorization', `Bearer ${session.accessToken}`);
+    headersForProxy.delete('x-connection-key');
+    if (connectionGrant !== undefined) {
+      if (!isSealedConnectionGrant(connectionGrant))
+        throw new Error('Invalid sealed connection grant');
+      headersForProxy.set('x-connection-key', connectionGrant);
+    }
+    // The integration proxy allows 30 seconds for its upstream exchange.
+    // Give it time to return the status before the client times out.
+    const signal = AbortSignal.timeout(35_000);
+    const response = await request(
+      fetchImpl,
+      input.url.href,
+      {
+        method: input.method,
+        headers: headersForProxy,
+        ...(input.body === undefined ? {} : { body: input.body }),
       },
-    });
+      signal,
+    );
     const chunks: Uint8Array[] = [];
     let size = 0;
     const reader = response.body?.getReader();
     if (reader) {
       for (;;) {
-        const chunk = await reader.read();
+        const chunk = await reader.read().catch((error: unknown) => {
+          // Once the proxy has refused access, a lost error body cannot turn
+          // that refusal into a retryable exchange.
+          if (response.status === 401 || response.status === 403) {
+            chunks.length = 0;
+            return { done: true } as const;
+          }
+          throw requestError(error, signal.aborted);
+        });
         if (chunk.done) break;
         size += chunk.value.length;
         if (size > 8 * 1024 * 1024) {

@@ -81,6 +81,9 @@ This README describes current source, including unreleased changes, which
 are listed in [`changes/`](changes/) until a release folds them into the
 changelog; the guide explains how to run that source before an npm release.
 
+The [macOS connector](docs/macos.md) exposes iCloud Drive source and destination
+operations and a PhotoKit metadata inventory through the shared SyncD pipeline.
+
 ## Usage
 
 The source includes an experimental **standalone CLI and foreground daemon**
@@ -94,10 +97,12 @@ Git is an optional subtree export with messages, branches and ancestry; existing
 Git histories can be migrated without changing their original repositories. See the
 [daemon guide](docs/daemon.md) for setup, supported incremental reads, queued
 webhook hints and limits, and [Versioned Atomic Data](../docs/design/versioned-atomic-data.md)
-for snapshot resolution. The [CLI guide](docs/cli.md) covers device login and
-read-only API probes. Replication definitions remain configuration only.
+for snapshot resolution. The [file inventory guide](docs/file-inventory.md)
+covers metadata-only Dropbox, Google Drive and iCloud Drive sync. The
+[CLI guide](docs/cli.md) covers device login and read-only API probes.
+Replication definitions remain configuration only.
 Root/browser library imports do not start the daemon or load its storage.
-Successful syncs expose normal working folders for each collection;
+Successful OpenAPI syncs expose normal working folders for each collection.
 `syncables checkout` exposes existing snapshots without fetching again.
 Items and bundled schemas have document-scoped API resource classes.
 
@@ -1918,6 +1923,15 @@ const { records, ontology, errors } = await readPlatform(document, {
 });
 ```
 
+Both `readCollections` (raw snapshots) and `readPlatform` (typed records)
+accept `collectionNames` to restrict traversal to declared collection names.
+The reader includes only parent collections needed to fill missing path
+bindings. Supplying those bindings in `constants` reads the selected instance
+directly, without enumerating other accounts or repositories. Unknown names
+fail before any provider request. Catalog `selection.query_overrides` apply
+to the complete model before this restriction; a valid default for an
+unrelated collection does not make that collection part of the read.
+
 - **Collections** come from `components.crudResources` (the
   [CRUD Causality Extension](https://github.com/ontola/atomic-plugins/tree/main/openapi-extensions/spec/crud-causality),
   usually added by an overlay). A nested collection runs once per parent
@@ -2237,8 +2251,240 @@ class or lens, and maps no record.
 
 Not verified against a real provider: no overlay declares `x-produces` yet.
 
+## Catalog principal and collection navigation
+
+The browser and Node entrypoints expose metadata-driven principal discovery,
+individual bound collection reads and stored child-navigation descriptors.
+`describeCollections` includes resolved schemas, input and presentation metadata;
+`projectReadRecord` shares `readPlatform`'s typed projection with raw-snapshot
+consumers. No provider names, credential acquisition or host UI are embedded in
+these helpers. See [API contract and supported standards](docs/catalog-navigation-api.md)
+for the interfaces, identity type/scope rules, request validators, and the
+reference/address/actual-response Link chain. Materializing a descriptor makes
+no request; the host chooses when an explicit Sync resolves and reads it.
+
+Declared linked fields use the existing experimental
+[Embedded Resources extension](../openapi-extensions/spec/embedded-resources/README.md).
+`describeResourceFields(document, resource)` describes supplied objects,
+object arrays, explicit discriminator maps and scalar fields associated with
+CRUD Reference Objects. `resolveResourceField(document, descriptor, record,
+context)` returns typed canonical target identities and supplied partial field
+evidence. It makes no request and performs no recursive expansion. Absent,
+null, unresolved and resolved fields remain distinct; one invalid array item
+leaves the whole link field unresolved. Unknown discriminators have no guessed
+fallback. Ordinary objects without a declaration remain ordinary JSON.
+
+`describeEntityTypes` includes these descriptors and concrete reference-only
+target types without fabricating enumerable collections. Existing raw API
+projection and ontology datatypes remain compatible; an Atomic consumer chooses
+link properties and stores partial target resources according to its own scope,
+permissions and completeness rules. The compiled read guard's `observe` method
+returns only new or changed observations reconstructed from its actual response
+journal, allowing a host to materialize supplied records without accepting
+iframe-submitted evidence or widening the iframe's write root.
+
+The daemon's Atomic table projector also validates these descriptors. Its
+existing fixed-object links remain supported, including explicit object
+representations. Polymorphic and identity-only forms currently retain their
+inline JSON/scalar values with a bounded projection diagnostic in that projector;
+it does not guess a target or abort startup merely because the catalog uses a
+supported extended declaration. Browser consumers can use the complete shared
+resolver to materialize those links. Older consumers that only implement the
+strict 0.1 fixed-object form must upgrade before selecting this catalog.
+
 ## Changelog
 
+- **0.32.0**: Navigate related collections from stored reference records
+  - **Added:** Related read selections accept a stored or catalog-proven reference origin
+    without an originating collection read. Canonical entity identity and declared
+    relationships are still validated, and Response Links still require a matching
+    provider detail response before enabling target reads. Existing origins with
+    read metadata retain strict catalog validation; reference origins do not invent
+    discovery membership or read history.
+- **0.31.2**: Scope typed projection to each resource schema.
+  - **Fixed:** Only fields declared for the current resource are projected into typed
+    properties. An undeclared field no longer borrows a same-named property's
+    datatype from another resource; the complete field remains in the raw
+    observation. Declare a field in its resource schema to project it.
+- **0.31.1**: Retain catalog query defaults in related collection reads.
+  - **Fixed:** Related and fanout collection reads now retain current catalog query defaults
+    in their bound recipes and provenance, including pagination page sizes. The
+    compiled request guard and actual response-journal proof remain unchanged.
+- **0.31.0**: Catalog-declared linked records and typed supplied summaries.
+  - **Fixed:** The daemon's Atomic table projector accepts validated extended
+    linked-record metadata without aborting the new catalog. Fixed supplied
+    objects retain normal linking; polymorphic and identity-only declarations
+    stay inline with a diagnostic until that projector supports their targets.
+  - **Behaviour change:** Typed record projection now rejects values that contradict declared scalar
+    types, unsafe integer identities and invalid calendar dates or timestamps.
+    This also applies to `readPlatform`, which uses the same pure projection as
+    `projectReadRecord`. Providers returning malformed fields leave the collection
+    incomplete instead of passing values with the wrong type to downstream stores.
+    Required provider fields must be present, and nonnullable required nulls fail
+    projection. Required nullable properties are recommended rather than required
+    in derived Atomic classes; nullable null remains omitted for managed-value
+    clearing.
+  - **Behaviour change:** The CLI and daemon now use `https://integrations.atomic.place` when no
+    issuer is configured. Explicit issuers, including loopback test servers,
+    are preserved. Existing LocalThought sessions and connection IDs are not
+    migrated: connect providers at IAP, update the configured issuer and
+    connection IDs, complete a fresh device login, and import an owner-issued
+    sealed connection grant before provider reads. Keychain issuer/session
+    binding prevents legacy credentials or grants from being reused at the
+    new origin.
+  - **Added:** Browser-safe catalog APIs discover and resolve authenticated principals while
+    preserving the subject's JSON type and client scope, describe collections,
+    inputs and field presentation, bind individual reads, and materialize child
+    navigation through declared CRUD identity/reference bindings and standard
+    OpenAPI Response Links. Source detail reads evaluate actual responses before
+    binding a child; direct identity bindings need no parent enumeration. Pure
+    request validators cover principal, navigation and bound list scopes.
+    `projectReadRecord` shares the reader's typed projection with consumers of
+    raw collection snapshots. Public source entrypoints bind explicit path inputs
+    through actual-response Links into canonical collection contexts before storage. Both library entrypoints export the APIs and types.
+  - **Added:** Added browser-safe canonical typed entity identity, grouped entity descriptions,
+    saved bound/related/fanout read selections, host-local response-proof permission
+    guards and shared selection execution. Observations retain explicit null versus
+    absent field evidence and partition completeness while reusing existing paging
+    and typed projection. Overlapping collection scopes can share one entity table
+    without putting mutable transport bindings into durable row identity.
+  - **Added:** Interactive `sync` and `send` can opt into `--connection-grant-stdin` for
+    an owner-issued sealed IAP grant bound to one selected remote connection
+    and a fresh device session. The bounded handoff stays in process memory,
+    never touches Keychain, and revokes the ephemeral session on completion or
+    failure. Send still requires fresh write consent; sync remains read-only.
+  - **Added:** Add a macOS storage connector consumed through ordinary OpenAPI collections,
+    PostgreSQL history and the durable edit outbox. It inventories iCloud Drive
+    and Photos metadata, stages content for explicit transfers into iCloud
+    Drive, and reports local writes separately from cloud upload status. Local
+    sources show their own access status in the data browser. Generic collection
+    publication budgets are configurable with bounded snapshotLimits settings.
+  - **Added:** Catalog-declared linked fields now resolve supplied objects, ordered object
+    arrays, discriminator-selected targets and explicit scalar CRUD references to
+    typed canonical identities and partial field evidence without additional
+    requests. Browser consumers can discover reference-only target types and
+    consume new observations from the compiled guard's actual response journal;
+    raw API projection and existing fixed-target daemon behavior remain compatible.
+  - **Fixed:** SyncD retries short gateway outages during connection discovery and paged
+    metadata reads. Each page retry uses the original request and counts
+    toward the read budget. Snapshots still require a complete read.
+  - **Fixed:** SyncD retries interrupted metadata reads after recognized network resets
+    and request timeouts, within the same limits as gateway retries. The
+    archive records each interruption before a retry. A proxy page has
+    enough time to receive the proxy's upstream timeout response.
+- **0.28.0**: Selected collection reads, catalog defaults and scoped daemon connections.
+  - **Added:** Syncables can import a sealed device connection grant through stdin and keep it
+    in macOS Keychain for its approved connection and current device session.
+  - **Added:** SyncD can inventory Dropbox, Google Drive and iCloud Drive using file
+    metadata alone. Cloud inventories resume from saved cursors and track
+    deletions. The stored inventory supports browsing, history and checksum
+    or name-and-size duplicate reports.
+  - **Added:** The browser reader accepts `collectionNames` in `readCollections` and
+    `readPlatform` to read selected declared collections. Only the parent
+    collections needed for missing path bindings are discovered; supplied
+    constants read a selected instance directly. Unknown names fail before
+    provider requests, and incomplete snapshots retain accepted records.
+  - **Fixed:** The daemon preserves the HTTP method and JSON body of a declared POST list
+    when reading through an integration proxy, including when pagination
+    switches to a cursor continuation operation.
+  - **Fixed:** Selected collection reads now validate and apply catalog query defaults before
+    restricting the read model. A default for another declared collection no
+    longer prevents a selected read or requires unrelated path parameters, and
+    unknown or ambiguous defaults still fail before any request.
+- **0.27.0**: SyncD control panel for IAP grants and change notifications.
+  - **Behaviour change:** Align the experimental native Atomic companion with the Atomic plugins
+    candidate23 host and browser pin, including batched SYNC_PUSH persistence.
+    The peer advertises the full-sync protocol supported by that candidate;
+    sparse-sync is not advertised. Use a fresh peer directory when upgrading
+    from the recursive prototype, as required by projection version 2.
+  - **Behaviour change:** Experimental Atomic table schema keys now follow the pinned OAD's declared
+    CRUD resource, so several collections or operations can share one Class.
+    Existing row and table keys remain stable. Consumers that saved references
+    to the earlier operation-scoped experimental Classes should migrate those
+    references explicitly; relation Properties use new identities when their
+    datatype changes from JSON to a resource link.
+  - **Behaviour change:** Generated Atomic schemas now use the pinned OAD and response operation,
+    rather than the account/collection alias. Accounts using the same operation
+    share declared Classes and Properties; observed records do not change the
+    declared Class. Tables and rows retain their account-specific identities.
+    Existing native peers retain superseded schema resources as previous members
+    when their import keys change.
+  - **Behaviour change:** The experimental Atomic peer now generates one owner-scoped drive with account
+    folders and a native table for each selected API collection. All configured
+    collections are selected by default; use --collections or --collection for a
+    subset. Typed fields and linked nested resources replace JSON wrappers;
+    original responses and history stay in PostgreSQL. Preserve unsafe numbers as
+    exact text and use a new projection directory when upgrading from the original
+    single-collection wrapper prototype.
+  - **Behaviour change:** The experimental Atomic table projection uses one resource per API record,
+    with nested objects, arrays and comments kept as inline native JSON. Use a new
+    projection directory when upgrading from the recursive-resource format. API
+    identity columns have distinct labels, imported permissions remain source
+    metadata, and declared compound-field schemas stay on their Properties. The
+    Keep daemon example retains the complete pinned upstream OAD. Prepare the full
+    GitHub example with examples/daemon/prepare-github-issues.mjs before using the
+    demo config; generated large contracts stay outside Git. The daemon still
+    selects read-only GET collections.
+  - **Added:** Atomic table projections can turn explicitly declared embedded API objects
+    into named resource links and resource lists, with account-scoped referenced
+    tables. Source-hash-bound projection overlays support offline reprojection
+    without changing accepted snapshot provenance or making provider requests.
+    Unresolved fields retain their complete JSON value with diagnostics.
+  - **Added:** Project a selected accepted API record into typed owned Note, List and ListItem
+    resources through a separate consumer profile, preserving its complete original
+    body JSON and other typed fields. Ordered links, explicit parentage, optional
+    checked state and snapshot-bound item identities make the result queryable
+    without changing the API contract or inferring item identity across refreshes.
+  - **Added:** Experimental `atomic-peer` serves one accepted PostgreSQL collection as a
+    read-only native Atomic drive through an optional Rust companion. Persistent
+    signed Loro documents retain record/schema identities across updates,
+    absence/reappearance and restart; a durable projection journal gates
+    publication and recovery. Source JSON and numbers remain lossless text.
+    Explicit owner signing authority and reader agents are required; see
+    `docs/atomic-peer.md`. Replication destination definitions remain configuration
+    only, and no provider writes, service installation or public listener is added.
+  - **Added:** CRUD Causality 0.8.0 `committedErrors` (§4.3.3): a create answered with a
+    `5xx` that a Committed Error Object matches (a listed status and a usable
+    id at its `identity` path in the JSON error body, as Notion's `503` with
+    `additional_data.committed_resource_id`) is applied, bound to that id and
+    never sent again. Before, a `503` took the ordinary retry path, so such a
+    create was sent twice. A listed status whose body names no usable id is
+    an unknown outcome (uncertain without an idempotency key). A match that
+    does not name the record's id leaves the create applied but unbound,
+    which `matchUnboundCreates` can bind. Documents without
+    `committedErrors` read as before. `committedIdentity` ports the
+    reference `committed_identity()`, sharing the path-segment validation used
+    by other identity bindings, including rejection of malformed Unicode.
+  - **Added:** The browser-safe `syncables/graphql` subpath reads a validated GraphQL
+    collection description through an injected operation-ID executor. Cursor
+    and explicit empty-page offset traversals enforce identity, progress and
+    read limits; partial GraphQL errors leave the read incomplete. A finished
+    traversal supplies no absence/deletion evidence. This does not add GraphQL
+    support to the REST replica or integration-proxy authorization routes.
+  - **Added:** The SyncD UI now lists remote connections approved for its device grant,
+    including connections not configured for local syncing. It shows per-collection
+    sync state, last successful sync and attempt times, next due time, and distinct
+    auth, sync and working-folder errors. Local snapshots remain browsable when
+    login or remote discovery fails. Existing records without timestamp tracking
+    are shown as unknown; new successful unchanged reads update the sync time.
+  - **Added:** SyncD now has a local read-only data browser: `syncables ui --config FILE`
+    prints a browser link for configured collections, searchable paginated records
+    and exact source JSON details. It reads accepted PostgreSQL snapshots without
+    provider requests and keeps paging on one saved revision until refreshed.
+  - **Added:** SyncD can embed IAP's reusable access-management page in its local control
+    panel. Start ui with --manage for a separate, foreground-only approval to
+    manage selected provider connections and account-wide client sessions.
+    Optional collection notifications subscribe to IAP's notification-only
+    webhook inbox, schedule durable local work before acknowledgement, and
+    perform full bootstrap reconciliation after a gap. Provider credentials
+    remain in IAP and imported data remains in local PostgreSQL.
+  - **Fixed:** The mock server's next link and `currentPage` count page numbers from
+    the scheme's `start` (Pagination Schemes §4.3.1, default 1). Before,
+    they used `+ 1` whatever the start: with `start: 0` the next link
+    skipped a page, and with `start: 2` it pointed back at the first page.
+  - **Other:** Document the native Atomic companion's certified-genesis and read-only session
+    boundaries and its independent Cargo lockfile compatibility procedure. The
+    validated core pin and replication permissions are unchanged.
 - **0.26.0**: Experimental SyncD with PostgreSQL history, offline browsing, Git import/export, read-only Braid and explicit provider writes; check migration and API changes before upgrading.
   - **Behaviour change:** The supported Node range is now 22.11 or newer, with CI on Node 22, 24 and 26;
     the inherited Node 22-only upper limit is removed. Volta still defaults to
@@ -3122,3 +3368,17 @@ As an NLnet-funded project, it records AI-assisted work with reference to
   [`docs/ai-logs/pending-historical-sessions.md`](docs/ai-logs/pending-historical-sessions.md)).
 - AI-drafted content is identified as assisted work; the disclosure log
   records the maintainer's review or delegation and the validation performed.
+
+## GraphQL collections
+
+The additive browser-safe `syncables/graphql` subpath reads a validated
+GraphQL collection through an injected operation-ID executor. See
+[the reader contract and usage](docs/graphql.md). GraphQL proxy authorization
+and local-replica pruning are not implemented by this adapter.
+
+## SyncD data browser
+
+The local `syncables ui --config FILE` command shows saved collections,
+searchable records and source JSON in a read-only browser interface, with
+remote connections approved for SyncD and per-collection sync times/errors. See
+[setup and usage](docs/daemon-browser.md).

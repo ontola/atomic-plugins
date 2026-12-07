@@ -4,7 +4,11 @@ import {
   deviceLogin,
   listConnections,
   probeApi,
+  proxyReadTransport,
+  proxyRequest,
 } from '../../../src/cli/auth.js';
+
+import { TransientReadError } from '../../../src/read/transport.js';
 
 const issuer = 'http://127.0.0.1:11872';
 
@@ -234,9 +238,9 @@ describe('CLI device authorization', () => {
     );
     expect(result.status).toBe(200);
     expect(fake.requests.at(-1)?.init.method).toBe('GET');
-    expect(fake.requests.at(-1)?.init.headers).toEqual({
-      authorization: 'Bearer invented-access-token',
-    });
+    expect(
+      new Headers(fake.requests.at(-1)?.init.headers).get('authorization'),
+    ).toBe('Bearer invented-access-token');
     expect(fake.requests.every((item) => item.init.redirect === 'error')).toBe(
       true,
     );
@@ -306,6 +310,97 @@ describe('CLI device authorization', () => {
     ).rejects.toThrow('#565');
   });
 
+  it('retries temporary connection discovery errors only when opted in', async () => {
+    const session = { issuer, accessToken: 'demo' };
+    const unavailable = { status: 502, body: null };
+    const accepted = { status: 200, body: { owner: 'owner', connections: [] } };
+    const retried = fixture([unavailable, accepted]);
+    await expect(
+      listConnections(session, retried.fetch, true),
+    ).resolves.toEqual({
+      owner: 'owner',
+      connections: [],
+    });
+    expect(retried.requests.map(({ init }) => init.method)).toEqual([
+      'GET',
+      'GET',
+    ]);
+
+    const defaultTransport = fixture([unavailable, accepted]);
+    await expect(
+      listConnections(session, defaultTransport.fetch),
+    ).rejects.toThrow('HTTP 502');
+    expect(defaultTransport.requests).toHaveLength(1);
+
+    const refused = fixture([{ status: 403, body: null }, accepted]);
+    await expect(listConnections(session, refused.fetch, true)).rejects.toThrow(
+      'HTTP 403',
+    );
+    expect(refused.requests).toHaveLength(1);
+  });
+
+  it('repeats discovery after a recognized connection reset', async () => {
+    let calls = 0;
+    const fetchImpl: typeof fetch = async () => {
+      if (++calls === 1)
+        throw new TypeError('invented private transport message', {
+          cause: { code: 'ECONNRESET' },
+        });
+      return Response.json({ owner: 'owner', connections: [] });
+    };
+    await expect(
+      listConnections({ issuer, accessToken: 'demo' }, fetchImpl, true),
+    ).resolves.toEqual({ owner: 'owner', connections: [] });
+    expect(calls).toBe(2);
+  });
+
+  it('classifies interrupted response bodies without forwarding error details', async () => {
+    const fetchImpl: typeof fetch = async () =>
+      new Response(
+        new ReadableStream({
+          start(controller): void {
+            controller.error(
+              new TypeError('invented private body diagnostic', {
+                cause: { code: 'UND_ERR_SOCKET' },
+              }),
+            );
+          },
+        }),
+      );
+    const session = { issuer, accessToken: 'demo' };
+    const connection = { connection_id: 'demo', platform: 'example' };
+    const request = proxyRequest(session, connection, '/items');
+    const error = await proxyReadTransport(
+      session,
+      connection,
+      fetchImpl,
+    )(request).catch((value: unknown) => value);
+    expect(error).toBeInstanceOf(TransientReadError);
+    expect(error).toEqual(new TransientReadError());
+  });
+
+  it('keeps an authorization refusal when its body is interrupted', async () => {
+    const fetchImpl: typeof fetch = async () =>
+      new Response(
+        new ReadableStream({
+          start(controller): void {
+            controller.error(
+              new TypeError('connection interrupted', {
+                cause: { code: 'UND_ERR_SOCKET' },
+              }),
+            );
+          },
+        }),
+        { status: 401 },
+      );
+    const session = { issuer, accessToken: 'demo' };
+    const connection = { connection_id: 'demo', platform: 'example' };
+    const request = proxyRequest(session, connection, '/items');
+    await expect(
+      proxyReadTransport(session, connection, fetchImpl)(request),
+    ).resolves.toMatchObject({ status: 401, body: '' });
+  });
+
   it('does not follow token-bearing redirects or expose transport errors', async () => {
     const fetchImpl = (async (): Promise<Response> => {
       throw new Error('invented-access-token');
@@ -329,6 +424,89 @@ describe('CLI device authorization', () => {
       ),
     ).rejects.toThrow('escapes');
     expect(fake.requests).toHaveLength(0);
+  });
+
+  it('rejects writes and requests outside the approved proxy connection', async () => {
+    const fake = fixture([]);
+    const session = { issuer, accessToken: 'demo' };
+    const connection = { connection_id: 'demo', platform: 'example' };
+    const request = proxyRequest(session, connection, '/items');
+    const transport = proxyReadTransport(
+      session,
+      connection,
+      fake.fetch,
+      's1.c2VhbGVk',
+    );
+    for (const input of [
+      { ...request, method: 'POST' as const, body: '{}' },
+      { ...request, method: 'PATCH' as const, body: '{}' },
+      {
+        ...request,
+        url: new URL(request.url.pathname, 'https://other.example'),
+      },
+      { ...request, url: new URL('/proxy/other/example/items', issuer) },
+    ]) {
+      await expect(transport(input)).rejects.toThrow('escapes');
+    }
+    expect(fake.requests).toHaveLength(0);
+  });
+
+  it('sends only the stored sealed grant on an approved proxy request', async () => {
+    const fake = fixture([
+      { status: 200, body: [] },
+      { status: 200, body: [] },
+    ]);
+    const session = { issuer, accessToken: 'demo' };
+    const connection = { connection_id: 'demo', platform: 'example' };
+    const request = {
+      ...proxyRequest(session, connection, '/items'),
+      headers: { 'X-Connection-Key': 'caller-value' },
+    };
+    const grant = 's1.c2VhbGVk';
+    await proxyReadTransport(session, connection, fake.fetch, grant)(request);
+    await proxyReadTransport(session, connection, fake.fetch)(request);
+    expect(
+      fake.requests.map(({ init }) =>
+        new Headers(init.headers).get('x-connection-key'),
+      ),
+    ).toEqual([grant, null]);
+  });
+
+  it('rejects malformed or oversized grants before making a request', async () => {
+    const fake = fixture([]);
+    const session = { issuer, accessToken: 'demo' };
+    const connection = { connection_id: 'demo', platform: 'example' };
+    const request = proxyRequest(session, connection, '/items');
+    for (const grant of [
+      'k1.c2VhbGVk',
+      's1.',
+      's1.abc=',
+      's1.' + 'a'.repeat(2046),
+    ]) {
+      await expect(
+        proxyReadTransport(session, connection, fake.fetch, grant)(request),
+      ).rejects.toThrow(/^Invalid sealed connection grant$/);
+    }
+    expect(fake.requests).toHaveLength(0);
+  });
+
+  it('keeps the sealed grant out of transport errors', async () => {
+    const session = { issuer, accessToken: 'demo' };
+    const connection = { connection_id: 'demo', platform: 'example' };
+    const grant = 's1.c2VhbGVk';
+    const fetchImpl: typeof fetch = async () => {
+      throw new Error(grant);
+    };
+    await expect(
+      proxyReadTransport(
+        session,
+        connection,
+        fetchImpl,
+        grant,
+      )(proxyRequest(session, connection, '/items')),
+    ).rejects.toThrow(
+      /^Local Thought request failed \(network, timeout or redirect\)$/,
+    );
   });
 
   it('checks denied API access rather than treating successful login as access proof', async () => {
