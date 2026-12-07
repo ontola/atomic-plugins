@@ -3,7 +3,7 @@
  * Takes the README's drive app screenshots (#49) into docs/screenshots/:
  *
  *   node integrations/tooling/link-atomic-server.mjs   # once, as in AGENTS.md
- *   node integrations/tooling/screenshots.mjs [pets calendar issue-tracker money notion timesheets moneybird todoist]
+ *   node integrations/tooling/screenshots.mjs [pets calendar issue-tracker money moneybird todoist]
  *
  * Starts atomic-server, the dev-server and the mock proxy (`pets`, `moneybird` and `todoist` fixtures) the
  * way run-lane.mjs does, on a fresh store, plus a static server for the
@@ -37,17 +37,11 @@ const SHOTS = [
   'calendar',
   'issue-tracker',
   'money',
-  'notion',
-  'timesheets',
+
   'moneybird',
   'todoist',
-  'notion-table',
 ];
-/** Only taken when named: the README does not need them to be current. */
-const OPTIONAL = ['notion-table'];
-const wanted = process.argv.slice(2).length
-  ? process.argv.slice(2)
-  : SHOTS.filter(id => !OPTIONAL.includes(id));
+const wanted = process.argv.slice(2).length ? process.argv.slice(2) : SHOTS;
 for (const id of wanted)
   if (!SHOTS.includes(id))
     throw new Error(`no screenshot ${id}; known: ${SHOTS.join(', ')}`);
@@ -68,9 +62,8 @@ installMissing(
     'calendar',
     'issue-tracker',
     'money',
-    'notion',
+
     'pets',
-    'timesheets',
   ].flatMap(pluginDependencyDirs),
 );
 

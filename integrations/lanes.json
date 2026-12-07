@@ -66,35 +66,12 @@
       ]
     },
     {
-      "id": "notion",
-      "index": 4,
-      "platforms": ["notion"],
-      "tiers": ["live", "e2e"],
-      "paths": ["integrations/sync-status/**"],
-      "note": "paths: the app bundles the shared sync-status card (integrations/sync-status/, Q-084; 0.5.0), so a card change runs this lane too. The e2e installs the Notion drive app (integrations/notion/app/) from the catalog's Drive apps section, as the committed apps/notion/<version>/ui.js, and drives it through the host's integration-proxy relay (store.proxy, consent bar and connect return) from ontola/atomic-server#1657, against the shared mock proxy's notion fixture. The live tier stubs fetch in-process.",
-      "e2e": ["integrations/notion/e2e/notion.spec.ts"],
-      "liveEnv": "ATOMIC_NOTION_TEST_SERVER"
-    },
-    {
       "id": "pets",
       "index": 5,
       "platforms": ["pets"],
       "tiers": ["e2e"],
       "note": "e2e installs the Pets drive app from the catalog (Integrations, Drive apps; the committed apps/pets/<version>/ui.js), updates it from an older recorded version, and drives it in its plugin iframe: connect through the host's consent bar and the mock proxy, then import through the host proxy relay (#52). It needs an .atomic-server-ref that includes the relay (atomic-server#1657, for #1624, merged into feat/plugin-debug; the pin has it); against an older pin the app reports that the host cannot reach the proxy and the spec fails at 'Not connected'.",
       "e2e": ["integrations/pets/e2e/pets.spec.ts"]
-    },
-    {
-      "id": "timesheets",
-      "index": 6,
-      "platforms": ["clockify"],
-      "tiers": ["typecheck", "unit", "e2e"],
-      "paths": [
-        "ontology/**",
-        "ontology-kit/**",
-        "integrations/sync-status/**"
-      ],
-      "note": "The provider-local lens algebra prototype imports devonian/lenses from the npm devonian that app/package.json pins (vitest.config.ts aliases it to app/node_modules; the app's bundle does not import it). paths: the app bundles the shared sync-status card (integrations/sync-status/, Q-084; 0.7.0) and ontology-kit/terms.mjs and resolver.mjs and syncs into the shared time-entry-v1, work-project-v1 and work-person-v1 classes (#177), so an ontology change runs this lane too. The rows use the published GitHub Pages subjects, which the server and browser fetch themselves, so the e2e needs network access to ontola.github.io; it first checks Pages serves the three classes and their properties with the committed bytes (ontology-kit/served.mjs). One test adds the app as a view of a hand-made time-entry-v1 table through Add view. The e2e installs the timesheets drive app from the catalog (Integrations, Drive apps; the committed apps/timesheets/<version>/ui.js) and drives it in its plugin iframe: connect through the host's consent bar and the mock proxy, set up workspace and look-back in the frame, then import, reload, refresh and recover from a proxy failure through the host relay (atomic-server#1657; the pin has it). Provider changes and failures go through the mock proxy's local-only fixture driver (POST /__fixture/clockify). It also checks an M2 conflict and not-loaded time in the #89 views. The old upstream Clockify tests were deleted in atomic-server 4bab16ee6 with the UI they drove (#44).",
-      "e2e": ["integrations/timesheets/e2e/clockify.spec.ts"]
     },
     {
       "id": "willow-drop",
@@ -126,19 +103,6 @@
         "integrations/tooling/e2e/ontology.spec.ts",
         "integrations/tooling/e2e/lens-catalog.spec.ts"
       ]
-    },
-    {
-      "id": "google-tasks",
-      "index": 19,
-      "platforms": ["google-tasks"],
-      "tiers": ["typecheck", "unit", "e2e"],
-      "paths": [
-        "ontology/**",
-        "ontology-kit/**",
-        "integrations/sync-status/**"
-      ],
-      "note": "The Google Tasks drive app (#355; integrations/google-tasks/app/, modelled on the Todoist app): a read-only import of the task lists a person ticks into its own table of the shared issue-v1 class. paths: it bundles ontology-kit/terms.mjs and resolver.mjs and the shared sync-status card (integrations/sync-status/, Q-084), so a change to either runs this lane too; the e2e reads issue-v1 from its published GitHub Pages subject (checked first with ontology-kit/served.mjs), so it needs network access to ontola.github.io. google-tasks.spec.ts installs the app from the catalog's Drive apps section, as the committed apps/google-tasks/<version>/ui.js, and drives it through the host's proxy relay against the SYNTHETIC google-tasks fixture in fixtures/google-tasks/ (hand-written from the Tasks API v1 reference; no recording, and no live run: Decision Inbox Q-098), using its drivers to complete and delete tasks in Google.",
-      "e2e": ["integrations/google-tasks/e2e/google-tasks.spec.ts"]
     },
     {
       "id": "google-keep",

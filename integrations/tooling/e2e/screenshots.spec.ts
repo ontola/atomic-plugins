@@ -5,7 +5,7 @@
  * every case skips unless SCREENSHOTS_DIR is set. Run it through the driver,
  * which starts the servers and passes the environment:
  *
- *   node integrations/tooling/screenshots.mjs [pets calendar issue-tracker money notion timesheets moneybird todoist]
+ *   node integrations/tooling/screenshots.mjs [pets calendar issue-tracker money moneybird todoist]
  *
  * Invented data only:
  * - Moneybird and Todoist: catalog installs like Pets (both are published
@@ -16,7 +16,7 @@
  * - Pets: the catalog install of `pets` (the lane dev-server's catalog,
  *   serving the committed `apps/pets/<version>/ui.js`), connected through the
  *   host's consent bar to the mock proxy's static `pets` fixture.
- * - Google Calendar, GitHub issues, Clockify timesheets and Notion: the "(sample data)" entries of the
+ * - Google Calendar and GitHub issues: the "(sample data)" entries of the
  *   user-testing catalog (`usertest/catalog.mjs`, `usertest/sample-data/`),
  *   which run the app built from this checkout on an invented Acme Studio
  *   account in the frame. Their yellow "Sample data" line stays in the shot.
@@ -150,78 +150,7 @@ test.describe('README screenshots', () => {
     await shoot(page, 'issue-tracker');
   });
 
-  test('timesheets', async ({ page }) => {
-    test.setTimeout(240_000);
-    const app = await installSample(
-      page,
-      'timesheets',
-      'Clockify timesheets (sample data)',
-    );
-    await app
-      .getByText('Connected as Alex Sample')
-      .waitFor({ timeout: 30_000 });
-    await app.getByRole('button', { name: 'Import entries' }).click();
-    await expect(app.getByText('Webshop phase 2').first()).toBeVisible({
-      timeout: 30_000,
-    });
-    await shoot(page, 'timesheets');
-  });
-
-  test('notion', async ({ page }) => {
-    test.setTimeout(240_000);
-    const app = await installSample(page, 'notion', 'Notion (sample data)');
-    await waitForNotionSync(app);
-    await shoot(page, 'notion');
-  });
-
   // Optional: not in the driver's default set (see SHOTS there).
-  test('notion-table', async ({ page }) => {
-    test.setTimeout(240_000);
-    const app = await installSample(page, 'notion', 'Notion (sample data)');
-    await waitForNotionSync(app);
-    await app.getByRole('button', { name: 'Open table' }).click();
-    const main = page.getByRole('main');
-    await expect(main.getByText('Launch plan').first()).toBeVisible({
-      timeout: 30_000,
-    });
-    // The lens also leaves its raw Page fields as columns, auto-named and
-    // empty, and the host's columns are 300 px wide: hide all but the
-    // readable name and the option columns.
-    const menu = page
-      .getByRole('menu')
-      .filter({ hasText: 'Toggle properties' });
-    const keep = ['Name', 'Status', 'Tags', 'Format'];
-
-    for (let round = 0; round < 40; round++) {
-      const headers = (await main.getByRole('columnheader').allInnerTexts())
-        .map(h => h.trim())
-        .filter(h => h !== '#');
-      // The first "Status" is Roadmap's; the second is the Reading list's.
-      const extra = headers.findIndex(
-        (h, i) => !keep.includes(h) || headers.indexOf(h) !== i,
-      );
-      if (extra < 0) break;
-      const name = headers[extra]!;
-      if (!(await menu.isVisible()))
-        await main.getByTitle('Toggle properties').click();
-      await expect(menu).toBeVisible();
-      await menu
-        .getByRole('menuitem', { name, exact: true })
-        .nth(headers.indexOf(name) === extra ? 0 : 1)
-        .click();
-      await page.keyboard.press('Escape');
-      await expect(menu).toBeHidden();
-    }
-
-    // Close the sidebar, so the fourth column fits, and drop the focus ring.
-    await page
-      .getByRole('button', { name: /sidebar|menu/i })
-      .first()
-      .click();
-    await page.getByRole('heading', { name: 'Pages' }).click();
-    await shoot(page, 'notion-table');
-  });
-
   test('moneybird', async ({ page }) => {
     test.setTimeout(240_000);
     // The catalog install, as for Pets, connected through the mock proxy's

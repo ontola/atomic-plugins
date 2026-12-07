@@ -204,27 +204,6 @@
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-3OzvVJHaPQWxKk7FF6VqMHg4QnFxFwObW40SiIqcFssjUhJ0U2KzJqEPMVLj5G8+"
   },
   {
-    "https://atomicdata.dev/properties/localId": "google-tasks",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "google-tasks",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Google Tasks",
-    "https://atomicdata.dev/properties/emoji": "☑️",
-    "https://atomicdata.dev/properties/description": "Bring the Google Tasks lists you tick into an Issues table, read-only.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Imports the tasks of the Google task lists you tick (completed and hidden ones included) into the app's table as rows of the shared Issue class (issue-v1: title, task/v1 status, notes as the body, and the due day as an exact date), with the task list, the parent task of a subtask, the Google task id and presence as extra columns, so other views of that class can read them. A task that leaves its list is looked up by id once and marked deleted, unavailable or unconfirmed, with when it was last seen; a task completed in Google is closed here because Google still lists it. No row is ever removed.",
-    "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, connect Google Tasks through the host's consent bar and tick the task lists to import. Tasks refresh whenever the app is opened, on Sync now and after you tick or untick a list. Nothing runs while the app is closed.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Read-only: the proxy's Google Tasks access is the tasks.readonly scope, so closing, editing or creating a task here is not sent to Google, and a local edit to an imported column is overwritten at the next sync. Subtasks are imported flat, with the parent task's id as a column. A task gone from its list is never assumed completed: when Google's by-id check answers 404 or fails, the row keeps its last known values and says so; at most 50 such checks run per sync. Added as a view of another Issue table, the app imports nothing. One account per app. Waits for the stable ontology domain. Declared, and tested against a synthetic fixture only: not verified against a live Google account (Decision Inbox Q-098), including what Google answers by id for a deleted task.",
-    "https://atomicdata.dev/integrations/properties/keywords": "google tasks todo task lists issues read-only drive app",
-    "https://atomicdata.dev/integrations/properties/version": "0.1.1",
-    "https://atomicdata.dev/integrations/properties/app-row-name": "Issue",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Issues",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/google-tasks/0.1.1/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-hSUbnUwhdFQuB5F7Xbh3MHkl0bfupa1R1A2btYKX2FQmIFBsSC3J5i8btnNs6/tq"
-  },
-  {
     "@id": "https://atomicdata.dev/integrations/catalog/money",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
@@ -265,48 +244,6 @@
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Contacts",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/moneybird/0.3.0/ui.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-vj2Y6emubJtyxLmP67WliYKzI22tRcnmFqI8dLjR4gjsQQvNJ08/iLIfX7XVs1Lt"
-  },
-  {
-    "https://atomicdata.dev/properties/localId": "timesheets",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "timesheets",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Clockify",
-    "https://atomicdata.dev/properties/emoji": "⏱️",
-    "https://atomicdata.dev/properties/description": "A drive app that brings your Clockify time entries into a week view and a table of its own, and sends edits you review back to Clockify.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Reads your own time entries in one workspace over a rolling 7- or 30-day look-back, keeps what each read saw in an observation log in the drive, and shows a week grid, the entries by day and hours per project. Completed entries become rows in the app's table, as the shared Time entry class (time-entry-v1, ontola/atomic-plugins#177): start, end, billable, and project and person as links to rows of the app's own Projects and People tables. Added as a view of another Time entry table, it shows that table's entries, read only, and offers Sync this table to Clockify: once you allow it to edit that table's rows (the host's Allow editing, which then also covers the Clockify entry id and sync bookkeeping the app keeps on each row), it adds your Clockify entries to that table as rows and syncs them the same way, with that table's workspace, look-back and observation log kept under the app; the table's own rows stay local, and no row of it is ever deleted. A timeline shows overlapping entries and work over a break as conflicts, and time no read has covered as not loaded, never as not worked. A sync-status card heads every view: the last sync and its counts, whether edits here go back to Clockify after a review or stay in Atomic, changes waiting or refused, rows left out and why, and the next step for time not loaded. An entry's description, project, billable flag, start and end can be edited in the app or in the table, or the entry deleted; a time range can be marked as worked on a project or as not worked, which trims, splits, extends or creates entries over exactly that range; and a conflict can be resolved by keeping one project, marking it not worked, or removing a duplicate. Each change is listed under Changes to send and written to Clockify only when sent, after a fresh read, and confirmed by a read afterwards. If Clockify changed the same field, Clockify's value is kept; a new entry is not created where Clockify has time by then. With the app open on two devices or in two tabs, one sends at a time, and range edits made on each without seeing the other's are shown as a conflict between your edits and held until one is chosen.",
-    "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, connect Clockify through the host's consent bar (the API key is entered at the integration proxy, never in the drive), then choose a workspace and a look-back. It syncs when opened and on Sync now; nothing runs while the app is closed.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Write-back is declared, not verified: it is tested against the mock proxy only, and no write has been made to a live Clockify account through the app. Changes are found only while the app is open; a row deleted in the table is not noticed. Running timers, locked entries, breaks and entries with custom field values cannot be edited. Coordination between two open copies is advisory (the drive has no compare-and-swap), so two copies starting to send in the same moment can still both send, at worst creating a duplicate that the app then offers to remove; it has been tested with simulated devices only, not with two real browsers. The same field edited directly on two devices keeps the later edit. No tags, tasks, rates or custom fields. Tested against a mock proxy modelled on Clockify behaviour checked against a live account (2026-09-24); the app itself has not run against a live account or the real integration proxy. On a table that isn't the app's own, rows are never deleted (Allow editing doesn't cover it): a row whose entry is deleted in Clockify is kept, unsynced, for you to delete, and the table's existing rows are not uploaded. Waits for the stable ontology domain.",
-    "https://atomicdata.dev/integrations/properties/keywords": "clockify time tracking timesheet week hours projects conflicts drive app",
-    "https://atomicdata.dev/integrations/properties/version": "0.8.4",
-    "https://atomicdata.dev/integrations/properties/app-row-name": "Time entry",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Time entries",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/timesheets/0.8.4/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-lvGEgIVWKrew56+XdM/y/aALluk0I5MB9jJvavrBIZ8EXjLaR8xckdI2pbgVRoqr"
-  },
-  {
-    "@id": "https://atomicdata.dev/integrations/catalog/notion",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "notion",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Notion",
-    "https://atomicdata.dev/properties/emoji": "📓",
-    "https://atomicdata.dev/properties/description": "A drive app that brings the Notion databases you share with it into a table, where you browse and edit the rows, and sends your edits back to Notion after you review them.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Reads every Notion data source shared with the connection into one table in the drive, through Devonian lenses: plain title and text, number, checkbox, URL, email, phone, and select, status and multi-select options as the table's own select columns (one tag per Notion option, with its name and colour; a rename in Notion renames the tag and leaves the rows as they are). You browse and edit the rows with the table's own views. Edits to those fields, made anywhere in Atomic, are found when the app opens by comparing each row with the baseline kept on it, listed under Review changes, and sent to Notion only after you press Send, one page update each. A field changed both here and in Notion waits for Keep mine or Use Notion's. The app itself is a small sync-status view: which databases the table syncs with and how many rows each has, the last sync, Sync now, Open table, sync details listing what could not be read, and Disconnect, which removes only this app's access; the rows stay.",
-    "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, then connect Notion through the host's consent bar. It syncs when opened if the last sync is older than 15 minutes, and on Sync now; unsent edits are listed whenever it opens. Nothing is sent without a review, and nothing runs while the app is closed.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Only existing pages are updated: rows added here are not created in Notion, and nothing is deleted on either side; a page removed or archived in Notion is left in place here. Formatted text is imported as plain text, without the formatting, is listed as a warning, and is never overwritten. Other property types (dates, people, relations, formulas and more) are not imported. A status or select cell given more than one option in the table is held back in the review, since Notion's take one. Notion has no conditional page updates, so an edit made in Notion in the moment between the check and the send is overwritten. All shared databases go into one table. Mock-tested only: not yet verified against live Notion or the real integration proxy.",
-    "https://atomicdata.dev/integrations/properties/keywords": "notion database table rows pages two-way review sync status drive app devonian",
-    "https://atomicdata.dev/integrations/properties/version": "0.5.6",
-    "https://atomicdata.dev/integrations/properties/app-row-name": "Page",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Pages",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/notion/0.5.6/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-V6bF3044M8UBxiX6zSdfyDoKSCUP2OO7UPKwD/5OhyYBZxAKhtSFpPIRtOqaNKYZ"
   },
   {
     "@id": "https://atomicdata.dev/integrations/properties/pluginUrl",
