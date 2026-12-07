@@ -22,5 +22,10 @@
     "sandboxTests": [
       "plugins::notion_sync_tests::notion_bundle_syncs_both_directions_and_renames_without_rebinding"
     ]
+  },
+  "pnpm": {
+    "overrides": {
+      "js-yaml": "~4.3.2"
+    }
   }
 }
