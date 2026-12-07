@@ -107,7 +107,7 @@ test.describe('Google Tasks drive app', () => {
     await expect(lists).toBeHidden();
     await app.getByRole('button', { name: 'Connect Google Tasks' }).click();
 
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await expect(consent).toContainText('Google Tasks');
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await expect(

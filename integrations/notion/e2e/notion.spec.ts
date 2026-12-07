@@ -62,7 +62,7 @@ test.describe('notion drive plugin', () => {
     await app.getByRole('button', { name: 'Connect Notion' }).click();
     // The consent bar is drawn by the host, outside the frame, so the frame
     // cannot click it for the user.
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await expect(consent).toContainText('Notion');
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await expect(

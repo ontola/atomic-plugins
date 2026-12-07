@@ -106,7 +106,7 @@ test.describe('GitHub issues drive app', () => {
     await app.getByRole('button', { name: 'Connect GitHub' }).click();
 
     // Drawn by the host page, outside the frame: only a click here navigates.
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     // The host names the platform from its id: "Github Issues".
     await expect(consent).toContainText(/github issues/i);
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
@@ -563,10 +563,12 @@ test.describe('GitHub issues drive app', () => {
       .getByRole('menuitem', { name: 'GitHub issues' })
       .click({ timeout: 60_000 });
     // Read-only first: the sync asks for itself.
-    await page
-      .locator('dialog[open]')
-      .getByRole('button', { name: 'Read-only' })
-      .click();
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
+      await page
+        .locator('dialog[open]')
+        .getByRole('button', { name: 'Read-only' })
+        .click();
+    }
     await expect(
       app.getByText('Team issues isn’t synced with GitHub.'),
     ).toBeVisible({ timeout: 45_000 });
@@ -576,6 +578,9 @@ test.describe('GitHub issues drive app', () => {
         .getByRole('region', { name: 'Sync status' })
         .locator('[data-key=mode]'),
     ).toHaveText(/^Read-only: edits here stay in Atomic\. .*isn’t synced/);
+    // The deployed host renders attached views read-only.
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') return;
+
     await app
       .getByRole('button', { name: 'Sync this table to GitHub' })
       .click();
@@ -590,7 +595,7 @@ test.describe('GitHub issues drive app', () => {
       app.getByRole('heading', { name: 'Sync Team issues with GitHub' }),
     ).toBeVisible({ timeout: 45_000 });
     await app.getByRole('button', { name: 'Connect GitHub' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await page
       .getByRole('button', {

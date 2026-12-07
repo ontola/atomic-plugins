@@ -155,7 +155,7 @@ test.describe('timesheets drive app', () => {
     await app.getByRole('button', { name: 'Connect Clockify' }).click();
 
     // Drawn by the host page, outside the frame: only a click here navigates.
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await expect(consent).toContainText('Clockify');
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await expect(
@@ -459,7 +459,7 @@ test.describe('timesheets drive app', () => {
     const status = app.getByRole('status');
     await expect(status).toContainText('Not connected');
     await app.getByRole('button', { name: 'Connect Clockify' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await page.getByLabel('API key').fill('synthetic-clockify-key');
     await page
@@ -591,7 +591,7 @@ test.describe('timesheets drive app', () => {
     const app = page.frameLocator(APP_FRAME);
     const status = app.getByRole('status');
     await app.getByRole('button', { name: 'Connect Clockify' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await page.getByLabel('API key').fill('synthetic-clockify-key');
     await page
@@ -985,10 +985,12 @@ test.describe('timesheets drive app: any time-entry-v1 table (#177)', () => {
     await page
       .getByRole('menuitem', { name: 'Clockify' })
       .click({ timeout: 60_000 });
-    await page
-      .locator('dialog[open]')
-      .getByRole('button', { name: 'Read-only' })
-      .click();
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
+      await page
+        .locator('dialog[open]')
+        .getByRole('button', { name: 'Read-only' })
+        .click();
+    }
     await expect(app.getByText('Not synced with Clockify.')).toBeVisible({
       timeout: 45_000,
     });
@@ -1018,6 +1020,10 @@ test.describe('timesheets drive app: any time-entry-v1 table (#177)', () => {
   test('syncs a hand-made time-entry-v1 table to Clockify after Allow editing, and sends a reviewed table edit (#177 item 14)', async ({
     page,
   }) => {
+    test.skip(
+      process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1',
+      'Requires a host with grants for writes to attached rows',
+    );
     test.skip(
       !process.env.ATOMIC_MOCK_INTEGRATION_PROXY ||
         !process.env.INTEGRATION_PROXY_URL,
@@ -1098,7 +1104,7 @@ test.describe('timesheets drive app: any time-entry-v1 table (#177)', () => {
       app.getByText('Syncing “Team hours” with Clockify.'),
     ).toBeVisible({ timeout: 45_000 });
     await app.getByRole('button', { name: 'Connect Clockify' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await page.getByLabel('API key').fill('synthetic-clockify-key');
     await page

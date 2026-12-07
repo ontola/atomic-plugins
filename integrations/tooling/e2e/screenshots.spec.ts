@@ -66,7 +66,7 @@ test.describe('README screenshots', () => {
       .click();
     const app = await appFrame(page);
     await app.getByRole('button', { name: 'Connect Pets' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await page
       .getByRole('button', {
@@ -352,7 +352,7 @@ async function installDriveApp(
 
 /** Accepts the host's consent bar and the mock proxy's connect page. */
 async function connectThroughMockProxy(page: Page, platform: string) {
-  const consent = page.getByRole('group', { name: 'Connect an account' });
+  const consent = page.getByRole('dialog', { name: /^Connect / });
   await consent.getByRole('button', { name: 'Connect', exact: true }).click();
   await page
     .getByRole('button', {

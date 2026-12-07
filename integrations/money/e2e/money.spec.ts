@@ -740,10 +740,12 @@ test.describe('money integration', () => {
       .getByRole('menuitem', { name: 'Bank statements' })
       .first()
       .click({ timeout: 60_000 });
-    await page
-      .locator('dialog[open]')
-      .getByRole('button', { name: 'Read-only' })
-      .click();
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
+      await page
+        .locator('dialog[open]')
+        .getByRole('button', { name: 'Read-only' })
+        .click();
+    }
     await expect(
       app.getByRole('heading', { name: 'Bring in your bank transactions' }),
     ).toBeVisible({ timeout: 45_000 });
@@ -756,6 +758,9 @@ test.describe('money integration', () => {
     await expect(syncCard).toContainText(
       'Saving a category or note asks you to allow editing first.',
     );
+
+    // The deployed host renders attached views read-only.
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') return;
 
     // Import from inside the app: check, preview, then the host's own
     // review (#1774). Nothing is written before Apply.
@@ -930,10 +935,12 @@ test.describe('money integration', () => {
       .getByRole('menuitem', { name: 'Bank statements' })
       .first()
       .click({ timeout: 60_000 });
-    await page
-      .locator('dialog[open]')
-      .getByRole('button', { name: 'Read-only' })
-      .click();
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
+      await page
+        .locator('dialog[open]')
+        .getByRole('button', { name: 'Read-only' })
+        .click();
+    }
     await expect(app.getByRole('button', { name: /Coffee beans/ })).toBeVisible(
       { timeout: 60_000 },
     );
@@ -957,6 +964,9 @@ test.describe('money integration', () => {
     await expect(syncCard).toContainText(
       'Saving a category or note asks you to allow editing first.',
     );
+
+    // The deployed host renders attached views read-only.
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') return;
 
     // Importing into it: the check proposes the file's 2 transactions, and
     // Import asks in the host's bar first, since the table is not the

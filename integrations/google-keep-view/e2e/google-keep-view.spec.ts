@@ -8,9 +8,7 @@ const VERSION = appVersion('google-keep-view');
 
 async function install(page: Page) {
   await page.goto(new URL('/app/apps', page.url()).href);
-  await page
-    .getByRole('checkbox', { name: 'Show experimental apps' })
-    .check();
+  await page.getByRole('checkbox', { name: 'Show experimental apps' }).check();
   const entry = page
     .getByRole('region', { name: 'Drive apps' })
     .locator('[data-catalog-app="google-keep-view"]');
@@ -38,7 +36,7 @@ test.describe('Keep view catalog installation', () => {
     ).toBeVisible();
   });
 
-  test('is offered on an imported checklist and edits its own Checked column', async ({
+  test('is offered on an imported checklist and respects the host’s edit grant', async ({
     page,
   }) => {
     test.setTimeout(180_000);
@@ -127,6 +125,14 @@ test.describe('Keep view catalog installation', () => {
     await page
       .getByRole('menuitem', { name: 'Google Keep View' })
       .click({ timeout: 60_000 });
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') {
+      await expect(
+        app.getByRole('checkbox', { name: 'Fictional tea' }),
+      ).toBeDisabled({ timeout: 30_000 });
+
+      return;
+    }
+
     await page
       .locator('dialog[open]')
       .getByRole('button', { name: 'Allow editing' })

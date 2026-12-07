@@ -76,7 +76,7 @@ test.describe('Google Keep drive app', () => {
       'Google offers the Keep API to Google Workspace accounts only.',
     );
     await app.getByRole('button', { name: 'Connect Google Keep' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await expect(consent).toContainText('Google Keep');
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
     await expect(

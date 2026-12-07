@@ -70,7 +70,7 @@ test.describe('pets integration', () => {
 
     // Connection: drawn by the host page, outside the frame.
     await app.getByRole('button', { name: 'Connect Pets' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await expect(consent).toContainText('Pets');
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
 
