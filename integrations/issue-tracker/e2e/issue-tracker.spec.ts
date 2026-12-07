@@ -448,7 +448,7 @@ test.describe('GitHub issues drive app', () => {
     if (process.env.ATOMIC_EXTENDED_APP_ACTIONS_E2E !== '1') {
       await expect(
         app.getByRole('menuitem', { name: 'Disconnect GitHub' }),
-      ).toHaveCount(0);
+      ).toBeDisabled();
 
       return;
     }

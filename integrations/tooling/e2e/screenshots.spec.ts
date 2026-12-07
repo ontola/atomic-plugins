@@ -239,16 +239,6 @@ test.describe('README screenshots', () => {
   });
 });
 
-/** Waits until the Notion status view has finished its first import. */
-async function waitForNotionSync(app: FrameLocator) {
-  await expect(app.getByText('Importing your first rows')).toHaveCount(0, {
-    timeout: 90_000,
-  });
-  await expect(app.getByText('Roadmap').first()).toBeVisible({
-    timeout: 30_000,
-  });
-}
-
 /** Waits for the app frame and its first paint, then returns it. */
 async function appFrame(page: Page): Promise<FrameLocator> {
   await expect(page.getByRole('main').locator(APP_FRAME)).toBeVisible({
