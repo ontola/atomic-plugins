@@ -4,7 +4,7 @@ import {
   calendarRecurrenceShortname,
   validateCalendarEvent,
   type CalendarEvent,
-} from '@tomic/lib';
+} from '../../../../../browser/lib/src/calendar-date.js';
 import type { JSONValue, FetchedPlatform, Term } from './types.js';
 
 /** Additional projection: keep the provider's fields and retain an atomic

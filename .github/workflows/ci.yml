@@ -562,7 +562,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          # Playwright's CommonJS loader crosses into the SDK's ESM dependencies.
+          node-version: '24'
 
       - uses: pnpm/action-setup@v4
         with:
