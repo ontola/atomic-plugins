@@ -65,6 +65,10 @@ test.describe('GitHub issues webhook inbox', () => {
     page,
   }) => {
     test.skip(
+      process.env.ATOMIC_INBOX_PILOT_E2E !== '1',
+      'Requires a pilot host that accepts the proxy manifest field',
+    );
+    test.skip(
       !process.env.ATOMIC_MOCK_INTEGRATION_PROXY || !PROXY,
       'Run with the documented mock integration-proxy server configuration',
     );
