@@ -6,11 +6,13 @@ type OpenResource = (
 export function withOpenResource<T extends { openResource?: OpenResource }>(
   store: T,
 ): T {
+  if (store.openResource) return store;
+
   const { ui } = store as T & {
     ui?: { openResource?: (subject: string) => Promise<unknown> };
   };
   const openResource = ui?.openResource?.bind(ui);
-  if (store.openResource || !openResource) return store;
+  if (!openResource) return store;
 
   return {
     ...store,

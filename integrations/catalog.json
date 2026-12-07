@@ -159,7 +159,7 @@
     "https://atomicdata.dev/integrations/properties/app-row-name": "Event",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Events",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/calendar/0.3.3/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-Vkv/+bmUR9zYgBD40sNTVw9zwXY/h8Bc5FXYtFDw9VyCQ11S7yaYl157ddkF/7H9"
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-6mHVuCCrxb69aqkJDgoNvM9RRKLs9izEUUr7MFJmvL6UzKTQV3POobmrHPT7nDtP"
   },
   {
     "https://atomicdata.dev/properties/localId": "todoist",
@@ -180,7 +180,7 @@
     "https://atomicdata.dev/integrations/properties/app-row-name": "Issue",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Issues",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/todoist/0.3.1/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-c3nWrpfUNckLV3P7056p9YkLjDdjfIps3uNTowb7dR4aYd38gLbYZM7+Z3NTmx0D"
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-De/vj9XD6O98DDuUWvnSonf0MD0YqCWWhfk0QskYLqC+A3Zrq74FI88xF8mqDmHQ"
   },
   {
     "https://atomicdata.dev/properties/localId": "google-keep",
@@ -222,7 +222,7 @@
     "https://atomicdata.dev/integrations/properties/app-row-name": "Bank transaction",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bank transactions",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/money/0.4.7/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-TOC5yN0QgAGIhMuOF8S4BJZhvs4cxnAt9sSmm8zC5nal8oldaKJsaJpdBAR047P9"
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-/jE1Mx52fhZrapnL/F+6Q0IdGHfBKnjUsmKLHpmz6JTI+I+yNXh0321bRCqy0xBc"
   },
   {
     "https://atomicdata.dev/properties/localId": "moneybird",
