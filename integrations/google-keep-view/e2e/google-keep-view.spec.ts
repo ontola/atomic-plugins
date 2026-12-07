@@ -125,6 +125,7 @@ test.describe('Keep view catalog installation', () => {
     await page
       .getByRole('menuitem', { name: 'Google Keep View' })
       .click({ timeout: 60_000 });
+
     if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') {
       await expect(
         app.getByRole('checkbox', { name: 'Fictional tea' }),

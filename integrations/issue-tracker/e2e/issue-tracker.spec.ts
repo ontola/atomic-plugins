@@ -563,12 +563,14 @@ test.describe('GitHub issues drive app', () => {
       .getByRole('menuitem', { name: 'GitHub issues' })
       .click({ timeout: 60_000 });
     // Read-only first: the sync asks for itself.
+
     if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
       await page
         .locator('dialog[open]')
         .getByRole('button', { name: 'Read-only' })
         .click();
     }
+
     await expect(
       app.getByText('Team issues isn’t synced with GitHub.'),
     ).toBeVisible({ timeout: 45_000 });

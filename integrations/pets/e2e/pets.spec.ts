@@ -120,7 +120,7 @@ test.describe('pets integration', () => {
     });
     await app.getByRole('button', { name: 'Connect Pets' }).click();
     await consent
-      .getByRole('button', { name: 'Use existing connection' })
+      .getByRole('button', { name: 'Use this account' })
       .click();
     await expect(consent).toBeHidden();
     await expect(

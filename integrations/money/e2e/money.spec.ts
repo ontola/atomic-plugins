@@ -740,12 +740,14 @@ test.describe('money integration', () => {
       .getByRole('menuitem', { name: 'Bank statements' })
       .first()
       .click({ timeout: 60_000 });
+
     if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
       await page
         .locator('dialog[open]')
         .getByRole('button', { name: 'Read-only' })
         .click();
     }
+
     await expect(
       app.getByRole('heading', { name: 'Bring in your bank transactions' }),
     ).toBeVisible({ timeout: 45_000 });
@@ -935,12 +937,14 @@ test.describe('money integration', () => {
       .getByRole('menuitem', { name: 'Bank statements' })
       .first()
       .click({ timeout: 60_000 });
+
     if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
       await page
         .locator('dialog[open]')
         .getByRole('button', { name: 'Read-only' })
         .click();
     }
+
     await expect(app.getByRole('button', { name: /Coffee beans/ })).toBeVisible(
       { timeout: 60_000 },
     );

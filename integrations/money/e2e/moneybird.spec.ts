@@ -327,12 +327,14 @@ test.describe('moneybird integration', () => {
       .getByRole('menuitem', { name: 'Moneybird' })
       .click({ timeout: 60_000 });
     // Read-only first: the sync asks for itself.
+
     if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
       await page
         .locator('dialog[open]')
         .getByRole('button', { name: 'Read-only' })
         .click();
     }
+
     await expect(status).toContainText('Not synced with Moneybird', {
       timeout: 45_000,
     });

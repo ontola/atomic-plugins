@@ -615,12 +615,14 @@ test.describe('calendar drive app: any event-v1 table (#177)', () => {
     await page
       .getByRole('menuitem', { name: 'Google Calendar' })
       .click({ timeout: 60_000 });
+
     if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
       await page
         .locator('dialog[open]')
         .getByRole('button', { name: 'Read-only' })
         .click();
     }
+
     await expect(app.getByText('Not synced with Google Calendar.')).toBeVisible(
       { timeout: 45_000 },
     );
