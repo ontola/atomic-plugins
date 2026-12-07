@@ -46,6 +46,10 @@ pub(crate) enum StoredCredential {
     #[serde(rename = "oauth")]
     OAuth {
         provider: String,
+        /// Public registration identifier, protected by the same envelope as
+        /// the tokens. Absent in credentials created before client binding.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        client_id: Option<String>,
         access_token: String,
         refresh_token: Option<String>,
         expires_at: Option<u64>,
@@ -159,12 +163,25 @@ pub(crate) enum RefreshFailure {
     Unavailable,
 }
 
+fn refresh_failure_error(failure: RefreshFailure, credential: &StoredCredential) -> ApiError {
+    use crate::api_error::RefreshReason;
+    let reason = match failure {
+        RefreshFailure::Refused if matches!(credential, StoredCredential::OAuth {refresh_token, ..} if refresh_token.as_ref().is_none_or(String::is_empty)) => {
+            RefreshReason::MissingRefreshToken
+        }
+        RefreshFailure::Refused => RefreshReason::ProviderRefused,
+        RefreshFailure::Unavailable => RefreshReason::Unavailable,
+    };
+    ApiError::CredentialRefreshFailedWithReason(reason)
+}
+
 async fn refresh_token(
     state: &AppState,
     credential: &mut StoredCredential,
 ) -> Result<(), RefreshFailure> {
     let StoredCredential::OAuth {
         provider,
+        client_id,
         access_token,
         refresh_token,
         expires_at,
@@ -174,8 +191,12 @@ async fn refresh_token(
         return Ok(());
     };
     let refresh_token_value = refresh_token.as_deref().ok_or(RefreshFailure::Refused)?;
-    let configured = crate::providers::Provider::configured(&state.catalog, provider)
-        .map_err(|_| RefreshFailure::Unavailable)?;
+    let configured = crate::providers::Provider::configured_for_client(
+        &state.catalog,
+        provider,
+        client_id.as_deref(),
+    )
+    .map_err(|_| RefreshFailure::Unavailable)?;
     #[cfg(test)]
     let configured = {
         let mut configured = configured;
@@ -220,6 +241,7 @@ async fn refresh_token(
         .await
         .map_err(|_| RefreshFailure::Unavailable)?;
     *access_token = token.access_token;
+    *client_id = Some(configured.client_id);
     if token.refresh_token.is_some() {
         *refresh_token = token.refresh_token;
     }
@@ -319,7 +341,7 @@ async fn authenticate(
     uri: &axum::http::Uri,
     headers: &HeaderMap,
     body: &[u8],
-) -> Result<Caller, ApiError> {
+) -> Result<(Caller, agent_id::AgentId), ApiError> {
     let owner = agent_id::parse(&record.owner).ok_or(ApiError::Internal)?;
     let authorization = headers
         .get(header::AUTHORIZATION)
@@ -395,7 +417,7 @@ async fn authenticate(
         return Err(ApiError::PlatformMismatch);
     }
     crate::check_access(state, &owner).await?;
-    Ok(caller)
+    Ok((caller, owner))
 }
 
 /// How to attach a resolved credential to the outbound upstream request.
@@ -466,6 +488,7 @@ async fn forward_inner(
     headers: &HeaderMap,
     body: Bytes,
 ) -> Result<Response, ApiError> {
+    let started_at = crate::now_secs();
     let request_path = format!("/{path}");
     if contains_traversal_segment(&request_path) {
         return Err(ApiError::BadRequest(
@@ -484,7 +507,7 @@ async fn forward_inner(
         .await
         .map_err(|_| ApiError::Unavailable)?
         .ok_or(ApiError::UnknownConnection)?;
-    let caller = authenticate(
+    let (caller, owner) = authenticate(
         state,
         security,
         &record,
@@ -536,11 +559,10 @@ async fn forward_inner(
     if credential.provider() != platform {
         return Err(ApiError::PlatformMismatch);
     }
-    if refresh_connection(state, security, connection_id, &key, &mut credential)
-        .await
-        .is_err()
+    if let Err(failure) =
+        refresh_connection(state, security, connection_id, &key, &mut credential).await
     {
-        return Err(ApiError::CredentialRefreshFailed);
+        return Err(refresh_failure_error(failure, &credential));
     }
     let not_in_catalog = || {
         (
@@ -617,6 +639,7 @@ async fn forward_inner(
         .pacer
         .take(platform, &paced)
         .map_err(ApiError::ProviderQuota)?;
+    let uploaded_bytes = body.len();
     let upstream = match upstream_request(
         &state.http_client,
         method.clone(),
@@ -645,6 +668,17 @@ async fn forward_inner(
                 .into_response())
         }
     };
+    state
+        .access
+        .record_transfer(
+            &owner,
+            crate::ProxyTransfer {
+                started_at,
+                uploaded_bytes,
+                downloaded_bytes: bytes.len(),
+            },
+        )
+        .await;
     let mut response = Response::new(bytes.into());
     *response.status_mut() = status;
     *response.headers_mut() = forwarded_headers;
@@ -1153,6 +1187,230 @@ fn upstream_request(
 mod tests {
     use super::*;
 
+    #[test]
+    fn legacy_oauth_credentials_remain_readable_and_binding_is_not_debugged() {
+        let original = serde_json::json!({"kind":"oauth","provider":"example","access_token":"fake-access","refresh_token":"fake-refresh","expires_at":0});
+        let mut credential: StoredCredential = serde_json::from_value(original.clone()).unwrap();
+        assert_eq!(serde_json::to_value(&credential).unwrap(), original);
+        if let StoredCredential::OAuth { client_id, .. } = &mut credential {
+            assert!(client_id.is_none());
+            *client_id = Some("fake-client".into());
+        }
+        assert_eq!(
+            serde_json::to_value(&credential).unwrap()["client_id"],
+            "fake-client"
+        );
+        let debug = format!("{credential:?}");
+        for value in ["fake-client", "fake-access", "fake-refresh"] {
+            assert!(!debug.contains(value));
+        }
+    }
+
+    #[tokio::test]
+    #[ignore = "requires TEST_DATABASE_URL; CI runs it"]
+    async fn postgres_oauth_refresh_stays_with_its_bound_or_legacy_registration() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let mut registration = crate::test_support::OAuthTestEnvironment::new();
+        registration.set("CLIENT_ID", "new-client");
+        registration.set("CLIENT_SECRET", "new-secret");
+        registration.set("LEGACY_CLIENT_ID", "old-client");
+        registration.set("PREVIOUS_CLIENTS", &json!([
+            {"client_id":"old-client","client_secret":"old-secret","client_auth_method":"client_secret_basic"},
+            {"client_id":"old-public-client","client_auth_method":"none"}
+        ]).to_string());
+        let requests = std::sync::Arc::new(tokio::sync::Mutex::new(Vec::new()));
+        let recorded = requests.clone();
+        let token_count = std::sync::Arc::new(AtomicUsize::new(0));
+        let counted = token_count.clone();
+        let upstream = axum::Router::new()
+            .route(
+                "/token",
+                axum::routing::post(move |headers: HeaderMap, body: Bytes| {
+                    let recorded = recorded.clone();
+                    let counted = counted.clone();
+                    async move {
+                        counted.fetch_add(1, Ordering::SeqCst);
+                        let form: std::collections::HashMap<_, _> =
+                            url::form_urlencoded::parse(&body).into_owned().collect();
+                        recorded.lock().await.push((
+                            headers
+                                .get(AUTHORIZATION)
+                                .and_then(|v| v.to_str().ok())
+                                .map(str::to_owned),
+                            form,
+                        ));
+                        axum::Json(json!({"access_token":"renewed-access","expires_in":3600}))
+                    }
+                }),
+            )
+            .route(
+                "/items",
+                axum::routing::get(|headers: HeaderMap| async move {
+                    assert_eq!(headers.get(AUTHORIZATION).unwrap(), "Bearer renewed-access");
+                    axum::Json(json!([{"id":"synthetic-item"}]))
+                }),
+            );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        let server = tokio::spawn(async move { axum::serve(listener, upstream).await.unwrap() });
+        let security = security().await;
+        let owner = Agent::new(126);
+        let mut s = state(Some(security.clone()));
+        s.test_upstream = Some(url.clone());
+        s.catalog = crate::catalog::Catalog::from_test_document(
+            &registration.platform,
+            json!({
+                "servers":[{"url":url}],"components":{"securitySchemes":{"oauth":{"type":"oauth2","flows":{"authorizationCode":{
+                    "authorizationUrl":"https://auth.example/authorize","tokenUrl":"https://auth.example/token","scopes":{"read":"Read"}
+                }}}}},"security":[{"oauth":["read"]}],"paths":{"/items":{"get":{}}}
+            }),
+            json!({}),
+        );
+        for (binding, expected) in [
+            (None, "old-client"),
+            (Some("old-client"), "old-client"),
+            (Some("new-client"), "new-client"),
+            (Some("old-public-client"), "old-public-client"),
+        ] {
+            let id = security
+                .create_connection(
+                    &registration.platform,
+                    &owner.id(),
+                    &serde_json::to_vec(&StoredCredential::OAuth {
+                        provider: registration.platform.clone(),
+                        client_id: binding.map(str::to_owned),
+                        access_token: "expired-access".into(),
+                        refresh_token: Some("original-refresh".into()),
+                        expires_at: Some(0),
+                    })
+                    .unwrap(),
+                )
+                .await
+                .unwrap();
+            let path = format!("/proxy/{id}/{}/items", registration.platform);
+            let wrong_key = format!(
+                "k1.{}",
+                base64::Engine::encode(
+                    &base64::engine::general_purpose::URL_SAFE_NO_PAD,
+                    [99u8; 32]
+                )
+            );
+            for request in [
+                signed_request(&s, &Agent::new(127), "GET", &path, vec![]),
+                crate::test_support::signed_request_with_key(
+                    &s,
+                    &owner,
+                    "GET",
+                    &path,
+                    vec![],
+                    None,
+                ),
+                crate::test_support::signed_request_with_key(
+                    &s,
+                    &owner,
+                    "GET",
+                    &path,
+                    vec![],
+                    Some(&wrong_key),
+                ),
+            ] {
+                let before = token_count.load(Ordering::SeqCst);
+                let response = crate::router(s.clone()).oneshot(request).await.unwrap();
+                assert_ne!(response.status(), StatusCode::OK);
+                let body = body_json(response).await;
+                assert!(body.get("reason").is_none());
+                assert_eq!(token_count.load(Ordering::SeqCst), before);
+            }
+            let response = crate::router(s.clone())
+                .oneshot(signed_request(&s, &owner, "GET", &path, vec![]))
+                .await
+                .unwrap();
+            assert_eq!(response.status(), StatusCode::OK);
+            let (auth, form) = requests.lock().await.pop().unwrap();
+            assert_eq!(
+                form.get("refresh_token").map(String::as_str),
+                Some("original-refresh")
+            );
+            match expected {
+                "old-client" => {
+                    assert_eq!(
+                        auth,
+                        Some(format!(
+                            "Basic {}",
+                            base64::Engine::encode(
+                                &base64::engine::general_purpose::STANDARD,
+                                b"old-client:old-secret"
+                            )
+                        ))
+                    );
+                    assert!(!form.contains_key("client_id"));
+                    assert!(!form.contains_key("client_secret"));
+                }
+                "new-client" => {
+                    assert!(auth.is_none());
+                    assert_eq!(form.get("client_id").unwrap(), "new-client");
+                    assert_eq!(form.get("client_secret").unwrap(), "new-secret");
+                }
+                _ => {
+                    assert!(auth.is_none());
+                    assert_eq!(form.get("client_id").unwrap(), "old-public-client");
+                    assert!(!form.contains_key("client_secret"));
+                }
+            }
+            let record = security.load_connection(&id).await.unwrap().unwrap();
+            match stored_credential(&security, &record, &ConnectionKey::for_tests()).unwrap() {
+                StoredCredential::OAuth {
+                    client_id,
+                    refresh_token,
+                    ..
+                } => {
+                    assert_eq!(client_id.as_deref(), Some(expected));
+                    assert_eq!(refresh_token.as_deref(), Some("original-refresh"));
+                }
+                _ => panic!("expected OAuth credential"),
+            }
+        }
+        let before = token_count.load(Ordering::SeqCst);
+        let id = security
+            .create_connection(
+                &registration.platform,
+                &owner.id(),
+                &serde_json::to_vec(&StoredCredential::OAuth {
+                    provider: registration.platform.clone(),
+                    client_id: Some("unknown-client".into()),
+                    access_token: "expired-access".into(),
+                    refresh_token: Some("original-refresh".into()),
+                    expires_at: Some(0),
+                })
+                .unwrap(),
+            )
+            .await
+            .unwrap();
+        let response = crate::router(s.clone())
+            .oneshot(signed_request(
+                &s,
+                &owner,
+                "GET",
+                &format!("/proxy/{id}/{}/items", registration.platform),
+                vec![],
+            ))
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+        let body = body_json(response).await;
+        assert_eq!(body["reason"], "unavailable");
+        for marker in [
+            "unknown-client",
+            "original-refresh",
+            "new-secret",
+            "old-secret",
+        ] {
+            assert!(!body.to_string().contains(marker));
+        }
+        assert_eq!(token_count.load(Ordering::SeqCst), before);
+        server.abort();
+    }
+
     /// An OAuth connection on a stand-in provider: `/items` answers 200
     /// only for `Bearer new-token`; the token endpoint answers from
     /// `token_answers` in turn (then 200 with `new-token`). When the
@@ -1174,6 +1432,7 @@ mod tests {
         let security = security().await;
         let credential = serde_json::to_vec(&StoredCredential::OAuth {
             provider: "github-issues".into(),
+            client_id: None,
             access_token: "old-token".into(),
             refresh_token: Some("a-refresh-token".into()),
             expires_at,
@@ -1205,7 +1464,7 @@ mod tests {
                             }
                         };
                         if status != StatusCode::OK {
-                            return (status, axum::Json(json!({"error": error}))).into_response();
+                            return (status, axum::Json(json!({"error": error, "error_description":"do-not-echo-provider-detail"}))).into_response();
                         }
                         axum::Json(json!({"access_token": "new-token", "expires_in": 3600}))
                             .into_response()
@@ -1273,6 +1532,76 @@ mod tests {
         .await
     }
 
+    #[tokio::test]
+    #[ignore = "requires TEST_DATABASE_URL and fixture OAuth credentials; CI runs it"]
+    async fn postgres_refresh_reason_is_available_only_after_authorization_and_key_checks() {
+        for (answer, expected) in [
+            (None, "missing_refresh_token"),
+            (
+                Some((StatusCode::BAD_REQUEST, "invalid_grant")),
+                "provider_refused",
+            ),
+            (
+                Some((StatusCode::BAD_REQUEST, "invalid_client")),
+                "unavailable",
+            ),
+        ] {
+            let (s, security, id, tokens, _) =
+                oauth_receiver(answer.into_iter().collect(), Some(0)).await;
+            let owner = Agent::new(48);
+            let id = if answer.is_none() {
+                security
+                    .create_connection(
+                        "github-issues",
+                        &owner.id(),
+                        &serde_json::to_vec(&StoredCredential::OAuth {
+                            provider: "github-issues".into(),
+                            client_id: None,
+                            access_token: "expired-access".into(),
+                            refresh_token: None,
+                            expires_at: Some(0),
+                        })
+                        .unwrap(),
+                    )
+                    .await
+                    .unwrap()
+            } else {
+                id
+            };
+            let path = format!("/proxy/{id}/github-issues/items");
+            for request in [
+                signed_request(&s, &Agent::new(49), "GET", &path, vec![]),
+                crate::test_support::signed_request_with_key(
+                    &s,
+                    &owner,
+                    "GET",
+                    &path,
+                    vec![],
+                    None,
+                ),
+            ] {
+                let response = crate::router(s.clone()).oneshot(request).await.unwrap();
+                let body = body_json(response).await;
+                assert!(body.get("reason").is_none());
+                assert_ne!(body["error"], "credential_refresh_failed");
+            }
+            let response = crate::router(s.clone())
+                .oneshot(signed_request(&s, &owner, "GET", &path, vec![]))
+                .await
+                .unwrap();
+            assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+            let body = body_json(response).await;
+            assert_eq!(body["error"], "credential_refresh_failed");
+            assert_eq!(body["reason"], expected);
+            assert!(!body.to_string().contains("do-not-echo-provider-detail"));
+            assert!(!body.to_string().contains("a-refresh-token"));
+            assert_eq!(
+                tokens.load(std::sync::atomic::Ordering::SeqCst),
+                usize::from(answer.is_some())
+            );
+        }
+    }
+
     /// Review of #394, N2: a refresh that fails for a passing reason does
     /// not arm the cooldown, so the next 401 tries again and succeeds.
     #[tokio::test]
@@ -1311,6 +1640,7 @@ mod tests {
         *store_on_old.lock().await = Some(
             serde_json::to_vec(&StoredCredential::OAuth {
                 provider: "github-issues".into(),
+                client_id: None,
                 access_token: "new-token".into(),
                 refresh_token: Some("a-refresh-token".into()),
                 expires_at: Some(far),
@@ -1970,6 +2300,7 @@ mod tests {
             },
             StoredCredential::OAuth {
                 provider: "service".into(),
+                client_id: None,
                 access_token: "pat-secret".into(),
                 refresh_token: Some("user-secret".into()),
                 expires_at: None,
@@ -2620,6 +2951,67 @@ mod tests {
         assert_eq!(f.send(post).await.status(), StatusCode::OK);
     }
 
+    #[tokio::test]
+    #[ignore = "requires TEST_DATABASE_URL; CI runs with --include-ignored"]
+    async fn postgres_provider_transfer_is_metered_to_the_connection_owner() {
+        use std::{
+            future::Future,
+            pin::Pin,
+            sync::{Arc, Mutex},
+        };
+
+        #[derive(Default)]
+        struct Recorder(Mutex<Vec<(String, crate::ProxyTransfer)>>);
+
+        impl crate::AccessPolicy for Recorder {
+            fn check<'a>(
+                &'a self,
+                _: &'a crate::AgentId,
+            ) -> Pin<Box<dyn Future<Output = crate::Access> + Send + 'a>> {
+                Box::pin(async { crate::Access::Allowed })
+            }
+
+            fn record_transfer<'a>(
+                &'a self,
+                owner: &'a crate::AgentId,
+                transfer: crate::ProxyTransfer,
+            ) -> Pin<Box<dyn Future<Output = ()> + Send + 'a>> {
+                Box::pin(async move {
+                    self.0.lock().unwrap().push((owner.to_string(), transfer));
+                })
+            }
+        }
+
+        let mut f = fixture(55).await;
+        let delegate = Agent::new(56);
+        f.security
+            .put_delegation(&f.id, &f.owner.id(), &delegate.id(), None)
+            .await
+            .unwrap();
+        let recorder = Arc::new(Recorder::default());
+        f.state.access = recorder.clone();
+        let post = signed_request(&f.state, &delegate, "POST", &f.path(), b"{}".to_vec());
+        let replay = crate::test_support::clone_request(&post);
+        let response = f.send(post).await;
+        assert_eq!(response.status(), StatusCode::OK);
+        let body = axum::body::to_bytes(response.into_body(), MAX_RESPONSE_BYTES)
+            .await
+            .unwrap();
+        assert_eq!(f.send(replay).await.status(), StatusCode::UNAUTHORIZED);
+        assert_eq!(
+            f.get_as(&Agent::new(57)).await.status(),
+            StatusCode::FORBIDDEN
+        );
+
+        let transfers = recorder.0.lock().unwrap();
+        let [(owner, transfer)] = transfers.as_slice() else {
+            panic!("expected exactly one metered transfer");
+        };
+        assert_eq!(owner, &f.owner.id());
+        assert_eq!(transfer.uploaded_bytes, 2);
+        assert_eq!(transfer.downloaded_bytes, body.len());
+    }
+
     /// atomic-plugins#258: on a platform whose document declares a bot token
     /// and OAuth together, the catalog's profile selection decides which
     /// credential a connection holds and which operations it reaches. A
@@ -2664,6 +3056,7 @@ mod tests {
         };
         let user = connect(StoredCredential::OAuth {
             provider: "mixed".into(),
+            client_id: None,
             access_token: "user-token".into(),
             refresh_token: None,
             expires_at: None,
@@ -3468,6 +3861,75 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn refresh_absence_fails_safely_and_omitted_rotation_keeps_the_previous_token() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let calls = std::sync::Arc::new(AtomicUsize::new(0));
+        let counter = calls.clone();
+        let upstream = axum::Router::new().route(
+            "/token",
+            axum::routing::post(move |body: Bytes| {
+                let counter = counter.clone();
+                async move {
+                    let form: std::collections::HashMap<_, _> =
+                        url::form_urlencoded::parse(&body).into_owned().collect();
+                    assert_eq!(
+                        form.get("grant_type").map(String::as_str),
+                        Some("refresh_token")
+                    );
+                    assert_eq!(
+                        form.get("refresh_token").map(String::as_str),
+                        Some("original-refresh")
+                    );
+                    counter.fetch_add(1, Ordering::SeqCst);
+                    axum::Json(
+                        serde_json::json!({"access_token":"renewed-access","expires_in":3600}),
+                    )
+                }
+            }),
+        );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            axum::serve(listener, upstream).await.unwrap();
+        });
+        let mut state = crate::test_support::state(None);
+        state.test_upstream = Some(format!("http://{address}"));
+        let mut credential = StoredCredential::OAuth {
+            provider: "github-issues".into(),
+            client_id: None,
+            access_token: "expired-access".into(),
+            refresh_token: None,
+            expires_at: Some(0),
+        };
+        assert!(matches!(
+            refresh_token(&state, &mut credential).await,
+            Err(RefreshFailure::Refused)
+        ));
+        assert_eq!(calls.load(Ordering::SeqCst), 0);
+        if let StoredCredential::OAuth { refresh_token, .. } = &mut credential {
+            *refresh_token = Some("original-refresh".into());
+        }
+        for expected in 1..=2 {
+            assert!(refresh_token(&state, &mut credential).await.is_ok());
+            assert_eq!(calls.load(Ordering::SeqCst), expected);
+            match &credential {
+                StoredCredential::OAuth {
+                    access_token,
+                    refresh_token,
+                    expires_at,
+                    ..
+                } => {
+                    assert_eq!(access_token, "renewed-access");
+                    assert_eq!(refresh_token.as_deref(), Some("original-refresh"));
+                    assert!(expires_at.unwrap() > crate::now_secs());
+                }
+                _ => panic!("expected an OAuth credential"),
+            }
+        }
+        server.abort();
+    }
+
+    #[tokio::test]
     #[ignore = "requires TEST_DATABASE_URL and fixture OAuth credentials; CI runs it"]
     async fn postgres_concurrent_requests_refresh_an_expired_token_once() {
         use std::sync::atomic::{AtomicUsize, Ordering};
@@ -3523,6 +3985,7 @@ mod tests {
         let owner = Agent::new(47);
         let credential = serde_json::to_vec(&StoredCredential::OAuth {
             provider: "github-issues".into(),
+            client_id: None,
             access_token: "stale-token".into(),
             refresh_token: Some("a-refresh-token".into()),
             expires_at: Some(0),

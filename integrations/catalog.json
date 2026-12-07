@@ -384,7 +384,7 @@
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
     ],
     "https://atomicdata.dev/properties/shortname": "pets",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/experimental": false,
     "https://atomicdata.dev/integrations/properties/enabled": true,
     "https://atomicdata.dev/properties/name": "Pets",
     "https://atomicdata.dev/properties/emoji": "🐾",
@@ -557,5 +557,213 @@
     "https://atomicdata.dev/integrations/properties/version": "0.2.0",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/google-keep-view/0.2.0/ui.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-iMQ7lCjJtodxpsCI1or++HQ6QPs72ooMDWU1cDTBvP7hQjz8M4GYmuLOqYTfHSey"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "litewrite",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "litewrite",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Litewrite",
+    "https://atomicdata.dev/properties/description": "A distraction-free editor for private notes in your Atomic drive.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.1",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://litewrite.pondersource.com/atomic/litewrite-0.1.1.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-yzJxERnpbjNu82mfh1/8VtzdwbhRWaFHgkUAuUdqw2QcEdHFI0qcX2KhbyiackCx",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Note",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Notes"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "todonna",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "todonna",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": false,
+    "https://atomicdata.dev/properties/name": "Todonna",
+    "https://atomicdata.dev/properties/description": "Keep simple to-do and shopping lists in your Atomic drive.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/todonna/2326c60da93694178bb5eb2c3e14500c2018061c/atomic/todonna-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-JStnL/4UAhmCGjmbW5LgaLlFS4gmnGT3IoVHIeKjxEhSZCiBMQiMacOc1QZjAJJg",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Task",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "webmarks",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "webmarks",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Webmarks",
+    "https://atomicdata.dev/properties/description": "Save and organize bookmarks in your Atomic drive.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://webmarks.pondersource.com/atomic/webmarks-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-U5NNkoPeluVn3MIf9lwdCOlHjjVYaHzw6gf/h19P6zlR4MIU3oqrYVjSJMW3WvZS",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Bookmark",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bookmarks"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "sharesome",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "sharesome",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Sharesome",
+    "https://atomicdata.dev/properties/description": "Choose or upload files and manage public read access. Requires Atomic’s native file and Share controls.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://sharesome.pondersource.com/atomic/sharesome-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-fPnJMZe0ZZcMNlRx81nLoa5wu22CnRHFjD62Nk6ytYQsvAatF8AFwgt88OEWEIZM",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Share",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Shares"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "umai",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "umai",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Umai",
+    "https://atomicdata.dev/properties/description": "Save, edit, and scale recipes in your Atomic cookbook.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://umai.pondersource.com/atomic/umai-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-wIuR8grtdYLSW/hX+AmDSp1YQLEOXnvh7AVDD45tC7LR34Gw/i8Cf8xsnOPn0XWO",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Recipe",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Recipes"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "inspektor",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "inspektor",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Inspektor",
+    "https://atomicdata.dev/properties/description": "Browse and inspect Atomic resources as JSON. Requires Atomic’s native resource picker.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://inspektor.pondersource.com/atomic/inspektor-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-xNqMjrCc/9Pu9yT7PCYXPfUxCWIJhZMgyQnEEtdKmuZvT+pSy+iKk7NeyKvNwmyr",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Inspection",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Inspections"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "media-kraken",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "media-kraken",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Media Kraken",
+    "https://atomicdata.dev/properties/description": "Track watched movies and a watch-later list in your Atomic drive.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://media-kraken.pondersource.com/atomic/media-kraken-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-xQCSkBhViLiUjdJYb0xhrCYWwIb1R/a8bZNQb8orHHG0kWeN9wRhz/y+AxV5AN4R",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Movie",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Movies"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "focus",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "focus",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Focus",
+    "https://atomicdata.dev/properties/description": "Organize tasks into workspaces and lists, with deadlines, notes and completion.",
+    "https://atomicdata.dev/integrations/properties/version": "0.2.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/solid-focus/e67e008283ce62338472cdea4f29a590989107e5/atomic/focus-0.2.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-go3IoNTCsBziQWXsJjbi5xzE5YNQnl1REBeiVNtJvkPJCn1e0X4ym/P4cncUd5Uu",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Task",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "inbox-rs",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "inbox-rs",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Inbox RS",
+    "https://atomicdata.dev/properties/description": "Capture links, notes and host-picked files in your Atomic inbox.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://inbox-rs.pondersource.com/atomic/inbox-rs-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-TRuLu4c1y7je3BlJ1QW5RaM7Cc6OTBUEkbyfZgxBNlnznTvKRa4VCEzkVXwLBIOL",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Item",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Items"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "hyperdraft",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "hyperdraft",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Hyperdraft",
+    "https://atomicdata.dev/properties/description": "Write, find and interlink notes with double brackets in your Atomic drive.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://hyperdraft.pondersource.com/atomic/hyperdraft-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-BakDMg231F3BKOql0S7LyFf1Oog9uoj496FshxkHbInQY55YVlzYWMadcS0mzpIR",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Note",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Notes"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "savr",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "savr",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Savr",
+    "https://atomicdata.dev/properties/description": "Save links and pasted article text, then keep track of what you have read.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://savr.pondersource.com/atomic/savr-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-KEfRiwRqVSRBeGK1ZupETAQOg0swo7G/7H+8U4eOsGToQ4l0HJNtJlRx7m1fh3XZ",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Article",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Articles"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "marco",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "marco",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Marco",
+    "https://atomicdata.dev/properties/description": "Save coordinates in place lists and browse them on a bundled offline world map.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://marco.pondersource.com/atomic/marco-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-Y4RtK/b0O9t+kaCCfjHRp09uw0kQ6/yEbhPkVS9yBDFlTSxD88I/p/5Sj34Ha3QB",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Place",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Places"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "solid-memo",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "solid-memo",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Solid Memo",
+    "https://atomicdata.dev/properties/description": "Create flashcards and review them with Solid Memo’s SM-2 scheduler.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/solid-memo/8307f53dd394dfc64e1a3eaa8f790f44f3e3bc2f/atomic/solid-memo-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-vraMYo0MbHYwilf15iQuFBdk4j970ygy8f2LKEkJJAat74mTLUUoQJFVcZzvez9+",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Card",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Cards"
   }
 ]

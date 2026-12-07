@@ -5,6 +5,21 @@ described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
 
 ## Unreleased
 
+- OAuth connections and pending authorizations bind the client ID that issued
+  them. Operators can retain previous registrations and an explicit legacy
+  fallback while rotating the active client, without sending old refresh tokens
+  with new client credentials. See the README's OAuth client rotation notes.
+
+- Authorized expired-connection reads can distinguish missing renewal
+  credentials, provider refusal and unavailable renewal via an optional fixed
+  `reason`. HTTP 401 and `credential_refresh_failed` remain unchanged; provider
+  responses and credentials are never returned.
+
+- Catalog-declared work-account guidance appears before OAuth sign-in. A
+  reusable help page offers a copyable administrator request with the public
+  client ID and actual scopes, plus instructions to reconnect after approval.
+  See ADMIN_APPROVAL.md.
+
 - Read-only device sessions can call POST operations explicitly declared as
   collection lists or their cursor continuations in the trusted catalog.
   Other POST operations still require write scope.

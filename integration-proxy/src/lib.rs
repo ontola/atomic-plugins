@@ -41,6 +41,7 @@
 mod access;
 mod agent_id;
 mod api_error;
+mod authorization_help;
 mod capability;
 mod catalog;
 mod client_addr;
@@ -76,7 +77,7 @@ use sha2::{Digest, Sha512};
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::EnvFilter;
 
-pub use access::{Access, AccessPolicy, AllowAll, EnvAccessPolicy};
+pub use access::{Access, AccessPolicy, AllowAll, EnvAccessPolicy, ProxyTransfer};
 pub use agent_id::{parse as parse_agent_id, AgentId};
 pub use config::{
     Config, TrustForwardedFor, WebhookConfig, DEFAULT_CATALOG_PATH,
@@ -464,6 +465,7 @@ fn router(state: AppState) -> Router {
             axum::routing::any(proxy::forward),
         )
         .route("/oauth/:provider/callback", get(oauth::callback))
+        .route("/oauth/:provider/help", get(authorization_help::page))
         .route("/catalog", get(catalog::list))
         .route("/catalog/apps", get(catalog::apps))
         .route("/catalog/:file", get(catalog::document))
