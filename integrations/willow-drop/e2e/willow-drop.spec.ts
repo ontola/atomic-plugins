@@ -41,7 +41,7 @@ test.describe('willow-drop integration', () => {
     await publishBundle(page);
 
     await page
-      .getByRole('checkbox', { name: 'Show experimental plugins' })
+      .getByRole('checkbox', { name: 'Show experimental apps' })
       .check();
     const card = page.locator('[data-release]').filter({
       has: page.getByRole('heading', { name: 'Willow drop', exact: true }),
@@ -169,7 +169,7 @@ async function publishBundle(page: Page) {
   const published = await publication;
   expect(published.ok(), await published.text()).toBe(true);
   await expect(
-    page.getByRole('heading', { name: 'Integrations', exact: true }),
+    page.getByRole('heading', { name: 'Apps', exact: true }),
   ).toBeVisible();
 }
 

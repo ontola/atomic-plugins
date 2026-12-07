@@ -27,7 +27,7 @@ import {
 
 /**
  * Opens a new Plugin draft from the catalog and waits for its editor
- * (`New plugin` heading, 45 s). Returns when the page is on the draft, so the
+ * (`New app` heading, 45 s). Returns when the page is on the draft, so the
  * caller can fill in its source.
  *
  * `warm` (default true) first waits for the store to sync, loads /app/new and
@@ -55,11 +55,9 @@ export async function openNewPluginDraft(
   }
 
   await createFromCatalog(page, 'Plugin');
-  await expect(
-    page
-      .getByRole('main')
-      .getByRole('heading', { name: 'New plugin', level: 1 }),
-  ).toBeVisible({ timeout: 45_000 });
+  const main = page.getByRole('main');
+  const draftHeading = main.getByRole('heading', { name: 'New app', level: 1 });
+  await expect(draftHeading).toBeVisible({ timeout: 45_000 });
 }
 
 /**

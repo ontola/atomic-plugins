@@ -5,14 +5,12 @@
  * `/plugin-run`, `/app-write`, `/bind-drive` and the others listed in
  * atomic-server's `docs/src/authentication.md`. Those routes answer 401 to a
  * version 1 signature, a session cookie, or a replayed signature, so this
- * signs every call anew with `@tomic/lib`'s `signedRequestInit`, over the
+ * signs every call anew with `@tomic/lib`'s `signRequest`, over the
  * method, the full URL and exactly the body string it sends.
  *
- * Shared by the specs and tooling under `integrations/tooling/`. A plugin
- * package calls `signedRequestInit` itself rather than importing this file,
- * to stay inside its own folder.
+ * Shared by the plugin end-to-end specs.
  */
-import { type Agent, signedRequestInit } from '@tomic/lib';
+import { type Agent, signRequest } from '@tomic/lib';
 
 export interface SignedPostResult {
   status: number;
@@ -27,14 +25,15 @@ export async function signedPost(
   url: string,
   body: unknown,
 ): Promise<SignedPostResult> {
-  const response = await fetch(
+  const method = 'POST';
+  const jsonBody = JSON.stringify(body);
+  const headers = await signRequest(
     url,
-    await signedRequestInit(url, agent, {
-      method: 'POST',
-      body: JSON.stringify(body),
-      headers: { 'Content-Type': 'application/json' },
-    }),
+    agent,
+    { 'Content-Type': 'application/json' },
+    { method, body: jsonBody },
   );
+  const response = await fetch(url, { method, headers, body: jsonBody });
   const text = await response.text();
   let json: unknown;
 

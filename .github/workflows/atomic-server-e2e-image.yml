@@ -129,19 +129,8 @@ jobs:
           fi
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
 
-          # The plugin-routes variant only where the feature exists. A
-          # failed fetch counts as "no feature": the default variant still
-          # gets built, and build-server-plugin-routes builds from source.
-          variants=default
-          if curl -fsSL "https://raw.githubusercontent.com/ontola/atomic-server/$sha/server/Cargo.toml" \
-            | grep -qE '^plugin-routes[[:space:]]*='; then
-            variants="default plugin-routes"
-          else
-            echo "atomic-server $sha has no plugin-routes feature; the default variant only"
-          fi
-
           selected=''
-          for variant in $variants; do
+          for variant in default; do
             suffix=$([ "$variant" = default ] && echo '' || echo "-$variant")
             exists=false
             docker buildx imagetools inspect "$IMAGE:$sha$suffix" > /dev/null 2>&1 && exists=true
@@ -160,7 +149,7 @@ jobs:
             split("\n") | map(select(. != "")) | map({
               variant: .,
               suffix: (if . == "default" then "" else "-" + . end),
-              features: (if . == "default" then "wasm-plugins" else "wasm-plugins,plugin-routes" end)
+              features: "wasm-plugins"
             })')
           matrix=$(jq -cn --argjson p "$platforms" --argjson v "$variants_json" \
             '[$p[] as $x | $v[] as $y | $x + $y]')
