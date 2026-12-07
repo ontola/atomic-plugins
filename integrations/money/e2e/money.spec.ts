@@ -757,6 +757,216 @@ test.describe('money integration', () => {
     await expect(syncCard).toContainText(
       'Read-only: edits here stay in Atomic. There is no bank connection',
     );
+
+    // The deployed host renders attached views read-only.
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') return;
+
+    await expect(syncCard).toContainText(
+      'Saving a category or note asks you to allow editing first.',
+    );
+
+    // Import from inside the app: check, preview, then the host's own
+    // review (#1774). Nothing is written before Apply.
+    const input = app.locator('input[type="file"]');
+    await input.setInputFiles({
+      name: 'statement.mt940',
+      mimeType: 'text/plain',
+      buffer: Buffer.from(mt940),
+    });
+    const sheet = app.getByRole('dialog', { name: 'Import statement' });
+    await expect(sheet.getByRole('tab', { name: 'New 2' })).toBeVisible({
+      timeout: 30_000,
+    });
+    await sheet.getByRole('tab', { name: /Already imported/ }).click();
+    await expect(
+      sheet.getByRole('tab', { name: /Already imported/ }),
+    ).toHaveAttribute('aria-selected', 'true');
+    await sheet.getByRole('tab', { name: /^New/ }).click();
+    await sheet.getByRole('button', { name: 'Import 2 transactions' }).click();
+    const ask = page.getByRole('group', { name: 'Import with this app' });
+    await expect(ask).toContainText('statement.mt940');
+    await ask.getByRole('button', { name: 'Preview import' }).click();
+    const review = page.locator('dialog[open]');
+    await review
+      .getByRole('button', { name: 'Apply 3 changes' })
+      .click({ timeout: 120_000 });
+    await expect(review).toBeHidden({ timeout: 30_000 });
+    await expect(sheet).toBeHidden({ timeout: 30_000 });
+    await expect(app.getByRole('status').first()).toContainText('Imported 2', {
+      timeout: 60_000,
+    });
+    const lunch = app.getByRole('button', { name: /Fixture lunch/ });
+    await expect(lunch).toBeVisible();
+    await expect(
+      app.getByText('−€12.34', { exact: true }).first(),
+    ).toBeVisible();
+    // The card dates the importer's import like the app's own.
+    await expect(syncCard).toContainText('Synced just now');
+    await expect(syncCard).toContainText('2 imported here at the last sync');
+
+    // The statement row, with its balances: the strip and the Imports tab.
+    await expect(app.getByRole('group', { name: /^Accounts/ })).toContainText(
+      /€107\.66\s*on /,
+      { timeout: 30_000 },
+    );
+    await app.getByRole('tab', { name: /^Imports/ }).click();
+    await expect(app.getByRole('table')).toContainText(/€100\.00 →\s*€107\.66/);
+    await app.getByRole('tab', { name: /^Transactions/ }).click();
+
+    // Detail: the category is the person's. Saving asks, in the host's bar.
+    await lunch.click();
+    const details = app.getByLabel('Transaction details');
+    await expect(details).toContainText('NL00 BUNQ 0000 0000 00 · EUR');
+    await expect(details).toContainText('allow it to edit them');
+    await details.getByLabel('Category').fill('Meals');
+    await details.getByLabel('Category').press('Tab');
+    const allow = page.getByRole('group', { name: 'Let this app edit rows' });
+    await expect(details).toContainText('Waiting for you to allow editing');
+    await expect(details.getByLabel('Category')).toHaveValue('Meals');
+    await allow.getByRole('button', { name: 'Allow editing' }).click();
+    await expect(details).toContainText('Saved', { timeout: 30_000 });
+    await page.keyboard.press('Escape');
+    // Editing allowed: the card no longer asks for it.
+    await expect(syncCard).not.toContainText(
+      'Saving a category or note asks you to allow editing first.',
+    );
+
+    // Stored on the row itself: after a reload the ledger shows it.
+    await page.reload();
+    await expect(
+      app.getByRole('button', { name: /Fixture lunch/ }),
+    ).toBeVisible({ timeout: 60_000 });
+    await expect(app.getByRole('table')).toContainText('Meals');
+
+    // The in-app check agrees with the importer: nothing new in the same
+    // file, and a changed transaction blocks the file.
+    await input.setInputFiles({
+      name: 'statement.mt940',
+      mimeType: 'text/plain',
+      buffer: Buffer.from(mt940),
+    });
+    await expect(sheet).toContainText(
+      'Nothing new in this file. All 2 transactions were imported before.',
+      { timeout: 30_000 },
+    );
+    await sheet.getByRole('button', { name: 'Close' }).first().click();
+    await input.setInputFiles({
+      name: 'changed.mt940',
+      mimeType: 'text/plain',
+      buffer: Buffer.from(mt940.replace('Fixture lunch', 'Fixture dinner')),
+    });
+    await expect(sheet).toContainText(
+      'This file changes a transaction you already have',
+      { timeout: 30_000 },
+    );
+  });
+
+  test('Money app on a hand-made bank-transaction-v1 table: the card when no import date is recorded', async ({
+    page,
+  }) => {
+    test.setTimeout(300_000);
+    const terms = (await import(
+      '../../../ontology-kit/terms.mjs' as string
+    )) as {
+      classes: Record<string, { subject: string }>;
+      properties: Record<string, { subject: string }>;
+    };
+    const shared = terms.classes['bank-transaction-v1'].subject;
+    const p = terms.properties;
+    const main = page.getByRole('main');
+    const app = page.frameLocator(APP_FRAME);
+
+    // Money installed; its first open lists the shared class in `renders`,
+    // so Add view offers it on any table of that class.
+    await installFromCatalog(page);
+    await expect(
+      app.getByRole('heading', { name: 'Bring in your bank transactions' }),
+    ).toBeVisible({ timeout: 60_000 });
+    const installed = new URL(page.url()).searchParams.get('subject')!;
+    await expect
+      .poll(() => rendersOf(page, installed, shared), { timeout: 30_000 })
+      .toBe(true);
+
+    // A table the person made, of the shared class, with two rows typed by
+    // hand: no statement was ever imported into it.
+    const table = await page.evaluate(
+      async ({ klass, classtype, name, rows }) => {
+        const store = window.store!;
+        const made = await store.newResource({
+          parent: store.getDrive(),
+          isA: ['https://atomicdata.dev/classes/Table'],
+          propVals: { [name]: 'Cash book', [classtype]: klass },
+        });
+        await made.save();
+
+        for (const propVals of rows) {
+          const row = await store.newResource({
+            parent: made.subject,
+            isA: [klass],
+            propVals,
+          });
+          await row.save();
+        }
+
+        return made.subject;
+      },
+      {
+        klass: shared,
+        classtype: CLASSTYPE,
+        name: 'https://atomicdata.dev/properties/name',
+        rows: [
+          ['Cash from the drawer', '10.00', '2026-01-02'],
+          ['Coffee beans', '-7.50', '2026-01-03'],
+        ].map(([description, amount, date]) => ({
+          'https://atomicdata.dev/properties/name': description,
+          [p['bank-description'].subject]: description,
+          [p['bank-amount'].subject]: amount,
+          [p['bank-account'].subject]: 'CASH',
+          [p['bank-currency'].subject]: 'EUR',
+          [p['bank-value-date'].subject]: date,
+          [p['bank-booking-date'].subject]: date,
+        })),
+      },
+    );
+    expect(await rowsOf(page, table)).toHaveLength(2);
+
+    await page.goto(showUrl(page, table));
+    await main.getByRole('button', { name: 'Add view' }).click();
+    // Add view lists drive apps once it has read the drive's plugin schema
+    // and the github.io terms (#177 S1, H1); about 9 s measured.
+    await page
+      .getByRole('menuitem', { name: 'Bank statements' })
+      .first()
+      .click({ timeout: 60_000 });
+
+    if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E === '1') {
+      await page
+        .locator('dialog[open]')
+        .getByRole('button', { name: 'Read-only' })
+        .click();
+    }
+
+    await expect(app.getByRole('button', { name: /Coffee beans/ })).toBeVisible(
+      { timeout: 60_000 },
+    );
+    await expect(
+      app.getByRole('button', { name: /Cash from the drawer/ }),
+    ).toBeVisible();
+
+    // The card (0.4.2): rows but no import date, so "Not synced yet" over
+    // them and a rows line that says the dates are not recorded; read-only,
+    // and saving a category or note asks for editing first.
+    const syncCard = app.getByRole('region', { name: 'Sync status' });
+    await expect(syncCard.locator('[data-key=headline]')).toHaveText(
+      /^Not synced yet/,
+    );
+    await expect(syncCard).toContainText(
+      '2 transactions in this table; when they were imported is not recorded',
+    );
+    await expect(syncCard).toContainText(
+      'Read-only: edits here stay in Atomic. There is no bank connection',
+    );
+
     // The deployed host renders attached views read-only.
     if (process.env.ATOMIC_EXTERNAL_ROW_WRITES_E2E !== '1') return;
 
@@ -944,7 +1154,9 @@ async function rowsOf(
 async function publishBundle(page: Page): Promise<string> {
   await createFromCatalog(page, 'Plugin');
   await expect(
-    page.getByRole('main').getByRole('heading', { name: 'New app', level: 1 }),
+    page
+      .getByRole('main')
+      .getByRole('heading', { name: 'New app', level: 1 }),
   ).toBeVisible({ timeout: 45_000 });
   await page.evaluate(async source => {
     const store = window.store!;
