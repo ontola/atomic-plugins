@@ -1,0 +1,7 @@
+# View catalog (v1, migration stage)
+
+This additive catalog is served at `/views/catalog.json` by GitHub Pages. It is separate from the legacy integration/drive-app catalog so older hosts cannot install metadata-only entries as apps. The three intended app types are `resource-view`, `collection-view`, and `standalone-app`. These five entries are collection views; the default Table remains native. No executable modules are published by this change.
+
+Bindings are named roles. `match` is an OR list of predicates; fields within a predicate are ANDed. Datatypes are normalized names (`resource-array`, `date`, `timestamp`, `boolean`); `Tag` means the host's canonical Tag class, not a title comparison. `shortnamePrefixes` are case-sensitive alternatives. A valid saved binding wins, including `explicitMatch` predicates (never automatically selected). Otherwise choose the first matching column, in schema order. Distinct roles must bind distinct properties. Missing roles with `createIfMissing` are setup candidates, not an instruction to mutate during discovery. Dashboard requires its own setup resource. Setup requires authorization and occurs only after selection; no schema or row data is sent to the catalog server.
+
+During migration the host may resolve these known IDs to its already bundled native renderers. Remote metadata cannot authorize native execution, introduce new native IDs, or grant access. Future executable entries must use integrity-verified sandboxed modules. Existing saved view IDs must continue working independently of catalog availability.
