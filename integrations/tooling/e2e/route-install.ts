@@ -55,11 +55,9 @@ export async function openNewPluginDraft(
   }
 
   await createFromCatalog(page, 'Plugin');
-  await expect(
-    page
-      .getByRole('main')
-      .getByRole('heading', { name: 'New app', level: 1 }),
-  ).toBeVisible({ timeout: 45_000 });
+  const main = page.getByRole('main');
+  const draftHeading = main.getByRole('heading', { name: 'New app', level: 1 });
+  await expect(draftHeading).toBeVisible({ timeout: 45_000 });
 }
 
 /**

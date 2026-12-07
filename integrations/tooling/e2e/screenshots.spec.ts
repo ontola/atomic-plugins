@@ -53,9 +53,9 @@ test.describe('README screenshots', () => {
 
   test('pets', async ({ page }) => {
     test.setTimeout(240_000);
-    await page.goto(new URL('/app/integrations', page.url()).href);
+    await page.goto(new URL('/app/apps', page.url()).href);
     const experimental = page.getByRole('checkbox', {
-      name: 'Show experimental plugins',
+      name: 'Show experimental apps',
     });
     await experimental.check();
     await expect(experimental).toBeEnabled({ timeout: 30_000 });
@@ -270,9 +270,9 @@ test.describe('README screenshots', () => {
     // Installed from Drive apps, as a person does. The app makes its own
     // Bank transactions table (shared `bank-transaction-v1` class) on first
     // open and writes the imported rows into it itself: no importer.
-    await page.goto(new URL('/app/integrations', page.url()).href);
+    await page.goto(new URL('/app/apps', page.url()).href);
     const experimental = page.getByRole('checkbox', {
-      name: 'Show experimental plugins',
+      name: 'Show experimental apps',
     });
     await experimental.check();
     await expect(experimental).toBeEnabled({ timeout: 30_000 });
@@ -335,9 +335,9 @@ async function installDriveApp(
   id: string,
   title: string,
 ): Promise<FrameLocator> {
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   await experimental.check();
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
@@ -373,7 +373,7 @@ async function installSample(
     url => localStorage.setItem('plugin-catalog-url', url),
     SAMPLE_CATALOG_URL!,
   );
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   const entry = page
     .getByRole('region', { name: 'Drive apps' })
     .locator(`[data-catalog-app="${id}-sample"]`);

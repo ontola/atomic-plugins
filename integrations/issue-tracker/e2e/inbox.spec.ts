@@ -476,9 +476,9 @@ async function createDraft(page: Page, code: string) {
  */
 async function installFromCard(page: Page, releaseId: string) {
   await waitForSynced(page);
-  await page.goto(new URL('/app/integrations', SERVER_URL).href);
+  await page.goto(new URL('/app/apps', SERVER_URL).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   // The store page can take a while to boot on a busy runner.
   await expect(experimental).toBeVisible({ timeout: 45_000 });

@@ -91,7 +91,7 @@ test.describe('money integration', () => {
 
     // User: discover it and create a draft from the release.
     await page
-      .getByRole('checkbox', { name: 'Show experimental plugins' })
+      .getByRole('checkbox', { name: 'Show experimental apps' })
       .check();
     const card = releaseCard(page, release);
     await expect(card.getByText('Unverified', { exact: true })).toBeVisible();
@@ -685,7 +685,7 @@ test.describe('money integration', () => {
     // The importer, published and set up; nothing imported yet.
     const release = await publishBundle(page);
     await page
-      .getByRole('checkbox', { name: 'Show experimental plugins' })
+      .getByRole('checkbox', { name: 'Show experimental apps' })
       .check();
     await releaseCard(page, release)
       .getByRole('button', { name: 'Open', exact: true })
@@ -1031,9 +1031,9 @@ test.describe('money integration', () => {
  * unless its bytes match `app-module-integrity`, then opens the new app.
  */
 async function installFromCatalog(page: Page) {
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   await experimental.check();
   // Disabled while the setting is still saving to the private drive.
@@ -1175,7 +1175,7 @@ async function publishBundle(page: Page): Promise<string> {
   expect(published.ok(), await published.text()).toBe(true);
   const { id } = (await published.json()) as { id: string };
   await expect(
-    page.getByRole('heading', { name: 'Integrations', exact: true }),
+    page.getByRole('heading', { name: 'Apps', exact: true }),
   ).toBeVisible();
 
   return id;

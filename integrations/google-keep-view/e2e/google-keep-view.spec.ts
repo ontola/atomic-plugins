@@ -7,9 +7,9 @@ import { appVersion } from '../../tooling/apps.mjs';
 const VERSION = appVersion('google-keep-view');
 
 async function install(page: Page) {
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   await page
-    .getByRole('checkbox', { name: 'Show experimental plugins' })
+    .getByRole('checkbox', { name: 'Show experimental apps' })
     .check();
   const entry = page
     .getByRole('region', { name: 'Drive apps' })

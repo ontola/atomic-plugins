@@ -10,7 +10,7 @@
  * helper touches the app's source.
  *
  * The connect flow is the integration proxy's 0.2 one (#54 phase 2): consent
- * bar → proxy `/connect` → back to `/app/integrations`, where the page
+ * bar → proxy `/connect` → back to `/app/apps`, where the page
  * redeems the handoff signed with the user's key (the user owns the
  * connection) and delegates it to the app's agent; the frame then gets a
  * capability from the page and calls the proxy itself, signing each request
@@ -254,9 +254,9 @@ async function signedInAgent(page: Page): Promise<string> {
 
 /** The Integrations page's Pets card, with experimental plugins shown. */
 async function openCatalogCard(page: Page) {
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   await experimental.check();
   // Disabled while the setting is still saving to the private drive.
