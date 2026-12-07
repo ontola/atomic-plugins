@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "kanban",
+      "name": "Kanban",
+      "type": "collection-view",
+      "bindings": {
+        "groupBy": {
+          "match": [
+            {
+              "datatype": "resource-array",
+              "classType": "Tag"
+            }
+          ],
+          "createIfMissing": {
+            "name": "Status",
+            "datatype": "resource-array",
+            "classType": "Tag",
+            "options": [
+              "Todo",
+              "Doing",
+              "Done"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "type": "collection-view",
+      "bindings": {
+        "date": {
+          "match": [
+            {
+              "datatype": "date"
+            },
+            {
+              "datatype": "timestamp"
+            }
+          ],
+          "createIfMissing": {
+            "name": "Date",
+            "datatype": "date"
+          }
+        }
+      }
+    },
+    {
+      "id": "timer",
+      "name": "Timer",
+      "type": "collection-view",
+      "bindings": {
+        "start": {
+          "match": [
+            {
+              "datatype": "timestamp",
+              "shortnamePrefixes": [
+                "start"
+              ]
+            }
+          ],
+          "createIfMissing": {
+            "name": "Start",
+            "datatype": "timestamp"
+          }
+        },
+        "end": {
+          "match": [
+            {
+              "datatype": "timestamp",
+              "shortnamePrefixes": [
+                "end",
+                "stop",
+                "finish"
+              ]
+            }
+          ],
+          "createIfMissing": {
+            "name": "End",
+            "datatype": "timestamp"
+          }
+        }
+      }
+    },
+    {
+      "id": "issues",
+      "name": "Issues",
+      "type": "collection-view",
+      "bindings": {
+        "status": {
+          "match": [
+            {
+              "datatype": "resource-array",
+              "classType": "Tag"
+            }
+          ],
+          "explicitMatch": [
+            {
+              "datatype": "boolean"
+            }
+          ],
+          "createIfMissing": {
+            "name": "Status",
+            "datatype": "resource-array",
+            "classType": "Tag",
+            "options": [
+              "Todo",
+              "Doing",
+              "Done"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "type": "collection-view",
+      "bindings": {},
+      "setup": {
+        "resource": "Dashboard"
+      }
+    }
+  ]
+}
