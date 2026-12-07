@@ -1154,9 +1154,7 @@ async function rowsOf(
 async function publishBundle(page: Page): Promise<string> {
   await createFromCatalog(page, 'Plugin');
   await expect(
-    page
-      .getByRole('main')
-      .getByRole('heading', { name: 'New app', level: 1 }),
+    page.getByRole('main').getByRole('heading', { name: 'New app', level: 1 }),
   ).toBeVisible({ timeout: 45_000 });
   await page.evaluate(async source => {
     const store = window.store!;
