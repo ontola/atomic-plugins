@@ -9,20 +9,39 @@ const { version, entries } = JSON.parse(await readFile(catalogUrl, 'utf8'));
 assert.equal(version, 1);
 const seen = new Set();
 
-for (const { id, bundle } of entries) {
+for (const { id, bundle, releases = [] } of entries) {
   assert(!seen.has(id), `Duplicate view: ${id}`);
   seen.add(id);
-  assert.match(bundle.version, /^\d+\.\d+\.\d+$/);
-  assert.match(bundle.url, /^\.\/(?:[a-z0-9.-]+\/)*[a-z0-9.-]+\.js$/);
-  assert(!bundle.url.split('/').includes('..'), `Bundle leaves views/: ${id}`);
-  const path = new URL(bundle.url, catalogUrl);
-  const bytes = await readFile(path);
-  const sha256 = createHash('sha256').update(bytes).digest('hex');
-  assert.equal(sha256, bundle.sha256, `Bundle integrity does not match: ${id}`);
-  const result = spawnSync(process.execPath, ['--check', fileURLToPath(path)], {
-    stdio: 'inherit',
-  });
-  assert.equal(result.status, 0, `Bundle does not parse: ${id}`);
+  const versions = new Set();
+  for (const release of [bundle, ...releases]) {
+    assert(
+      !versions.has(release.version),
+      `Duplicate release: ${id} ${release.version}`,
+    );
+    versions.add(release.version);
+    assert.match(release.version, /^\d+\.\d+\.\d+$/);
+    assert.match(release.url, /^\.\/(?:[a-z0-9.-]+\/)*[a-z0-9.-]+\.js$/);
+    assert(
+      !release.url.split('/').includes('..'),
+      `Bundle leaves views/: ${id}`,
+    );
+    const path = new URL(release.url, catalogUrl);
+    const bytes = await readFile(path);
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    assert.equal(
+      sha256,
+      release.sha256,
+      `Bundle integrity does not match: ${id}`,
+    );
+    const result = spawnSync(
+      process.execPath,
+      ['--check', fileURLToPath(path)],
+      {
+        stdio: 'inherit',
+      },
+    );
+    assert.equal(result.status, 0, `Bundle does not parse: ${id}`);
+  }
 }
 
 console.log(`Verified ${seen.size} collection-view bundles`);

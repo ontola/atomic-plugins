@@ -17,3 +17,7 @@ Run `node views/check.mjs` to verify all declared modules and their hashes.
 Atomic checks each bundle before sending it into an opaque origin iframe. A digest verifies bytes against the configured catalog. Only configure catalogs whose maintainers you trust. The iframe has no direct Store or signing keys. The collection API exposes the selected table's filtered rows and only allows authorized operations on that scope. Browser sandboxing limits script access and network requests, but does not prevent an iframe from initiating navigation within its own rectangle.
 
 If the catalog or module is unavailable, the host can use the built-in renderer during migration.
+
+### Timer
+
+The Timer grid bundles `@tomic/table` and `@tomic/ui` from Atomic Server commit [`28f7dc45`](https://github.com/ontola/atomic-server/commit/28f7dc45cf35dc77fae87d2c0da9dd7fa3a6f2bf). Build those packages with `pnpm --dir ../atomic-server/browser --filter @tomic/table... run build`, then run `node views/timer/build.mjs` from this repository. Set `ATOMIC_SERVER_CHECKOUT` if the checkout is elsewhere. The bundle's `timer-grid` layout selects the host bridge for saved columns and totals.

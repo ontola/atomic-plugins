@@ -95,10 +95,18 @@
         }
       },
       "bundle": {
-        "version": "1.0.0",
-        "url": "./timer.js",
-        "sha256": "a2311967cabf6a989c302892bd1f131dd989b64911eda52dd83f7cd3ea0af631"
-      }
+        "version": "2.0.0",
+        "url": "./timer-v2.js",
+        "layout": "timer-grid",
+        "sha256": "34fea2c9f87687db8197ff1cacf574ceb7c8000e80a46d4204dc3fff38078279"
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "url": "./timer.js",
+          "sha256": "a2311967cabf6a989c302892bd1f131dd989b64911eda52dd83f7cd3ea0af631"
+        }
+      ]
     },
     {
       "id": "issues",
