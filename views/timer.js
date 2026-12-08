@@ -542,7 +542,7 @@ export async function view({ root, store }) {
         line.append(actions);
       }
       const openCell = element('td');
-      const open = button('↗', undefined, () => openRow(row.subject));
+      const open = button('Open', undefined, () => openRow(row.subject));
       open.classList.add('timer-open');
       open.title = `Open ${title}`;
       open.setAttribute('aria-label', open.title);
