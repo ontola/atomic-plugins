@@ -138,10 +138,28 @@
         }
       },
       "bundle": {
-        "version": "1.0.0",
-        "url": "./issues.js",
-        "sha256": "489bad97f03d7b92e6d92425c3b7f7b9f863f84524e3c979e2a9deb7dd4430df"
-      }
+        "version": "2.0.0",
+        "url": "./issues-v2.js",
+        "sha256": "9dc43ce373fea246ed8edd7e608641265f7e5c877a5719b1572e93f759c642b7",
+        "related": {
+          "comments": {
+            "property": "https://atomicdata.dev/properties/about",
+            "class": "https://atomicdata.dev/classes/Message",
+            "fields": [
+              "https://atomicdata.dev/properties/description",
+              "https://atomicdata.dev/properties/signer",
+              "https://atomicdata.dev/properties/replyTo"
+            ]
+          }
+        }
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "url": "./issues.js",
+          "sha256": "489bad97f03d7b92e6d92425c3b7f7b9f863f84524e3c979e2a9deb7dd4430df"
+        }
+      ]
     },
     {
       "id": "dashboard",

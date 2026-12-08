@@ -21,3 +21,12 @@ If the catalog or module is unavailable, the host can use the built-in renderer 
 ### Timer
 
 The Timer grid bundles `@tomic/table` and `@tomic/ui` from Atomic Server commit [`28f7dc45`](https://github.com/ontola/atomic-server/commit/28f7dc45cf35dc77fae87d2c0da9dd7fa3a6f2bf). Build those packages with `pnpm --dir ../atomic-server/browser --filter @tomic/table... run build`, then run `node views/timer/build.mjs` from this repository. Set `ATOMIC_SERVER_CHECKOUT` if the checkout is elsewhere. The bundle's `timer-grid` layout selects the host bridge for saved columns and totals.
+
+## Related resources
+
+A bundle can declare reverse relations under `bundle.related`. The key is the name the view uses. Each relation names the property on the related resource that points to the table row, the required class, and the fields to return. For example, Issues uses `comments` with the `about` property and `Message` class. The table’s resolved row class and active collection determine the source scope, so a table with a custom issue schema can use the same declaration.
+
+- `store.collection.related(name, rowSubject, { cursor, limit })` returns `{ items, nextCursor }`. Each entry includes a subject, creation time, and the declared fields. Pass the returned cursor to read the next page.
+- `store.collection.relatedSummary(name, rowSubjects)` returns a count for each row in a batch of up to 32. Atomic’s logical Message relation also returns the native device-local unread indicator and merges legacy Messages with ChatLog entries.
+
+The host checks membership in the active collection, the related resource’s class and link, and read permissions in the table’s drive. Declarations apply to the selected bundle release. Use the existing collection subscription to refresh after changes.
