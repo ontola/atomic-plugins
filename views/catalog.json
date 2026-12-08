@@ -10,20 +10,26 @@
           "match": [
             {
               "datatype": "resource-array",
-              "classType": "Tag"
+              "classType": "https://atomicdata.dev/classes/Tag"
             }
           ],
           "createIfMissing": {
             "name": "Status",
             "datatype": "resource-array",
-            "classType": "Tag",
+            "classType": "https://atomicdata.dev/classes/Tag",
             "options": [
               "Todo",
               "Doing",
               "Done"
-            ]
+            ],
+            "defaultOption": "Todo"
           }
         }
+      },
+      "bundle": {
+        "version": "1.0.0",
+        "url": "./kanban.js",
+        "sha256": "fc567d6d30b4a3ad650aa304abc29531c0b3c39876f059bfc6677b66aef17327"
       }
     },
     {
@@ -45,6 +51,11 @@
             "datatype": "date"
           }
         }
+      },
+      "bundle": {
+        "version": "1.0.0",
+        "url": "./calendar.js",
+        "sha256": "f2514c1a9478d7d06c350267116ad74a4223f41db7176e4ba4ea6bdcb8cb0a69"
       }
     },
     {
@@ -82,6 +93,11 @@
             "datatype": "timestamp"
           }
         }
+      },
+      "bundle": {
+        "version": "1.0.0",
+        "url": "./timer.js",
+        "sha256": "281edefec613667ba6639ed875963977a3cdafb89f0bd5309444e7822e44c9be"
       }
     },
     {
@@ -93,7 +109,7 @@
           "match": [
             {
               "datatype": "resource-array",
-              "classType": "Tag"
+              "classType": "https://atomicdata.dev/classes/Tag"
             }
           ],
           "explicitMatch": [
@@ -104,7 +120,7 @@
           "createIfMissing": {
             "name": "Status",
             "datatype": "resource-array",
-            "classType": "Tag",
+            "classType": "https://atomicdata.dev/classes/Tag",
             "options": [
               "Todo",
               "Doing",
@@ -112,6 +128,11 @@
             ]
           }
         }
+      },
+      "bundle": {
+        "version": "1.0.0",
+        "url": "./issues.js",
+        "sha256": "6bc0fdbece3a1ddaa38ce40c921eaa4246b66960e005c033f68353cf2b6fb4da"
       }
     },
     {
@@ -120,7 +141,12 @@
       "type": "collection-view",
       "bindings": {},
       "setup": {
-        "resource": "Dashboard"
+        "resource": "https://atomicdata.dev/classes/Dashboard"
+      },
+      "bundle": {
+        "version": "1.0.0",
+        "url": "./dashboard.js",
+        "sha256": "f15954c0afceab0e9ed5ff5ebf3ad8b441c9cb0578a17e8a4f90273e93b03b08"
       }
     }
   ]

@@ -1,0 +1,35 @@
+name: Collection views
+
+on:
+  pull_request:
+    paths:
+      - views/**
+      - .github/workflows/collection-views.yml
+  push:
+    branches: [main]
+    paths:
+      - views/**
+      - .github/workflows/collection-views.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rebuild and test Calendar
+        working-directory: views/calendar
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Verify the committed bundles
+        run: |
+          git diff --exit-code -- views/calendar.js
+          node views/check.mjs

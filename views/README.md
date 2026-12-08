@@ -1,7 +1,19 @@
-# View catalog (v1, migration stage)
+# Collection view catalog
 
-This additive catalog is served at `/views/catalog.json` by GitHub Pages. It is separate from the legacy integration/drive-app catalog so older hosts cannot install metadata-only entries as apps. The three intended app types are `resource-view`, `collection-view`, and `standalone-app`. These five entries are collection views; the default Table remains native. No executable modules are published by this change.
+GitHub Pages serves this catalog at `/views/catalog.json`. It is separate from the integration catalog. Issues, Kanban, Calendar, Timer, and Dashboard render through the collection profile of Atomic AppFrame. The Table view is part of Atomic Server.
 
-Bindings are named roles. `match` is an OR list of predicates; fields within a predicate are ANDed. Datatypes are normalized names (`resource-array`, `date`, `timestamp`, `boolean`); `Tag` means the host's canonical Tag class, not a title comparison. `shortnamePrefixes` are case-sensitive alternatives. A valid saved binding wins, including `explicitMatch` predicates (never automatically selected). Otherwise choose the first matching column, in schema order. Distinct roles must bind distinct properties. Missing roles with `createIfMissing` are setup candidates, not an instruction to mutate during discovery. Dashboard requires its own setup resource. Setup requires authorization and occurs only after selection; no schema or row data is sent to the catalog server.
+## Bindings and setup
 
-During migration the host may resolve these known IDs to its already bundled native renderers. Remote metadata cannot authorize native execution, introduce new native IDs, or grant access. Future executable entries must use integrity-verified sandboxed modules. Existing saved view IDs must continue working independently of catalog availability.
+Bindings are named roles. `match` is a list of alternatives, and each alternative checks every field it specifies. Datatypes use the names `resource-array`, `date`, `timestamp`, and `boolean`. `classType` is the canonical Atomic class URL. Matching tests `shortnamePrefixes` case insensitively.
+
+A valid saved binding takes precedence. An `explicitMatch` predicate is eligible only for a saved binding. Different roles must bind different properties. `createIfMissing` declares a possible setup action. The host checks permissions and runs setup after the person selects the view. Discovery evaluates schemas on the device and never sends them to the catalog server. Dashboards use the existing Atomic Dashboard resource.
+
+## Bundles
+
+Each `bundle` identifies an immutable release by `version`, same origin `url`, and the lowercase hex `sha256` of the exact JavaScript bytes. Publish changed releases at new URLs and retain prior versions so saved views can continue to load them. Each module exports `async function view({ root, store })`. Build any required dependencies into that module. Rebuild Calendar with `npm ci && npm run build` in `views/calendar`.
+
+Run `node views/check.mjs` to verify all declared modules and their hashes.
+
+Atomic checks each bundle before sending it into an opaque origin iframe. A digest verifies bytes against the configured catalog. Only configure catalogs whose maintainers you trust. The iframe has no direct Store or signing keys. The collection API exposes the selected table's filtered rows and only allows authorized operations on that scope. Browser sandboxing limits script access and network requests, but does not prevent an iframe from initiating navigation within its own rectangle.
+
+If the catalog or module is unavailable, the host can use the built-in renderer during migration.
