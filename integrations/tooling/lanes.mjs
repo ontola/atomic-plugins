@@ -45,7 +45,8 @@ export function gitIgnored(paths, cwd) {
 }
 
 /** Directories under integrations/ that are not a plugin lane. */
-export const NON_LANE_DIRECTORIES = ['tooling'];
+// Solid retains only its Devonian bookmark lens.
+export const NON_LANE_DIRECTORIES = ['solid', 'tooling'];
 
 export const TIERS = ['contract', 'node', 'typecheck', 'unit', 'live', 'e2e'];
 
@@ -315,38 +316,13 @@ export const SHARED_PACKAGES = [
  * plugin lane may name.
  */
 export const ROUTE_INSTALL_HELPER = 'integrations/tooling/e2e/route-install.ts';
-const ROUTE_INSTALL_LANES = [
-  // inbox.spec.ts opens a Plugin draft for the webhook inbox (#369 step 4b).
-  'issue-tracker',
-  'remotestorage',
-  'open-cloud-mesh',
-  'fediverse',
-  'solid',
-  'willow',
-  'atproto',
-  'willow-drop',
-];
+const ROUTE_INSTALL_LANES = ['issue-tracker', 'willow-drop'];
 
-// Reviewed exact build dependencies: reuse the existing WILLIAM3 primitive without
-// duplicating cryptographic source or granting arbitrary sibling-folder globs.
-// Willow's tests also decode its drops with the willow-drop importer's
-// committed bundle (an independent verifier) and pin the hifitime offset
-// against that importer's willow25 expectations, so a change to either
-// reruns the willow lane.
-export const PLUGIN_BUILD_DEPENDENCIES = Object.freeze({
-  willow: [
-    'integrations/willow-drop/william3.ts',
-    'integrations/willow-drop/plugin.js',
-    'integrations/willow-drop/fixtures/expected.json',
-    ROUTE_INSTALL_HELPER,
-  ],
-  ...Object.fromEntries(
-    ROUTE_INSTALL_LANES.filter(id => id !== 'willow').map(id => [
-      id,
-      [ROUTE_INSTALL_HELPER],
-    ]),
+export const PLUGIN_BUILD_DEPENDENCIES = Object.freeze(
+  Object.fromEntries(
+    ROUTE_INSTALL_LANES.map(id => [id, [ROUTE_INSTALL_HELPER]]),
   ),
-});
+);
 
 /**
  * The paths a lane runs on, for dorny/paths-filter: its own directory, plus

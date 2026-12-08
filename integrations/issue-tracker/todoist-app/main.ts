@@ -34,7 +34,10 @@ const COLUMNS: [string, (t: TaskRow) => string][] = [
 /** The app's own rules, then the shared card's (`.ss-*`). */
 const css = `.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ss{margin:0 0 .75rem}\n${syncStatusCss}`;
 
+import { withOpenResource } from '../../sync-status/open-resource.js';
+
 export async function view({ root, store }: ViewArgs): Promise<void> {
+  store = withOpenResource(store);
   const doc = root.ownerDocument;
 
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {

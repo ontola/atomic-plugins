@@ -10,12 +10,12 @@
  * helper touches the app's source.
  *
  * The connect flow is the integration proxy's 0.2 one (#54 phase 2): consent
- * bar → proxy `/connect` → back to `/app/integrations`, where the page
+ * bar → proxy `/connect` → back to `/app/apps`, where the page
  * redeems the handoff signed with the user's key (the user owns the
  * connection) and delegates it to the app's agent; the frame then gets a
  * capability from the page and calls the proxy itself, signing each request
  * with its own key. The mock proxy checks every signature the way the real
- * one does. Revoking the delegation and picking "Use existing connection"
+ * one does. Revoking the delegation and picking "Use this account"
  * gets the app back without a second trip through the proxy.
  *
  * The lane's dev-server stands in for GitHub Pages: it serves the committed
@@ -70,7 +70,7 @@ test.describe('pets integration', () => {
 
     // Connection: drawn by the host page, outside the frame.
     await app.getByRole('button', { name: 'Connect Pets' }).click();
-    const consent = page.getByRole('group', { name: 'Connect an account' });
+    const consent = page.getByRole('dialog', { name: /^Connect / });
     await expect(consent).toContainText('Pets');
     await consent.getByRole('button', { name: 'Connect', exact: true }).click();
 
@@ -119,9 +119,7 @@ test.describe('pets integration', () => {
       timeout: 30_000,
     });
     await app.getByRole('button', { name: 'Connect Pets' }).click();
-    await consent
-      .getByRole('button', { name: 'Use existing connection' })
-      .click();
+    await consent.getByRole('button', { name: 'Use this account' }).click();
     await expect(consent).toBeHidden();
     await expect(
       app.getByRole('status').filter({ hasText: 'Last synced' }),
@@ -254,9 +252,9 @@ async function signedInAgent(page: Page): Promise<string> {
 
 /** The Integrations page's Pets card, with experimental plugins shown. */
 async function openCatalogCard(page: Page) {
-  await page.goto(new URL('/app/integrations', page.url()).href);
+  await page.goto(new URL('/app/apps', page.url()).href);
   const experimental = page.getByRole('checkbox', {
-    name: 'Show experimental plugins',
+    name: 'Show experimental apps',
   });
   await experimental.check();
   // Disabled while the setting is still saving to the private drive.

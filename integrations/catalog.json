@@ -155,11 +155,11 @@
     "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, connect Google Calendar through the host's consent bar and choose a calendar. It syncs when opened and on Sync now; Send sends the reviewed edits. Nothing runs while the app is closed.",
     "https://atomicdata.dev/integrations/properties/limitation": "One calendar per table, up to 25,000 events per scan. Recurring events (series and instances) and cancelled events are not imported; an imported event cancelled in Google is reported, never deleted. No creating or deleting events in Google. On a table that isn't the app's own, rows are never deleted (Allow editing doesn't cover it) and the table's existing rows are not uploaded. Waits for the stable ontology domain. Mock-tested only: not yet verified against a live Google account.",
     "https://atomicdata.dev/integrations/properties/keywords": "google calendar events agenda week month schedule drive app two-way review",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.2",
+    "https://atomicdata.dev/integrations/properties/version": "0.3.3",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Event",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Events",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/calendar/0.3.2/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-n7ZsDzZd12auROdJND0P7VEOKoEjsITs24bmQ5wTInXF2qFug4VIrvY+LyONzQdY"
+    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/calendar/0.3.3/ui.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-6mHVuCCrxb69aqkJDgoNvM9RRKLs9izEUUr7MFJmvL6UzKTQV3POobmrHPT7nDtP"
   },
   {
     "https://atomicdata.dev/properties/localId": "todoist",
@@ -176,53 +176,11 @@
     "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps and connect Todoist through the host's consent bar. Tasks refresh whenever the app is opened and on Sync now. Nothing runs while the app is closed.",
     "https://atomicdata.dev/integrations/properties/limitation": "Read-only: the proxy's Todoist access is data:read, so closing, editing or creating a task here is not sent to Todoist, and a local edit to an imported column is overwritten at the next sync. Active tasks only: a task completed before the first import is never imported. A task gone from the active list is never assumed completed: when Todoist's by-id check answers 404 or fails, the row keeps its last known values and says so. Added as a view of another Issue table, the app imports nothing. One account per app. Waits for the stable ontology domain. Declared, and tested against a synthetic fixture only: not verified against a live Todoist account (#46), including what Todoist answers by id for a completed task.",
     "https://atomicdata.dev/integrations/properties/keywords": "todoist tasks todo projects issues read-only drive app",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.0",
+    "https://atomicdata.dev/integrations/properties/version": "0.3.1",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Issue",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Issues",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/todoist/0.3.0/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-D2ZK9Jdtxmjg61MOPcqmpO29Z13mieObEDt3mY/PQ//RZ9WdheVxz8b5HlQ9SPj9"
-  },
-  {
-    "https://atomicdata.dev/properties/localId": "google-keep",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "google-keep",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": true,
-    "https://atomicdata.dev/properties/name": "Google Keep",
-    "https://atomicdata.dev/properties/emoji": "📝",
-    "https://atomicdata.dev/properties/description": "Sync your Google Keep notes and lists with a table in your drive, both ways, while the app is open.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Imports the connected account's Google Keep notes (not those in Keep's trash) into the app's own table, one row per note: the title as Name and the body as Description, a list note as a Markdown checklist (- [ ] / - [x], one level of child items). Every minute while the app is open in anyone's browser it syncs both ways: a change in Keep updates its row, an edited row is sent to Keep, a row added here becomes a new note. A note changed on both sides is held as a conflict until you pick a version. A note trashed or deleted in Keep is marked so and its row kept. A row deleted here is neither imported again nor deleted in Keep unless you choose to.",
-    "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps and connect Google Keep through the host's consent bar. The app syncs when it is opened, on Sync now and every minute while it stays open; two open browsers take turns. Nothing runs while no one has it open.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Google offers the Keep API to Google Workspace accounts only; a personal Google account cannot connect (Google refuses the scope). The API has no update: an edited note is sent as a new note and the old one deleted, losing its colour, labels, pins and reminders, so a note that is shared or has an attachment is never replaced and its edit is held back instead. Images and drawings are not imported. One Google account per table. Declared, and tested against a synthetic fixture only: not verified against a live Workspace account.",
-    "https://atomicdata.dev/integrations/properties/keywords": "google keep notes lists checklists two-way sync drive app workspace",
-    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
-    "https://atomicdata.dev/integrations/properties/app-row-name": "Note",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Notes",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/google-keep/0.1.0/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-3OzvVJHaPQWxKk7FF6VqMHg4QnFxFwObW40SiIqcFssjUhJ0U2KzJqEPMVLj5G8+"
-  },
-  {
-    "https://atomicdata.dev/properties/localId": "google-tasks",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "google-tasks",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Google Tasks",
-    "https://atomicdata.dev/properties/emoji": "☑️",
-    "https://atomicdata.dev/properties/description": "Bring the Google Tasks lists you tick into an Issues table, read-only.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Imports the tasks of the Google task lists you tick (completed and hidden ones included) into the app's table as rows of the shared Issue class (issue-v1: title, task/v1 status, notes as the body, and the due day as an exact date), with the task list, the parent task of a subtask, the Google task id and presence as extra columns, so other views of that class can read them. A task that leaves its list is looked up by id once and marked deleted, unavailable or unconfirmed, with when it was last seen; a task completed in Google is closed here because Google still lists it. No row is ever removed.",
-    "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, connect Google Tasks through the host's consent bar and tick the task lists to import. Tasks refresh whenever the app is opened, on Sync now and after you tick or untick a list. Nothing runs while the app is closed.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Read-only: the proxy's Google Tasks access is the tasks.readonly scope, so closing, editing or creating a task here is not sent to Google, and a local edit to an imported column is overwritten at the next sync. Subtasks are imported flat, with the parent task's id as a column. A task gone from its list is never assumed completed: when Google's by-id check answers 404 or fails, the row keeps its last known values and says so; at most 50 such checks run per sync. Added as a view of another Issue table, the app imports nothing. One account per app. Waits for the stable ontology domain. Declared, and tested against a synthetic fixture only: not verified against a live Google account (Decision Inbox Q-098), including what Google answers by id for a deleted task.",
-    "https://atomicdata.dev/integrations/properties/keywords": "google tasks todo task lists issues read-only drive app",
-    "https://atomicdata.dev/integrations/properties/version": "0.1.1",
-    "https://atomicdata.dev/integrations/properties/app-row-name": "Issue",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Issues",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/google-tasks/0.1.1/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-hSUbnUwhdFQuB5F7Xbh3MHkl0bfupa1R1A2btYKX2FQmIFBsSC3J5i8btnNs6/tq"
+    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/todoist/0.3.1/ui.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-De/vj9XD6O98DDuUWvnSonf0MD0YqCWWhfk0QskYLqC+A3Zrq74FI88xF8mqDmHQ"
   },
   {
     "@id": "https://atomicdata.dev/integrations/catalog/money",
@@ -239,11 +197,11 @@
     "https://atomicdata.dev/integrations/properties/events": "Upload an MT940 or camt.053 statement when you need it, on the importer's Import tab or from the Money app. No bank token and no live bank connection; nothing runs in the background.",
     "https://atomicdata.dev/integrations/properties/limitation": "MT940 (up to 512 KB) and camt.053 XML (up to 5 MB) files only, up to 500 transactions per file. No CSV or PDF, no payment initiation or live bank sync; bank-specific formats may need additional support. Installed from Drive apps, the Money app imports statements into its own table of the shared Bank transaction class; on another table of that class, or to save a category or note on the importer's table, it first needs you to allow it to edit the table. Waits for the stable ontology domain. Declared, and tested with synthetic statement files only at this version.",
     "https://atomicdata.dev/integrations/properties/keywords": "bank bunq banking finance accounting statement mt940 camt camt.053 iso20022 xml sepa import swift",
-    "https://atomicdata.dev/integrations/properties/version": "0.4.6",
+    "https://atomicdata.dev/integrations/properties/version": "0.4.7",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Bank transaction",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bank transactions",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/money/0.4.6/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-0E72FPeJt5Nsb/hUYlm2SPVUuiZXKljMkhR2rHx+4vrIIeX20h/I+W0pcRwJtC5u"
+    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/money/0.4.7/ui.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-/jE1Mx52fhZrapnL/F+6Q0IdGHfBKnjUsmKLHpmz6JTI+I+yNXh0321bRCqy0xBc"
   },
   {
     "https://atomicdata.dev/properties/localId": "moneybird",
@@ -265,48 +223,6 @@
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Contacts",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/moneybird/0.3.0/ui.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-vj2Y6emubJtyxLmP67WliYKzI22tRcnmFqI8dLjR4gjsQQvNJ08/iLIfX7XVs1Lt"
-  },
-  {
-    "https://atomicdata.dev/properties/localId": "timesheets",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "timesheets",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Clockify",
-    "https://atomicdata.dev/properties/emoji": "⏱️",
-    "https://atomicdata.dev/properties/description": "A drive app that brings your Clockify time entries into a week view and a table of its own, and sends edits you review back to Clockify.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Reads your own time entries in one workspace over a rolling 7- or 30-day look-back, keeps what each read saw in an observation log in the drive, and shows a week grid, the entries by day and hours per project. Completed entries become rows in the app's table, as the shared Time entry class (time-entry-v1, ontola/atomic-plugins#177): start, end, billable, and project and person as links to rows of the app's own Projects and People tables. Added as a view of another Time entry table, it shows that table's entries, read only, and offers Sync this table to Clockify: once you allow it to edit that table's rows (the host's Allow editing, which then also covers the Clockify entry id and sync bookkeeping the app keeps on each row), it adds your Clockify entries to that table as rows and syncs them the same way, with that table's workspace, look-back and observation log kept under the app; the table's own rows stay local, and no row of it is ever deleted. A timeline shows overlapping entries and work over a break as conflicts, and time no read has covered as not loaded, never as not worked. A sync-status card heads every view: the last sync and its counts, whether edits here go back to Clockify after a review or stay in Atomic, changes waiting or refused, rows left out and why, and the next step for time not loaded. An entry's description, project, billable flag, start and end can be edited in the app or in the table, or the entry deleted; a time range can be marked as worked on a project or as not worked, which trims, splits, extends or creates entries over exactly that range; and a conflict can be resolved by keeping one project, marking it not worked, or removing a duplicate. Each change is listed under Changes to send and written to Clockify only when sent, after a fresh read, and confirmed by a read afterwards. If Clockify changed the same field, Clockify's value is kept; a new entry is not created where Clockify has time by then. With the app open on two devices or in two tabs, one sends at a time, and range edits made on each without seeing the other's are shown as a conflict between your edits and held until one is chosen.",
-    "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, connect Clockify through the host's consent bar (the API key is entered at the integration proxy, never in the drive), then choose a workspace and a look-back. It syncs when opened and on Sync now; nothing runs while the app is closed.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Write-back is declared, not verified: it is tested against the mock proxy only, and no write has been made to a live Clockify account through the app. Changes are found only while the app is open; a row deleted in the table is not noticed. Running timers, locked entries, breaks and entries with custom field values cannot be edited. Coordination between two open copies is advisory (the drive has no compare-and-swap), so two copies starting to send in the same moment can still both send, at worst creating a duplicate that the app then offers to remove; it has been tested with simulated devices only, not with two real browsers. The same field edited directly on two devices keeps the later edit. No tags, tasks, rates or custom fields. Tested against a mock proxy modelled on Clockify behaviour checked against a live account (2026-09-24); the app itself has not run against a live account or the real integration proxy. On a table that isn't the app's own, rows are never deleted (Allow editing doesn't cover it): a row whose entry is deleted in Clockify is kept, unsynced, for you to delete, and the table's existing rows are not uploaded. Waits for the stable ontology domain.",
-    "https://atomicdata.dev/integrations/properties/keywords": "clockify time tracking timesheet week hours projects conflicts drive app",
-    "https://atomicdata.dev/integrations/properties/version": "0.8.4",
-    "https://atomicdata.dev/integrations/properties/app-row-name": "Time entry",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Time entries",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/timesheets/0.8.4/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-lvGEgIVWKrew56+XdM/y/aALluk0I5MB9jJvavrBIZ8EXjLaR8xckdI2pbgVRoqr"
-  },
-  {
-    "@id": "https://atomicdata.dev/integrations/catalog/notion",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "notion",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Notion",
-    "https://atomicdata.dev/properties/emoji": "📓",
-    "https://atomicdata.dev/properties/description": "A drive app that brings the Notion databases you share with it into a table, where you browse and edit the rows, and sends your edits back to Notion after you review them.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Reads every Notion data source shared with the connection into one table in the drive, through Devonian lenses: plain title and text, number, checkbox, URL, email, phone, and select, status and multi-select options as the table's own select columns (one tag per Notion option, with its name and colour; a rename in Notion renames the tag and leaves the rows as they are). You browse and edit the rows with the table's own views. Edits to those fields, made anywhere in Atomic, are found when the app opens by comparing each row with the baseline kept on it, listed under Review changes, and sent to Notion only after you press Send, one page update each. A field changed both here and in Notion waits for Keep mine or Use Notion's. The app itself is a small sync-status view: which databases the table syncs with and how many rows each has, the last sync, Sync now, Open table, sync details listing what could not be read, and Disconnect, which removes only this app's access; the rows stay.",
-    "https://atomicdata.dev/integrations/properties/events": "Install from Drive apps, then connect Notion through the host's consent bar. It syncs when opened if the last sync is older than 15 minutes, and on Sync now; unsent edits are listed whenever it opens. Nothing is sent without a review, and nothing runs while the app is closed.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Only existing pages are updated: rows added here are not created in Notion, and nothing is deleted on either side; a page removed or archived in Notion is left in place here. Formatted text is imported as plain text, without the formatting, is listed as a warning, and is never overwritten. Other property types (dates, people, relations, formulas and more) are not imported. A status or select cell given more than one option in the table is held back in the review, since Notion's take one. Notion has no conditional page updates, so an edit made in Notion in the moment between the check and the send is overwritten. All shared databases go into one table. Mock-tested only: not yet verified against live Notion or the real integration proxy.",
-    "https://atomicdata.dev/integrations/properties/keywords": "notion database table rows pages two-way review sync status drive app devonian",
-    "https://atomicdata.dev/integrations/properties/version": "0.5.6",
-    "https://atomicdata.dev/integrations/properties/app-row-name": "Page",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Pages",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/notion/0.5.6/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-V6bF3044M8UBxiX6zSdfyDoKSCUP2OO7UPKwD/5OhyYBZxAKhtSFpPIRtOqaNKYZ"
   },
   {
     "@id": "https://atomicdata.dev/integrations/properties/pluginUrl",
@@ -384,8 +300,8 @@
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
     ],
     "https://atomicdata.dev/properties/shortname": "pets",
-    "https://atomicdata.dev/integrations/properties/experimental": false,
-    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": false,
     "https://atomicdata.dev/properties/name": "Pets",
     "https://atomicdata.dev/properties/emoji": "🐾",
     "https://atomicdata.dev/properties/description": "A demo drive app: connect the Pets demo provider and import its pets into a table.",
@@ -421,43 +337,6 @@
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-2TJpf6UAo2+4bc4M4Xz8uBB16daHf0FDg2apni18SfcvbP+dAZ9Kfe+5w9b9hgAF"
   },
   {
-    "https://atomicdata.dev/properties/localId": "open-cloud-mesh",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "open-cloud-mesh",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Open Cloud Mesh",
-    "https://atomicdata.dev/properties/description": "Receive files shared over Open Cloud Mesh 1.5 by servers you allow: signed shares are fetched into a folder you pick, and acknowledged.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Experimental. Receiving only, with legacy shared-secret access to absolute WebDAV URIs; no sending, WebDAV serving, token exchange or invites. The received file is a copy taken when the share arrives. Needs a host with plugin routes at read-write; not tested against a real Nextcloud or ownCloud server.",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
-  },
-  {
-    "https://atomicdata.dev/properties/localId": "fediverse",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "fediverse",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Fediverse",
-    "https://atomicdata.dev/properties/description": "One ActivityPub actor for your drive: others can find it, follow it, receive your posts and reply.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "WebFinger and NodeInfo discovery; public posts under a folder you choose as an outbox; follows accepted automatically and kept as resources; posts you publish delivered to followers, signed by a key the server holds; replies to your posts stored as Messages.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified beyond one opt-in round trip (follow, Accept, a post, a reply, unfollow) with each of Mastodon 4.7.3 and Akkoma 3.20.1 on loopback with test certificates (Akkoma names the actor without a non-default port: the host routes WebFinger only for acct: resources); GoToSocial cannot follow it yet (per-actor inboxes, signed key fetches). Needs an atomic-server with auth: atomic routes, the signer's inbox in request.caller and WebFinger rels (branch claude/plugin-fediverse-host, in pin candidate16) and plugin routes at read-write. Delivers only to HTTPS shared inboxes at /inbox, to at most 100 inboxes per post; no Update or Delete of posts, no media, no account migration.",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
-  },
-  {
     "@id": "https://atomicdata.dev/integrations/catalog/willow-drop",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
@@ -473,50 +352,6 @@
     "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified: up to 1,000 entries and 5,000,000 bytes (5 MB) per drop; sandbox fuel use per entry has not been measured. Only drops written by willow25 0.7.9 have been tested. Capabilities with delegations and partial payloads are refused, and an imported entry does not remove existing rows whose path it prunes. Timestamps are read as the Willow data model recommends (TAI microseconds since J2000); willow25 0.7.9, via hifitime, reads the same value 86,432.184 s later, which is being reported upstream. The raw timestamp is kept alongside.",
     "https://atomicdata.dev/integrations/properties/keywords": "willow willow25 meadowcap drop sideload earthstar p2p local-first import",
     "https://atomicdata.dev/integrations/properties/version": "0.1.0"
-  },
-  {
-    "@id": "https://atomicdata.dev/integrations/remotestorage",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "remotestorage",
-    "https://atomicdata.dev/properties/name": "remoteStorage",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/description": "Use this drive as a remoteStorage server: apps you approve per category (read, or read and write) store their documents as Atomic Files in a folder you choose, and anyone can read what they put under /public/.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "WebFinger discovery for name@<installation host>, the OAuth implicit grant through AtomicServer's consent page with per-category r/rw scopes, GET/HEAD/PUT/DELETE with ETags, If-Match and If-None-Match, JSON-LD folder listings, public documents without a token, CORS for browser apps. Also imports JSON text exports as reviewed text documents.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified in production: up to 1,000 documents per storage (every listing and write reads them all), 16 MiB per document; no byte ranges, no token in query parameters, no PKCE code flow. An app is not told when you deny access. A preconditioned write is checked just before it is applied, not inside the commit. Needs a server built with the plugin-routes feature at --plugin-routes read-write with a routes origin, and an AtomicServer that includes the claude/plugin-remotestorage-host changes (atomic-server 59ddfe7 or later).",
-    "https://atomicdata.dev/integrations/properties/keywords": "remotestorage unhosted webfinger oauth storage sync",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.0",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
-  },
-  {
-    "@id": "https://atomicdata.dev/integrations/catalog/willow",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "willow",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
-    "https://atomicdata.dev/properties/name": "Willow export",
-    "https://atomicdata.dev/properties/emoji": "🌳",
-    "https://atomicdata.dev/properties/description": "Serve selected public resources as a Willow'25 drop whose entries the server signs with this installation's own subspace key, in a communal namespace you choose.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "One public URL answers the drop: each selected resource's chosen properties as a JSON-AD payload at path prefix plus subject, timestamped by its last commit (microseconds of TAI since J2000), with a communal Meadowcap capability and the server's Ed25519 signature. Unchanged resources give the same bytes.",
-    "https://atomicdata.dev/integrations/properties/events": "Anyone who fetches the URL gets the drop as it is then. No live Willow sync (WGPS), no network access and no secrets.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Declared, not verified: up to 32 resources and 32 properties, 65,536-byte payloads. Needs a server built with plugin routes at read-write, and host support that is not in a released server yet. Only public resources and communal namespaces; no owned namespaces, delegations or live sync.",
-    "https://atomicdata.dev/integrations/properties/keywords": "willow willow25 meadowcap drop sideload export p2p local-first",
-    "https://atomicdata.dev/integrations/properties/version": "0.3.0",
-    "https://atomicdata.dev/integrations/properties/requires": [
-      "persistent-host",
-      "plugin-routes:read-write",
-      "public-origin",
-      "wasm-sandbox"
-    ]
   },
   {
     "https://atomicdata.dev/properties/localId": "learning",
@@ -538,25 +373,6 @@
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Skills",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/learning/0.1.0/ui.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-hshL47qBYLNL6M0RWOs+paY+RpJ//1Sxo0AkHWpl2h71DQ8rQkjk05cUeX/dGZXw"
-  },
-  {
-    "https://atomicdata.dev/properties/localId": "google-keep-view",
-    "https://atomicdata.dev/properties/isA": [
-      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
-    ],
-    "https://atomicdata.dev/properties/shortname": "google-keep-view",
-    "https://atomicdata.dev/properties/name": "Google Keep View",
-    "https://atomicdata.dev/properties/emoji": "☑️",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": true,
-    "https://atomicdata.dev/properties/description": "A familiar card and checklist view for imported Keep lists and synced notes, with unchecked items first.",
-    "https://atomicdata.dev/integrations/properties/capabilities": "Shows imported checklist tables with their own text and boolean Checked or Done columns, as well as the Google Keep sync app’s notes. Preserves Position and nesting where present. Search notes and items, switch grid/list layout, expand completed items and follow the host theme. On a checklist table, Allow editing lets you tick its actual Checked or Done column.",
-    "https://atomicdata.dev/integrations/properties/events": "Install Google Keep View separately from the Google Keep connection app and open it once after importing notes. It discovers compatible tables and makes itself available under Add view on them. Reopen or Refresh after another import. Table subscriptions refresh rows; no provider calls or background sync.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Imported tables need a typed text column (Array item, Text or Name) and boolean Checked or Done column. The standalone and notes-table views are read-only; ticking requires adding the view to the checklist table and allowing row edits. Does not add, delete, rename or reorder rows. Sending edits to Google remains controlled by the importer or sync app. Synthetic tests only; no live Google evidence.",
-    "https://atomicdata.dev/integrations/properties/keywords": "google keep view checklist notes cards unchecked completed",
-    "https://atomicdata.dev/integrations/properties/version": "0.2.0",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/google-keep-view/0.2.0/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-iMQ7lCjJtodxpsCI1or++HQ6QPs72ooMDWU1cDTBvP7hQjz8M4GYmuLOqYTfHSey"
   },
   {
     "https://atomicdata.dev/properties/localId": "litewrite",

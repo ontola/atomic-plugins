@@ -217,7 +217,7 @@ test('serves committed drive app modules where Pages does, and points the catalo
 test('hosts the certified integration bundles in this repository', () => {
   const assets = hostedAssets(root);
   assert.ok(assets.has('catalog.json'));
-  assert.ok(assets.has('notion/plugin.js'));
+  assert.ok(assets.has('money/plugin.js'));
 });
 
 test('serves the committed ontology terms like Pages, with subjects on its own origin', async () => {

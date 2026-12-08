@@ -119,8 +119,9 @@ node integrations/issue-tracker/inbox/build.mjs --proxy-origin http://127.0.0.1:
 ```
 
 The e2e is `integrations/issue-tracker/e2e/inbox.spec.ts`, in the
-issue-tracker lane:
+issue-tracker lane. Run it against a pilot host that accepts the plugin
+manifest’s `proxy` field. The deployed-host pin does not accept this field:
 
 ```sh
-node integrations/tooling/run-lane.mjs issue-tracker --tier e2e
+ATOMIC_INBOX_PILOT_E2E=1 node integrations/tooling/run-lane.mjs issue-tracker --tier e2e
 ```

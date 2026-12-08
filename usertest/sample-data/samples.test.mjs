@@ -7,9 +7,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import calendar from './calendar.mjs';
 import issueTracker from './issue-tracker.mjs';
-import notion from './notion.mjs';
 import { sampleAccount, withSampleProxy } from './proxy.mjs';
-import timesheets from './timesheets.mjs';
 
 const NAME = 'https://atomicdata.dev/properties/name';
 const DESCRIPTION = 'https://atomicdata.dev/properties/description';
@@ -175,80 +173,6 @@ test('issue-tracker: acme-studio repositories, writes replayed with their dates'
   const again = remount(store, issueTracker);
   const replayed = await ask(again, { path: issues, query: { state: 'all' } });
   assert.deepEqual(replayed.body, list.body);
-});
-
-test('timesheets: an invented fortnight, an edit kept across a remount', async () => {
-  const store = hostStore();
-  const { proxy, connectionId } = await connected(store, timesheets);
-  const ask = (p, req) =>
-    p.request({ platform: 'clockify', connectionId, ...req });
-
-  const user = await ask(proxy, { path: '/api/v1/user' });
-  assert.equal(user.body.name, 'Alex Sample');
-  const ws = user.body.activeWorkspace;
-  const entries = `/api/v1/workspaces/${ws}/user/${user.body.id}/time-entries`;
-  const window = {
-    start: new Date(Date.now() - 14 * 86_400_000).toISOString(),
-    end: new Date().toISOString(),
-  };
-  const list = await ask(proxy, { path: entries, query: window });
-  assert.equal(list.status, 200, JSON.stringify(list.body));
-  assert.ok(list.body.length >= 10, `${list.body.length} entries`);
-  const first = list.body.find(e => e.id === 'sample-01');
-  const put = await ask(proxy, {
-    method: 'PUT',
-    path: `/api/v1/workspaces/${ws}/time-entries/sample-01`,
-    body: json({
-      start: first.timeInterval.start,
-      end: first.timeInterval.end,
-      description: 'Product page layout and copy',
-      projectId: first.projectId,
-      billable: true,
-    }),
-  });
-  assert.equal(put.status, 200, JSON.stringify(put.body));
-
-  const again = remount(store, timesheets);
-  const after = await ask(again, { path: entries, query: window });
-  assert.equal(
-    after.body.find(e => e.id === 'sample-01').description,
-    'Product page layout and copy',
-  );
-});
-
-test('notion: reads both databases, keeps no write log', async () => {
-  const store = hostStore();
-  const { proxy, connectionId } = await connected(store, notion);
-  const search = await proxy.request({
-    platform: 'notion',
-    connectionId,
-    method: 'POST',
-    path: '/v1/search',
-    body: json({ filter: { property: 'object', value: 'data_source' } }),
-  });
-  assert.equal(search.status, 200);
-  assert.equal(search.body.results.length, 2);
-  const [saved] = [...store.resources.values()];
-  assert.deepEqual(JSON.parse(saved[DESCRIPTION]).writes, []);
-});
-
-test('notion: a page PATCH is kept across a remount', async () => {
-  const store = hostStore();
-  const { proxy, connectionId } = await connected(store, notion);
-  const ask = (p, req) =>
-    p.request({ platform: 'notion', connectionId, ...req });
-  const path = '/v1/pages/1a2b3c4d-0000-4000-8000-000000000001';
-  const patched = await ask(proxy, {
-    method: 'PATCH',
-    path,
-    body: json({ properties: { 'n%3D1': { number: 8 } } }),
-  });
-  assert.equal(patched.status, 200);
-
-  const again = remount(store, notion);
-  const page = await ask(again, { path });
-  assert.equal(page.body.properties.Points.number, 8);
-  assert.equal(page.body.last_edited_time, patched.body.last_edited_time);
 });
 
 test('the state lives in one resource under the app; a wrong connection gets nothing', async () => {

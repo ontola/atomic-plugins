@@ -98,7 +98,10 @@ const EMPTY_SUMMARY: ImportSummary = {
   review: [],
 };
 
+import { withOpenResource } from '../../sync-status/open-resource.js';
+
 export async function view({ root, store }: ViewArgs): Promise<void> {
+  store = withOpenResource(store);
   reportUncaught(root.ownerDocument.defaultView ?? window);
   const doc = root.ownerDocument;
   const win = doc.defaultView!;
