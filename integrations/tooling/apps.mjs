@@ -404,7 +404,13 @@ export function inTree(treeish, path, base = root) {
  * them by hand is what the immutability rule must never provoke.
  */
 // These apps were retired from the repository together with all releases.
-const RETIRED_APPS = new Set(['google-tasks', 'notion', 'timesheets']);
+const RETIRED_APPS = new Set([
+  'google-keep',
+  'google-keep-view',
+  'google-tasks',
+  'notion',
+  'timesheets',
+]);
 
 export function publishedProblems(ref, base = root) {
   const problems = [];
