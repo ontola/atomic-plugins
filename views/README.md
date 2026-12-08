@@ -10,7 +10,7 @@ A valid saved binding takes precedence. An `explicitMatch` predicate is eligible
 
 ## Bundles
 
-Each `bundle` identifies an immutable release by `version`, same origin `url`, and the lowercase hex `sha256` of the exact JavaScript bytes. Publish changed releases at new URLs and retain prior versions so saved views can continue to load them. Each module exports `async function view({ root, store })`. Build any required dependencies into that module. Rebuild Calendar with `npm ci && npm run build` in `views/calendar`.
+Each `bundle` identifies an immutable release by `version`, same origin `url`, and the lowercase hex `sha256` of the exact JavaScript bytes. Publish changed releases at new URLs. Include supported prior bundle references in the entry’s optional `releases` array to keep those saved views on their pinned version. Each module exports `async function view({ root, store })`. Build any required dependencies into that module. Rebuild Calendar with `npm ci && npm run build` in `views/calendar`.
 
 Run `node views/check.mjs` to verify all declared modules and their hashes.
 
