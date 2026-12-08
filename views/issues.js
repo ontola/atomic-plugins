@@ -282,7 +282,7 @@ export async function view({ root, store }) {
       const titleLine = el('div', undefined, 'ai-title-line');
       const title = row.title || String(row.props?.[NAME] ?? 'Untitled issue');
       const link = button(title, () => {
-        const action = collection.open ?? collection.navigate;
+        const action = collection.navigate ?? collection.open;
         if (typeof action === 'function') {
           void Promise.resolve(action.call(collection, row.subject)).catch(showError);
         }
