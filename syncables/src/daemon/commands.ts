@@ -7,6 +7,7 @@ import { importGitHistory, exportGitHistory } from './git-io.js';
 import { runAtomicTablesPeer } from './atomic-peer.js';
 import type { ProjectionContract } from './atomic-tables.js';
 import { localArchive } from '../cli/cache.js';
+import { PostgresComments } from './comments.js';
 import {
   loadDaemonConfig,
   alias,
@@ -66,6 +67,7 @@ function pointer(value: unknown, path: string): unknown {
 async function browse(options: {
   config: DaemonConfig;
   store: SnapshotStore;
+  comments: PostgresComments;
   scope: string;
   path: string[];
   at?: string;
@@ -82,8 +84,22 @@ async function browse(options: {
   if (path.length === 4) {
     const row = rows.find((r) => r.data[SOURCE_ID] === path[3]);
     if (!row) throw new Error('Item not present in this revision');
+    const itemPath =
+      path.slice(0, 3).join('/') + '/' + encodeURIComponent(path[3]);
+    const subject = row.data['@id'];
+    const comments =
+      typeof subject === 'string'
+        ? await options.comments.listForSubjects(commit, [subject])
+        : [];
+    const metadata = {
+      commit,
+      comments: comments.map((comment) => ({
+        ...comment,
+        revisionLink: { path: itemPath, at: comment.target.revision },
+      })),
+    };
     process.stdout.write(
-      '{"commit":' + JSON.stringify(commit) + ',"resource":' + row.raw + '}\n',
+      JSON.stringify(metadata).slice(0, -1) + ',"resource":' + row.raw + '}\n',
     );
     return;
   }
@@ -407,6 +423,7 @@ export async function daemonCommand(
         await browse({
           config,
           store,
+          comments: new PostgresComments(archive, config.owner),
           scope,
           path,
           ...(string('at') ? { at: string('at')! } : {}),

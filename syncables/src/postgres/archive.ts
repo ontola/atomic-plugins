@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import type { PoolClient } from 'pg';
 import type { TransportRequest, TransportResponse } from '../read/transport.js';
-import { encode, decode, type Payload } from './codec.js';
+import { digest, encode, decode, type Payload } from './codec.js';
 import {
   cleanHeaders,
   requestIdentity,
@@ -10,7 +10,21 @@ import {
   type ArchiveScope,
 } from './identity.js';
 import { SCHEMA } from './schema.js';
-import { indexJson, renderJson } from './json-graph.js';
+import {
+  indexJson,
+  renderJson,
+  type GraphNode,
+  type GraphValue,
+} from './json-graph.js';
+import {
+  fetchOpenApi,
+  openApiUrl,
+  parseOpenApi,
+  pointerSegments,
+  responseSchemaPointer,
+} from './openapi-contract.js';
+
+const MAX_OPENAPI_BYTES = 16 * 1024 * 1024;
 
 export interface Attempt {
   id: string;
@@ -39,6 +53,38 @@ export interface Run {
   reason: string;
   state: 'recording' | 'complete' | 'failed';
   next_sequence: number;
+}
+
+export interface ArchivedJsonObject {
+  id: string;
+  pointer: string;
+  hash: string;
+  kind: GraphNode[2];
+  json: string;
+  documentHash?: string;
+  schema?: { id: string; documentHash: string; pointer: string };
+}
+
+interface ArchivedResponseGraph {
+  id: string;
+  root_hash: string | null;
+  indexing_error: string | null;
+  status: number;
+  headers: Record<string, string>;
+  request: { method: string };
+  document_hash: string | null;
+  path_template: string | null;
+}
+
+export class OpenApiChangedError extends Error {
+  constructor(
+    readonly expectedHash: string,
+    readonly observedHash: string,
+  ) {
+    super(
+      `OpenAPI document changed: expected ${expectedHash}, observed ${observedHash}. Review the archived candidate before updating the pin.`,
+    );
+  }
 }
 
 export class PostgresArchive {
@@ -113,6 +159,93 @@ export class PostgresArchive {
         throw new Error('Unsupported local archive schema version');
       await client.query(SCHEMA);
     });
+  }
+
+  /** Preserve the original UTF-8 bytes independently of their source location. */
+  async storeOpenApi(
+    owner: string,
+    text: string,
+    provenance: { source: string; expectedHash?: string },
+  ): Promise<string> {
+    const bytes = Buffer.from(text, 'utf8');
+    if (bytes.length > MAX_OPENAPI_BYTES)
+      throw new Error('OpenAPI document exceeds the 16 MiB archive limit');
+    if (!owner || !provenance.source || provenance.source.length > 8192)
+      throw new Error('OpenAPI archive requires an owner and source');
+    const expectedHash = provenance.expectedHash ?? '';
+    if (
+      provenance.expectedHash !== undefined &&
+      !/^[a-f0-9]{64}$/.test(expectedHash)
+    )
+      throw new Error('Expected a lowercase SHA-256 OpenAPI pin');
+    parseOpenApi(text);
+    const hash = digest(bytes);
+    await this.transaction(async (client) => {
+      await client.query(
+        'INSERT INTO syncables_cache.openapi_documents(owner,hash,body) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',
+        [owner, hash, bytes],
+      );
+      await client.query(
+        'INSERT INTO syncables_cache.openapi_observations(owner,hash,source,expected_hash) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',
+        [owner, hash, provenance.source, expectedHash],
+      );
+    });
+    return hash;
+  }
+
+  async fetchOpenApi(
+    owner: string,
+    url: string,
+    expectedHash?: string,
+    signal?: AbortSignal,
+  ): Promise<string> {
+    if (expectedHash !== undefined && !/^[a-f0-9]{64}$/.test(expectedHash))
+      throw new Error('Expected a lowercase SHA-256 OpenAPI pin');
+    const source = openApiUrl(url);
+    const text = await fetchOpenApi(source, MAX_OPENAPI_BYTES, signal);
+    const observed = await this.storeOpenApi(owner, text, {
+      source: source.href,
+      ...(expectedHash === undefined ? {} : { expectedHash }),
+    });
+    if (expectedHash && observed !== expectedHash)
+      throw new OpenApiChangedError(expectedHash, observed);
+    return observed;
+  }
+
+  async openApi(owner: string, hash: string): Promise<string> {
+    const {
+      rows: [row],
+    } = await this.pool.query(
+      'SELECT body FROM syncables_cache.openapi_documents WHERE owner=$1 AND hash=$2',
+      [owner, hash],
+    );
+    if (!row) throw new Error('Archived OpenAPI document not found');
+    const bytes = row.body as Buffer;
+    if (bytes.length > MAX_OPENAPI_BYTES || digest(bytes) !== hash)
+      throw new Error('Archived OpenAPI document checksum or size mismatch');
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+      bytes,
+    );
+  }
+
+  async linkRunOpenApi(
+    owner: string,
+    run: string,
+    documentHash: string,
+    pathTemplate: string,
+  ): Promise<void> {
+    if (!pathTemplate.startsWith('/'))
+      throw new Error('Expected an OpenAPI operation path');
+    // A repeated link is safe. A different contract must never replace it.
+    const result = await this.pool.query(
+      `INSERT INTO syncables_cache.run_openapi(owner,run,document_hash,path_template)
+       VALUES($1,$2,$3,$4) ON CONFLICT(owner,run) DO UPDATE SET run=EXCLUDED.run
+       WHERE run_openapi.document_hash=EXCLUDED.document_hash
+         AND run_openapi.path_template=EXCLUDED.path_template`,
+      [owner, run, documentHash, pathTemplate],
+    );
+    if (!result.rowCount)
+      throw new Error('Archive run already has a different OpenAPI contract');
   }
 
   async createRun(scope: ArchiveScope, reason: string): Promise<string> {
@@ -466,6 +599,38 @@ export class PostgresArchive {
     };
   }
 
+  private async responseGraph(
+    owner: string,
+    run: string,
+    sequence: number,
+  ): Promise<ArchivedResponseGraph> {
+    const result = await this.pool.query<ArchivedResponseGraph>(
+      `SELECT a.id,j.root_hash,j.indexing_error,a.status,a.headers,a.request,c.document_hash,c.path_template
+       FROM syncables_cache.attempts a
+       LEFT JOIN syncables_cache.json_responses j ON j.owner=a.owner AND j.attempt=coalesce(a.source_attempt,a.id)
+       LEFT JOIN syncables_cache.run_openapi c ON c.owner=a.owner AND c.run=a.run
+       WHERE a.owner=$1 AND a.run=$2 AND a.sequence=$3 AND a.outcome='response'`,
+      [owner, run, sequence],
+    );
+    if (!result.rows.length)
+      throw new Error('Response not found for this owner/run');
+    return result.rows[0];
+  }
+
+  private async jsonNode(owner: string, hash: string): Promise<string> {
+    const {
+      rows: [row],
+    } = await this.pool.query(
+      'SELECT codec,raw_bytes,data FROM syncables_cache.json_nodes WHERE owner=$1 AND hash=$2',
+      [owner, hash],
+    );
+    if (!row) throw new Error('Missing archived JSON node');
+    return decode(
+      { hash, codec: row.codec, rawBytes: row.raw_bytes, bytes: row.data },
+      this.maxBodyBytes,
+    );
+  }
+
   /** Reads a response graph inside its recorded owner/run namespace. */
   async jsonResponse(
     owner: string,
@@ -476,16 +641,8 @@ export class PostgresArchive {
     indexingError: string | null;
     json?: string;
   }> {
-    const result = await this.pool.query(
-      `SELECT j.root_hash,j.indexing_error FROM syncables_cache.attempts a
-      LEFT JOIN syncables_cache.json_responses j ON j.owner=a.owner AND j.attempt=coalesce(a.source_attempt,a.id)
-      WHERE a.owner=$1 AND a.run=$2 AND a.sequence=$3 AND a.outcome='response'`,
-      [owner, run, sequence],
-    );
-    if (!result.rows.length)
-      throw new Error('Response not found for this owner/run');
-    const root = result.rows[0].root_hash as string | null;
-    const indexingError = result.rows[0].indexing_error as string | null;
+    const { root_hash: root, indexing_error: indexingError } =
+      await this.responseGraph(owner, run, sequence);
     if (!root)
       return {
         root: null,
@@ -493,27 +650,115 @@ export class PostgresArchive {
           indexingError ??
           'Response predates JSON indexing or has no JSON body',
       };
-    const json = await renderJson(
-      root,
-      async (hash) => {
-        const node = await this.pool.query(
-          'SELECT hash,codec,raw_bytes,data FROM syncables_cache.json_nodes WHERE owner=$1 AND hash=$2',
-          [owner, hash],
-        );
-        const row = node.rows[0];
-        if (!row) throw new Error('Missing archived JSON node');
-        return decode(
-          {
-            hash: row.hash,
-            codec: row.codec,
-            rawBytes: row.raw_bytes,
-            bytes: row.data,
-          },
-          this.maxBodyBytes,
-        );
-      },
-      { maxBytes: this.maxBodyBytes },
-    );
+    const json = await renderJson(root, (hash) => this.jsonNode(owner, hash), {
+      maxBytes: this.maxBodyBytes,
+    });
     return { root, indexingError, json };
+  }
+
+  async resolveJsonObject(
+    owner: string,
+    id: string,
+  ): Promise<ArchivedJsonObject> {
+    const address =
+      /^urn:syncables:response:([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})(?::([A-Za-z0-9_-]+))?$/.exec(
+        id,
+      );
+    if (!address) throw new Error('Expected an archived response object ID');
+    const pointer = address[2]
+      ? (JSON.parse(
+          Buffer.from(address[2], 'base64url').toString('utf8'),
+        ) as unknown)
+      : '';
+    if (
+      typeof pointer !== 'string' ||
+      (address[2] &&
+        (!pointer ||
+          Buffer.from(JSON.stringify(pointer)).toString('base64url') !==
+            address[2]))
+    )
+      throw new Error('Invalid archived response object pointer');
+    const {
+      rows: [row],
+    } = await this.pool.query(
+      'SELECT run,sequence FROM syncables_cache.attempts WHERE owner=$1 AND id=$2',
+      [owner, address[1]],
+    );
+    if (!row) throw new Error('Archived response object not found');
+    return this.jsonObject(owner, row.run, row.sequence, pointer);
+  }
+
+  /** Distinguishes object occurrences even when their content hashes match. */
+  async jsonObject(
+    owner: string,
+    run: string,
+    sequence: number,
+    pointer = '',
+  ): Promise<ArchivedJsonObject> {
+    const row = await this.responseGraph(owner, run, sequence);
+    const segments = pointerSegments(pointer);
+    if (segments.length > 128 || !row.root_hash)
+      throw new Error('Response has no indexed JSON at that pointer');
+    let hash = row.root_hash;
+    let node = JSON.parse(await this.jsonNode(owner, hash)) as GraphNode;
+    const kinds = [node[2]];
+    for (const segment of segments) {
+      let value: GraphValue | undefined;
+      if (node[2] === 'object')
+        value = (node[3] as [string, GraphValue][]).find(
+          ([key]) => key === segment,
+        )?.[1];
+      if (node[2] === 'array' && /^(0|[1-9][0-9]*)$/.test(segment))
+        value = (node[3] as GraphValue[])[Number(segment)];
+      if (value?.[0] !== 'ref')
+        throw new Error(
+          'Pointer does not identify an indexed JSON object or array',
+        );
+      hash = value[1];
+      node = JSON.parse(await this.jsonNode(owner, hash)) as GraphNode;
+      kinds.push(node[2]);
+    }
+    const id =
+      'urn:syncables:response:' +
+      row.id +
+      (pointer
+        ? ':' + Buffer.from(JSON.stringify(pointer)).toString('base64url')
+        : '');
+    const json = await renderJson(hash, (ref) => this.jsonNode(owner, ref), {
+      maxBytes: this.maxBodyBytes,
+    });
+    const result: ArchivedJsonObject = {
+      id,
+      pointer,
+      hash,
+      kind: node[2],
+      json,
+    };
+    if (row.document_hash && row.path_template) {
+      result.documentHash = row.document_hash;
+      const document = parseOpenApi(
+        await this.openApi(owner, row.document_hash),
+      );
+      const schema = responseSchemaPointer(
+        document,
+        row.path_template,
+        row.request.method,
+        row.status,
+        row.headers?.['content-type'],
+        segments,
+        kinds,
+      );
+      if (schema !== undefined)
+        result.schema = {
+          id:
+            'urn:syncables:oad:' +
+            row.document_hash +
+            ':schema:' +
+            encodeURIComponent(schema),
+          documentHash: row.document_hash,
+          pointer: schema,
+        };
+    }
+    return result;
   }
 }

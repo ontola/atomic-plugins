@@ -22,11 +22,33 @@ export function localArchive(): PostgresArchive {
 
 export async function cacheCommand(
   command: string,
-  owner?: string,
-  runId?: string,
+  options: {
+    owner: string | undefined;
+    runId: string | undefined;
+    url: string | undefined;
+    sha256: string | undefined;
+    sequence: string | undefined;
+    pointer: string | undefined;
+    subject: string | undefined;
+    target: string | undefined;
+    message: string | undefined;
+    author: string | undefined;
+  },
 ): Promise<void> {
-  if (!['init', 'runs', 'replay', 'stats'].includes(command))
-    throw new Error('Use cache init, runs, stats, or replay');
+  if (
+    ![
+      'init',
+      'runs',
+      'replay',
+      'stats',
+      'openapi',
+      'object',
+      'comment',
+      'comments',
+    ].includes(command)
+  )
+    throw new Error('Select a cache command with syncables --help');
+  const { owner, runId, url, sha256, sequence, pointer, subject } = options;
   const archive = localArchive();
   try {
     await archive.initialize();
@@ -47,6 +69,60 @@ export async function cacheCommand(
     if (command === 'runs') {
       process.stdout.write(
         JSON.stringify(await archive.runs(owner), null, 2) + '\n',
+      );
+      return;
+    }
+    if (command === 'comment' || command === 'comments') {
+      const { PostgresComments, parseCommentTarget } = await import(
+        '../daemon/comments.js'
+      );
+      const comments = new PostgresComments(archive, owner);
+      const target =
+        options.target === undefined
+          ? undefined
+          : parseCommentTarget(JSON.parse(options.target) as unknown);
+      if (command === 'comment' && (!target || options.message === undefined))
+        throw new Error('Supply --target and --message for the comment');
+      const result =
+        command === 'comment'
+          ? await comments.add(target!, options.message!, options.author)
+          : await comments.list(target);
+      process.stdout.write(JSON.stringify(result) + '\n');
+      return;
+    }
+    if (command === 'openapi') {
+      if (url) {
+        const hash = await archive.fetchOpenApi(owner, url, sha256);
+        process.stdout.write(JSON.stringify({ hash }) + '\n');
+      } else {
+        if (!sha256)
+          throw new Error(
+            'Supply --url to fetch or --sha256 to read an archived OpenAPI document',
+          );
+        process.stdout.write(await archive.openApi(owner, sha256));
+      }
+      return;
+    }
+    if (command === 'object') {
+      if (
+        !subject &&
+        (!runId ||
+          sequence === undefined ||
+          !/^(0|[1-9][0-9]*)$/.test(sequence) ||
+          !Number.isSafeInteger(Number(sequence)))
+      )
+        throw new Error(
+          'Supply --subject or --run and a zero-based --sequence',
+        );
+      if (subject && (runId || sequence !== undefined || pointer !== undefined))
+        throw new Error(
+          'Select the object by ID or by run, sequence and pointer',
+        );
+      const { json, ...metadata } = subject
+        ? await archive.resolveJsonObject(owner, subject)
+        : await archive.jsonObject(owner, runId!, Number(sequence), pointer);
+      process.stdout.write(
+        JSON.stringify(metadata).slice(0, -1) + ',"value":' + json + '}\n',
       );
       return;
     }

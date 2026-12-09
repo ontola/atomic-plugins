@@ -19,6 +19,12 @@ const HELP = `Syncables CLI
   syncables cache runs --owner ID
   syncables cache stats --owner ID
   syncables cache replay --owner ID --run ID
+  syncables cache openapi --owner ID --url HTTPS_URL [--sha256 HASH]
+  syncables cache openapi --owner ID --sha256 HASH
+  syncables cache object --owner ID --run ID --sequence N [--pointer /path]
+  syncables cache object --owner ID --subject OBJECT_ID
+  syncables cache comment --owner ID --target JSON --message TEXT [--author NAME]
+  syncables cache comments --owner ID [--target JSON]
   syncables replication add --name NAME --backend atomic|nextgraph|remotestorage
     --collections NAME[,NAME] [backend options] [--config-dir DIRECTORY]
   syncables replication list [--config-dir DIRECTORY]
@@ -62,6 +68,11 @@ async function main(): Promise<void> {
         'config-dir',
         'owner',
         'run',
+        'sha256',
+        'target',
+        'author',
+        'sequence',
+        'pointer',
         'repeat',
         'max-age',
         'config',
@@ -151,9 +162,20 @@ async function main(): Promise<void> {
   const directory = string('config-dir') ?? configDirectory();
   if (positionals[0] === 'cache') {
     if (positionals.length !== 2)
-      throw new Error('Use cache init, cache runs, or cache replay');
+      throw new Error('Select a cache command with syncables --help');
     const { cacheCommand } = await import('./cache.js');
-    await cacheCommand(positionals[1], string('owner'), string('run'));
+    await cacheCommand(positionals[1], {
+      owner: string('owner'),
+      runId: string('run'),
+      url: string('url'),
+      sha256: string('sha256'),
+      sequence: string('sequence'),
+      pointer: string('pointer'),
+      subject: string('subject'),
+      target: string('target'),
+      message: string('message'),
+      author: string('author'),
+    });
     return;
   }
   if (positionals[0] === 'replication') {

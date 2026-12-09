@@ -105,6 +105,7 @@ export const BROWSER_HTML = `
             </div>
             <h3 id="record-title">Select a record</h3>
             <p id="record-id">Its saved data will appear here.</p>
+            <div id="record-comments"></div>
             <pre id="json" tabindex="0" aria-label="Saved record JSON"></pre>
           </section>
         </div>
@@ -717,10 +718,12 @@ try {
   if (token) sessionStorage.setItem('syncd-browser-token', token);
   else token = sessionStorage.getItem('syncd-browser-token');
 } catch {}
-if (location.hash) history.replaceState(null, '', location.pathname);
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+const opening = new URLSearchParams(location.search);
 const state = {
   collection: '',
   revision: null,
+  item: null,
   page: 1,
   pages: 0,
   controller: null,
@@ -776,11 +779,24 @@ function selectRecord(record, row) {
   el('record-title').textContent = record.label;
   el('record-id').textContent = record.id;
   el('json').textContent = pretty(record.raw);
+  const comments = el('record-comments');
+  comments.replaceChildren();
+  for (const comment of record.comments || []) {
+    const entry = document.createElement('p');
+    const link = document.createElement('a');
+    const revision = comment.target.revision;
+    const query = new URLSearchParams({collection: state.collection, revision, item: record.id});
+    link.href = '/?' + query;
+    link.textContent = 'View revision ' + revision.slice(0, 12);
+    entry.append(document.createTextNode(comment.author + ' · ' + comment.message + ' '), link);
+    comments.append(entry);
+  }
 }
 function clearDetail() {
   el('record-title').textContent = 'Select a record';
   el('record-id').textContent = 'Its saved data will appear here.';
   el('json').textContent = '';
+  el('record-comments').replaceChildren();
 }
 async function loadRecords(reset = false) {
   if (!state.collection) return;
@@ -790,6 +806,7 @@ async function loadRecords(reset = false) {
   if (reset) {
     state.page = 1;
     state.revision = null;
+    state.item = null;
   }
   el('refresh').disabled = true;
   el('previous').disabled = true;
@@ -808,6 +825,7 @@ async function loadRecords(reset = false) {
     q: el('search').value,
   });
   if (state.revision) params.set('revision', state.revision);
+  if (state.item) params.set('item', state.item);
   try {
     message('');
     const result = await api('/api/records?' + params, controller.signal);
@@ -819,7 +837,7 @@ async function loadRecords(reset = false) {
       ? 'Page ' + result.page + ' of ' + result.pages
       : '';
     el('snapshot').textContent = result.revision
-      ? 'Showing a saved snapshot. Refresh to see newly synced records.'
+      ? 'Showing revision ' + result.revision.slice(0, 12) + '. Refresh to see newly synced records.'
       : 'This collection has no saved snapshot yet. Run a sync to populate it.';
     el('empty').hidden = result.records.length > 0;
     el('table').hidden = !result.records.length;
@@ -848,6 +866,7 @@ async function loadRecords(reset = false) {
       id.textContent = record.id;
       row.append(name, id);
       el('rows').append(row);
+      if (state.item === record.id) selectRecord(record, row);
     }
     el('previous').disabled = state.page <= 1;
     el('next').disabled = state.page >= result.pages;
@@ -896,10 +915,19 @@ async function loadCollections() {
             node.setAttribute('aria-pressed', String(node === button));
           });
         renderCollectionStatus();
-        loadRecords(true);
+        if (opening.get('collection') === entry.alias) {
+          state.revision = opening.get('revision');
+          state.item = opening.get('item');
+          opening.delete('collection');
+          loadRecords();
+        } else {
+          loadRecords(true);
+        }
       });
       el('collections').append(button);
     }
+    const requested = opening.get('collection');
+    if (requested) Array.from(el('collections').querySelectorAll('button')).find(button => button.dataset.alias === requested)?.click();
     if (!result.collections.length) {
       const note = document.createElement('p');
       note.textContent = 'No collections configured.';

@@ -1,4 +1,5 @@
 // @wc-ignore-file
+import type { SnapshotObjectComment } from './comments.js';
 import type { BrowserStatus } from './browser-status.js';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -35,6 +36,10 @@ export async function startBrowserServer(options: {
   collections: BrowserCollection[];
   port?: number;
   status?: () => Promise<BrowserStatus>;
+  recordComments?: (
+    revision: string,
+    subjects: string[],
+  ) => Promise<SnapshotObjectComment[]>;
   management?: {
     issuer: string;
     request: (action: unknown) => Promise<unknown>;
@@ -211,6 +216,7 @@ export async function startBrowserServer(options: {
         throw new BrowserError(400, 'Invalid page');
       const page = Number(pageText);
       const query = (url.searchParams.get('q') ?? '').trim().toLowerCase();
+      const item = url.searchParams.get('item');
       if (query.length > 200)
         throw new BrowserError(400, 'Search is limited to 200 characters');
       const rawRows = await options.store.list(collection.scope, revision);
@@ -232,12 +238,26 @@ export async function startBrowserServer(options: {
         .filter(
           ({ raw, data }) =>
             Object.hasOwn(data, SOURCE_ID) &&
+            (item === null || data[SOURCE_ID] === item) &&
             (!query || raw.toLowerCase().includes(query)),
         )
         .sort((a, b) =>
           String(a.data[SOURCE_ID]).localeCompare(String(b.data[SOURCE_ID])),
         );
       const selected = rows.slice((page - 1) * 25, page * 25);
+      const subjects = selected.flatMap(({ data }) =>
+        typeof data['@id'] === 'string' ? [data['@id']] : [],
+      );
+      const commentsBySubject = new Map<string, SnapshotObjectComment[]>();
+      for (const comment of (await options.recordComments?.(
+        revision,
+        subjects,
+      )) ?? []) {
+        const subject = comment.target.subject;
+        const group = commentsBySubject.get(subject) ?? [];
+        group.push(comment);
+        commentsBySubject.set(subject, group);
+      }
       const records = await Promise.all(
         selected.map(async ({ raw, data }) => {
           const source = data[SOURCE_JSON];
@@ -262,6 +282,9 @@ export async function startBrowserServer(options: {
           return {
             id: String(data[SOURCE_ID]),
             label: label ?? String(data[SOURCE_ID]),
+            ...(commentsBySubject.has(String(data['@id']))
+              ? { comments: commentsBySubject.get(String(data['@id'])) }
+              : {}),
             raw: await renderJson(
               child[1] as string,
               async (hash) => graph.nodes.get(hash)!,

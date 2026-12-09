@@ -1,5 +1,6 @@
 import type { SnapshotStore } from './snapshot-store.js';
 import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { load as parseYaml } from 'js-yaml';
 import { loadOpenApiDocument } from '../openapi/load.js';
 import {
@@ -223,6 +224,7 @@ export interface PreparedCollection {
   source: CollectionConfig;
   document: OpenApiDocument;
   documentHash: string;
+  documentText?: string;
   scope: string;
 }
 export async function prepareCollection(
@@ -233,11 +235,13 @@ export async function prepareCollection(
   const document = adaptIncremental(
     await loadOpenApiDocument(parseYaml(original) as Record<string, unknown>),
   );
+  const documentHash = nodeHash(original);
   return {
     source,
     document,
-    documentHash: nodeHash(original),
-    scope: collectionScope(owner, source, nodeHash(original)),
+    documentHash,
+    documentText: original,
+    scope: collectionScope(owner, source, documentHash),
   };
 }
 export interface SyncCollectionOptions {
@@ -342,6 +346,22 @@ export async function syncCollection(
     throw new Error(
       'Incremental daemon reads require one query syncToken field',
     );
+  const original =
+    prepared.documentText ?? (await readFile(source.document, 'utf8'));
+  if (nodeHash(original) !== prepared.documentHash)
+    throw new Error('Prepared OpenAPI bytes do not match the document hash');
+  await archive.storeOpenApi(auth.owner, original, {
+    source: pathToFileURL(source.document).href,
+    expectedHash: prepared.documentHash,
+  });
+  if (source.catalogDocument)
+    await archive.fetchOpenApi(
+      auth.owner,
+      source.catalogDocument.url,
+      source.catalogDocument.sha256,
+      options.signal,
+    );
+
   const apiClass = sourceClass(prepared);
   const expected = await store.head(scope);
   const previous = expected ? await store.context(scope, expected) : {};
@@ -360,6 +380,12 @@ export async function syncCollection(
     let finished = false;
     let verdict: ThrottlingVerdict | undefined;
     try {
+      await archive.linkRunOpenApi(
+        auth.owner,
+        run,
+        prepared.documentHash,
+        collection.url,
+      );
       let graph: JsonGraph | undefined;
       let last: TransportResponse | undefined;
       const live = createCachingTransport({

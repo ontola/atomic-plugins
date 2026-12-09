@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { nodeHash } from '../postgres/json-graph.js';
+import { openApiUrl, type OpenApiPin } from '../postgres/openapi-contract.js';
 import { safeUrl } from '../cli/auth.js';
 
 export interface CollectionConfig {
@@ -9,6 +10,7 @@ export interface CollectionConfig {
   name: string;
   connection: string;
   document: string;
+  catalogDocument?: OpenApiPin;
   collection: string;
   bindings: Record<string, string>;
   query: Record<string, string>;
@@ -92,6 +94,16 @@ export async function loadDaemonConfig(file: string): Promise<DaemonConfig> {
       collection.pollSeconds > 86400
     )
       throw new Error('pollSeconds must be 0 (webhooks only), or 5 to 86400');
+    if (c.catalogDocument !== undefined) {
+      const pin = object(c.catalogDocument);
+      const sha256 = text(pin.sha256, 'OpenAPI catalog SHA-256');
+      if (!/^[a-f0-9]{64}$/.test(sha256))
+        throw new Error('Expected a lowercase SHA-256 OpenAPI pin');
+      collection.catalogDocument = {
+        url: openApiUrl(text(pin.url, 'OpenAPI catalog URL')).href,
+        sha256,
+      };
+    }
     if (c.notifications !== undefined) {
       const notice = object(c.notifications);
       const source = label(notice.source, 'notification source');

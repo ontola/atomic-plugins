@@ -182,3 +182,81 @@ job. To run them locally, set `SYNCABLES_TEST_DATABASE_URL` to a dedicated test
 database and run `npm test`. With no test database configured, those database
 cases are skipped; codec and ordinary library tests still run. Tests use invented
 owners and data, and clean up only their own rows.
+
+## OpenAPI contracts and response objects
+
+SyncD archives the exact UTF-8 OpenAPI profile it used and links each collection
+fetch run to the profile's SHA-256 and list operation. The database keeps
+multiple document versions per owner. A URL or file location is provenance
+for the bytes, while the hash identifies the archived version. Existing
+snapshot revision IDs and record subjects retain their meaning.
+
+Fetch a published contract or retrieve archived bytes by their hash:
+
+```sh
+syncables cache openapi --owner atomic:agent:demo \
+  --url 'https://proxy.example/catalog/orders.yaml' --sha256 '<expected-sha256>'
+syncables cache openapi --owner atomic:agent:demo --sha256 '<archived-sha256>'
+```
+
+To check a published contract before a collection fetch, add
+`catalogDocument` with `url` and `sha256` to the collection config. The
+catalog pin describes the exact remote bytes. The local `document` may have
+additional overlays and has its own hash. If the remote bytes change, SyncD
+archives the candidate with the expected hash and stops before requesting
+collection data. A reviewer can compare the archived versions, decide
+whether changes are compatible or require a mapping, then explicitly update
+the pin and any affected local overlays. Changing the effective profile
+starts a collection history with its own schema pin. Older data remains
+readable under its original contract. A read projection can map historical
+data into a newer consumer shape. Writing back or round-tripping between
+native formats requires an explicit mapping in each relevant direction,
+including a policy for data that cannot be represented.
+
+A response body and each indexed object or array in it have an occurrence
+identifier derived from the recorded attempt and JSON Pointer. Two occurrences
+can share a content hash and have different IDs and schema addresses. Inspect
+them by run, sequence and pointer, or by the returned ID:
+
+```sh
+syncables cache object --owner atomic:agent:demo --run '<run-id>' \
+  --sequence 0 --pointer '/items/0/billing'
+syncables cache object --owner atomic:agent:demo --subject '<object-id>'
+```
+
+An available schema address identifies the pinned document and a JSON Pointer
+inside it. SyncD resolves local references, declared object properties and
+array items. A schema address records the contract declaration. It does not
+certify that the response passed full JSON Schema validation. Undeclared or
+ambiguous nested shapes remain readable with their object IDs and without
+a specific schema address. Historical runs without a verified contract link
+also remain readable. Schema documents have a 16 MiB archive limit,
+independent of the response-body limit.
+
+## Comments on archived data
+
+Use `syncables cache comment --owner ID --target JSON --message TEXT` to add
+a comment, and `syncables cache comments --owner ID` to list them. Supply the
+same `--target` to list comments on a single target. The owner identifies the
+local archive namespace. The optional `--author` sets a display label and
+defaults to the owner.
+
+| Target | JSON fields |
+| --- | --- |
+| Snapshot object | `kind: "object"`, `revision`, `subject`, optional `pointer` |
+| Archived response object | `kind: "object"`, `objectId` from `cache object` |
+| Snapshot diff | `kind: "diff"`, `before` and `after` revision hashes, optional `subject` and its `pointer` |
+| Schema | `kind: "schema"`, `document` hash, optional `pointer` |
+| Schema diff | `kind: "schema-diff"`, `before` and `after` document hashes, optional `pointer` |
+
+Pointers are JSON Pointers. Omit the pointer to address the whole selected
+object, document, or diff. Snapshot diffs require two revisions from the same
+collection history. A diff can address an addition, removal, or change at the
+target. Comments have their own IDs and timestamps in PostgreSQL and leave
+the archived objects and commit history intact.
+
+When you open a record in `syncables ui`, its comments include those written
+on earlier revisions in that record's history. **View revision** opens the
+same record at the revision where the comment was written. The single-item
+`syncables browse` command also returns these comments. Its `revisionLink`
+gives the item path and the value to pass to `--at`.

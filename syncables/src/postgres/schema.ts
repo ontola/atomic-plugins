@@ -22,6 +22,28 @@ CREATE TABLE IF NOT EXISTS syncables_cache.runs (
   started_at timestamptz NOT NULL DEFAULT clock_timestamp(), finished_at timestamptz,
   PRIMARY KEY(owner,id)
 );
+CREATE TABLE IF NOT EXISTS syncables_cache.openapi_documents (
+  owner text NOT NULL, hash text NOT NULL CHECK(hash ~ '^[a-f0-9]{64}$'), body bytea NOT NULL,
+  PRIMARY KEY(owner,hash)
+);
+CREATE TABLE IF NOT EXISTS syncables_cache.openapi_observations (
+  owner text NOT NULL, hash text NOT NULL, source text NOT NULL, expected_hash text NOT NULL,
+  observed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY(owner,hash,source,expected_hash),
+  FOREIGN KEY(owner,hash) REFERENCES syncables_cache.openapi_documents(owner,hash)
+);
+CREATE TABLE IF NOT EXISTS syncables_cache.run_openapi (
+  owner text NOT NULL, run uuid NOT NULL, document_hash text NOT NULL, path_template text NOT NULL,
+  PRIMARY KEY(owner,run),
+  FOREIGN KEY(owner,run) REFERENCES syncables_cache.runs(owner,id) ON DELETE CASCADE,
+  FOREIGN KEY(owner,document_hash) REFERENCES syncables_cache.openapi_documents(owner,hash)
+);
+CREATE TABLE IF NOT EXISTS syncables_cache.comments (
+  owner text NOT NULL, id uuid NOT NULL, target jsonb NOT NULL CHECK(jsonb_typeof(target)='object'),
+  author text NOT NULL, message text NOT NULL, created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY(owner,id)
+);
+CREATE INDEX IF NOT EXISTS comments_by_owner ON syncables_cache.comments(owner,created_at,id);
 CREATE TABLE IF NOT EXISTS syncables_cache.attempts (
   owner text NOT NULL, id uuid NOT NULL, run uuid NOT NULL, sequence integer NOT NULL,
   ordinal bigserial NOT NULL, connection text NOT NULL, authorization_context text NOT NULL,

@@ -1,4 +1,5 @@
 // @wc-ignore-file
+import { PostgresComments } from './comments.js';
 import { manageAccess } from './management.js';
 import { DaemonAuth, KeychainCredentials } from './auth.js';
 import { loadBrowserStatus, browserJobMatches } from './browser-status.js';
@@ -71,7 +72,10 @@ export async function browserCommand(
       })),
     );
     if (controller.signal.aborted) return;
+    const comments = new PostgresComments(archive, config.owner);
     server = await startBrowserServer({
+      recordComments: (revision, subjects) =>
+        comments.listForSubjects(revision, subjects),
       store,
       collections,
       port: Number(port),
