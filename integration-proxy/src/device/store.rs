@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS device_grants (
  status TEXT NOT NULL DEFAULT 'pending', owner TEXT, connections TEXT[]
 );
 CREATE INDEX IF NOT EXISTS device_grants_expiry_idx ON device_grants(expires_at);
+ALTER TABLE device_grants ADD COLUMN IF NOT EXISTS network TEXT;
+CREATE INDEX IF NOT EXISTS device_grants_network_idx ON device_grants(network);
 CREATE TABLE IF NOT EXISTS device_approval_challenges (
  challenge_hash TEXT PRIMARY KEY, device_hash TEXT NOT NULL REFERENCES device_grants ON DELETE CASCADE,
  owner TEXT NOT NULL, expires_at TIMESTAMPTZ NOT NULL
@@ -65,8 +67,15 @@ async fn sweep(tx: &tokio_postgres::Transaction<'_>) -> Result<(), Error> {
     Ok(())
 }
 
+/// Retained grants (expiry tombstones included) one client network may hold.
+pub(crate) const GRANTS_PER_NETWORK: i64 = 100;
+/// Retained grants in total: a backstop well above any one network's share.
+const GRANTS_TOTAL: i64 = 100_000;
+
+/// `network` is the caller's keyed network bucket, never an address.
 pub async fn create(
     security: &Security,
+    network: &str,
     client: &str,
     audience: &str,
     scope: &str,
@@ -89,10 +98,17 @@ pub async fn create(
         .query_one("SELECT COUNT(*) FROM device_grants", &[])
         .await?
         .get(0);
-    if count >= 10_000 {
+    let held: i64 = tx
+        .query_one(
+            "SELECT COUNT(*) FROM device_grants WHERE network=$1",
+            &[&network],
+        )
+        .await?
+        .get(0);
+    if count >= GRANTS_TOTAL || held >= GRANTS_PER_NETWORK {
         return Err(Error::limited());
     }
-    tx.execute("INSERT INTO device_grants(device_hash,user_hash,client_id,audience,scope,expires_at) VALUES($1,$2,$3,$4,$5,clock_timestamp()+INTERVAL '10 minutes')", &[&hash(&device), &hash(&user), &client, &audience, &scope]).await?;
+    tx.execute("INSERT INTO device_grants(device_hash,user_hash,client_id,audience,scope,expires_at,network) VALUES($1,$2,$3,$4,$5,clock_timestamp()+INTERVAL '10 minutes',$6)", &[&hash(&device), &hash(&user), &client, &audience, &scope, &network]).await?;
     tx.commit().await?;
     Ok((device, format!("{}-{}", &user[..5], &user[5..])))
 }

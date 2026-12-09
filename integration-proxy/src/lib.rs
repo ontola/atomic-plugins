@@ -106,6 +106,9 @@ struct AppState {
     key_check_window: std::time::Duration,
     /// `TRUST_FORWARDED_FOR`: where that limit finds the client address.
     trust_forwarded_for: config::TrustForwardedFor,
+    /// `CONNECT_RETURN_ORIGINS`: when set, the only return addresses
+    /// `/connect` accepts.
+    return_origins: Option<Arc<[String]>>,
     /// The webhook inbox and its routes, only with `WEBHOOKS_ENABLED=true`.
     webhooks: Option<Arc<webhooks::Webhooks>>,
     /// The sliding logs pacing this instance's requests under providers'
@@ -285,6 +288,7 @@ pub async fn build_app_with_access(
         key_check_limit: config.key_check_limit_per_hour,
         key_check_window: KEY_CHECK_WINDOW,
         trust_forwarded_for: config.trust_forwarded_for,
+        return_origins: config.connect_return_origins.clone().map(Arc::from),
         webhooks,
         pacer: Arc::default(),
         #[cfg(test)]
