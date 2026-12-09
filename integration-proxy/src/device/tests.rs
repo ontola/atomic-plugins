@@ -88,9 +88,18 @@ impl Fixture {
         }
     }
     async fn create(&self, scope: &str) -> (String, String) {
-        store::create(&self.security, "syncables-cli", &self.state.base_url, scope)
-            .await
-            .unwrap()
+        // A bucket of its own, so tests sharing a database never meet the
+        // per-network cap.
+        let network = secret("test_network_");
+        store::create(
+            &self.security,
+            &network,
+            "syncables-cli",
+            &self.state.base_url,
+            scope,
+        )
+        .await
+        .unwrap()
     }
     async fn challenge(&self, code: &str) -> Value {
         store::challenge(
@@ -167,6 +176,25 @@ impl Fixture {
         )
         .await
     }
+}
+
+#[tokio::test]
+#[ignore = "requires TEST_DATABASE_URL; CI runs with --include-ignored"]
+async fn one_network_at_its_grant_cap_leaves_other_networks_room() {
+    let f = Fixture::new(71).await;
+    let create = |network: String| {
+        let (security, base) = (f.security.clone(), f.state.base_url.clone());
+        async move { store::create(&security, &network, "syncables-cli", &base, "proxy:read").await }
+    };
+    let busy = secret("test_network_");
+    for _ in 0..store::GRANTS_PER_NETWORK {
+        create(busy.clone()).await.unwrap();
+    }
+    assert_eq!(
+        create(busy.clone()).await.unwrap_err().status,
+        StatusCode::TOO_MANY_REQUESTS
+    );
+    create(secret("test_network_")).await.unwrap();
 }
 
 #[tokio::test]
@@ -657,6 +685,17 @@ async fn discovery_forms_and_brute_force_limits_match_the_public_cli_contract() 
         json!(["none"])
     );
     // This network bucket is private to this test; untrusted XFF is ignored.
+    // Earlier runs against the same database leave this network's grants
+    // behind for an hour; they would count towards its retained-grant cap.
+    f.security
+        .client()
+        .await
+        .execute(
+            "DELETE FROM device_grants WHERE network=$1",
+            &[&f.security.key_check_bucket("device:grants", "192.0.2.209")],
+        )
+        .await
+        .unwrap();
     let request = || {
         Request::builder()
             .method("POST")
