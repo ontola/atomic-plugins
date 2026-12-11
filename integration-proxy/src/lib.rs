@@ -467,6 +467,7 @@ fn router(state: AppState) -> Router {
         .route("/oauth/:provider/callback", get(oauth::callback))
         .route("/oauth/:provider/help", get(authorization_help::page))
         .route("/catalog", get(catalog::list))
+        .route("/bundle/:hash", get(catalog::bundle))
         .route("/catalog/apps", get(catalog::apps))
         .route("/catalog/:file", get(catalog::document))
         .layer(browser_cors())

@@ -1916,3 +1916,31 @@ The Notion reader regression demonstrates that capped pages retain their
 records but cannot be marked complete. Existing dated catalogs and the proxy
 source default remain unchanged. Runtime rollout still requires selecting the
 candidate explicitly and using a reader supporting the incomplete marker.
+
+### Publishing Syncables ontology bundles
+
+Generate from a dated catalog with Node 22 or later. Run from the repository root:
+
+```sh
+npm ci --prefix overlays/scripts/ontology-bundles --ignore-scripts
+node overlays/scripts/ontology-bundles/generate.mjs overlays/catalog/2026-11-20-reference-links.json overlays/catalog/2026-12-11-ontology-bundles.json
+```
+
+For the next release, supply the candidate catalog and a fresh dated output path.
+The generator creates one manifest per platform with declared CRUD resources.
+Each logical entity collection has a namespace under
+`https://integrations.atomic.place/ns/<platform>/<collection>`. Repository
+filters share the issue namespace. Properties use the Atomic v1 hash except
+when a single declared target adds a symbolic Class reference under v2.
+Polymorphic links keep their target options in the Class's relation metadata.
+Class identity includes its namespace, shortname and sorted required Property
+IDs. The manifest also records recommendations, enum constraints and pinned
+source URLs. The bundle digest is BLAKE3 over JCS bytes with the derive-key
+context `atomic ontology bundle identity v1`.
+
+Commit the dated catalog and new files under `overlays/bundles/`. Retain
+previous files. Wait for **Overlays published** to verify the archive on Pages,
+then select the dated catalog through the proxy's `CATALOG_PATH` with a
+bundle-aware proxy release. Its startup checks every advertised digest and its
+source pins before serving the catalog. Clients discover the immutable URL in
+`/catalog/apps` as `ontologyBundle` and follow `/bundle/<hash>` to the archive.

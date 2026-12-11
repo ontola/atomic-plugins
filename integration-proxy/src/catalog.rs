@@ -15,6 +15,7 @@ use crate::AppState;
 pub struct Catalog {
     documents: BTreeMap<String, String>,
     selections: BTreeMap<String, Value>,
+    bundles: BTreeMap<String, String>,
 }
 
 #[derive(Deserialize)]
@@ -26,6 +27,8 @@ struct CatalogConfig {
 struct PlatformConfig {
     name: String,
     openapi: String,
+    #[serde(rename = "ontologyBundle")]
+    ontology_bundle: Option<String>,
     #[serde(default)]
     overlays: Vec<String>,
     #[serde(default)]
@@ -58,6 +61,7 @@ impl Catalog {
             )]
             .into(),
             selections: [(platform.to_owned(), selection)].into(),
+            ..Self::default()
         }
     }
     #[cfg(test)]
@@ -112,6 +116,7 @@ impl Catalog {
         let config = parse_catalog_config(&source, path)?;
         let mut documents = BTreeMap::new();
         let mut selections = BTreeMap::new();
+        let mut bundles = BTreeMap::new();
 
         for platform in config.platforms {
             valid_platform_name(&platform.name)?;
@@ -137,6 +142,15 @@ impl Catalog {
                 ));
             }
             refuse_ref_path_items(&platform.name, &document)?;
+            if let Some(pin) = &platform.ontology_bundle {
+                let hash = pin
+                    .strip_prefix(BUNDLE_PREFIX)
+                    .filter(|hash| valid_bundle_hash(hash))
+                    .ok_or_else(|| format!("invalid ontology bundle URL for {}", platform.name))?;
+                let body = fetch_source(client, &bundle_archive_url(hash), mirror).await?;
+                verify_bundle(&platform, hash, &body)?;
+                bundles.insert(platform.name.clone(), pin.clone());
+            }
             if let Some(selection) = platform.selection {
                 for problem in crate::pacing::plan_selection_problems(&document, &selection) {
                     tracing::warn!(platform = %platform.name, "{problem}");
@@ -152,6 +166,7 @@ impl Catalog {
         Ok(Self {
             documents,
             selections,
+            bundles,
         })
     }
 
@@ -1051,6 +1066,47 @@ fn merge(destination: &mut Value, update: Value) {
     }
 }
 
+const BUNDLE_PREFIX: &str = "https://integrations.atomic.place/bundle/";
+
+fn valid_bundle_hash(hash: &str) -> bool {
+    hash.len() == 64
+        && hash
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
+fn bundle_archive_url(hash: &str) -> String {
+    format!("{}bundles/{hash}.json", crate::config::OVERLAYS_PAGES_BASE)
+}
+
+fn verify_bundle(platform: &PlatformConfig, hash: &str, body: &str) -> Result<(), String> {
+    let digest = blake3::derive_key("atomic ontology bundle identity v1", body.as_bytes());
+    if blake3::Hash::from(digest).to_hex().as_str() != hash {
+        return Err(format!(
+            "ontology bundle digest mismatch for {}",
+            platform.name
+        ));
+    }
+    let bundle: Value = serde_json::from_str(body).map_err(|err| err.to_string())?;
+    let sources = serde_json::json!({"openapi": platform.openapi, "overlays": platform.overlays});
+    if bundle["version"] != 1 || bundle["platform"] != platform.name || bundle["sources"] != sources
+    {
+        return Err(format!(
+            "ontology bundle sources disagree with catalog for {}",
+            platform.name
+        ));
+    }
+    Ok(())
+}
+
+pub async fn bundle(Path(hash): Path<String>) -> Response {
+    if !valid_bundle_hash(&hash) {
+        return StatusCode::NOT_FOUND.into_response();
+    }
+    // Historical bundles remain reachable independently of the active catalog.
+    axum::response::Redirect::permanent(&bundle_archive_url(&hash)).into_response()
+}
+
 pub async fn list(State(state): State<AppState>) -> Json<Vec<String>> {
     Json(state.catalog.names())
 }
@@ -1071,6 +1127,8 @@ pub struct AppEntry {
     name: String,
     description: Option<String>,
     document: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    ontology_bundle: Option<String>,
 }
 
 /// Versioned catalog metadata for user-facing Apps discovery.
@@ -1103,6 +1161,7 @@ pub async fn apps(State(state): State<AppState>) -> Json<AppIndex> {
 
             AppEntry {
                 document: format!("/catalog/{id}.yaml"),
+                ontology_bundle: state.catalog.bundles.get(&id).cloned(),
                 id,
                 name,
                 description,
@@ -1441,6 +1500,67 @@ mod tests {
         );
     }
     use super::*;
+
+    #[test]
+    fn published_bundle_pins_match_bytes_and_sources() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../overlays");
+        let text =
+            fs::read_to_string(root.join("catalog/2026-12-11-ontology-bundles.json")).unwrap();
+        let config = parse_catalog_config(&text, "fixture").unwrap();
+        let mut verified = 0;
+        for platform in config.platforms {
+            let Some(pin) = &platform.ontology_bundle else {
+                continue;
+            };
+            let hash = pin.strip_prefix(BUNDLE_PREFIX).unwrap();
+            assert!(valid_bundle_hash(hash));
+            let bytes =
+                fs::read_to_string(root.join("bundles").join(format!("{hash}.json"))).unwrap();
+            verify_bundle(&platform, hash, &bytes).unwrap();
+            assert!(verify_bundle(&platform, hash, &(bytes + " ")).is_err());
+            verified += 1;
+        }
+        assert_eq!(verified, 16);
+    }
+
+    #[tokio::test]
+    #[ignore = "downloads the pinned OADs for all 17 platforms"]
+    async fn bundle_catalog_loads_before_discovery_exposes_its_pins() {
+        let catalog = Catalog::load_checked_in_file(
+            &crate::build_http_client(),
+            "catalog/2026-12-11-ontology-bundles.json",
+        )
+        .await
+        .unwrap();
+        assert_eq!(catalog.names().len(), 17);
+        let mut state = crate::test_support::state(None);
+        state.catalog = catalog;
+        let index = apps(State(state)).await.0;
+        assert_eq!(
+            index
+                .platforms
+                .iter()
+                .filter(|app| app.ontology_bundle.is_some())
+                .count(),
+            16
+        );
+        assert!(index
+            .platforms
+            .iter()
+            .any(|app| app.id == "box" && app.ontology_bundle.is_none()));
+    }
+
+    #[tokio::test]
+    async fn archive_route_is_independent_of_active_catalog() {
+        let hash = "a".repeat(64);
+        let response = bundle(Path(hash.clone())).await;
+        assert_eq!(response.status(), StatusCode::PERMANENT_REDIRECT);
+        assert_eq!(response.headers()["location"], bundle_archive_url(&hash));
+        assert_eq!(
+            bundle(Path("invalid".into())).await.status(),
+            StatusCode::NOT_FOUND
+        );
+    }
 
     /// The default catalog is `overlays/` + `DEFAULT_CATALOG_FILE` as GitHub
     /// Pages publishes it, and every overlay any dated catalog lists is a
@@ -2180,7 +2300,7 @@ mod tests {
             .collect();
         let mut state = crate::test_support::state(None);
         state.base_url = "http://localhost".into();
-        state.catalog = Catalog { documents, selections: [("moneybird".into(), serde_json::json!({"query_overrides": [{"path":"/records", "values":{"include_archived":true}}]}))].into() };
+        state.catalog = Catalog { documents, selections: [("moneybird".into(), serde_json::json!({"query_overrides": [{"path":"/records", "values":{"include_archived":true}}]}))].into(), ..Default::default() };
         crate::router(state)
     }
 
