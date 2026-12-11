@@ -36,6 +36,7 @@ jobs:
               for platform in json.loads(catalog.read_text())["platforms"]:
                   sources = [platform["openapi"], *platform.get("overlays", [])]
                   paths += [url[len(base):] for url in sources if url.startswith(base)]
+          paths += [str(path) for path in pathlib.Path("bundles").glob("*.json")]
           # Every published overlay revision, including uncatalogued providers.
           paths += [str(path) for path in pathlib.Path("APIs").rglob("*-overlay.yaml")]
           paths = sorted(set(paths))

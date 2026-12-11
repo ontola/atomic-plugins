@@ -1,5 +1,13 @@
 # Test coverage
 
+## Ontology bundle publication
+
+`catalog::tests::published_bundle_pins_match_bytes_and_sources` verifies the dated
+catalog against the archived files and rejects altered bytes.
+`bundle_catalog_loads_before_discovery_exposes_its_pins` loads every pinned OAD
+and checks discovery. `archive_route_is_independent_of_active_catalog` checks
+historical hash routing.
+
 ## Agent-signed connections (issue #54)
 
 | Behavior | Coverage |

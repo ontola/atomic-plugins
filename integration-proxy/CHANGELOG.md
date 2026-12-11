@@ -5,6 +5,8 @@ described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
 
 ## Unreleased
 
+- Catalog Apps can advertise an immutable ontology bundle. The proxy verifies each pin before serving the catalog and resolves historical bundle URLs through the published archive.
+
 - OAuth connections and pending authorizations bind the client ID that issued
   them. Operators can retain previous registrations and an explicit legacy
   fallback while rotating the active client, without sending old refresh tokens
