@@ -59,6 +59,30 @@
       }
     },
     {
+      "id": "timeline",
+      "name": "Timeline",
+      "description": "Browse rows by day and open an item to see its details.",
+      "type": "collection-view",
+      "readOnly": true,
+      "bindings": {
+        "date": {
+          "match": [
+            {
+              "datatype": "date"
+            },
+            {
+              "datatype": "timestamp"
+            }
+          ]
+        }
+      },
+      "bundle": {
+        "version": "1.0.0",
+        "url": "./timeline.js",
+        "sha256": "d5345cf182ef76d9136f21816ad9e77d9c783cc0fff12e2dc55c4d5701e122c5"
+      }
+    },
+    {
       "id": "timer",
       "name": "Timer",
       "type": "collection-view",

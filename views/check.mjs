@@ -45,3 +45,10 @@ for (const { id, bundle, releases = [] } of entries) {
 }
 
 console.log(`Verified ${seen.size} collection-view bundles`);
+
+const tests = spawnSync(
+  process.execPath,
+  ['--test', fileURLToPath(new URL('./timeline.test.mjs', catalogUrl))],
+  { stdio: 'inherit' },
+);
+assert.equal(tests.status, 0, 'Timeline tests failed');
