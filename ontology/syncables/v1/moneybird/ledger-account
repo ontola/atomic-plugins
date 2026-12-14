@@ -1,0 +1,203 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-ledger-account",
+    "https://atomicdata.dev/properties/name": "moneybird / ledger_account",
+    "https://atomicdata.dev/properties/description": "The `ledger_account` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/ledger-account"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:05a545448600e661bf4215afa4f0bedaafa9a78e53bd9bda0b99c213e292cf4b",
+      "atomic:prop:41a136db5dc43d964eeec01ce0b3f65669f10d4ac1dd73e3517e0d9ace8bfcfb",
+      "atomic:prop:56ba57984f5583b50686ebd2b09f60c0811591383e1d1b9fc8097d81596a2c4c",
+      "atomic:prop:5dcfe0294c34dcba068b9395568cc52eca06d11f5efd938497ccad14a3b63dec",
+      "atomic:prop:64aed93be1fd402b7f1c1bee4bce3736a68ff6166c8957f29e9a8e7f7454f0e5",
+      "atomic:prop:910527ee3f3cd02bc35d9e3d20403fdc3a2f69964da1e68f44d5be81db9bbe69",
+      "atomic:prop:92fa63e4ff23920ced9c86e1c0c9d7c34260a1d9ec7d970aa6f947c3270371f7",
+      "atomic:prop:a4262c804883f8f054e365e10e4cb20989b3015b7c5dd18a839024c4b2a2182b",
+      "atomic:prop:a43a8e9f02a85d1f79d18fd5d7a2b2970b0c5f0e24c5d60d20f6c34f9309b0fa",
+      "atomic:prop:d1dbb4185452d587dc2668ceac59aa093c0f0da9622f54768ed0f9af0d7cbdcf",
+      "atomic:prop:e2a55804fc082581fe33e682389fb7f232d07caf381ed991461d68eb78190cd1",
+      "atomic:prop:ed477410d32153e1eb96e7ef3894104ddb7a24528721aa9b72fa1eccec85e5bd"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/ledger-account",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "ledger-account",
+    "https://atomicdata.dev/properties/name": "ledger_account",
+    "https://atomicdata.dev/properties/description": "The `ledger_account` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:05a545448600e661bf4215afa4f0bedaafa9a78e53bd9bda0b99c213e292cf4b",
+      "atomic:prop:41a136db5dc43d964eeec01ce0b3f65669f10d4ac1dd73e3517e0d9ace8bfcfb",
+      "atomic:prop:56ba57984f5583b50686ebd2b09f60c0811591383e1d1b9fc8097d81596a2c4c",
+      "atomic:prop:5dcfe0294c34dcba068b9395568cc52eca06d11f5efd938497ccad14a3b63dec",
+      "atomic:prop:64aed93be1fd402b7f1c1bee4bce3736a68ff6166c8957f29e9a8e7f7454f0e5",
+      "atomic:prop:910527ee3f3cd02bc35d9e3d20403fdc3a2f69964da1e68f44d5be81db9bbe69",
+      "atomic:prop:92fa63e4ff23920ced9c86e1c0c9d7c34260a1d9ec7d970aa6f947c3270371f7",
+      "atomic:prop:a4262c804883f8f054e365e10e4cb20989b3015b7c5dd18a839024c4b2a2182b",
+      "atomic:prop:a43a8e9f02a85d1f79d18fd5d7a2b2970b0c5f0e24c5d60d20f6c34f9309b0fa",
+      "atomic:prop:d1dbb4185452d587dc2668ceac59aa093c0f0da9622f54768ed0f9af0d7cbdcf",
+      "atomic:prop:e2a55804fc082581fe33e682389fb7f232d07caf381ed991461d68eb78190cd1",
+      "atomic:prop:ed477410d32153e1eb96e7ef3894104ddb7a24528721aa9b72fa1eccec85e5bd"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:a43a8e9f02a85d1f79d18fd5d7a2b2970b0c5f0e24c5d60d20f6c34f9309b0fa": {
+        "enum": [
+          "non_current_assets",
+          "current_assets",
+          "equity",
+          "non_current_liabilities",
+          "current_liabilities",
+          "revenue",
+          "direct_costs",
+          "expenses",
+          "other_income_expenses",
+          "other",
+          "temporary",
+          "provisions"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:910527ee3f3cd02bc35d9e3d20403fdc3a2f69964da1e68f44d5be81db9bbe69",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:92fa63e4ff23920ced9c86e1c0c9d7c34260a1d9ec7d970aa6f947c3270371f7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:5dcfe0294c34dcba068b9395568cc52eca06d11f5efd938497ccad14a3b63dec",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a43a8e9f02a85d1f79d18fd5d7a2b2970b0c5f0e24c5d60d20f6c34f9309b0fa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "account-type",
+    "https://atomicdata.dev/properties/name": "account_type",
+    "https://atomicdata.dev/properties/description": "`account_type` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:05a545448600e661bf4215afa4f0bedaafa9a78e53bd9bda0b99c213e292cf4b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "account-id",
+    "https://atomicdata.dev/properties/name": "account_id",
+    "https://atomicdata.dev/properties/description": "`account_id` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:ed477410d32153e1eb96e7ef3894104ddb7a24528721aa9b72fa1eccec85e5bd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "parent-id",
+    "https://atomicdata.dev/properties/name": "parent_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:56ba57984f5583b50686ebd2b09f60c0811591383e1d1b9fc8097d81596a2c4c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "active",
+    "https://atomicdata.dev/properties/name": "active",
+    "https://atomicdata.dev/properties/description": "`active` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:a4262c804883f8f054e365e10e4cb20989b3015b7c5dd18a839024c4b2a2182b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:d1dbb4185452d587dc2668ceac59aa093c0f0da9622f54768ed0f9af0d7cbdcf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:e2a55804fc082581fe33e682389fb7f232d07caf381ed991461d68eb78190cd1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "allowed-document-types",
+    "https://atomicdata.dev/properties/name": "allowed_document_types",
+    "https://atomicdata.dev/properties/description": "`allowed_document_types` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:41a136db5dc43d964eeec01ce0b3f65669f10d4ac1dd73e3517e0d9ace8bfcfb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "taxonomy-item",
+    "https://atomicdata.dev/properties/name": "taxonomy_item",
+    "https://atomicdata.dev/properties/description": "`taxonomy_item` of `ledger_account`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:64aed93be1fd402b7f1c1bee4bce3736a68ff6166c8957f29e9a8e7f7454f0e5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+    "https://atomicdata.dev/properties/shortname": "financial-account-id",
+    "https://atomicdata.dev/properties/name": "financial_account_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

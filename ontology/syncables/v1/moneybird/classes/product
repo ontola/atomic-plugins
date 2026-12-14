@@ -1,0 +1,38 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/product",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/product",
+  "https://atomicdata.dev/properties/shortname": "product",
+  "https://atomicdata.dev/properties/name": "product",
+  "https://atomicdata.dev/properties/description": "The `product` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:05baa99fa8930cde783d75ca58b31fab37f6616eac9ea8e51b8b28354b2fac7d",
+    "atomic:prop:1470f016c231cda7f5da38b85cfc4d5c694cbc1914630d88d752b1fb15c600f4",
+    "atomic:prop:1963bad17207e20b86d2270fb67894f28d391f164d3236b899ad5374ff12641a",
+    "atomic:prop:6d50b96f62ce46cd13feac0ccd1d5858c2d186af696a146c5564821bd983d42e",
+    "atomic:prop:7958c2957a767eca19ab5319ba49239dec39143be3610bd6eed5d87e49cd64bc",
+    "atomic:prop:7965e79fbfb09a5be080e2381b4647acd6995e578c2fd4d248cea2b9aa31a279",
+    "atomic:prop:98cef323b3486cd2bb3a7e12aba9bfb73c0feeacee71129a0f9c0c99e88294f4",
+    "atomic:prop:9dbc32c35f5f12622cd17e2a5b5b66508d7c583c6bd2e545bda90945a89485e7",
+    "atomic:prop:d16c3286658030c1b1016df19ff9fb94bae6b17eb909defcff63a17fa126ba27",
+    "atomic:prop:e7c14247215172886c8407ac11b1f389a389117d3ba9188749402b1062de99a7",
+    "atomic:prop:eb7ba1e6d185c7b3467f6aa63c4b0b214c3b16d43d330c764bc1b0860cc4e747",
+    "atomic:prop:ee6a4ee7fe418af84989cc1619fcffcd616c70b7986ea4b8e760c9c228064ed7",
+    "atomic:prop:fe75aeb90143143b5f25e1dd9ad50600e5570241985c418a469678b947882ecf"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:e7c14247215172886c8407ac11b1f389a389117d3ba9188749402b1062de99a7": {
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year",
+        null
+      ]
+    }
+  }
+}

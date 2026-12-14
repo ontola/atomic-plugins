@@ -1,0 +1,89 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-project",
+    "https://atomicdata.dev/properties/name": "moneybird / project",
+    "https://atomicdata.dev/properties/description": "The `project` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/project"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:3ba0c46006e3b9f84325dfa4d21b470a386681824a4f824583267bf91940d862",
+      "atomic:prop:3f9e2dd97baa50cd96d2bb5ddc078591e8230e2eacd34f2327dae637ca30aeda",
+      "atomic:prop:ad31c63ab66e83a3323459c6c1b83a6efc9dac8ca1607f1bb4b703e96755335e",
+      "atomic:prop:dc02a4605293389706fe15b4d1d4f0e5d4b6fd8b4b68a84dfadbb18d2872458b"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/project",
+    "https://atomicdata.dev/properties/shortname": "project",
+    "https://atomicdata.dev/properties/name": "project",
+    "https://atomicdata.dev/properties/description": "The `project` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:3ba0c46006e3b9f84325dfa4d21b470a386681824a4f824583267bf91940d862",
+      "atomic:prop:3f9e2dd97baa50cd96d2bb5ddc078591e8230e2eacd34f2327dae637ca30aeda",
+      "atomic:prop:ad31c63ab66e83a3323459c6c1b83a6efc9dac8ca1607f1bb4b703e96755335e",
+      "atomic:prop:dc02a4605293389706fe15b4d1d4f0e5d4b6fd8b4b68a84dfadbb18d2872458b"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:ad31c63ab66e83a3323459c6c1b83a6efc9dac8ca1607f1bb4b703e96755335e": {
+        "enum": [
+          "active",
+          "archived"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:3f9e2dd97baa50cd96d2bb5ddc078591e8230e2eacd34f2327dae637ca30aeda",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/project",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:dc02a4605293389706fe15b4d1d4f0e5d4b6fd8b4b68a84dfadbb18d2872458b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/project",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:ad31c63ab66e83a3323459c6c1b83a6efc9dac8ca1607f1bb4b703e96755335e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/project",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3ba0c46006e3b9f84325dfa4d21b470a386681824a4f824583267bf91940d862",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/project",
+    "https://atomicdata.dev/properties/shortname": "budget",
+    "https://atomicdata.dev/properties/name": "budget",
+    "https://atomicdata.dev/properties/description": "`budget` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/classes/task",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+  "https://atomicdata.dev/properties/shortname": "task",
+  "https://atomicdata.dev/properties/name": "task",
+  "https://atomicdata.dev/properties/description": "An active task in the authenticated Todoist account.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:2f8518201999214438976a6eaa322724bcbf6ec9a58b77cc6b2a8a691529af5a",
+    "atomic:prop:d20b1cf5910d9ef82c0369b08e19efd4c5d7ec458920a5c61ecb0070e02741f3",
+    "atomic:prop:fbb3ceb7c1bf33b469ac7d42278a589f104aa517292ced5051bd74328318e46b"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0636df272ccd98d35f29b8ae8d55d89042dc4e2e044b16aad55a70ab2217f68e",
+    "atomic:prop:0eff8ed2496b80d1147f61988f882774ae946c1ac200a3e47fd26d5ff3b834ba",
+    "atomic:prop:2945f2d5483c33ecec6db16d82dac7f0b226aceaa3ca589be01c8e2961086353",
+    "atomic:prop:32db6ded0a7dd9fb781d93a7af278aa60c9e7242b29b71260b038583f48480a9",
+    "atomic:prop:357061e8a50a5d218bdfc2c30cf2e031d62ebd8794dbd36002d34731332283bf",
+    "atomic:prop:7544178c2c5cc7bc1b4d1c914031e7b4e2a64f7c6c13ffe312c6445568343e75",
+    "atomic:prop:89a650ab1750facadc649405fdc90840f5c04a5634c75b61ed19a6d0b74f02c4",
+    "atomic:prop:bf611a3d2837d857ecfdcea0feb94b30fb008b9a96a97268c6b5a49f19d606a9",
+    "atomic:prop:f2ce313f9494faab64f3fca68615e1817ab52f5bb134a5dc535a33ac861057dc",
+    "atomic:prop:f32d3f2b2d6d6e2df92147347fedc26eca6c2c05e0acd5492c59f14079695850",
+    "atomic:prop:f535bfd82f451c8f80a17f69c24d1fa209f6a4958f97c73a7b64dd09fc08bdfc"
+  ]
+}

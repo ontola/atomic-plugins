@@ -1,0 +1,28 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/classes/task",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/task",
+  "https://atomicdata.dev/properties/shortname": "task",
+  "https://atomicdata.dev/properties/name": "task",
+  "https://atomicdata.dev/properties/description": "The `task` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:083ff0e2136885a58f189195c870fbc4cafc1786f37b508652d1716866dd1b19",
+    "atomic:prop:1dadc1a667bf542804642169f7e76b17c22b3634161e505cc3cad4c2cbbf2eb5",
+    "atomic:prop:1e1e5598a3c69676340d25a1f3c0976518311f93477b48a7ef5ec677bdf6c314",
+    "atomic:prop:551f3e0b0abc662660ae568fe502fd5f19d228b81a7a00b45ba90f96d5b4117c",
+    "atomic:prop:7e05f6bf627285deb5aa6f0e4dc34d74696ae5c324623449bd6a55a171588c17",
+    "atomic:prop:85042fa5ad34f80214ff26a065d1d91cc64bf84a08d9a533ab0d419f1fe2a793",
+    "atomic:prop:b86bcc440a101d8a739a77e174f8b3c566ed8dba33cf573f5780519575f2d453",
+    "atomic:prop:c17d569943e48f586157ee998fe19f960ec450321b3cfb5cbaf2075b38fd250f",
+    "atomic:prop:c394443934cae91f2419ddef35f20595bdf76f4ea72beeb6de90aef1e5f7c51f",
+    "atomic:prop:dd179467a9c35554c874604ac282c18ddc34fae2c4b5a02f92c7f1515d33e556",
+    "atomic:prop:deb96949bc3ba2e0467aa919943e043ef23b047ee25627bd89b0b133b40bc0cc",
+    "atomic:prop:e13757da8e78837f6b3c3ff7c1d474710c1a6a3666f335a09ffab6e4ada2e6ed",
+    "atomic:prop:e1588d766fd4c6080bea371d6e5b419b14f9bfd5a67083429a075e03f99e7a6b",
+    "atomic:prop:f24a4620b973832ea02cb3913cac0f0226ed61663c6f520d14748fd7466f3be3",
+    "atomic:prop:faba9d78f5d7ba08bdc2a8148b68d3ae13dfd03c785e146140776474f75f1ebf"
+  ]
+}

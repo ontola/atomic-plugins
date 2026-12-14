@@ -1,0 +1,484 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-external-sales-invoice",
+    "https://atomicdata.dev/properties/name": "moneybird / external_sales_invoice",
+    "https://atomicdata.dev/properties/description": "The `external_sales_invoice` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/external-sales-invoice"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:04b0f7253635a5e1cc693aa315569221567e7241ae9ad4cf04c4e4a6850cd9e2",
+      "atomic:prop:180ef62b1bfe0657fd2bcdf170b47b8a1ba0e8a5e3ad3d06607ca08327a3b783",
+      "atomic:prop:1ee4f7991d17f018bb1bd0c95313ec7a87f3be4505faab77eb5684fa542f862c",
+      "atomic:prop:1fe5b8da464b1df848aea988abc8b8ae30b4d2c0fdc8f3926a90829038ecddfb",
+      "atomic:prop:2ac989a0132f98fea84c8c7a2307f224e348f806ca64708870b07312ea436d92",
+      "atomic:prop:2bb303472c6427106ddec518a6e5ca387436c42a5570997f87d4b8f5631bf489",
+      "atomic:prop:2e0814c9ede3cdda3a2c8613f4026acc496b62080c4d7e6117bd474c297bdda0",
+      "atomic:prop:3123747509f39ce02ec149ec22e35a79a80bd605351d117c290c59c6779efb9d",
+      "atomic:prop:345533b1f0b3d267fcda9e040f924fc83c695ee792e71429e9e5fe1ca43d0dfd",
+      "atomic:prop:4f2228083e73869ccf7818c04f02283fd02b616a895d021949cc52cae32d2ca7",
+      "atomic:prop:6145c8720e3eee3323f8a0a201bc3b2524dbcd7d640d94c5477a9e0259dd3c74",
+      "atomic:prop:73772059952aa2bdc16d3c7651ada44626f924db256679fe7e229e062a977923",
+      "atomic:prop:785e8eba81847114128f49fe5b08bd4aa94b687a28dc94f4b9c4069ec5d41a8e",
+      "atomic:prop:87db047b5bca0ca42955aec8d120484e7fe1e2a847d822855c64cbe4d6f1b2d2",
+      "atomic:prop:90efb6defbc69c6f88483a281608f218f37ec2266e7a0a25b7bfee00bcd0d814",
+      "atomic:prop:921d588a004220be4f832b1279d550464aee82d22dafab29753d689bc0b55dbc",
+      "atomic:prop:9a6d03e74d1aacd957f413482d4aa06ca45a1f6099da7df899f26e3457104fca",
+      "atomic:prop:9b9cc148267327342da993d71467fe2c01cad73bb21423f904435d127bf9bc51",
+      "atomic:prop:9e892d524e828aaf41b42d83a24ef2d253a90e0227ff60862a7158ec4def48d3",
+      "atomic:prop:a0daaaffcca010b22d7569f4d70aafd75184224dd35e6a1efe27b87d41a138b0",
+      "atomic:prop:a293760f5503492ce14f80746e43ffcef01e072926a9f1b5f9d424d6f5fb0875",
+      "atomic:prop:b0be88e7b1f89616e5af0e2fd0527243f8b999538863772cc48412d30f81ceb5",
+      "atomic:prop:b888b767d653c46ad24115e67cdab0b3477bfcbef3899d1f25e012b66ae2c640",
+      "atomic:prop:c16adf85884715ca6ccad33329e79a00dd11ffa9ebaff490da9872364ef4eb0b",
+      "atomic:prop:c2153892874b61993e854bbfbdc4b37105860da1b4099b5a7ff374d2716d18ce",
+      "atomic:prop:cdb98147087990beaf5ac53d09da5adcc52a420fe501eb8d76d2b9a390d420cf",
+      "atomic:prop:cf4b0bb3cd044260ad83c1fe3b4136fd647f28ba219ea1144e7891a5642446cc",
+      "atomic:prop:dfa4c2cdd3c8e296a3a730cade9b405fc30e1f1604105f8df9655d0edef68286",
+      "atomic:prop:e11a35f84a3c68e5f955090d61a2682cd3be35d26b4e6f99fe945672ccdd4e95",
+      "atomic:prop:ebd42ec9238f69c220190db84634fd77651d07411d95e1df843d0ad6306f23c5",
+      "atomic:prop:ee5c60aedd5117c05861bb9a0d2c5de4d209be8aab1716d6c95bd816542fcd79",
+      "atomic:prop:f618ef8219d6c88ccb26aa7ed0582caf5788e80e821c7d8b46c64e16ea191761",
+      "atomic:prop:fcaa4b66c8fd5825297f58166244246c4576b98a05d2b379c1a8fb8c18d54d6f"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/external-sales-invoice",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "external-sales-invoice",
+    "https://atomicdata.dev/properties/name": "external_sales_invoice",
+    "https://atomicdata.dev/properties/description": "The `external_sales_invoice` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:04b0f7253635a5e1cc693aa315569221567e7241ae9ad4cf04c4e4a6850cd9e2",
+      "atomic:prop:180ef62b1bfe0657fd2bcdf170b47b8a1ba0e8a5e3ad3d06607ca08327a3b783",
+      "atomic:prop:1ee4f7991d17f018bb1bd0c95313ec7a87f3be4505faab77eb5684fa542f862c",
+      "atomic:prop:1fe5b8da464b1df848aea988abc8b8ae30b4d2c0fdc8f3926a90829038ecddfb",
+      "atomic:prop:2ac989a0132f98fea84c8c7a2307f224e348f806ca64708870b07312ea436d92",
+      "atomic:prop:2bb303472c6427106ddec518a6e5ca387436c42a5570997f87d4b8f5631bf489",
+      "atomic:prop:2e0814c9ede3cdda3a2c8613f4026acc496b62080c4d7e6117bd474c297bdda0",
+      "atomic:prop:3123747509f39ce02ec149ec22e35a79a80bd605351d117c290c59c6779efb9d",
+      "atomic:prop:345533b1f0b3d267fcda9e040f924fc83c695ee792e71429e9e5fe1ca43d0dfd",
+      "atomic:prop:4f2228083e73869ccf7818c04f02283fd02b616a895d021949cc52cae32d2ca7",
+      "atomic:prop:6145c8720e3eee3323f8a0a201bc3b2524dbcd7d640d94c5477a9e0259dd3c74",
+      "atomic:prop:73772059952aa2bdc16d3c7651ada44626f924db256679fe7e229e062a977923",
+      "atomic:prop:785e8eba81847114128f49fe5b08bd4aa94b687a28dc94f4b9c4069ec5d41a8e",
+      "atomic:prop:87db047b5bca0ca42955aec8d120484e7fe1e2a847d822855c64cbe4d6f1b2d2",
+      "atomic:prop:90efb6defbc69c6f88483a281608f218f37ec2266e7a0a25b7bfee00bcd0d814",
+      "atomic:prop:921d588a004220be4f832b1279d550464aee82d22dafab29753d689bc0b55dbc",
+      "atomic:prop:9a6d03e74d1aacd957f413482d4aa06ca45a1f6099da7df899f26e3457104fca",
+      "atomic:prop:9b9cc148267327342da993d71467fe2c01cad73bb21423f904435d127bf9bc51",
+      "atomic:prop:9e892d524e828aaf41b42d83a24ef2d253a90e0227ff60862a7158ec4def48d3",
+      "atomic:prop:a0daaaffcca010b22d7569f4d70aafd75184224dd35e6a1efe27b87d41a138b0",
+      "atomic:prop:a293760f5503492ce14f80746e43ffcef01e072926a9f1b5f9d424d6f5fb0875",
+      "atomic:prop:b0be88e7b1f89616e5af0e2fd0527243f8b999538863772cc48412d30f81ceb5",
+      "atomic:prop:b888b767d653c46ad24115e67cdab0b3477bfcbef3899d1f25e012b66ae2c640",
+      "atomic:prop:c16adf85884715ca6ccad33329e79a00dd11ffa9ebaff490da9872364ef4eb0b",
+      "atomic:prop:c2153892874b61993e854bbfbdc4b37105860da1b4099b5a7ff374d2716d18ce",
+      "atomic:prop:cdb98147087990beaf5ac53d09da5adcc52a420fe501eb8d76d2b9a390d420cf",
+      "atomic:prop:cf4b0bb3cd044260ad83c1fe3b4136fd647f28ba219ea1144e7891a5642446cc",
+      "atomic:prop:dfa4c2cdd3c8e296a3a730cade9b405fc30e1f1604105f8df9655d0edef68286",
+      "atomic:prop:e11a35f84a3c68e5f955090d61a2682cd3be35d26b4e6f99fe945672ccdd4e95",
+      "atomic:prop:ebd42ec9238f69c220190db84634fd77651d07411d95e1df843d0ad6306f23c5",
+      "atomic:prop:ee5c60aedd5117c05861bb9a0d2c5de4d209be8aab1716d6c95bd816542fcd79",
+      "atomic:prop:f618ef8219d6c88ccb26aa7ed0582caf5788e80e821c7d8b46c64e16ea191761",
+      "atomic:prop:fcaa4b66c8fd5825297f58166244246c4576b98a05d2b379c1a8fb8c18d54d6f"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:2e0814c9ede3cdda3a2c8613f4026acc496b62080c4d7e6117bd474c297bdda0": {
+        "enum": [
+          "new",
+          "open",
+          "late",
+          "paid",
+          "uncollectible",
+          "pending_payment"
+        ]
+      },
+      "atomic:prop:1fe5b8da464b1df848aea988abc8b8ae30b4d2c0fdc8f3926a90829038ecddfb": {
+        "enum": [
+          "upload",
+          "endpoint",
+          "si",
+          "email",
+          "si_local",
+          "si_peppol",
+          "api",
+          "moneybird_bv",
+          "mollie",
+          null
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:dfa4c2cdd3c8e296a3a730cade9b405fc30e1f1604105f8df9655d0edef68286",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:345533b1f0b3d267fcda9e040f924fc83c695ee792e71429e9e5fe1ca43d0dfd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:c2153892874b61993e854bbfbdc4b37105860da1b4099b5a7ff374d2716d18ce",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ee5c60aedd5117c05861bb9a0d2c5de4d209be8aab1716d6c95bd816542fcd79",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "`contact` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:fcaa4b66c8fd5825297f58166244246c4576b98a05d2b379c1a8fb8c18d54d6f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "date",
+    "https://atomicdata.dev/properties/name": "date",
+    "https://atomicdata.dev/properties/description": "`date` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:2e0814c9ede3cdda3a2c8613f4026acc496b62080c4d7e6117bd474c297bdda0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4f2228083e73869ccf7818c04f02283fd02b616a895d021949cc52cae32d2ca7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "due-date",
+    "https://atomicdata.dev/properties/name": "due_date",
+    "https://atomicdata.dev/properties/description": "`due_date` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:2bb303472c6427106ddec518a6e5ca387436c42a5570997f87d4b8f5631bf489",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "reference",
+    "https://atomicdata.dev/properties/name": "reference",
+    "https://atomicdata.dev/properties/description": "`reference` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b888b767d653c46ad24115e67cdab0b3477bfcbef3899d1f25e012b66ae2c640",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "entry-number",
+    "https://atomicdata.dev/properties/name": "entry_number",
+    "https://atomicdata.dev/properties/description": "`entry_number` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:1fe5b8da464b1df848aea988abc8b8ae30b4d2c0fdc8f3926a90829038ecddfb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "origin",
+    "https://atomicdata.dev/properties/name": "origin",
+    "https://atomicdata.dev/properties/description": "`origin` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a0daaaffcca010b22d7569f4d70aafd75184224dd35e6a1efe27b87d41a138b0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "source",
+    "https://atomicdata.dev/properties/name": "source",
+    "https://atomicdata.dev/properties/description": "`source` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a293760f5503492ce14f80746e43ffcef01e072926a9f1b5f9d424d6f5fb0875",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "source-url",
+    "https://atomicdata.dev/properties/name": "source_url",
+    "https://atomicdata.dev/properties/description": "`source_url` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:ebd42ec9238f69c220190db84634fd77651d07411d95e1df843d0ad6306f23c5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "currency",
+    "https://atomicdata.dev/properties/name": "currency",
+    "https://atomicdata.dev/properties/description": "ISO 4217 currency code",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1ee4f7991d17f018bb1bd0c95313ec7a87f3be4505faab77eb5684fa542f862c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "paid-at",
+    "https://atomicdata.dev/properties/name": "paid_at",
+    "https://atomicdata.dev/properties/description": "`paid_at` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:785e8eba81847114128f49fe5b08bd4aa94b687a28dc94f4b9c4069ec5d41a8e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:180ef62b1bfe0657fd2bcdf170b47b8a1ba0e8a5e3ad3d06607ca08327a3b783",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:3123747509f39ce02ec149ec22e35a79a80bd605351d117c290c59c6779efb9d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "version",
+    "https://atomicdata.dev/properties/name": "version",
+    "https://atomicdata.dev/properties/description": "`version` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:04b0f7253635a5e1cc693aa315569221567e7241ae9ad4cf04c4e4a6850cd9e2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "details",
+    "https://atomicdata.dev/properties/name": "details",
+    "https://atomicdata.dev/properties/description": "`details` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:c16adf85884715ca6ccad33329e79a00dd11ffa9ebaff490da9872364ef4eb0b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "payments",
+    "https://atomicdata.dev/properties/name": "payments",
+    "https://atomicdata.dev/properties/description": "`payments` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:6145c8720e3eee3323f8a0a201bc3b2524dbcd7d640d94c5477a9e0259dd3c74",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-paid",
+    "https://atomicdata.dev/properties/name": "total_paid",
+    "https://atomicdata.dev/properties/description": "`total_paid` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9e892d524e828aaf41b42d83a24ef2d253a90e0227ff60862a7158ec4def48d3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-unpaid",
+    "https://atomicdata.dev/properties/name": "total_unpaid",
+    "https://atomicdata.dev/properties/description": "`total_unpaid` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:921d588a004220be4f832b1279d550464aee82d22dafab29753d689bc0b55dbc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-unpaid-base",
+    "https://atomicdata.dev/properties/name": "total_unpaid_base",
+    "https://atomicdata.dev/properties/description": "`total_unpaid_base` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:90efb6defbc69c6f88483a281608f218f37ec2266e7a0a25b7bfee00bcd0d814",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "prices-are-incl-tax",
+    "https://atomicdata.dev/properties/name": "prices_are_incl_tax",
+    "https://atomicdata.dev/properties/description": "`prices_are_incl_tax` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:b0be88e7b1f89616e5af0e2fd0527243f8b999538863772cc48412d30f81ceb5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-excl-tax",
+    "https://atomicdata.dev/properties/name": "total_price_excl_tax",
+    "https://atomicdata.dev/properties/description": "`total_price_excl_tax` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9b9cc148267327342da993d71467fe2c01cad73bb21423f904435d127bf9bc51",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-excl-tax-base",
+    "https://atomicdata.dev/properties/name": "total_price_excl_tax_base",
+    "https://atomicdata.dev/properties/description": "`total_price_excl_tax_base` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2ac989a0132f98fea84c8c7a2307f224e348f806ca64708870b07312ea436d92",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-incl-tax",
+    "https://atomicdata.dev/properties/name": "total_price_incl_tax",
+    "https://atomicdata.dev/properties/description": "`total_price_incl_tax` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:73772059952aa2bdc16d3c7651ada44626f924db256679fe7e229e062a977923",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-incl-tax-base",
+    "https://atomicdata.dev/properties/name": "total_price_incl_tax_base",
+    "https://atomicdata.dev/properties/description": "`total_price_incl_tax_base` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:cf4b0bb3cd044260ad83c1fe3b4136fd647f28ba219ea1144e7891a5642446cc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "marked-dubious-on",
+    "https://atomicdata.dev/properties/name": "marked_dubious_on",
+    "https://atomicdata.dev/properties/description": "`marked_dubious_on` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:87db047b5bca0ca42955aec8d120484e7fe1e2a847d822855c64cbe4d6f1b2d2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "marked-uncollectible-on",
+    "https://atomicdata.dev/properties/name": "marked_uncollectible_on",
+    "https://atomicdata.dev/properties/description": "`marked_uncollectible_on` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:9a6d03e74d1aacd957f413482d4aa06ca45a1f6099da7df899f26e3457104fca",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "notes",
+    "https://atomicdata.dev/properties/name": "notes",
+    "https://atomicdata.dev/properties/description": "`notes` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:f618ef8219d6c88ccb26aa7ed0582caf5788e80e821c7d8b46c64e16ea191761",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "attachments",
+    "https://atomicdata.dev/properties/name": "attachments",
+    "https://atomicdata.dev/properties/description": "`attachments` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:e11a35f84a3c68e5f955090d61a2682cd3be35d26b4e6f99fe945672ccdd4e95",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "events",
+    "https://atomicdata.dev/properties/name": "events",
+    "https://atomicdata.dev/properties/description": "`events` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:cdb98147087990beaf5ac53d09da5adcc52a420fe501eb8d76d2b9a390d420cf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "tax-totals",
+    "https://atomicdata.dev/properties/name": "tax_totals",
+    "https://atomicdata.dev/properties/description": "`tax_totals` of `external_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

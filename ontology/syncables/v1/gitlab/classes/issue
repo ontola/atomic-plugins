@@ -1,0 +1,78 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/gitlab/classes/issue",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/gitlab/issue",
+  "https://atomicdata.dev/properties/shortname": "issue",
+  "https://atomicdata.dev/properties/name": "issue",
+  "https://atomicdata.dev/properties/description": "The `issue` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:02e0e9358b95c833113cc2f891efd5d09def41a6ecb7b2813bc24f6c6b848cf7",
+    "atomic:prop:054f1ae2b2762744d8fb9b85ae67f62ce8f92a42a4441dce92de282c415845ed",
+    "atomic:prop:076df5b7e7c64a77f4a1ae55ce7014d255252a6387e0709154b3b22400fa50a2",
+    "atomic:prop:0dd354de4a09d77e43563b524ed68ddca386d1bd013e517011a5554ccb47561f",
+    "atomic:prop:1c4fb710dfc067bac08c56aa5c3f7bc01f896838ad60858541c47489efcf9824",
+    "atomic:prop:2000f8e41fb8a2d10c98993b48b7ef861c580b9cbffe2756da0cba6cb3f8124f",
+    "atomic:prop:3160c95199e25dfc3e838e0da2de879f009277e1f7a5260f2e64a2a558691c9b",
+    "atomic:prop:3237b98800301917d4b462a12c1e0cc885dbb9393bd541557f76d23bbd890045",
+    "atomic:prop:3a4fbe27a3706177506949b4a4e47fa25a246c414ad1254122d8ae5105c6c7d9",
+    "atomic:prop:3a7f515cc4be7e52879093fd919c7836a7924e4f8330e8f5aef0feca812922a3",
+    "atomic:prop:3c7a2a4c0d2595b3625e7ac133bd7052e9d76965c6e72b02d054b2b9c226c3b6",
+    "atomic:prop:3db0f57a61d9620bc3721c08fb42bd79bb8d894705914272cd56117ba431ee0e",
+    "atomic:prop:495f435fc7fcd283269cab34bdfe6da73e3a7f65951e2d60714021f8d6b3a9dc",
+    "atomic:prop:5244db02a53a1e1f07a633e3fc56f7cffc6cba5b97a96ed0bb36269757903f32",
+    "atomic:prop:5381ab71646408fa16d01bfeedd293f75685a41439cc550e7020c7c5ed118123",
+    "atomic:prop:53f49406138547d8ec5b8b35497c6964461e161e9b790c36d750237b758cb35a",
+    "atomic:prop:5675a7a92858f6ad57b44d03b54ed8cd2255020ac362aaf2e3527d0ee175d5a3",
+    "atomic:prop:577636fb80b2d448330b2359a098d985778d1fd1e025846b5c9da4811fc1116d",
+    "atomic:prop:600bc2631c8a4cccb51aa1801499a1f002d6025fa114264cb09645a6b72e829e",
+    "atomic:prop:61a5354031e65cda73267bf7a857aea6c72f54dcba9c7b0020027e2e78c8b50d",
+    "atomic:prop:680b74b71267b2e74464c1722b38d5700c1c31768c9ad1921d8bb4648b0ec9ec",
+    "atomic:prop:6960e2865c2f0f94bbb810de635c55e12d2070488f13c0d4c9ad9898c9995d58",
+    "atomic:prop:79ab7763c8b9797c3467038e416cd8ea1c16d2c6ae8f16f4d90e0c154ad4a297",
+    "atomic:prop:7f2eb89be427e8db6aebf0d40d0c339bb4ca3336d8303f6c6db7812953ecf982",
+    "atomic:prop:8402c4155396597239ab8ab568934319ad2c5f3c36088b5d018389ab5e0cc877",
+    "atomic:prop:8d7a5d9dec34a625db408747934893863878c87b44c33de509d78bd82012d342",
+    "atomic:prop:8f1a8f072f4f9f375519926cecace77ded5f045c45d0af74128655bc74d4025d",
+    "atomic:prop:91a14e31e7ab3e2de2811be14583968c4dc9d05b78f4195eaca49568c2caaef8",
+    "atomic:prop:9ec959a3076ecbf04404d17f9071aa4996c2e55a067e862549b2db405c6c24fd",
+    "atomic:prop:a1727629cf8fd26311e68bf708d13da6969d64fbb2f143b23bd13f5173ca51e0",
+    "atomic:prop:a68ed9756a29e2d4bd0c5a80f5e11fa187c594b3e25f2a37492ae8b5c10daa2f",
+    "atomic:prop:aedaf665ac13eee7d1e96247c7cda3be8fddf1a2a7ba63072fcccabd7d4168fb",
+    "atomic:prop:b6555d661f04764d33225793fcc2e4c26e244932806b4b72c3cd59af13865978",
+    "atomic:prop:b95b00f0f0d6f5bc2fbc143c23f11c3a812b14082e19068b99850349cd09f77e",
+    "atomic:prop:bed6b1b48b0e96fb40282d0d7d964bdfc531196a61146ab3da8b1519c6a799e1",
+    "atomic:prop:c25ecc6a15fd609b47fb9624359f1240880f5ab849f50f45c081fea8c92bf560",
+    "atomic:prop:ca0b823e1ddd4939c6e609bac148c90137c8f5505987dd2670d19a37be3916b6",
+    "atomic:prop:d667c22510d92a30b455213ad15b14111fc269cabbc51b2c4cceef36899bc601",
+    "atomic:prop:e0b0d2ce6e68129bef4afdc6a0502d8303471e93b7b4f2e529a8ed7d6c25251f",
+    "atomic:prop:e341ff72989283ba7dc5eda34bde932c4dae9f6ca65791810f8ed67f061d5767",
+    "atomic:prop:f0e4cfa7bdd9d3a6198c209180ade3c10e02d63553fe5cd94978a2af843055a4",
+    "atomic:prop:f49ee28f2d0d37d444f6f92907deeeec707db8b7d356db69830468f64c2e52d1",
+    "atomic:prop:f8de1be388abd6d69742d7cbfd5c99644edfc10bbfac8ad61be11059355a5919",
+    "atomic:prop:fac9e5baf32f890e83a777af032b799369e7c6fd7ea348b0a507093335675ccb"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:d667c22510d92a30b455213ad15b14111fc269cabbc51b2c4cceef36899bc601": {
+      "enum": [
+        "ISSUE",
+        "INCIDENT",
+        "TEST_CASE",
+        "REQUIREMENT",
+        "TASK",
+        "TICKET"
+      ]
+    },
+    "atomic:prop:5244db02a53a1e1f07a633e3fc56f7cffc6cba5b97a96ed0bb36269757903f32": {
+      "enum": [
+        "UNKNOWN",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    }
+  }
+}

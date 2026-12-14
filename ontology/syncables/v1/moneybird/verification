@@ -1,0 +1,81 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-verification",
+    "https://atomicdata.dev/properties/name": "moneybird / verification",
+    "https://atomicdata.dev/properties/description": "The `verification` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/verification"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:b28f860eba166ea409afe970028503f8615acf5b99d990751442421e56762d41",
+      "atomic:prop:bc210efe8f56d568b0730c072f7c64bbb97422e4068bf9ae75398247d1a38941",
+      "atomic:prop:d36347c69b67c3e9aba7447e3a1dac3c149f559effda303dae436153bde37f10",
+      "atomic:prop:ef456112190980c0e8899b4b25758617003c1cc42a164803ce74f7e3d8a6f646"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/verification",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "verification",
+    "https://atomicdata.dev/properties/name": "verification",
+    "https://atomicdata.dev/properties/description": "The `verification` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:b28f860eba166ea409afe970028503f8615acf5b99d990751442421e56762d41",
+      "atomic:prop:bc210efe8f56d568b0730c072f7c64bbb97422e4068bf9ae75398247d1a38941",
+      "atomic:prop:d36347c69b67c3e9aba7447e3a1dac3c149f559effda303dae436153bde37f10",
+      "atomic:prop:ef456112190980c0e8899b4b25758617003c1cc42a164803ce74f7e3d8a6f646"
+    ]
+  },
+  {
+    "@id": "atomic:prop:bc210efe8f56d568b0730c072f7c64bbb97422e4068bf9ae75398247d1a38941",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "emails",
+    "https://atomicdata.dev/properties/name": "emails",
+    "https://atomicdata.dev/properties/description": "`emails` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d36347c69b67c3e9aba7447e3a1dac3c149f559effda303dae436153bde37f10",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "bank-account-numbers",
+    "https://atomicdata.dev/properties/name": "bank_account_numbers",
+    "https://atomicdata.dev/properties/description": "`bank_account_numbers` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ef456112190980c0e8899b4b25758617003c1cc42a164803ce74f7e3d8a6f646",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "chamber-of-commerce-number",
+    "https://atomicdata.dev/properties/name": "chamber_of_commerce_number",
+    "https://atomicdata.dev/properties/description": "`chamber_of_commerce_number` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b28f860eba166ea409afe970028503f8615acf5b99d990751442421e56762d41",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "tax-number",
+    "https://atomicdata.dev/properties/name": "tax_number",
+    "https://atomicdata.dev/properties/description": "`tax_number` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

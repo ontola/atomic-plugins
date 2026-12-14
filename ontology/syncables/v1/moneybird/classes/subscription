@@ -1,0 +1,41 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/subscription",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription",
+  "https://atomicdata.dev/properties/shortname": "subscription",
+  "https://atomicdata.dev/properties/name": "subscription",
+  "https://atomicdata.dev/properties/description": "The `subscription` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:11e867cdea1258f4008b66b43dcfb3eaf6ce16a2c85fec7e1604475677a311b3",
+    "atomic:prop:1a63b8220e317b47f491d485b69787b47c0c7db2f6a8a9cfa001af9c51eef5c8",
+    "atomic:prop:20c4344a7b02142528c7a49b52b92bbfe869f011a86bbe89a1ed3921a89251b9",
+    "atomic:prop:3a61a8800a4c06fcd7292d8229d06ee02eea743089a755fccb981bf04636a880",
+    "atomic:prop:433009bbbf7e5f80a1fefac169d86f4682473464b0df07608c79a4c291a45bd6",
+    "atomic:prop:4747bae6ab81aa3e35e33d8781752f5b4981e53917d69ffdb91b993064ce9152",
+    "atomic:prop:51416de1c24cd2795b4c2ec63628ac1625d2fdbd357084622c08a9e6a619b0fb",
+    "atomic:prop:67307e4c2509b8330a9a2851e56076fdfa9c17be1b0fb1c90f31a7d84eb5d52b",
+    "atomic:prop:738daa7b680e6aa0dfba593965e98333e54589e6dbaa594e3f17dd437675b8a0",
+    "atomic:prop:9e2c208f9feb860b89593fd3c72c2258e4b92ea75c3128c2d31654a577fc37a5",
+    "atomic:prop:b6a203bb1ee765135cdc475458672d01b58c2b08f33d89bd3d23a025ae279fab",
+    "atomic:prop:c7adb36c64558c9be8746aa157505a04338509f1f170b842858fc2096fd34f3e",
+    "atomic:prop:d3b1ae42b9a25960ba49ec8cfc55ed8314af8ced39cef7ee8e0bb0d47500f38f",
+    "atomic:prop:df999f35f5519662d2f1ad457f38a99c1915a2c4570aed71b006ab0a0b253991",
+    "atomic:prop:e6c0c9f3e86754df746d8fcae2aba99b2bb8ce220bcd63977b433798d1f159fd",
+    "atomic:prop:f42b5693467c750a45f10a2937153c9baba09c0a48be5596e064f4a36be3beca"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:738daa7b680e6aa0dfba593965e98333e54589e6dbaa594e3f17dd437675b8a0": {
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year",
+        null
+      ]
+    }
+  }
+}

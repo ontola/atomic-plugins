@@ -1,0 +1,159 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-subscription-additional-charge",
+    "https://atomicdata.dev/properties/name": "moneybird / subscription_additional_charge",
+    "https://atomicdata.dev/properties/description": "The `subscription_additional_charge` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/subscription-additional-charge"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:20e5a9c10736f2651e162ade11f3a7555e235097fcc0700a0b739f256363bc0a",
+      "atomic:prop:28f7141eca1c8b582f7037c8dda0850e3b5130e6c0dc75f36e5b621e270fa70f",
+      "atomic:prop:3eebc4f9ec30753231235671fd1612c9126d89069e1e4b02081273afe2b60d78",
+      "atomic:prop:41804d9c5ebb0f6acff8a228ae5a739f05e70addff22a3402d46bb1af6cfbea7",
+      "atomic:prop:66e9ced77dd65faf7de6728cb0d1dca6dceb711da6001402d0085455a97c4797",
+      "atomic:prop:8e12c55a8414a3d7f4cfa7e49bb2ee1b23b1e206412efb33259131c15130ed3e",
+      "atomic:prop:aa1db4064b77b83753ea2c26311cb2b748bef1b7e38c177800a8c072e2f85693",
+      "atomic:prop:b71adf5e76cd95aafcb286c41ec9aa0e9b29eeda8c3a76ab20393ad8c6224784",
+      "atomic:prop:bdab1a3dc6cbc570e3dee5e14d4493d97c09ab6fd8466a2efc7b688325fd6982",
+      "atomic:prop:d0234061c085b01b2113f73caa5d5703430421492ef965b4dc14dd0ba6fbbc37"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/subscription-additional-charge",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "subscription-additional-charge",
+    "https://atomicdata.dev/properties/name": "subscription_additional_charge",
+    "https://atomicdata.dev/properties/description": "The `subscription_additional_charge` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:20e5a9c10736f2651e162ade11f3a7555e235097fcc0700a0b739f256363bc0a",
+      "atomic:prop:28f7141eca1c8b582f7037c8dda0850e3b5130e6c0dc75f36e5b621e270fa70f",
+      "atomic:prop:3eebc4f9ec30753231235671fd1612c9126d89069e1e4b02081273afe2b60d78",
+      "atomic:prop:41804d9c5ebb0f6acff8a228ae5a739f05e70addff22a3402d46bb1af6cfbea7",
+      "atomic:prop:66e9ced77dd65faf7de6728cb0d1dca6dceb711da6001402d0085455a97c4797",
+      "atomic:prop:8e12c55a8414a3d7f4cfa7e49bb2ee1b23b1e206412efb33259131c15130ed3e",
+      "atomic:prop:aa1db4064b77b83753ea2c26311cb2b748bef1b7e38c177800a8c072e2f85693",
+      "atomic:prop:b71adf5e76cd95aafcb286c41ec9aa0e9b29eeda8c3a76ab20393ad8c6224784",
+      "atomic:prop:bdab1a3dc6cbc570e3dee5e14d4493d97c09ab6fd8466a2efc7b688325fd6982",
+      "atomic:prop:d0234061c085b01b2113f73caa5d5703430421492ef965b4dc14dd0ba6fbbc37"
+    ]
+  },
+  {
+    "@id": "atomic:prop:aa1db4064b77b83753ea2c26311cb2b748bef1b7e38c177800a8c072e2f85693",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:41804d9c5ebb0f6acff8a228ae5a739f05e70addff22a3402d46bb1af6cfbea7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `subscription_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:28f7141eca1c8b582f7037c8dda0850e3b5130e6c0dc75f36e5b621e270fa70f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:bdab1a3dc6cbc570e3dee5e14d4493d97c09ab6fd8466a2efc7b688325fd6982",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "subscription-id",
+    "https://atomicdata.dev/properties/name": "subscription_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d0234061c085b01b2113f73caa5d5703430421492ef965b4dc14dd0ba6fbbc37",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "product-id",
+    "https://atomicdata.dev/properties/name": "product_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:66e9ced77dd65faf7de6728cb0d1dca6dceb711da6001402d0085455a97c4797",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "detail-id",
+    "https://atomicdata.dev/properties/name": "detail_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:20e5a9c10736f2651e162ade11f3a7555e235097fcc0700a0b739f256363bc0a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "amount",
+    "https://atomicdata.dev/properties/name": "amount",
+    "https://atomicdata.dev/properties/description": "`amount` of `subscription_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3eebc4f9ec30753231235671fd1612c9126d89069e1e4b02081273afe2b60d78",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "price",
+    "https://atomicdata.dev/properties/name": "price",
+    "https://atomicdata.dev/properties/description": "`price` of `subscription_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b71adf5e76cd95aafcb286c41ec9aa0e9b29eeda8c3a76ab20393ad8c6224784",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "period",
+    "https://atomicdata.dev/properties/name": "period",
+    "https://atomicdata.dev/properties/description": "`period` of `subscription_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:8e12c55a8414a3d7f4cfa7e49bb2ee1b23b1e206412efb33259131c15130ed3e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `subscription_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

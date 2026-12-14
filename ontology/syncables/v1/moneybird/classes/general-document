@@ -1,0 +1,41 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/general-document",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/general-document",
+  "https://atomicdata.dev/properties/shortname": "general-document",
+  "https://atomicdata.dev/properties/name": "general_document",
+  "https://atomicdata.dev/properties/description": "The `general_document` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:068e10f52975f41d18ae8f7d31a6cb7e60bcd6a7d1b8d333fae7704cbc5c40b6",
+    "atomic:prop:0c9192340fda29f29a30b4b6c5899c2edf0d2310eae5e8c9b377a0231ea57801",
+    "atomic:prop:315cddb55dd783e361c7e6ca9b3690a04ff47871606e2f392475358ee833c159",
+    "atomic:prop:3ea78641d2199341bd87701d9b0b2599f25afc52927a157faac1593636b46a18",
+    "atomic:prop:5556b868d1df353cc272d61e33e7ec6f72975ccc69b649c08b87edd64817f5d7",
+    "atomic:prop:93653613feb6db8493a7236429f4558a37caee06bdd2805761246480e8c6e98e",
+    "atomic:prop:937265f1b560e810c2567c172a17a6f817ce4830929bd07d407787cbfef1daf4",
+    "atomic:prop:9c91fe106fe5dea32acdf038626d6fe575ad170f6a815f12935edb730295902f",
+    "atomic:prop:9cf992e5081ce2bbe23d57459dd9218d08463a61a67bb66efa16af73a3f17d0d",
+    "atomic:prop:b2eb0ff161abfb0ff8393b9099697518b3e3c089eb50cf7d0ba8d57c51985da8",
+    "atomic:prop:b448b68d67ea744d4e518707590c33af128242c3042655db41cb0d7e2e968afa",
+    "atomic:prop:b6712051d7bd97b0d014a03efb8b81b696c28da4154b8fae8df3a6abf2189b8e",
+    "atomic:prop:c1a1f58cb91e913ccfc5da1f72b25b6159af7082df13f3dd378c500285285d77",
+    "atomic:prop:e0c740278e49fcc2ef9e8d5243b968dbe7fad901fae06f34459488daa76c3835",
+    "atomic:prop:e2f27482a0bcc500098b45f23abd51991ab8ff5e12bb47f8063299cd47380f92",
+    "atomic:prop:fdf28ab655cc117a3c091b4e5fc08bdc27fc00b2d4e0825bc6b97324a4863bfc"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:e2f27482a0bcc500098b45f23abd51991ab8ff5e12bb47f8063299cd47380f92": {
+      "enum": [
+        "new",
+        "open",
+        "late",
+        "paid",
+        "saved",
+        "pending_payment"
+      ]
+    }
+  }
+}

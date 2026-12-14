@@ -1,0 +1,60 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/recurring-sales-invoice",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/recurring-sales-invoice",
+  "https://atomicdata.dev/properties/shortname": "recurring-sales-invoice",
+  "https://atomicdata.dev/properties/name": "recurring_sales_invoice",
+  "https://atomicdata.dev/properties/description": "The `recurring_sales_invoice` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0c2e2c43336cd53173cc7efdb629e6782de7f7d98c7404ee2282eb561453377a",
+    "atomic:prop:18e729cb999ad094e33fcc91b0bdb346406ffbe969f4c3da4962902e8dd73fca",
+    "atomic:prop:19398c669d81e3a03435f3cf8f6662886371c25878ac189e969658e7593b94c8",
+    "atomic:prop:1ecf0ba8e6bea46ae3b13efee1aacf045ec4e3a7231e62396f744f8b7726bb23",
+    "atomic:prop:27c8ca21168cda5cc92363260089c915eb793add60cf4e732457e4e8484a5613",
+    "atomic:prop:2a8b1312d64c12b3de2c7817fd9eb26637e26aa21b5dde59e48e53f76bae7318",
+    "atomic:prop:35b5bb33acd4a4a391673a1e185a33b2460281aeec78b436f2ac979137957d1a",
+    "atomic:prop:4795e9141be3437d4e52b7436dd80bcbe5a5bba73a6db199e72b16a507dee1c6",
+    "atomic:prop:4f5833e89cd1d7126531f20fd976bb4fd5265ce18e305359fa44bc2dba1ecb6e",
+    "atomic:prop:51b60488d954d392b426e24216e9324cbdd5a76f8260aff5fdc18e42865d87c9",
+    "atomic:prop:568ddd1353fd7229382aa7b90ec60c52a3a018872a46fd7792702bf10fae345b",
+    "atomic:prop:5bff8d34858d2319e8a19b5572d0f6d7fab93f92c571c2b793f9359d92e9615b",
+    "atomic:prop:61a3f19cf2a79b724d13c761a3cf32432e7ed27855db4f90dc3d5dc8c5c542e0",
+    "atomic:prop:6331d9e776809da0b947916cddf1b7a08faa4ad5c0c2c418b30e734ce48bb63a",
+    "atomic:prop:744efcf0ac9c4ea01e5055ea05d7994d0aab3ad2cb781d1f51a41b0ff2c54786",
+    "atomic:prop:7fa594250f96ad627fe087b4194f87afb3e869b45bc4550775c0ff9268ceb68f",
+    "atomic:prop:88705a973a2d225e5682be5d4bc7c4963bfb1b19545b292e1e5324be95d507a9",
+    "atomic:prop:99f78c5c0f5064da3b28d6885b437db49d659e2f7c669619482832cad335b84b",
+    "atomic:prop:a24e818060e5a9617b7e77bf41775df49d58b002e74cd77251321e4011c0396b",
+    "atomic:prop:a9280082967916d6a8ee750e32d08cb851fd87d15da48688dc23786603fe97eb",
+    "atomic:prop:abf5a50130a165af2b061b9b467c23b4989797c193d37414049c552506be3289",
+    "atomic:prop:af5e0dfa6732888526bbba6e5f038d6c8376e354c9ba5e312552843cc080099b",
+    "atomic:prop:b1af115b324440927cbbeffaec6a46be8074d8a95f58f0e952f99ac7b1230ec8",
+    "atomic:prop:b4b19c88962b1c510006e783e210da2548b7fffa02a2ac20230cb55989a34d26",
+    "atomic:prop:b96a8dc20e194733865193d43c8773396a95c9f8d3412dfcf7c942b0906de79a",
+    "atomic:prop:c90c301524859f549d646b7cb38346e0db01fc1cdb78b07393400e60d89d371a",
+    "atomic:prop:ca9f5cda397438f81f323fc19e035a933fb5ce2a2def2283ccdcbaa9299556f6",
+    "atomic:prop:caa31fe6c45e62f696686ba82d6125f5f24778cbf831ba1cf10274ceeceef744",
+    "atomic:prop:cef11fd3d83c0c153fa7495f943ebb0fe06ce6c5d08c5f77d240c9a624e544e5",
+    "atomic:prop:d07e180948cdd15f87daae31d18ca7ff2fc00dd1ce37a558f060968ecbcefe22",
+    "atomic:prop:d291d972985e20248498cdc1b31f2146ae9c79dbef1a3d3daa7dd9de420b7ca5",
+    "atomic:prop:d792f9a8148ff33a537ecede0a484d7bd716f38e861070140322af1fe608f4fa",
+    "atomic:prop:da6f3f238b8a3d9d27b0708082b3d857c2901f5c2d0e007ceb2d6ef465b28ea2",
+    "atomic:prop:e59bcfae7b9b0d5277dad5461232cd4456835b371a5474545d1313ec06547ba7",
+    "atomic:prop:e7b205831d2ebfc8f7e7205aa9ace5978ad6d37fb71df0fa11d42fe85755657e",
+    "atomic:prop:f636de4f1fcb7ba83e58e22c23aedaa36685a5e2804e7bb195fb911cde70d0e6"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:4795e9141be3437d4e52b7436dd80bcbe5a5bba73a6db199e72b16a507dee1c6": {
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year"
+      ]
+    }
+  }
+}

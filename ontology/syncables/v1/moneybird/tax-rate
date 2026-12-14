@@ -1,0 +1,168 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-tax-rate",
+    "https://atomicdata.dev/properties/name": "moneybird / tax_rate",
+    "https://atomicdata.dev/properties/description": "The `tax_rate` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/tax-rate"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:3284fbe3b4ba4bcbb2103ca8226d3955b41b9587c8c00880e2c6d612f3e109fc",
+      "atomic:prop:4a4d7174b5d6be58e261dff40de6a982687d9a51d8f820a4887440718da5700c",
+      "atomic:prop:62169031c309934830f33ca1d5d90a7df8ef38c73e5b819f21292bfd80cf821f",
+      "atomic:prop:99ad5b8fdeb73d28fe3741a1dd050b64bf9ecbaac87d8d4fb6cb22ed6835416b",
+      "atomic:prop:b2e699ff2037af7a5eedb3fac67c88e4efc913c8e5f5e19e2643ac5a0650847f",
+      "atomic:prop:c5f8a947f5d42841fbb68fa691fce5a926a439d53f1d564ce0f0ff2685efd396",
+      "atomic:prop:c6a0b65b9a0a10c97517b3563ca6e7fdd8a27b7dd88dbee451da0b808d3ce9bc",
+      "atomic:prop:eb9ed27722563a94540875f161dca71216d096280669de4a63799f3b39b4194e",
+      "atomic:prop:f497646334bcb9b2edaa5dce8331bf6b519164da63dfd27f18dbce93aec8d4e5",
+      "atomic:prop:faaf6cad6bf4d3aec4c026db97eae8c079bfae5dacfc7235bcb43b0f88844f3b"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/tax-rate",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "tax-rate",
+    "https://atomicdata.dev/properties/name": "tax_rate",
+    "https://atomicdata.dev/properties/description": "The `tax_rate` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:3284fbe3b4ba4bcbb2103ca8226d3955b41b9587c8c00880e2c6d612f3e109fc",
+      "atomic:prop:4a4d7174b5d6be58e261dff40de6a982687d9a51d8f820a4887440718da5700c",
+      "atomic:prop:62169031c309934830f33ca1d5d90a7df8ef38c73e5b819f21292bfd80cf821f",
+      "atomic:prop:99ad5b8fdeb73d28fe3741a1dd050b64bf9ecbaac87d8d4fb6cb22ed6835416b",
+      "atomic:prop:b2e699ff2037af7a5eedb3fac67c88e4efc913c8e5f5e19e2643ac5a0650847f",
+      "atomic:prop:c5f8a947f5d42841fbb68fa691fce5a926a439d53f1d564ce0f0ff2685efd396",
+      "atomic:prop:c6a0b65b9a0a10c97517b3563ca6e7fdd8a27b7dd88dbee451da0b808d3ce9bc",
+      "atomic:prop:eb9ed27722563a94540875f161dca71216d096280669de4a63799f3b39b4194e",
+      "atomic:prop:f497646334bcb9b2edaa5dce8331bf6b519164da63dfd27f18dbce93aec8d4e5",
+      "atomic:prop:faaf6cad6bf4d3aec4c026db97eae8c079bfae5dacfc7235bcb43b0f88844f3b"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:faaf6cad6bf4d3aec4c026db97eae8c079bfae5dacfc7235bcb43b0f88844f3b": {
+        "enum": [
+          "sales_invoice",
+          "purchase_invoice",
+          "general_journal_document"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:c5f8a947f5d42841fbb68fa691fce5a926a439d53f1d564ce0f0ff2685efd396",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:4a4d7174b5d6be58e261dff40de6a982687d9a51d8f820a4887440718da5700c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b2e699ff2037af7a5eedb3fac67c88e4efc913c8e5f5e19e2643ac5a0650847f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:eb9ed27722563a94540875f161dca71216d096280669de4a63799f3b39b4194e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "percentage",
+    "https://atomicdata.dev/properties/name": "percentage",
+    "https://atomicdata.dev/properties/description": "`percentage` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:faaf6cad6bf4d3aec4c026db97eae8c079bfae5dacfc7235bcb43b0f88844f3b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "tax-rate-type",
+    "https://atomicdata.dev/properties/name": "tax_rate_type",
+    "https://atomicdata.dev/properties/description": "`tax_rate_type` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:99ad5b8fdeb73d28fe3741a1dd050b64bf9ecbaac87d8d4fb6cb22ed6835416b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "show-tax",
+    "https://atomicdata.dev/properties/name": "show_tax",
+    "https://atomicdata.dev/properties/description": "`show_tax` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:62169031c309934830f33ca1d5d90a7df8ef38c73e5b819f21292bfd80cf821f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "active",
+    "https://atomicdata.dev/properties/name": "active",
+    "https://atomicdata.dev/properties/description": "`active` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:c6a0b65b9a0a10c97517b3563ca6e7fdd8a27b7dd88dbee451da0b808d3ce9bc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "country",
+    "https://atomicdata.dev/properties/name": "country",
+    "https://atomicdata.dev/properties/description": "`country` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3284fbe3b4ba4bcbb2103ca8226d3955b41b9587c8c00880e2c6d612f3e109fc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:f497646334bcb9b2edaa5dce8331bf6b519164da63dfd27f18dbce93aec8d4e5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `tax_rate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  }
+]

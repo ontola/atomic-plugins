@@ -1,0 +1,302 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-purchase-transaction",
+    "https://atomicdata.dev/properties/name": "moneybird / purchase_transaction",
+    "https://atomicdata.dev/properties/description": "The `purchase_transaction` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/purchase-transaction"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:007005901e6e09da80dae15d5ee5efa8d4c8c630867d62108ad0b573260715b6",
+      "atomic:prop:0e6f90b67ccae5ac7003ee139301aa71c60795df400bd151da5b25ca1d596e99",
+      "atomic:prop:0fc5b90c27c965c98c77514e5f088931081b50dcfc8c16c354d99ea24548a2f4",
+      "atomic:prop:0febd91c7b1e25e0a8b4442b912da35fe5477e9b38f05c3c955559dfeeba0666",
+      "atomic:prop:1638527589d907310178f5eab95c91783b202d7644d1be4ca57e586b7e0a0026",
+      "atomic:prop:1666260b7fcec669477463976cd9b846029b2c0d80056cc2391993d9fdf512c4",
+      "atomic:prop:2aed605aa83a0b8e62b9d385430324424bf9c4bd92e6ae17edf93c655f591355",
+      "atomic:prop:66ee78098f9ab08ab8eee24189b80d13657f6175bf4ea0eb498024e30f17ac07",
+      "atomic:prop:68653a304457f6fe8384374214ab213e7ed0923d8ea0cfc2ddcbf5a5040f3bc2",
+      "atomic:prop:7bf50832c8129a0c8110d1505c4740c2d5af5aebe01082421c84979aaae3f774",
+      "atomic:prop:8e6b922e524ddef20a61399f94b04f7653c88b136a890a0b9576df9f2af4e403",
+      "atomic:prop:946ae99616daec1098e2af965f1a959b5609b6c16b473fc43c14f527fe2f0889",
+      "atomic:prop:958b830a0d1f98dafbec8334442fcf44e967555aff5f7aa0eec8f3b464fd6621",
+      "atomic:prop:b23b9b48e1be419c29f55b060f5e15bb56cfd91da8b9a100c4812ede122e7f1a",
+      "atomic:prop:b32923c587d1c53146e75b36a2a13419f2afc06050a0d7d5290250f607c05da4",
+      "atomic:prop:c3a4efbabc21cb4b08022eaae5155ba0fecca667c8ca45f2fd31abee1e45ee77",
+      "atomic:prop:c4713271446ad52f1b3ac51fe04b85769d5d4db315153cc7992d37747aa754a8",
+      "atomic:prop:e7158178225ecb65512e5b1fa1e9249c6220df86f37dcb3f74577080a811cc2f",
+      "atomic:prop:e7fcbfb16081faa61249894da5e80760e9203959c0e18dfcedd512403fa3679d",
+      "atomic:prop:feb8b9fb919f605502980777cca2d283e02af48a6ce9fd13f1503a669103b3e7"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/purchase-transaction",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "purchase-transaction",
+    "https://atomicdata.dev/properties/name": "purchase_transaction",
+    "https://atomicdata.dev/properties/description": "The `purchase_transaction` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:007005901e6e09da80dae15d5ee5efa8d4c8c630867d62108ad0b573260715b6",
+      "atomic:prop:0e6f90b67ccae5ac7003ee139301aa71c60795df400bd151da5b25ca1d596e99",
+      "atomic:prop:0fc5b90c27c965c98c77514e5f088931081b50dcfc8c16c354d99ea24548a2f4",
+      "atomic:prop:0febd91c7b1e25e0a8b4442b912da35fe5477e9b38f05c3c955559dfeeba0666",
+      "atomic:prop:1638527589d907310178f5eab95c91783b202d7644d1be4ca57e586b7e0a0026",
+      "atomic:prop:1666260b7fcec669477463976cd9b846029b2c0d80056cc2391993d9fdf512c4",
+      "atomic:prop:2aed605aa83a0b8e62b9d385430324424bf9c4bd92e6ae17edf93c655f591355",
+      "atomic:prop:66ee78098f9ab08ab8eee24189b80d13657f6175bf4ea0eb498024e30f17ac07",
+      "atomic:prop:68653a304457f6fe8384374214ab213e7ed0923d8ea0cfc2ddcbf5a5040f3bc2",
+      "atomic:prop:7bf50832c8129a0c8110d1505c4740c2d5af5aebe01082421c84979aaae3f774",
+      "atomic:prop:8e6b922e524ddef20a61399f94b04f7653c88b136a890a0b9576df9f2af4e403",
+      "atomic:prop:946ae99616daec1098e2af965f1a959b5609b6c16b473fc43c14f527fe2f0889",
+      "atomic:prop:958b830a0d1f98dafbec8334442fcf44e967555aff5f7aa0eec8f3b464fd6621",
+      "atomic:prop:b23b9b48e1be419c29f55b060f5e15bb56cfd91da8b9a100c4812ede122e7f1a",
+      "atomic:prop:b32923c587d1c53146e75b36a2a13419f2afc06050a0d7d5290250f607c05da4",
+      "atomic:prop:c3a4efbabc21cb4b08022eaae5155ba0fecca667c8ca45f2fd31abee1e45ee77",
+      "atomic:prop:c4713271446ad52f1b3ac51fe04b85769d5d4db315153cc7992d37747aa754a8",
+      "atomic:prop:e7158178225ecb65512e5b1fa1e9249c6220df86f37dcb3f74577080a811cc2f",
+      "atomic:prop:e7fcbfb16081faa61249894da5e80760e9203959c0e18dfcedd512403fa3679d",
+      "atomic:prop:feb8b9fb919f605502980777cca2d283e02af48a6ce9fd13f1503a669103b3e7"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:958b830a0d1f98dafbec8334442fcf44e967555aff5f7aa0eec8f3b464fd6621": {
+        "enum": [
+          "open",
+          "cancelled",
+          "paid",
+          "pending_payment",
+          "error",
+          "awaiting_authorization",
+          "preparing"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:7bf50832c8129a0c8110d1505c4740c2d5af5aebe01082421c84979aaae3f774",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:0fc5b90c27c965c98c77514e5f088931081b50dcfc8c16c354d99ea24548a2f4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b32923c587d1c53146e75b36a2a13419f2afc06050a0d7d5290250f607c05da4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "financial-account-id",
+    "https://atomicdata.dev/properties/name": "financial_account_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:68653a304457f6fe8384374214ab213e7ed0923d8ea0cfc2ddcbf5a5040f3bc2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "payment-instrument-id",
+    "https://atomicdata.dev/properties/name": "payment_instrument_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:958b830a0d1f98dafbec8334442fcf44e967555aff5f7aa0eec8f3b464fd6621",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b23b9b48e1be419c29f55b060f5e15bb56cfd91da8b9a100c4812ede122e7f1a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "sepa-iban",
+    "https://atomicdata.dev/properties/name": "sepa_iban",
+    "https://atomicdata.dev/properties/description": "`sepa_iban` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0febd91c7b1e25e0a8b4442b912da35fe5477e9b38f05c3c955559dfeeba0666",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "sepa-iban-account-name",
+    "https://atomicdata.dev/properties/name": "sepa_iban_account_name",
+    "https://atomicdata.dev/properties/description": "`sepa_iban_account_name` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0e6f90b67ccae5ac7003ee139301aa71c60795df400bd151da5b25ca1d596e99",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "sepa-bic",
+    "https://atomicdata.dev/properties/name": "sepa_bic",
+    "https://atomicdata.dev/properties/description": "`sepa_bic` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:c3a4efbabc21cb4b08022eaae5155ba0fecca667c8ca45f2fd31abee1e45ee77",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "source-sepa-iban",
+    "https://atomicdata.dev/properties/name": "source_sepa_iban",
+    "https://atomicdata.dev/properties/description": "`source_sepa_iban` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:c4713271446ad52f1b3ac51fe04b85769d5d4db315153cc7992d37747aa754a8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "source-sepa-iban-account-name",
+    "https://atomicdata.dev/properties/name": "source_sepa_iban_account_name",
+    "https://atomicdata.dev/properties/description": "`source_sepa_iban_account_name` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1666260b7fcec669477463976cd9b846029b2c0d80056cc2391993d9fdf512c4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "date",
+    "https://atomicdata.dev/properties/name": "date",
+    "https://atomicdata.dev/properties/description": "`date` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:946ae99616daec1098e2af965f1a959b5609b6c16b473fc43c14f527fe2f0889",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2aed605aa83a0b8e62b9d385430324424bf9c4bd92e6ae17edf93c655f591355",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "end-to-end-id",
+    "https://atomicdata.dev/properties/name": "end_to_end_id",
+    "https://atomicdata.dev/properties/description": "`end_to_end_id` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:e7158178225ecb65512e5b1fa1e9249c6220df86f37dcb3f74577080a811cc2f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "`contact` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:e7fcbfb16081faa61249894da5e80760e9203959c0e18dfcedd512403fa3679d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "amount",
+    "https://atomicdata.dev/properties/name": "amount",
+    "https://atomicdata.dev/properties/description": "`amount` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1638527589d907310178f5eab95c91783b202d7644d1be4ca57e586b7e0a0026",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:007005901e6e09da80dae15d5ee5efa8d4c8c630867d62108ad0b573260715b6",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:8e6b922e524ddef20a61399f94b04f7653c88b136a890a0b9576df9f2af4e403",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "payable-type",
+    "https://atomicdata.dev/properties/name": "payable_type",
+    "https://atomicdata.dev/properties/description": "`payable_type` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:66ee78098f9ab08ab8eee24189b80d13657f6175bf4ea0eb498024e30f17ac07",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "payable-id",
+    "https://atomicdata.dev/properties/name": "payable_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:feb8b9fb919f605502980777cca2d283e02af48a6ce9fd13f1503a669103b3e7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+    "https://atomicdata.dev/properties/shortname": "payment-method",
+    "https://atomicdata.dev/properties/name": "payment_method",
+    "https://atomicdata.dev/properties/description": "`payment_method` of `purchase_transaction`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

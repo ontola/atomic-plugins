@@ -1,0 +1,33 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/classes/user",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/user",
+  "https://atomicdata.dev/properties/shortname": "user",
+  "https://atomicdata.dev/properties/name": "user",
+  "https://atomicdata.dev/properties/description": "The authenticated Discord user's basic profile.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:012b676e81a050a73410a6c9954531475a6446d54ea17ccedb6c37f8ce26d16f",
+    "atomic:prop:5473b99070dd5b4937ed2b9a86e166503ce03c64ceb9b24fd19eddd37adfc7fd",
+    "atomic:prop:83d370c7db1e46ca16539c5bf0ee5baafd872ba339b708ed071d8e763b7f4346",
+    "atomic:prop:86418444b978b02fcd09bc8c5c0cb0bd6c3ef04853e5271a0ac227b56f963dc4",
+    "atomic:prop:929c446d61691cc6bbdc4f3b930c75fa08f66c765c52f9dd15039fce04c95422",
+    "atomic:prop:a8e5c8ba6211a44e5c369b50c39debeb0c4bd83b5106d93c60813201510f4698",
+    "atomic:prop:cc62f710431850f57bc5ac0e3140ba72df72b9355cd854a5cbe9e75b6c16a3c7"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:064d169c1fdf496e8932a419388d5aaba8da52a15c77004528028aa1d00e910a",
+    "atomic:prop:139fdadaa2593b41200addae87afd630dfc09c0c3d3171b30c5d7f7787d25f27",
+    "atomic:prop:14bbc776d555c1c0405c00db10c67c1b99efb5dee2ae9a8dbac14e358b2d9ae7",
+    "atomic:prop:2393d0fed564e9d4d8b7dad0178a19d7773eddcc97d186227a7c24932cb4ec0c",
+    "atomic:prop:339760823c03542bd4713683791aad111e8644e3416a01964ebfde7a9b93e432",
+    "atomic:prop:87413ed1b0e40757ef0b35f161a28a830489ac720b487a88f366962af118334f",
+    "atomic:prop:a44f6be5afc13c4614c267461c46589ac4905919a71eaa67c69265de49be820f",
+    "atomic:prop:ce7b2a7edb6fd8b1f1475afca5dc89d4b0b698a42d426a994a05b218d5ebf5f3",
+    "atomic:prop:cfc55701dc20c9345a55a79625e9e2a8d485262e791d65227cd65b059d283a5d",
+    "atomic:prop:e1ec08fbff9530fe77d8f437d0d84dc4ff3bdb46123360ef07a0d7b8bf05a684",
+    "atomic:prop:f5078f7c5563ac799d3f72e1c140b2d6f5e6203b1bd659f8fda29a03524c73cc",
+    "atomic:prop:ff853aabdf3929e71b59d516210abf12a2ba4fa10ef63a94eabc61e2d832ef33"
+  ]
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "github-githubuser",
+    "https://atomicdata.dev/properties/name": "github / githubUser",
+    "https://atomicdata.dev/properties/description": "A supplied GitHub user representation identified by its durable numeric account id. Login is mutable. This declaration establishes no enumerable collection, target fetch, or completeness of embedded data.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubuser"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:929b8baf1b1a09e5b4ffaddb08169c494666dd9cf0fc4b76a547019bf161985e",
+      "atomic:prop:998142d17589946c305e95c19eeffc305abd1247f4fa297664785dc2c52b8432",
+      "atomic:prop:bbf162b498eb3161a1b8b774973041d12bb694b179526ad4430053254169a315",
+      "atomic:prop:d0b1188b6fa7e57480dd1c723043f4a7805c00f7646091fc5fc0bbf290ecd00d",
+      "atomic:prop:f3d2f25189d0fe295b1b2a91f559d4d96d5aed3276a5236e59712470723c66e8"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubuser",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "githubuser",
+    "https://atomicdata.dev/properties/name": "githubUser",
+    "https://atomicdata.dev/properties/description": "A supplied GitHub user representation identified by its durable numeric account id. Login is mutable. This declaration establishes no enumerable collection, target fetch, or completeness of embedded data.",
+    "https://atomicdata.dev/properties/requires": [
+      "atomic:prop:929b8baf1b1a09e5b4ffaddb08169c494666dd9cf0fc4b76a547019bf161985e",
+      "atomic:prop:d0b1188b6fa7e57480dd1c723043f4a7805c00f7646091fc5fc0bbf290ecd00d"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:998142d17589946c305e95c19eeffc305abd1247f4fa297664785dc2c52b8432",
+      "atomic:prop:bbf162b498eb3161a1b8b774973041d12bb694b179526ad4430053254169a315",
+      "atomic:prop:f3d2f25189d0fe295b1b2a91f559d4d96d5aed3276a5236e59712470723c66e8"
+    ]
+  },
+  {
+    "@id": "atomic:prop:d0b1188b6fa7e57480dd1c723043f4a7805c00f7646091fc5fc0bbf290ecd00d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:929b8baf1b1a09e5b4ffaddb08169c494666dd9cf0fc4b76a547019bf161985e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "login",
+    "https://atomicdata.dev/properties/name": "login",
+    "https://atomicdata.dev/properties/description": "`login` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:f3d2f25189d0fe295b1b2a91f559d4d96d5aed3276a5236e59712470723c66e8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "type",
+    "https://atomicdata.dev/properties/name": "type",
+    "https://atomicdata.dev/properties/description": "`type` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:998142d17589946c305e95c19eeffc305abd1247f4fa297664785dc2c52b8432",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "avatar-url",
+    "https://atomicdata.dev/properties/name": "avatar_url",
+    "https://atomicdata.dev/properties/description": "`avatar_url` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:bbf162b498eb3161a1b8b774973041d12bb694b179526ad4430053254169a315",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "html-url",
+    "https://atomicdata.dev/properties/name": "html_url",
+    "https://atomicdata.dev/properties/description": "`html_url` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

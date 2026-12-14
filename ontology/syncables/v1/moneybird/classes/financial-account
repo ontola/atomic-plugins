@@ -1,0 +1,24 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/financial-account",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/financial-account",
+  "https://atomicdata.dev/properties/shortname": "financial-account",
+  "https://atomicdata.dev/properties/name": "financial_account",
+  "https://atomicdata.dev/properties/description": "The `financial_account` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0a1f697d09f3d3eb912b9bda748043001a0ce48baa4010bebe3dd72b97c5ccbd",
+    "atomic:prop:0a723c89c49654226f020c2db8589370f1de3e2decf030f40012fcb391eef3ca",
+    "atomic:prop:1729e26d7f08ad6f36e9250edeb82ed76c02f8b571b6906f48d20ef7426f1458",
+    "atomic:prop:26f184652807606d2a230126d2b10601d5239b21e45a1c9f46c28d52bb8eb245",
+    "atomic:prop:441289628bafe7033ba0bed4bd6458ae663e29d7acf0b32838a680f771d959fb",
+    "atomic:prop:4be599a72c0c256cde80ee88545cb849a42319e4f3fce9b1d446857f99619b51",
+    "atomic:prop:5668cf77663206b6af1d91d01334ff17d3348e0eb8d1efdd73e5f3868ca6214b",
+    "atomic:prop:7b45d871d048dbd03488e74a2f4f8dd86d801d65fbd591db90681694fa48cd82",
+    "atomic:prop:87cd025ba8795ac97986587ef03ba9cd9307895cf0d23e65e0a07c59e144b540",
+    "atomic:prop:b5eae6c2be87cefd33b834d3541497e58c6bed9bd55ae0907528ae9e5f7e4a83",
+    "atomic:prop:c99ac400748935eb4648fd77e01d13844974c093bd153494e7d798e888bfccd2"
+  ]
+}

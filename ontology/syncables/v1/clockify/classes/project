@@ -1,0 +1,23 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/classes/project",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/project",
+  "https://atomicdata.dev/properties/shortname": "project",
+  "https://atomicdata.dev/properties/name": "project",
+  "https://atomicdata.dev/properties/description": "A project on a Clockify workspace, referenced by time entries' projectId.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:35e2513d757b81b43c9467557224e336e75bfd1e087f476426f885672e0279a5",
+    "atomic:prop:4622e6e02554fa28ded15bdfb20352c86ea7cb6a265b43f95a3e16aa528a6b97",
+    "atomic:prop:6b9885d89f4736129667ab1c4a776285d1f657b6b87e996649f1b34924acc213"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:1ae87e7b0e5284c7bec7c860ae45277d98b96ef6ec07b911cf9f923a014937f3",
+    "atomic:prop:4114ae14b1edb7cf6ba5705adfd0b38d6dacdd8a24b3d2dc31a2936a9b7b4d0a",
+    "atomic:prop:83d3086d7de60b1b35c5e6de0bf6e810baecbbcd355a783f3ffc0125e2459e77",
+    "atomic:prop:935634966738a4734431250b7d972021c6933f509283db1d95716d3ef808c439",
+    "atomic:prop:a7c6b1af5e18c87130fd6aa9d512e9f7694d533c4f49c5b144db526296ad2ab0",
+    "atomic:prop:e1a0bd23d2c2ba0d5e0a30b16b62ffacb2102c418220da747bf5ca67c1a654cf"
+  ]
+}

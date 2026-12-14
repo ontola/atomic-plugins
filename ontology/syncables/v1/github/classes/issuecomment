@@ -1,0 +1,22 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/issuecomment",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/issuecomment",
+  "https://atomicdata.dev/properties/shortname": "issuecomment",
+  "https://atomicdata.dev/properties/name": "issueComment",
+  "https://atomicdata.dev/properties/description": "The `issueComment` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:79f61b4d0f0eb307c4942712668324fab38fa67381afa88540b63a235eac7c19",
+    "atomic:prop:a881941a9fa05bf3b872dd91c20a8354fcb5e9e900f2d8b8c44704f8ffb64c0e",
+    "atomic:prop:b4694f395513771890e8b107e09811c57ded863d0f7a06bc29eb5d39bfd78c71",
+    "atomic:prop:ff49f8fc93c5f32027cf54218881a9cdaca939aed5234964128cf8659479c8e9"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:79f61b4d0f0eb307c4942712668324fab38fa67381afa88540b63a235eac7c19": {
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubuser"
+    }
+  }
+}

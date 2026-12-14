@@ -1,0 +1,59 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/financial-mutation",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/financial-mutation",
+  "https://atomicdata.dev/properties/shortname": "financial-mutation",
+  "https://atomicdata.dev/properties/name": "financial_mutation",
+  "https://atomicdata.dev/properties/description": "The `financial_mutation` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0faee4a0665fa5f6070eccde0fcc19ad730087d4a964d272ad46e8620d9cb5f7",
+    "atomic:prop:1ced0adf957f591311813720afe4cf94154568d1b35dc867ef29e16e9bf88c7e",
+    "atomic:prop:2382508729870209eedfc6bc80c2a007a586cdaa07dc9ed011296256dd0006c0",
+    "atomic:prop:2a5b4e8f7f2c9c7b24336e8c3fdc56dbc3313af531dd2a5c1f28df9b26d67bdc",
+    "atomic:prop:35c2ed2a39c54bad987f8499e66156de6a8187f8249f2ae6536efe80df54a3ad",
+    "atomic:prop:36266845d369ddea515bf21c5208b4d27a6804d38e1f30a768985cb4b441f0b6",
+    "atomic:prop:4a476de074fd53064f7c16968b1c77ad7b65a80fa5b63418ed9d016d5d8eb2e1",
+    "atomic:prop:62165281c6f1d3e1293d4293ec10dff0a63e2e60380f044eb771206c65fdc364",
+    "atomic:prop:62d463344ac379fba2f50dc54214d8d6aef14b1e29ab6c716661ee190b97df93",
+    "atomic:prop:68e3cfe09a5684b4717aac772a8d2a5b2d73b5751848df735af5b8a1425c3db9",
+    "atomic:prop:6cfb39cae1b4ff1dad13af150e0dc7cab885ab8c80e447af59e724d0ec715f81",
+    "atomic:prop:79dc236c2066065aea19e5bbecde8436847e1df44b4f36aa43565a72d66b5711",
+    "atomic:prop:93039fafae4dc5d524f7b662d7408a55bc90ff24b0d55a92c304d25647e7d0a2",
+    "atomic:prop:a4776f4f7e1a0d192fbc4db42b43df7cce4292f78d14e42b45284abc71f7f45a",
+    "atomic:prop:b0ef1495baa6eea62eac0d8c3357edbc2f2be0f4ba0b06721ffeffd1e05f7f5e",
+    "atomic:prop:ba65e2df29eff53955fb2a72943699ce2b87183a7ccf76b24cf3ec3b33a53f28",
+    "atomic:prop:bb86fe8002bf88fe691e24976c54a28f895025871f9a01d173457dbc64b169d9",
+    "atomic:prop:bbef90ca75dd3f0e56e6b6004ddcd19dd267c942ffb774886b6734f8bac149d7",
+    "atomic:prop:cf7aa677693dc8b4b004ee150369751b23aae93e648b48b89be5f872aff6026c",
+    "atomic:prop:df7a3af74213a1f291e0249f2afbf5ba8aaa1870e37f3456fbaf6a174e139e3c",
+    "atomic:prop:e213d1036daadee20772baef1aad2b954eec2716eb4434fd12a4fc299de825d0",
+    "atomic:prop:eb816d9bfe17b57e0b36d7ccc4f81cf97030bec08192fc29284f36d872b16f1a",
+    "atomic:prop:ed32fb4cefda19c8b9dccc8243cfaa6fa6998448c9b4782150fee5ecc1c5bebd",
+    "atomic:prop:f2a932f023d954bb547d6650c38c4b8c0a6c36ee511be891384963974304b47e"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:ed32fb4cefda19c8b9dccc8243cfaa6fa6998448c9b4782150fee5ecc1c5bebd": {
+      "enum": [
+        "unprocessed",
+        "processed"
+      ]
+    },
+    "atomic:prop:93039fafae4dc5d524f7b662d7408a55bc90ff24b0d55a92c304d25647e7d0a2": {
+      "enum": [
+        "authorised",
+        "cancelled",
+        "expired",
+        "settled",
+        "pending",
+        "refused",
+        "error",
+        "captured",
+        "failed",
+        "returned"
+      ]
+    }
+  }
+}

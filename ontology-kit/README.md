@@ -13,11 +13,54 @@ nothing else:
 
 | Folder          | Holds                                                                                                                                                                                                                                                                                                                                                                     | Published?                              | Changes?                      |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------- |
-| `ontology/`     | Only generated files: the terms `v<N>`, `classes/<name>-v<N>`, `properties/<shortname>`, and the lens catalog `lenses/` ([LENSES.md](LENSES.md))                                                                                                                                                                                                                          | Yes, by GitHub Pages at `<base>/<path>` | Never, once on `main` (below) |
+| `ontology/`     | Only generated files: the terms `v<N>`, `classes/<name>-v<N>`, `properties/<shortname>`, the lens catalog `lenses/` ([LENSES.md](LENSES.md)), and `syncables/v1/`                                                                                                                                                                                                                          | Yes, by GitHub Pages at `<base>/<path>` | Never, once on `main` (below) |
 | `ontology-kit/` | `base.json`, `source.json`, `lenses.json`, the build and check (`ontology.mjs`, `lens-catalog.mjs`), the generated subject constants (`terms.mjs`, `terms.d.mts`), the field resolver (`resolver.mjs`, `resolver.d.mts`), the lens interpreter (`lens.mjs`, `lens.d.mts`), the generated published lens mappings (`lenses.mjs`, `lenses.d.mts`), their tests, this README | No                                      | Yes                           |
 
 Both are shared code outside the plugin folders, approved by Michiel on #177
 (question 12).
+
+## Syncables provider schemas
+
+The [v1 index](../ontology/syncables/v1/index.json) maps IAP platform IDs and
+OpenAPI resource keys to their collection names, Ontology URLs and Class URLs.
+The [generator](../overlays/scripts/syncables-schema/) reads the pinned
+[reference links catalog](../overlays/catalog/2026-11-20-reference-links.json).
+Overlays CI checks those generated files independently. The shared build leaves
+them in place. The same published-file protection and Pages verification cover
+both sets of files.
+
+To retrieve the GitHub issue vocabulary after publication, fetch
+[the issue Ontology](https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/issue).
+Its JSON-AD array contains the Ontology, Class and every Property definition.
+The Class also resolves at its own [URL](https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/issue).
+A Property's `atomic:prop:` ID is derived from the Ontology URL, field shortname
+and datatype using Atomic v1. Load the definitions from the array to resolve
+these non-HTTP IDs offline.
+
+Run from the repository root with Node 22 or later.
+
+```sh
+npm ci --prefix overlays/scripts/syncables-schema --ignore-scripts
+node overlays/scripts/syncables-schema/generate.mjs build
+node --test overlays/scripts/syncables-schema/generate.test.mjs
+node overlays/scripts/syncables-schema/generate.mjs check
+```
+
+The version covers 61 named collection routes and 66 resource types across
+17 platforms. Routes for the same resource share a Class. Referenced types
+without list routes still have definitions. Box has no declared CRUD resources
+and an empty index entry. When an enumerable resource omits its schema, the
+generator reads the declared item GET response, as for Google Drive files.
+Required, non-nullable fields go in `requires`. Links can be unresolved on
+partial rows and go in `recommends`. Enum values and single-target Class hints
+are Class constraints. Polymorphic links keep their link datatype and the
+OpenAPI document supplies the alternatives.
+
+Commit generated files under `ontology/syncables/v1/`. The builder only adds
+missing files and refuses to replace existing ones. For a new release, select a
+fresh version and dated catalog, keep earlier files and their checks, and extend
+the paths owned by this generator. Publishing these terms does not switch
+existing app bindings or enable any integration.
 
 ## What is in v1
 
@@ -105,8 +148,8 @@ serves only committed files. `check` fails on:
    defined here and isn't an absolute `https` URL, `classtype` on a
    non-link datatype, a term in no release, or a release listing a class
    whose properties it doesn't list;
-2. a generated file that differs from a fresh build, or any other file under
-   `ontology/`;
+2. a generated file that differs from a fresh build, or any stray file in the
+   shared output. Overlays CI checks `syncables/v1/` separately;
 3. with `--published <ref>` (default `origin/main` when it exists): a file
    under `ontology/` at `<ref>` that was changed or deleted (see Versioning);
 4. the base written literally outside the places above;

@@ -1,0 +1,32 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/time-entrie",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/time-entrie",
+  "https://atomicdata.dev/properties/shortname": "time-entrie",
+  "https://atomicdata.dev/properties/name": "time_entrie",
+  "https://atomicdata.dev/properties/description": "The `time_entrie` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0753011668cdf387694cab56c0b71ef045ea98a885b13fde709f8fe52f87c5af",
+    "atomic:prop:279bb2b2c8e6a1ec834d050694b5bfbf2b3649fa4e7438f0237d031f847666df",
+    "atomic:prop:2c2a42b57ac12bcfe44d400aaba44534e84126ad72293a632980bb86a97869ef",
+    "atomic:prop:3028f0dac9bb064a701bd39333e50c5894b9be6c9bf520a39ca4cb680d08de44",
+    "atomic:prop:34142ccb925f6e9c64d64a1dc5831eb3e7ae2da02d3f26ac901c518901e76e2d",
+    "atomic:prop:476e6d303da0aa544c685b4ac83a7ebe8f7f4d9fb9c45bb1c90eb5332e7dd27e",
+    "atomic:prop:481ee5686615718dd9ffde8a80e5bcce7d3b01aa8c566cf1c62352a47c353507",
+    "atomic:prop:54f80804bc50af55e833fd48c3353d397b4b5fcea6e48f924e25ca36d623a41a",
+    "atomic:prop:6b38f3e7cf8d0b043a9d6d27e30c6dfbd671e69b9d7f06550186332da95b5faf",
+    "atomic:prop:7759e4305da6f7fad9a96c5e09a18e621305a60d9e6b22e8d9dd34bdb6ea2c76",
+    "atomic:prop:86e544783dd7062f43ea9914da066838495f11b95ded240db0cd4fcca77ba02a",
+    "atomic:prop:88db21efa1848920d26c65e17f011a878e721c82f55de81b488116694cfe6b96",
+    "atomic:prop:9103cc8dcfd4f30e0b31b22cea51b8efbe0bc40552b08f47c126ae498a98f6ec",
+    "atomic:prop:9244c399a8db5e12ad1f4dbd20ccf754f06058a8be5f034b75d289d9de56bfd4",
+    "atomic:prop:975d86f64c9a4fff0e2ae5c7617422dc8ce373ed9e6ac1bdd183824d40275d3d",
+    "atomic:prop:a3de888f92b0968c03d6f8a6d8b50ae9632f7141b5a5907cd9a5bd544b938ac6",
+    "atomic:prop:a4184491ba58074eabba3aa4ee4263e5b9333d5618a74c5d9672b9531fbca0c2",
+    "atomic:prop:b9d4abfdf4cff96ffd1ebab62847119555ad27539f0ad72f10b4f23337413028",
+    "atomic:prop:c9c214a4a166abd4ba30cc1749a329fc1b964ce37a579a53ce4eef25cdb52ec6"
+  ]
+}

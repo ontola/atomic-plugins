@@ -1,0 +1,68 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "asana-user",
+    "https://atomicdata.dev/properties/name": "asana / user",
+    "https://atomicdata.dev/properties/description": "An Asana user visible to the connected account.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/user"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:48ea9e8addf6098f5c96e01d8cecd8409aa6db0bb93ec3db561029c048127f3e",
+      "atomic:prop:b1430c30a2a76695d3a4b97db39c67181f53d6c110ec4980d17e1c37df87fdbb",
+      "atomic:prop:ddcbe87027ced6a705c16e12fc2cf0a79cc69b367e4b02acd15e07ca09f179b2"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/user",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "user",
+    "https://atomicdata.dev/properties/name": "user",
+    "https://atomicdata.dev/properties/description": "An Asana user visible to the connected account.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:48ea9e8addf6098f5c96e01d8cecd8409aa6db0bb93ec3db561029c048127f3e",
+      "atomic:prop:b1430c30a2a76695d3a4b97db39c67181f53d6c110ec4980d17e1c37df87fdbb",
+      "atomic:prop:ddcbe87027ced6a705c16e12fc2cf0a79cc69b367e4b02acd15e07ca09f179b2"
+    ]
+  },
+  {
+    "@id": "atomic:prop:48ea9e8addf6098f5c96e01d8cecd8409aa6db0bb93ec3db561029c048127f3e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "gid",
+    "https://atomicdata.dev/properties/name": "gid",
+    "https://atomicdata.dev/properties/description": "Globally unique identifier of the resource, as a string.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:ddcbe87027ced6a705c16e12fc2cf0a79cc69b367e4b02acd15e07ca09f179b2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "resource-type",
+    "https://atomicdata.dev/properties/name": "resource_type",
+    "https://atomicdata.dev/properties/description": "The base type of this resource.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b1430c30a2a76695d3a4b97db39c67181f53d6c110ec4980d17e1c37df87fdbb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "*Read-only except when same user as requester*. The user's name.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

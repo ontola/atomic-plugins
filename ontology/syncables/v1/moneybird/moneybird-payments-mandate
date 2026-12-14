@@ -1,0 +1,159 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/name": "moneybird / moneybird_payments_mandate",
+    "https://atomicdata.dev/properties/description": "The `moneybird_payments_mandate` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/moneybird-payments-mandate"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:18c25a9cc1c3bd46e9dadb9af9fab14f116a4a8eab65c89a054b966959650726",
+      "atomic:prop:2b570ee8976d48764d6017592d9c65c95a9774f7ad5e2ec11d36b3c2f61e51ff",
+      "atomic:prop:2c8d25ade1416e457c130f6a5688e35fdc24734fbc15ce9a0945dc862f2d5466",
+      "atomic:prop:3dbf499eb49c440934d090b3c8e9679aeb55a268e18eb3315ea80de7bd0657ff",
+      "atomic:prop:4e797631aa1235ea97aa549f244d687d2d8e4e078dc3038d6d8073546a42d157",
+      "atomic:prop:668821121f60e99a2059c2d55137443a6c6b2379ee415cafbb3ebf2a0402c2fe",
+      "atomic:prop:86aae3944d24ee0bbdcac46a6e0847a4ea2eee68f3373ef796894ac3fe300db4",
+      "atomic:prop:8e2bb5903ee589472d63a26ed7b6915fe25c86933227eca7a7018de22eea3012",
+      "atomic:prop:c7969796690ddc5f962a1b1858b81990eb784b4e1ebde7b320ae47d94486de22",
+      "atomic:prop:de5db2a41d8ff92c4bae8213c0ea3393a91ea8ad001f981964fdc5a884a29b78"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/name": "moneybird_payments_mandate",
+    "https://atomicdata.dev/properties/description": "The `moneybird_payments_mandate` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:18c25a9cc1c3bd46e9dadb9af9fab14f116a4a8eab65c89a054b966959650726",
+      "atomic:prop:2b570ee8976d48764d6017592d9c65c95a9774f7ad5e2ec11d36b3c2f61e51ff",
+      "atomic:prop:2c8d25ade1416e457c130f6a5688e35fdc24734fbc15ce9a0945dc862f2d5466",
+      "atomic:prop:3dbf499eb49c440934d090b3c8e9679aeb55a268e18eb3315ea80de7bd0657ff",
+      "atomic:prop:4e797631aa1235ea97aa549f244d687d2d8e4e078dc3038d6d8073546a42d157",
+      "atomic:prop:668821121f60e99a2059c2d55137443a6c6b2379ee415cafbb3ebf2a0402c2fe",
+      "atomic:prop:86aae3944d24ee0bbdcac46a6e0847a4ea2eee68f3373ef796894ac3fe300db4",
+      "atomic:prop:8e2bb5903ee589472d63a26ed7b6915fe25c86933227eca7a7018de22eea3012",
+      "atomic:prop:c7969796690ddc5f962a1b1858b81990eb784b4e1ebde7b320ae47d94486de22",
+      "atomic:prop:de5db2a41d8ff92c4bae8213c0ea3393a91ea8ad001f981964fdc5a884a29b78"
+    ]
+  },
+  {
+    "@id": "atomic:prop:4e797631aa1235ea97aa549f244d687d2d8e4e078dc3038d6d8073546a42d157",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "type",
+    "https://atomicdata.dev/properties/name": "type",
+    "https://atomicdata.dev/properties/description": "`type` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:668821121f60e99a2059c2d55137443a6c6b2379ee415cafbb3ebf2a0402c2fe",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "sepa-mandate",
+    "https://atomicdata.dev/properties/name": "sepa_mandate",
+    "https://atomicdata.dev/properties/description": "`sepa_mandate` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:3dbf499eb49c440934d090b3c8e9679aeb55a268e18eb3315ea80de7bd0657ff",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "bank",
+    "https://atomicdata.dev/properties/name": "bank",
+    "https://atomicdata.dev/properties/description": "`bank` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2c8d25ade1416e457c130f6a5688e35fdc24734fbc15ce9a0945dc862f2d5466",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "iban",
+    "https://atomicdata.dev/properties/name": "iban",
+    "https://atomicdata.dev/properties/description": "`iban` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2b570ee8976d48764d6017592d9c65c95a9774f7ad5e2ec11d36b3c2f61e51ff",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "bic",
+    "https://atomicdata.dev/properties/name": "bic",
+    "https://atomicdata.dev/properties/description": "`bic` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:8e2bb5903ee589472d63a26ed7b6915fe25c86933227eca7a7018de22eea3012",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "iban-account-name",
+    "https://atomicdata.dev/properties/name": "iban_account_name",
+    "https://atomicdata.dev/properties/description": "`iban_account_name` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:86aae3944d24ee0bbdcac46a6e0847a4ea2eee68f3373ef796894ac3fe300db4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "card-expiry-month",
+    "https://atomicdata.dev/properties/name": "card_expiry_month",
+    "https://atomicdata.dev/properties/description": "`card_expiry_month` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:c7969796690ddc5f962a1b1858b81990eb784b4e1ebde7b320ae47d94486de22",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "card-expiry-year",
+    "https://atomicdata.dev/properties/name": "card_expiry_year",
+    "https://atomicdata.dev/properties/description": "`card_expiry_year` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:18c25a9cc1c3bd46e9dadb9af9fab14f116a4a8eab65c89a054b966959650726",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "card-final-digits",
+    "https://atomicdata.dev/properties/name": "card_final_digits",
+    "https://atomicdata.dev/properties/description": "`card_final_digits` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:de5db2a41d8ff92c4bae8213c0ea3393a91ea8ad001f981964fdc5a884a29b78",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `moneybird_payments_mandate`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  }
+]

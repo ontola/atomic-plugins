@@ -1,0 +1,601 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "google-calendar-event",
+    "https://atomicdata.dev/properties/name": "google-calendar / event",
+    "https://atomicdata.dev/properties/description": "An event on a calendar. `calendarId` is supplied by enumerating `calendarList` (see above), not by this resource's own identity.\n",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/classes/event"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:038d9d4778a60a933848f42a3cb05318815d263006b0e2994b8734598f3abadb",
+      "atomic:prop:124b9353a38f27c93cd2e2cd6777a8b65512286abc97dfbf314b4158c5f6a723",
+      "atomic:prop:16014506398e98e33e43f1c63f094dc1faac7bbc7fdde3aaee09835d1665affa",
+      "atomic:prop:1664481ed1b2f79245ab45798c458debd8a5ba08d7b344e99a3209d87bee4b8e",
+      "atomic:prop:1b89ede09f72ec5d3821838502c0a6eeaefc51fb8bd8c05baa360449b24bdce1",
+      "atomic:prop:1ccbffcc4dc3dc1d338ed971c6d7e3854f0004c8c99b614e3c3cf8cf5471efcb",
+      "atomic:prop:2624dfc41bd0188cabbb89c3e696f2203e5b78cf9de92b86aef0a4fe12aa93f5",
+      "atomic:prop:27fedc883118ec9aafa6b9e48216dab938f73741fdd3e04a6874f9337e710137",
+      "atomic:prop:30ba80f11a3fcd4f9b51becf3757ebde958af5ae698c47c620ca0ac7a1e7d213",
+      "atomic:prop:333e8e9a1a50664672fc273726b8a39a7b42c586a5f5df70f1604746728099ec",
+      "atomic:prop:3749fd25ca67ac498817c3d064970ffc36f509aa022b8f9d936bc399ffadadd8",
+      "atomic:prop:38a5bab181614913157d52a7083f30b5217ad4865123014e407588020ce4190c",
+      "atomic:prop:3f6125087230d6b6833b3169aea7cb4f7a85f4b3aca6874fbb03c5ee0f7e7422",
+      "atomic:prop:3ff0533f816b048878a2f41e383801221f89c865bb7003cced8b7bd3c8948ccd",
+      "atomic:prop:40d328c0a401030aa1b341f94ba2136a41a075bfbb7ba699a1935fc3e077dbb6",
+      "atomic:prop:45eed067db883ff2c2bf1c4553a5e6020542052682f65ec477c20149376469ad",
+      "atomic:prop:47eddb30692b36e0924f194c36e81e334e0c400bbe27a5e3986e1d1a8061f1dc",
+      "atomic:prop:5159b0ca103223bb99a57cd4a42641da04d51bf403186742b266ab04974e9f89",
+      "atomic:prop:538d65f28267ed79ca84f1e49cc9711cb0522e619989c6c03ace314578c0b2c7",
+      "atomic:prop:5c8230b349b6483bdec1991290c72432112b1847e7e65cabc3c68bb548133757",
+      "atomic:prop:5d3f117c708b90626b2273bbe167732033af68c898f45d474f6cf6347d3409f1",
+      "atomic:prop:5fa95d8d46178140ed13b0fdf8aec3e8bd41334a3a250e5f7d200ac6311bc8ef",
+      "atomic:prop:63f49b2329e8e0218374532e443821320e0b818d7621a4cca4b68a3515becfcb",
+      "atomic:prop:6d7fc961e44ad5fe4a9a7e0c60e7df8b5ca7c5edd6c532f740b1b587f9206f53",
+      "atomic:prop:6dd0ed113d04f7e36d848e50523c811b51f5f505f34389ec5f9f75b74fcd4802",
+      "atomic:prop:7534e3072e71208ad0520a5fe42396e86687f5f8019de5099c95fd8ee45aa7dd",
+      "atomic:prop:7cb6b047d0d63827021f1ab87342d434baaa264899cf22c9d2e8313bfcfe2633",
+      "atomic:prop:7d4405b68bc879caf2b822543016add4658042b535fec02ad0e6bfff643cb570",
+      "atomic:prop:800b7c380a765a76ae7363717b4eb82f7983c188c1ac54503a235fd00969c2c7",
+      "atomic:prop:971db7a93b2719652e8dd425bee4420d0949084c879b5fde45f160cb2c9cae14",
+      "atomic:prop:9820dcd57517682697285eea054d8f9982faa8ecd31bb1b9e56db228c03bc6af",
+      "atomic:prop:9c97caaaf67d362bfdccf0b327858f6e718c01688d29267c9d42d1c595421074",
+      "atomic:prop:a0ae02609aca8bdb6d1e513607ad61fb5f084d0944ac2685058c2be3b273a450",
+      "atomic:prop:aa5342ffcc64e1d37608521b18d770e3d4d1ea17a6e2cc6fb064d6ce403d74d0",
+      "atomic:prop:b3f16732141d3d1dd59c30fc6ee39a6495b72a8dab1fc5a817a0ebe0f0150bad",
+      "atomic:prop:be9501c850523b0409023bf2fb21b5d7278d0ee198ebd64cec9481b51a59ecdd",
+      "atomic:prop:c0d9cb406837d2d61d6171b448d3a6ab62a7bd2cfb53e076d3680bb9cafe92aa",
+      "atomic:prop:c0fe3ad8fdbe0e88effe2609c98dfeafecf39bc3af1e0c2926d8b77ff87eed63",
+      "atomic:prop:cbdb7085b1478d161c412d46e26e4739feecabd0116116829e2cbe8d4e21c83d",
+      "atomic:prop:d72abaeff3067e24015501aa0fd55be0a08fe8b587dc1152a4658e5c3c3ef05c",
+      "atomic:prop:d837ef534171a181605f9a0e624c81950c28034888f8025263103ea1ebabb379",
+      "atomic:prop:dc889ff6189573a042f6f654037f58eea5a7e981d488fcf8fde7ceaea6b95704",
+      "atomic:prop:f0f9696523fca5a80c79cf38bdb3bb4f32421276258b463e917ecffe74644a4a",
+      "atomic:prop:fe5a3962fcf9faaed701d9e61b7a51165edb1c2826cee7b852c55786be1571a2"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/classes/event",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "event",
+    "https://atomicdata.dev/properties/name": "event",
+    "https://atomicdata.dev/properties/description": "An event on a calendar. `calendarId` is supplied by enumerating `calendarList` (see above), not by this resource's own identity.\n",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:038d9d4778a60a933848f42a3cb05318815d263006b0e2994b8734598f3abadb",
+      "atomic:prop:124b9353a38f27c93cd2e2cd6777a8b65512286abc97dfbf314b4158c5f6a723",
+      "atomic:prop:16014506398e98e33e43f1c63f094dc1faac7bbc7fdde3aaee09835d1665affa",
+      "atomic:prop:1664481ed1b2f79245ab45798c458debd8a5ba08d7b344e99a3209d87bee4b8e",
+      "atomic:prop:1b89ede09f72ec5d3821838502c0a6eeaefc51fb8bd8c05baa360449b24bdce1",
+      "atomic:prop:1ccbffcc4dc3dc1d338ed971c6d7e3854f0004c8c99b614e3c3cf8cf5471efcb",
+      "atomic:prop:2624dfc41bd0188cabbb89c3e696f2203e5b78cf9de92b86aef0a4fe12aa93f5",
+      "atomic:prop:27fedc883118ec9aafa6b9e48216dab938f73741fdd3e04a6874f9337e710137",
+      "atomic:prop:30ba80f11a3fcd4f9b51becf3757ebde958af5ae698c47c620ca0ac7a1e7d213",
+      "atomic:prop:333e8e9a1a50664672fc273726b8a39a7b42c586a5f5df70f1604746728099ec",
+      "atomic:prop:3749fd25ca67ac498817c3d064970ffc36f509aa022b8f9d936bc399ffadadd8",
+      "atomic:prop:38a5bab181614913157d52a7083f30b5217ad4865123014e407588020ce4190c",
+      "atomic:prop:3f6125087230d6b6833b3169aea7cb4f7a85f4b3aca6874fbb03c5ee0f7e7422",
+      "atomic:prop:3ff0533f816b048878a2f41e383801221f89c865bb7003cced8b7bd3c8948ccd",
+      "atomic:prop:40d328c0a401030aa1b341f94ba2136a41a075bfbb7ba699a1935fc3e077dbb6",
+      "atomic:prop:45eed067db883ff2c2bf1c4553a5e6020542052682f65ec477c20149376469ad",
+      "atomic:prop:47eddb30692b36e0924f194c36e81e334e0c400bbe27a5e3986e1d1a8061f1dc",
+      "atomic:prop:5159b0ca103223bb99a57cd4a42641da04d51bf403186742b266ab04974e9f89",
+      "atomic:prop:538d65f28267ed79ca84f1e49cc9711cb0522e619989c6c03ace314578c0b2c7",
+      "atomic:prop:5c8230b349b6483bdec1991290c72432112b1847e7e65cabc3c68bb548133757",
+      "atomic:prop:5d3f117c708b90626b2273bbe167732033af68c898f45d474f6cf6347d3409f1",
+      "atomic:prop:5fa95d8d46178140ed13b0fdf8aec3e8bd41334a3a250e5f7d200ac6311bc8ef",
+      "atomic:prop:63f49b2329e8e0218374532e443821320e0b818d7621a4cca4b68a3515becfcb",
+      "atomic:prop:6d7fc961e44ad5fe4a9a7e0c60e7df8b5ca7c5edd6c532f740b1b587f9206f53",
+      "atomic:prop:6dd0ed113d04f7e36d848e50523c811b51f5f505f34389ec5f9f75b74fcd4802",
+      "atomic:prop:7534e3072e71208ad0520a5fe42396e86687f5f8019de5099c95fd8ee45aa7dd",
+      "atomic:prop:7cb6b047d0d63827021f1ab87342d434baaa264899cf22c9d2e8313bfcfe2633",
+      "atomic:prop:7d4405b68bc879caf2b822543016add4658042b535fec02ad0e6bfff643cb570",
+      "atomic:prop:800b7c380a765a76ae7363717b4eb82f7983c188c1ac54503a235fd00969c2c7",
+      "atomic:prop:971db7a93b2719652e8dd425bee4420d0949084c879b5fde45f160cb2c9cae14",
+      "atomic:prop:9820dcd57517682697285eea054d8f9982faa8ecd31bb1b9e56db228c03bc6af",
+      "atomic:prop:9c97caaaf67d362bfdccf0b327858f6e718c01688d29267c9d42d1c595421074",
+      "atomic:prop:a0ae02609aca8bdb6d1e513607ad61fb5f084d0944ac2685058c2be3b273a450",
+      "atomic:prop:aa5342ffcc64e1d37608521b18d770e3d4d1ea17a6e2cc6fb064d6ce403d74d0",
+      "atomic:prop:b3f16732141d3d1dd59c30fc6ee39a6495b72a8dab1fc5a817a0ebe0f0150bad",
+      "atomic:prop:be9501c850523b0409023bf2fb21b5d7278d0ee198ebd64cec9481b51a59ecdd",
+      "atomic:prop:c0d9cb406837d2d61d6171b448d3a6ab62a7bd2cfb53e076d3680bb9cafe92aa",
+      "atomic:prop:c0fe3ad8fdbe0e88effe2609c98dfeafecf39bc3af1e0c2926d8b77ff87eed63",
+      "atomic:prop:cbdb7085b1478d161c412d46e26e4739feecabd0116116829e2cbe8d4e21c83d",
+      "atomic:prop:d72abaeff3067e24015501aa0fd55be0a08fe8b587dc1152a4658e5c3c3ef05c",
+      "atomic:prop:d837ef534171a181605f9a0e624c81950c28034888f8025263103ea1ebabb379",
+      "atomic:prop:dc889ff6189573a042f6f654037f58eea5a7e981d488fcf8fde7ceaea6b95704",
+      "atomic:prop:f0f9696523fca5a80c79cf38bdb3bb4f32421276258b463e917ecffe74644a4a",
+      "atomic:prop:fe5a3962fcf9faaed701d9e61b7a51165edb1c2826cee7b852c55786be1571a2"
+    ]
+  },
+  {
+    "@id": "atomic:prop:9820dcd57517682697285eea054d8f9982faa8ecd31bb1b9e56db228c03bc6af",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "anyonecanaddself",
+    "https://atomicdata.dev/properties/name": "anyoneCanAddSelf",
+    "https://atomicdata.dev/properties/description": "Whether anyone can invite themselves to the event (deprecated). Optional. The default is False.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:6d7fc961e44ad5fe4a9a7e0c60e7df8b5ca7c5edd6c532f740b1b587f9206f53",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "attachments",
+    "https://atomicdata.dev/properties/name": "attachments",
+    "https://atomicdata.dev/properties/description": "File attachments for the event.\nIn order to modify attachments the supportsAttachments request parameter should be set to true.\nThere can be at most 25 attachments per event,",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:333e8e9a1a50664672fc273726b8a39a7b42c586a5f5df70f1604746728099ec",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "attendees",
+    "https://atomicdata.dev/properties/name": "attendees",
+    "https://atomicdata.dev/properties/description": "The attendees of the event. See the Events with attendees guide for more information on scheduling events with other calendar users. Service accounts need to use domain-wide delegation of authority to populate the attendee list.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:be9501c850523b0409023bf2fb21b5d7278d0ee198ebd64cec9481b51a59ecdd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "attendeesomitted",
+    "https://atomicdata.dev/properties/name": "attendeesOmitted",
+    "https://atomicdata.dev/properties/description": "Whether attendees may have been omitted from the event's representation. When retrieving an event, this may be due to a restriction specified by the maxAttendee query parameter. When updating an event, this can be used to only update the participant's response. Optional. The default is False.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:dc889ff6189573a042f6f654037f58eea5a7e981d488fcf8fde7ceaea6b95704",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "birthdayproperties",
+    "https://atomicdata.dev/properties/name": "birthdayProperties",
+    "https://atomicdata.dev/properties/description": "`birthdayProperties` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:5159b0ca103223bb99a57cd4a42641da04d51bf403186742b266ab04974e9f89",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "colorid",
+    "https://atomicdata.dev/properties/name": "colorId",
+    "https://atomicdata.dev/properties/description": "The color of the event. This is an ID referring to an entry in the event section of the colors definition (see the  colors endpoint). Optional.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1ccbffcc4dc3dc1d338ed971c6d7e3854f0004c8c99b614e3c3cf8cf5471efcb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "conferencedata",
+    "https://atomicdata.dev/properties/name": "conferenceData",
+    "https://atomicdata.dev/properties/description": "`conferenceData` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:30ba80f11a3fcd4f9b51becf3757ebde958af5ae698c47c620ca0ac7a1e7d213",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "created",
+    "https://atomicdata.dev/properties/name": "created",
+    "https://atomicdata.dev/properties/description": "Creation time of the event (as a RFC3339 timestamp). Read-only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:9c97caaaf67d362bfdccf0b327858f6e718c01688d29267c9d42d1c595421074",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "creator",
+    "https://atomicdata.dev/properties/name": "creator",
+    "https://atomicdata.dev/properties/description": "The creator of the event. Read-only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:45eed067db883ff2c2bf1c4553a5e6020542052682f65ec477c20149376469ad",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "Description of the event. Can contain HTML. Optional.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d837ef534171a181605f9a0e624c81950c28034888f8025263103ea1ebabb379",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "end",
+    "https://atomicdata.dev/properties/name": "end",
+    "https://atomicdata.dev/properties/description": "`end` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:3749fd25ca67ac498817c3d064970ffc36f509aa022b8f9d936bc399ffadadd8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "endtimeunspecified",
+    "https://atomicdata.dev/properties/name": "endTimeUnspecified",
+    "https://atomicdata.dev/properties/description": "Whether the end time is actually unspecified. An end time is still provided for compatibility reasons, even if this attribute is set to True. The default is False.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:d72abaeff3067e24015501aa0fd55be0a08fe8b587dc1152a4658e5c3c3ef05c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "etag",
+    "https://atomicdata.dev/properties/name": "etag",
+    "https://atomicdata.dev/properties/description": "ETag of the resource.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:5fa95d8d46178140ed13b0fdf8aec3e8bd41334a3a250e5f7d200ac6311bc8ef",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "eventlabelid",
+    "https://atomicdata.dev/properties/name": "eventLabelId",
+    "https://atomicdata.dev/properties/description": "The ID of the event label assigned to the event. Optional. This refers to the ID of an entry in the labelProperties.eventLabels property of the calendar (see the Calendars.get endpoint.)\nThis property supersedes the index-based colorId property. To set or change this property, you need to specify eventLabelVersion=1 in the parameters of the insert, import, update, and patch methods.\nSetting an empty string, or not setting this field at all, will remove the existing label from the event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:27fedc883118ec9aafa6b9e48216dab938f73741fdd3e04a6874f9337e710137",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "eventtype",
+    "https://atomicdata.dev/properties/name": "eventType",
+    "https://atomicdata.dev/properties/description": "Specific type of the event. This cannot be modified after the event is created. Possible values are:  \n- \"birthday\" - A special all-day event with an annual recurrence. \n- \"default\" - A regular event or not further specified. \n- \"focusTime\" - A focus-time event. \n- \"fromGmail\" - An event from Gmail. This type of event cannot be created. \n- \"outOfOffice\" - An out-of-office event. \n- \"workingLocation\" - A working location event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:7d4405b68bc879caf2b822543016add4658042b535fec02ad0e6bfff643cb570",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "extendedproperties",
+    "https://atomicdata.dev/properties/name": "extendedProperties",
+    "https://atomicdata.dev/properties/description": "Extended properties of the event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:aa5342ffcc64e1d37608521b18d770e3d4d1ea17a6e2cc6fb064d6ce403d74d0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "focustimeproperties",
+    "https://atomicdata.dev/properties/name": "focusTimeProperties",
+    "https://atomicdata.dev/properties/description": "`focusTimeProperties` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:40d328c0a401030aa1b341f94ba2136a41a075bfbb7ba699a1935fc3e077dbb6",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "gadget",
+    "https://atomicdata.dev/properties/name": "gadget",
+    "https://atomicdata.dev/properties/description": "A gadget that extends this event. Gadgets are deprecated; this structure is instead only used for returning birthday calendar metadata.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:1664481ed1b2f79245ab45798c458debd8a5ba08d7b344e99a3209d87bee4b8e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "guestscaninviteothers",
+    "https://atomicdata.dev/properties/name": "guestsCanInviteOthers",
+    "https://atomicdata.dev/properties/description": "Whether attendees other than the organizer can invite others to the event. Optional. The default is True.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:c0d9cb406837d2d61d6171b448d3a6ab62a7bd2cfb53e076d3680bb9cafe92aa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "guestscanmodify",
+    "https://atomicdata.dev/properties/name": "guestsCanModify",
+    "https://atomicdata.dev/properties/description": "Whether attendees other than the organizer can modify the event. Optional. The default is False.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:c0fe3ad8fdbe0e88effe2609c98dfeafecf39bc3af1e0c2926d8b77ff87eed63",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "guestscanseeotherguests",
+    "https://atomicdata.dev/properties/name": "guestsCanSeeOtherGuests",
+    "https://atomicdata.dev/properties/description": "Whether attendees other than the organizer can see who the event's attendees are. Optional. The default is True.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:038d9d4778a60a933848f42a3cb05318815d263006b0e2994b8734598f3abadb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "hangoutlink",
+    "https://atomicdata.dev/properties/name": "hangoutLink",
+    "https://atomicdata.dev/properties/description": "An absolute link to the Google Hangout associated with this event. Read-only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3ff0533f816b048878a2f41e383801221f89c865bb7003cced8b7bd3c8948ccd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "htmllink",
+    "https://atomicdata.dev/properties/name": "htmlLink",
+    "https://atomicdata.dev/properties/description": "An absolute link to this event in the Google Calendar Web UI. Read-only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:538d65f28267ed79ca84f1e49cc9711cb0522e619989c6c03ace314578c0b2c7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "icaluid",
+    "https://atomicdata.dev/properties/name": "iCalUID",
+    "https://atomicdata.dev/properties/description": "Event unique identifier as defined in RFC5545. It is used to uniquely identify events accross calendaring systems and must be supplied when importing events via the import method.\nNote that the iCalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same iCalUIDs. To retrieve an event using its iCalUID, call the events.list method using the iCalUID parameter. To retrieve an event using its id, call the events.get method.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:5d3f117c708b90626b2273bbe167732033af68c898f45d474f6cf6347d3409f1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "Opaque identifier of the event. When creating new single or recurring events, you can specify their IDs. Provided IDs must follow these rules:  \n- characters allowed in the ID are those used in base32hex encoding, i.e. lowercase letters a-v and digits 0-9, see section 3.1.2 in RFC2938 \n- the length of the ID must be between 5 and 1024 characters \n- the ID must be unique per calendar  Due to the globally distributed nature of the system, we cannot guarantee that ID collisions will be detected at event creation time. To minimize the risk of collisions we recommend using an established UUID algorithm such as one described in RFC4122.\nIf you do not specify an ID, it will be automatically generated by the server.\nNote that the icalUID and the id are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different ids while they all share the same icalUIDs.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:fe5a3962fcf9faaed701d9e61b7a51165edb1c2826cee7b852c55786be1571a2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "kind",
+    "https://atomicdata.dev/properties/name": "kind",
+    "https://atomicdata.dev/properties/description": "Type of the resource (\"calendar#event\").",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b3f16732141d3d1dd59c30fc6ee39a6495b72a8dab1fc5a817a0ebe0f0150bad",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "location",
+    "https://atomicdata.dev/properties/name": "location",
+    "https://atomicdata.dev/properties/description": "Geographic location of the event as free-form text. Optional.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:7534e3072e71208ad0520a5fe42396e86687f5f8019de5099c95fd8ee45aa7dd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "locked",
+    "https://atomicdata.dev/properties/name": "locked",
+    "https://atomicdata.dev/properties/description": "Whether this is a locked event copy where no changes can be made to the main event fields \"summary\", \"description\", \"location\", \"start\", \"end\" or \"recurrence\". The default is False. Read-Only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:5c8230b349b6483bdec1991290c72432112b1847e7e65cabc3c68bb548133757",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "organizer",
+    "https://atomicdata.dev/properties/name": "organizer",
+    "https://atomicdata.dev/properties/description": "The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. To change the organizer, use the move operation. Read-only, except when importing an event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:2624dfc41bd0188cabbb89c3e696f2203e5b78cf9de92b86aef0a4fe12aa93f5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "originalstarttime",
+    "https://atomicdata.dev/properties/name": "originalStartTime",
+    "https://atomicdata.dev/properties/description": "`originalStartTime` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:f0f9696523fca5a80c79cf38bdb3bb4f32421276258b463e917ecffe74644a4a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "outofofficeproperties",
+    "https://atomicdata.dev/properties/name": "outOfOfficeProperties",
+    "https://atomicdata.dev/properties/description": "`outOfOfficeProperties` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:6dd0ed113d04f7e36d848e50523c811b51f5f505f34389ec5f9f75b74fcd4802",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "privatecopy",
+    "https://atomicdata.dev/properties/name": "privateCopy",
+    "https://atomicdata.dev/properties/description": "If set to True, Event propagation is disabled. Note that it is not the same thing as Private event properties. Optional. Immutable. The default is False.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:7cb6b047d0d63827021f1ab87342d434baaa264899cf22c9d2e8313bfcfe2633",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "recurrence",
+    "https://atomicdata.dev/properties/name": "recurrence",
+    "https://atomicdata.dev/properties/description": "List of RRULE, EXRULE, RDATE and EXDATE lines for a recurring event, as specified in RFC5545. Note that DTSTART and DTEND lines are not allowed in this field; event start and end times are specified in the start and end fields. This field is omitted for single events or instances of recurring events.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:3f6125087230d6b6833b3169aea7cb4f7a85f4b3aca6874fbb03c5ee0f7e7422",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "recurringeventid",
+    "https://atomicdata.dev/properties/name": "recurringEventId",
+    "https://atomicdata.dev/properties/description": "For an instance of a recurring event, this is the id of the recurring event to which this instance belongs. Immutable.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:971db7a93b2719652e8dd425bee4420d0949084c879b5fde45f160cb2c9cae14",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "reminders",
+    "https://atomicdata.dev/properties/name": "reminders",
+    "https://atomicdata.dev/properties/description": "Information about the event's reminders for the authenticated user. Note that changing reminders does not also change the updated property of the enclosing event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:38a5bab181614913157d52a7083f30b5217ad4865123014e407588020ce4190c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "sequence",
+    "https://atomicdata.dev/properties/name": "sequence",
+    "https://atomicdata.dev/properties/description": "Sequence number as per iCalendar.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:16014506398e98e33e43f1c63f094dc1faac7bbc7fdde3aaee09835d1665affa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "source",
+    "https://atomicdata.dev/properties/name": "source",
+    "https://atomicdata.dev/properties/description": "Source from which the event was created. For example, a web page, an email message or any document identifiable by an URL with HTTP or HTTPS scheme. Can only be seen or modified by the creator of the event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:63f49b2329e8e0218374532e443821320e0b818d7621a4cca4b68a3515becfcb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "start",
+    "https://atomicdata.dev/properties/name": "start",
+    "https://atomicdata.dev/properties/description": "`start` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:47eddb30692b36e0924f194c36e81e334e0c400bbe27a5e3986e1d1a8061f1dc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "status",
+    "https://atomicdata.dev/properties/name": "status",
+    "https://atomicdata.dev/properties/description": "Status of the event. Optional. Possible values are:  \n- \"confirmed\" - The event is confirmed. This is the default status. \n- \"tentative\" - The event is tentatively confirmed. \n- \"cancelled\" - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them.\nA cancelled status represents two different states depending on the event type:  \n- Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.\nCancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty.  \n- All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely.\nDeleted events are only guaranteed to have the id field populated.   On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details.\nIf an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1b89ede09f72ec5d3821838502c0a6eeaefc51fb8bd8c05baa360449b24bdce1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "summary",
+    "https://atomicdata.dev/properties/name": "summary",
+    "https://atomicdata.dev/properties/description": "Title of the event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:cbdb7085b1478d161c412d46e26e4739feecabd0116116829e2cbe8d4e21c83d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "transparency",
+    "https://atomicdata.dev/properties/name": "transparency",
+    "https://atomicdata.dev/properties/description": "Whether the event blocks time on the calendar. Optional. Possible values are:  \n- \"opaque\" - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. \n- \"transparent\" - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:800b7c380a765a76ae7363717b4eb82f7983c188c1ac54503a235fd00969c2c7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "updated",
+    "https://atomicdata.dev/properties/name": "updated",
+    "https://atomicdata.dev/properties/description": "Last modification time of the main event data (as a RFC3339 timestamp). Updating event reminders will not cause this to change. Read-only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:a0ae02609aca8bdb6d1e513607ad61fb5f084d0944ac2685058c2be3b273a450",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "visibility",
+    "https://atomicdata.dev/properties/name": "visibility",
+    "https://atomicdata.dev/properties/description": "Visibility of the event. Optional. Possible values are:  \n- \"default\" - Uses the default visibility for events on the calendar. This is the default value. \n- \"public\" - The event is public and event details are visible to all readers of the calendar. \n- \"private\" - The event is private and only event attendees may view event details. \n- \"confidential\" - The event is private. This value is provided for compatibility reasons.  \nNote on recurring events: Changing the visibility of a single instance of a recurring event can affect all instances of the series. If the new setting is more restrictive (e.g. from public to private), it is applied to all instances. If the new setting is less restrictive (e.g. from private to public), the change is ignored. To make a recurring event less restrictive, you must update the parent recurring event.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:124b9353a38f27c93cd2e2cd6777a8b65512286abc97dfbf314b4158c5f6a723",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+    "https://atomicdata.dev/properties/shortname": "workinglocationproperties",
+    "https://atomicdata.dev/properties/name": "workingLocationProperties",
+    "https://atomicdata.dev/properties/description": "`workingLocationProperties` of `event`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

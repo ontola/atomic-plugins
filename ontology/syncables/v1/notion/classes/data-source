@@ -1,0 +1,24 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/classes/data-source",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/data-source",
+  "https://atomicdata.dev/properties/shortname": "data-source",
+  "https://atomicdata.dev/properties/name": "data_source",
+  "https://atomicdata.dev/properties/description": "A Notion data source (the table behind a database) shared with the connection.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:340ce64012c91d9addd0bc015c60cf1ca5fab00adbbb1d8fbd0634bb01f1d360",
+    "atomic:prop:861b1f209509867b074aba171169526c260a8bd0790569cf3cab164332075698"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:48e3d481f7b485715e517b858a5bc960695773218c348b9da0b3e8cb6435f09f",
+    "atomic:prop:64c73af29e35aaa6cc2a47dbd75804851c7306112f1854f8966fae13d4258874",
+    "atomic:prop:795d09457ba2769efd0e2e4e73db173082ba358e81943b2505af6323801c67c3",
+    "atomic:prop:9cbf4dfc38c4528d133c1430121e9794d72b827899f681784cca73d26e25dc47",
+    "atomic:prop:9e88dcb216a5244e677fba9a4c641446ca0d4adb3e0d9bb24ca6637bb6249b3a",
+    "atomic:prop:9f32e95ae5f4b799d98986946120f3f4ad7b74f99c73cc8e05760397a481d828",
+    "atomic:prop:e59f38a60b57fd004ee75065106eb3913787936a4a8678071af6fced2d0b42c0",
+    "atomic:prop:ecb04697e8ed8b0d7732f7b107d064c3d2c80b6ecc1cc93be7b8241765dc46ea"
+  ]
+}

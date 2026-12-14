@@ -1,0 +1,73 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/estimate",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+  "https://atomicdata.dev/properties/shortname": "estimate",
+  "https://atomicdata.dev/properties/name": "estimate",
+  "https://atomicdata.dev/properties/description": "The `estimate` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:03d8d7a4612320ee8b812aead47efc1f265b5c1affacb83881aaa644e31e7cfc",
+    "atomic:prop:04173875f8e8a8f5345033b95d9249beab0e31411de717e3a45db6a1954c5daf",
+    "atomic:prop:14dcc455970b3a154d94fc11613d8e407026ca357c559a936931dc5109c4a47e",
+    "atomic:prop:1526c947fa4cce67edabcca52a155b9bf61105967ec4f1a0f99b4395db5fdeee",
+    "atomic:prop:1b388e9e93780ded4081f3d9df6fa155afce17d37b527cc207e4f8d2652413cd",
+    "atomic:prop:26dd9c422ab108fa12692da6e60b4174f9a634c9c3c70ddd1899f62c5b6f04ee",
+    "atomic:prop:2ba21e0fc23b32d6814d1b4f87539c5cfb70b0fa01b52de3f7ccdedcf2a9ec80",
+    "atomic:prop:2ca4b1b770c10cafc59e96aabec2ad3dcf3a4b3f7b100ce00721e8d86c7cb667",
+    "atomic:prop:33e3411c465943c43a0a4413345c3b834543cdd0fa593c5e3dd1659d4fc6d776",
+    "atomic:prop:3fe9c065faab6a0620274430a1c80458c31137d59f2690c3b832a758187f535b",
+    "atomic:prop:42c98e6dff08b97f599e80c81cbe8bbb148da900637d8b3fea40cf2fe227b192",
+    "atomic:prop:4d5b83b84aff845ba8f71651dd206ecdab99d847552e05ad93b718253fda064e",
+    "atomic:prop:5aeea03ff40fe5e6b16ab2ec57c516b16b75dacff7b96b36a07fb22d455268d8",
+    "atomic:prop:5b6971ab3dbb76f18b157aab07ad2ca1239f6c5f4bb8c6ec1aff107d1d0fa9bb",
+    "atomic:prop:5bfbe78d08b46ce1841dc6fdd5bd706ab364312961df844713bcb5766da64ffc",
+    "atomic:prop:5ec62a97909b969a944e43739668f0c380ac79690e3c75192c45b577025f1ebf",
+    "atomic:prop:60996642c193204da37e7501ba8c00e43918c61f5f3d3847e97ef615c897bdc2",
+    "atomic:prop:649776acabb64c837b2d04b591ae93a9738904c3e35d424447ddea2523cbf19e",
+    "atomic:prop:6b36b4b830c70c2822cd13cf21c9724c237bb00351d7ef0a0285241132698a1c",
+    "atomic:prop:6e12f7abd36587fb0a3a2b2a5d803a686d539a0abefa466d013df7d39ffabfa1",
+    "atomic:prop:70cf3529c7b0e13f72487a9ce9b17dfa23d43e07934da09d79728bf991ed8cde",
+    "atomic:prop:75250add5f254e69488415e34d4103f98b537fa13f82afc0eeab14430270d7a3",
+    "atomic:prop:77a693aee5a5e3ca4318bce81db6df8ab10eed13b7eeabac9432a5ac51a7c8be",
+    "atomic:prop:7c265544db14610db9ac55911830b685f0043731fdd743152564ac575150a2e7",
+    "atomic:prop:84b7e07dc24951e44f1a814fa7f1d8a74dd33a9037a4aac0079425fe4f39a645",
+    "atomic:prop:85447d03bfb40d874389c6c7cacb81fd767c3f75cae18a7b3b5d0fa2ebf9aa0a",
+    "atomic:prop:8a80702f83f5d421a403a6a6fb079e8e30b71aa38b3c7a932d05c8e760defef7",
+    "atomic:prop:8de15d6c9171276d1ad2f70950e6ad9cc2abd1de06e1ff54ed01aacd3791acc8",
+    "atomic:prop:9188f06cba0b2e1b581a3fcef6ab21694045525dbcd72e8f43935886bef6ddf8",
+    "atomic:prop:982371c72b69015b8b00f74f4dd3e7a82e7566caaba23c49ecc29399fd0e07a6",
+    "atomic:prop:a0d1e8ba0f5a58d8107598d948bd86860e1a6a5c04fe478b0d18c1215c94062b",
+    "atomic:prop:b19a341c41217f6623852b935baa317118cf22a049e5507180733c7ac2831c3b",
+    "atomic:prop:b6d7c6b2a31b9a9b7fd2a210d307a78fd19cafd9f9afe2d2dcee263e34819455",
+    "atomic:prop:b7512808cfe7c24074481f1abe40af01062dea6ec5d84067388e563711049dd4",
+    "atomic:prop:b9291842022218b7a94ba638e62b5f572a3b14758ed74dac1de4171c903c586e",
+    "atomic:prop:c0877a14ba5d8bb6f95a44401ef86942a5ec9e3654655bd0689d8325249a94e8",
+    "atomic:prop:d02dcd80ceb6d60db9ed07631857105604c1599f5ccfc89754e2b3a063a0cf5f",
+    "atomic:prop:d23f35db0f4f3a2efb469b38f3ed8629a6de581660cd8137867360419fd68b66",
+    "atomic:prop:d3fb0d213567af9c5578cea14486eb1c6a021ec4a25132f08d79ee7f33874631",
+    "atomic:prop:d53343bfe246f0f030ab09cb07fc28f51ff7ebad1975927c2ea9d2707b805f21",
+    "atomic:prop:d7357ea0c8fc722bdecf301014ee4e4f17de56d2152b75996f8f836fbe8003a5",
+    "atomic:prop:d8a6b1c1a98f4b5d287d33e6322a7a92d160247c38337ee4895d399d131bae4a",
+    "atomic:prop:e0e9912859fe550bc9e7b171450920f726254f061f6725e9ccb14fbbb2cfc244",
+    "atomic:prop:e9e501befbeb8e5a24aaf7599bfdfb18ecda73b86aa6fff29966952a4cfb97a8",
+    "atomic:prop:f41d09e2319e10bca57d24d56f1d46bd91f5dad1c29a47801bb6893a768cce7a",
+    "atomic:prop:f51514060a606af8d0009f05201109200d85f59f73efe0643ebcc780ae1ae362",
+    "atomic:prop:fcbc2b71f600dad7bbc89aa4b5efe001918d614cb484d102b5ee455c022003ae"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:2ba21e0fc23b32d6814d1b4f87539c5cfb70b0fa01b52de3f7ccdedcf2a9ec80": {
+      "enum": [
+        "draft",
+        "open",
+        "late",
+        "accepted",
+        "rejected",
+        "billed",
+        "archived"
+      ]
+    }
+  }
+}

@@ -1,0 +1,211 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-task-list",
+    "https://atomicdata.dev/properties/name": "moneybird / task_list",
+    "https://atomicdata.dev/properties/description": "The `task_list` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/task-list"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0584ad814e66ebe3e8a89dfc1694a7a135b62463c4a409f17dd0cc54a965fd5e",
+      "atomic:prop:27aca69fc1470bfd7f136fc64d7512ff1c4e934125236a0c8891eb692a461460",
+      "atomic:prop:2924ccebd66ada1fc74430e97bc7f25e40fb27250929949a1ecb146e3db62d18",
+      "atomic:prop:4dd35b204f7152a6b12787cfcd52e0a67ef51bc49649c4cbafd9e779a65c490f",
+      "atomic:prop:865588fdb59f60773d10453804ace1b8005fdbdde704461a548e9aeee2e0bca8",
+      "atomic:prop:92668372938b94b0665a1414eb548e2b6c05df53904b6180013859e6cc04fc9f",
+      "atomic:prop:c81d9fefa76b23e50deefb5065be2becd2e6a4f839989daa4b8bea313bdd8f97",
+      "atomic:prop:d1188321b1f79136bef1dfe158158af6400992c218a02e96db6ed885bd202f3a",
+      "atomic:prop:d988d658123c12041a4f8e7c62e8938f40bf7953b817242eb27c9265cdf76f1b",
+      "atomic:prop:e5ae21bfbad19154910dec83cf389f7dc808199c0a111d9466085df8085b7c3c",
+      "atomic:prop:ea9c53f3c7d11c0cc1c499a304050d7484dba264586249d790689185ce0ddfb1",
+      "atomic:prop:f6ac03e915ff3c096db4e9e5a68d05821f5c5dc6962d99f5014b2fff0a78ebca",
+      "atomic:prop:f9130feef104aea4ee7d0cf25dce7f54f4f756ffdb09be7708895237f58d006d",
+      "atomic:prop:fee01155873d6836254738dbbde78b4b18b9fb48ceecc4f9cd61c25d7a3b0574"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/task-list",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "task-list",
+    "https://atomicdata.dev/properties/name": "task_list",
+    "https://atomicdata.dev/properties/description": "The `task_list` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0584ad814e66ebe3e8a89dfc1694a7a135b62463c4a409f17dd0cc54a965fd5e",
+      "atomic:prop:27aca69fc1470bfd7f136fc64d7512ff1c4e934125236a0c8891eb692a461460",
+      "atomic:prop:2924ccebd66ada1fc74430e97bc7f25e40fb27250929949a1ecb146e3db62d18",
+      "atomic:prop:4dd35b204f7152a6b12787cfcd52e0a67ef51bc49649c4cbafd9e779a65c490f",
+      "atomic:prop:865588fdb59f60773d10453804ace1b8005fdbdde704461a548e9aeee2e0bca8",
+      "atomic:prop:92668372938b94b0665a1414eb548e2b6c05df53904b6180013859e6cc04fc9f",
+      "atomic:prop:c81d9fefa76b23e50deefb5065be2becd2e6a4f839989daa4b8bea313bdd8f97",
+      "atomic:prop:d1188321b1f79136bef1dfe158158af6400992c218a02e96db6ed885bd202f3a",
+      "atomic:prop:d988d658123c12041a4f8e7c62e8938f40bf7953b817242eb27c9265cdf76f1b",
+      "atomic:prop:e5ae21bfbad19154910dec83cf389f7dc808199c0a111d9466085df8085b7c3c",
+      "atomic:prop:ea9c53f3c7d11c0cc1c499a304050d7484dba264586249d790689185ce0ddfb1",
+      "atomic:prop:f6ac03e915ff3c096db4e9e5a68d05821f5c5dc6962d99f5014b2fff0a78ebca",
+      "atomic:prop:f9130feef104aea4ee7d0cf25dce7f54f4f756ffdb09be7708895237f58d006d",
+      "atomic:prop:fee01155873d6836254738dbbde78b4b18b9fb48ceecc4f9cd61c25d7a3b0574"
+    ]
+  },
+  {
+    "@id": "atomic:prop:0584ad814e66ebe3e8a89dfc1694a7a135b62463c4a409f17dd0cc54a965fd5e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ea9c53f3c7d11c0cc1c499a304050d7484dba264586249d790689185ce0ddfb1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d1188321b1f79136bef1dfe158158af6400992c218a02e96db6ed885bd202f3a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2924ccebd66ada1fc74430e97bc7f25e40fb27250929949a1ecb146e3db62d18",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:fee01155873d6836254738dbbde78b4b18b9fb48ceecc4f9cd61c25d7a3b0574",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "deadline-on",
+    "https://atomicdata.dev/properties/name": "deadline_on",
+    "https://atomicdata.dev/properties/description": "`deadline_on` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:4dd35b204f7152a6b12787cfcd52e0a67ef51bc49649c4cbafd9e779a65c490f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "period-begin",
+    "https://atomicdata.dev/properties/name": "period_begin",
+    "https://atomicdata.dev/properties/description": "`period_begin` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:c81d9fefa76b23e50deefb5065be2becd2e6a4f839989daa4b8bea313bdd8f97",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "period-end",
+    "https://atomicdata.dev/properties/name": "period_end",
+    "https://atomicdata.dev/properties/description": "`period_end` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:27aca69fc1470bfd7f136fc64d7512ff1c4e934125236a0c8891eb692a461460",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "completed",
+    "https://atomicdata.dev/properties/name": "completed",
+    "https://atomicdata.dev/properties/description": "`completed` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:f6ac03e915ff3c096db4e9e5a68d05821f5c5dc6962d99f5014b2fff0a78ebca",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "template-id",
+    "https://atomicdata.dev/properties/name": "template_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d988d658123c12041a4f8e7c62e8938f40bf7953b817242eb27c9265cdf76f1b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "total-tasks-count",
+    "https://atomicdata.dev/properties/name": "total_tasks_count",
+    "https://atomicdata.dev/properties/description": "`total_tasks_count` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:92668372938b94b0665a1414eb548e2b6c05df53904b6180013859e6cc04fc9f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "completed-tasks-count",
+    "https://atomicdata.dev/properties/name": "completed_tasks_count",
+    "https://atomicdata.dev/properties/description": "`completed_tasks_count` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:f9130feef104aea4ee7d0cf25dce7f54f4f756ffdb09be7708895237f58d006d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:e5ae21bfbad19154910dec83cf389f7dc808199c0a111d9466085df8085b7c3c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:865588fdb59f60773d10453804ace1b8005fdbdde704461a548e9aeee2e0bca8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+    "https://atomicdata.dev/properties/shortname": "groups",
+    "https://atomicdata.dev/properties/name": "groups",
+    "https://atomicdata.dev/properties/description": "`groups` of `task_list`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

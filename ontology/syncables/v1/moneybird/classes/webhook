@@ -1,0 +1,22 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/webhook",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/webhook",
+  "https://atomicdata.dev/properties/shortname": "webhook",
+  "https://atomicdata.dev/properties/name": "webhook",
+  "https://atomicdata.dev/properties/description": "The `webhook` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:003e73d3afb019c7cd3386f23109c1c65ce97d79e2acdb146d98afdae127f654",
+    "atomic:prop:249e5025f56aa824beabcfe3e461f9b8b762b68fe172395b0eaca14b87446862",
+    "atomic:prop:39f2d85e017f44de4fd4f74eed95793b6719f79289aebcccf1ff9496889cff77",
+    "atomic:prop:617f0a0dbbe34ef8fdb30400f9e1c4478ff3b077867982d8453aaa24c53736e7",
+    "atomic:prop:a17899a490de03851a8b20c6f791a1bb33b16693dbd4d7af84849f69f9b94ef6",
+    "atomic:prop:b62f0d72d2a92a553698c720dae5d5f645e42075c76cc85be7bf6d6d91083289",
+    "atomic:prop:d5e765f39fd7297e3d30a56ef9cadf6169c324a8e3a6083708e765e55b6b6a33",
+    "atomic:prop:e9a03dd94932e98898518be022cb589547cb90eefe866b81fbc819a3af56a236",
+    "atomic:prop:f68cb9ac3e7b8b8533e7861180d8b639e87b4d8110bbde53e848faadeb825e67"
+  ]
+}

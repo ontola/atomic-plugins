@@ -1,0 +1,25 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/project",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/project",
+  "https://atomicdata.dev/properties/shortname": "project",
+  "https://atomicdata.dev/properties/name": "project",
+  "https://atomicdata.dev/properties/description": "An Asana project in an accessible workspace.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:4e2b14a0be9d127368653e24cf7cf408a8f67d7371f007ef738a0745cc693c5c",
+    "atomic:prop:83fb2808777336dc79d073b130c9abb232226863e7ed75f6d4b21b58740f13d7",
+    "atomic:prop:87bccb01f5850a063f0fde434e2606674c4399ae1e2725d745082c4cd6d0369f",
+    "atomic:prop:fc66337f8cbcac6b18b93deb2a8f6c3f42c83c62949640a36824c8ea550a3cb4"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:fc66337f8cbcac6b18b93deb2a8f6c3f42c83c62949640a36824c8ea550a3cb4": {
+      "enum": [
+        "default_project",
+        "custom"
+      ]
+    }
+  }
+}

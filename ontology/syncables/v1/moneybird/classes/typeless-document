@@ -1,0 +1,52 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/typeless-document",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/typeless-document",
+  "https://atomicdata.dev/properties/shortname": "typeless-document",
+  "https://atomicdata.dev/properties/name": "typeless_document",
+  "https://atomicdata.dev/properties/description": "The `typeless_document` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:042db91692026dc721d1d149e4d5e301032c4d29cc07d3d41ab93b59639e0d14",
+    "atomic:prop:1053842fc76746d9a4242c3424148e00713873535ab8923371fc3fa76bf9a6fb",
+    "atomic:prop:206d86e269afd13a2c4fed274985dde38ce9295a3425c52b5592e29e8945f073",
+    "atomic:prop:30259b1ca4eec9d5ce83fb8d9ce322dc8a2bebd0d3a7cf731e6653ae565884ab",
+    "atomic:prop:3811a74ba23ff793815e885f11b5ce9c52c23d9bd04e1a6ad759bceb7079b159",
+    "atomic:prop:64c1f756d9bc3a92a281f0749cacde6d315cdee4786424168efe15a846bea6c0",
+    "atomic:prop:768f605520b49efd93ec2f79146c3bc85c3dd086b75acbdcb0ba0eb70157c4b0",
+    "atomic:prop:9b8f4e231d7f83796e5990e2addb1f29d953f2baa81673dc6efe5e227de59b19",
+    "atomic:prop:b6224305ef133fa8ec7889262d236e677491908fb9ee149c22aa6538adc9e6ce",
+    "atomic:prop:bf33842d3a8b21ff954fd6f94350277360b1cfc1336a17d2477368b7bf47cd02",
+    "atomic:prop:c3d3d17105520f4e5f4b8a0f2e2732452c1004bd721310cb3fadd78e06dc735a",
+    "atomic:prop:d58d087c65d2aea36966bd4fb0f5993954a946610794fdaf0f3420badc7028ee",
+    "atomic:prop:f534189d005bce50f68ab74c7d8cd1b633bb62546034579c921c7bbdef75e41b"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:9b8f4e231d7f83796e5990e2addb1f29d953f2baa81673dc6efe5e227de59b19": {
+      "enum": [
+        "new",
+        "open",
+        "late",
+        "paid",
+        "saved",
+        "pending_payment"
+      ]
+    },
+    "atomic:prop:b6224305ef133fa8ec7889262d236e677491908fb9ee149c22aa6538adc9e6ce": {
+      "enum": [
+        "upload",
+        "endpoint",
+        "si",
+        "email",
+        "si_local",
+        "si_peppol",
+        "api",
+        "moneybird_bv",
+        "mollie",
+        null
+      ]
+    }
+  }
+}

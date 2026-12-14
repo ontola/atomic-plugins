@@ -1,0 +1,185 @@
+[
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-asset",
+    "https://atomicdata.dev/properties/name": "moneybird / asset",
+    "https://atomicdata.dev/properties/description": "The `asset` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/asset"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:13994ebf9bb07e52b8dc956293b3686c6686065c60e6374b533f38437dcf7e6a",
+      "atomic:prop:19cf47cebff5c37fa4bb132b1ae396523c98ebefb1fb73f9bfc796d5afe6c3cb",
+      "atomic:prop:517c4b3fd2064a91d3f5e8625eb784fa76f7d70ce1932e556f0dabe8d38d6be8",
+      "atomic:prop:66e8d8d76f7857de23fc8a5e77aa8fd5ea1cb0233d3dcc3c8ef4e3819427d5ae",
+      "atomic:prop:7ccf1c260484295b40d4c71f8d7e5af507828039f0e71a59e08d011621c3477a",
+      "atomic:prop:93505227ae49bff0c557afda008fe4e6273c42e872bc7f178ab49379d42b0717",
+      "atomic:prop:b3b78cfd771d39180b70c2defd1de4747a22d8299b9818f5936f085fbd5fde63",
+      "atomic:prop:b54267e9f14761f2d3bc3a4a54c2ebf4406ada54d7ddea7ddbd239fed693bb48",
+      "atomic:prop:dfbaa46a207e76eb37cd2a95f89a2b22bb7d5af091cd6d7257fcc3fda71b3f45",
+      "atomic:prop:e424a984ea9e2e86e12e48fd816c11ea2567a8c10c94ee983e10b87bff9bf31a",
+      "atomic:prop:e50fa3d624b080c7a3affd009407e1e3de94d3fc12476219deda06dc384a94cf",
+      "atomic:prop:ec59f7dbeed315d78d35b0e05874d903059c4487ff3ccff4487d488cf40daffc"
+    ]
+  },
+  {
+    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/asset",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "asset",
+    "https://atomicdata.dev/properties/name": "asset",
+    "https://atomicdata.dev/properties/description": "The `asset` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:13994ebf9bb07e52b8dc956293b3686c6686065c60e6374b533f38437dcf7e6a",
+      "atomic:prop:19cf47cebff5c37fa4bb132b1ae396523c98ebefb1fb73f9bfc796d5afe6c3cb",
+      "atomic:prop:517c4b3fd2064a91d3f5e8625eb784fa76f7d70ce1932e556f0dabe8d38d6be8",
+      "atomic:prop:66e8d8d76f7857de23fc8a5e77aa8fd5ea1cb0233d3dcc3c8ef4e3819427d5ae",
+      "atomic:prop:7ccf1c260484295b40d4c71f8d7e5af507828039f0e71a59e08d011621c3477a",
+      "atomic:prop:93505227ae49bff0c557afda008fe4e6273c42e872bc7f178ab49379d42b0717",
+      "atomic:prop:b3b78cfd771d39180b70c2defd1de4747a22d8299b9818f5936f085fbd5fde63",
+      "atomic:prop:b54267e9f14761f2d3bc3a4a54c2ebf4406ada54d7ddea7ddbd239fed693bb48",
+      "atomic:prop:dfbaa46a207e76eb37cd2a95f89a2b22bb7d5af091cd6d7257fcc3fda71b3f45",
+      "atomic:prop:e424a984ea9e2e86e12e48fd816c11ea2567a8c10c94ee983e10b87bff9bf31a",
+      "atomic:prop:e50fa3d624b080c7a3affd009407e1e3de94d3fc12476219deda06dc384a94cf",
+      "atomic:prop:ec59f7dbeed315d78d35b0e05874d903059c4487ff3ccff4487d488cf40daffc"
+    ]
+  },
+  {
+    "@id": "atomic:prop:7ccf1c260484295b40d4c71f8d7e5af507828039f0e71a59e08d011621c3477a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:e424a984ea9e2e86e12e48fd816c11ea2567a8c10c94ee983e10b87bff9bf31a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "ledger-account-id",
+    "https://atomicdata.dev/properties/name": "ledger_account_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b54267e9f14761f2d3bc3a4a54c2ebf4406ada54d7ddea7ddbd239fed693bb48",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:517c4b3fd2064a91d3f5e8625eb784fa76f7d70ce1932e556f0dabe8d38d6be8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "purchase-date",
+    "https://atomicdata.dev/properties/name": "purchase_date",
+    "https://atomicdata.dev/properties/description": "`purchase_date` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:13994ebf9bb07e52b8dc956293b3686c6686065c60e6374b533f38437dcf7e6a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "purchase-value",
+    "https://atomicdata.dev/properties/name": "purchase_value",
+    "https://atomicdata.dev/properties/description": "`purchase_value` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ec59f7dbeed315d78d35b0e05874d903059c4487ff3ccff4487d488cf40daffc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "calculated-purchase-value",
+    "https://atomicdata.dev/properties/name": "calculated_purchase_value",
+    "https://atomicdata.dev/properties/description": "`calculated_purchase_value` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b3b78cfd771d39180b70c2defd1de4747a22d8299b9818f5936f085fbd5fde63",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "current-value",
+    "https://atomicdata.dev/properties/name": "current_value",
+    "https://atomicdata.dev/properties/description": "`current_value` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:e50fa3d624b080c7a3affd009407e1e3de94d3fc12476219deda06dc384a94cf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "value-change-plan",
+    "https://atomicdata.dev/properties/name": "value_change_plan",
+    "https://atomicdata.dev/properties/description": "`value_change_plan` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:66e8d8d76f7857de23fc8a5e77aa8fd5ea1cb0233d3dcc3c8ef4e3819427d5ae",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "disposal",
+    "https://atomicdata.dev/properties/name": "disposal",
+    "https://atomicdata.dev/properties/description": "`disposal` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:dfbaa46a207e76eb37cd2a95f89a2b22bb7d5af091cd6d7257fcc3fda71b3f45",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "value-changes",
+    "https://atomicdata.dev/properties/name": "value_changes",
+    "https://atomicdata.dev/properties/description": "`value_changes` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:93505227ae49bff0c557afda008fe4e6273c42e872bc7f178ab49379d42b0717",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "sources",
+    "https://atomicdata.dev/properties/name": "sources",
+    "https://atomicdata.dev/properties/description": "`sources` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:19cf47cebff5c37fa4bb132b1ae396523c98ebefb1fb73f9bfc796d5afe6c3cb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+    "https://atomicdata.dev/properties/shortname": "reinvestment-reserve-purchase",
+    "https://atomicdata.dev/properties/name": "reinvestment_reserve_purchase",
+    "https://atomicdata.dev/properties/description": "`reinvestment_reserve_purchase` of `asset`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

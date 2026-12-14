@@ -1,0 +1,23 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/classes/guild",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+  "https://atomicdata.dev/properties/shortname": "guild",
+  "https://atomicdata.dev/properties/name": "guild",
+  "https://atomicdata.dev/properties/description": "A guild returned from the authenticated user's guild membership list.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:34a17cb969cbe8431cd56880dd3ba0ab80f6fcc726df1cd5abe4dca029f251f3",
+    "atomic:prop:590d97f4046bd1d866621baff0220bb91f93c7fe7b7ed928c34004c28cff007b",
+    "atomic:prop:9903a139cf18a82bd1783820c7a5547ae33d0eb3458e8bd14121c0c590ff7be4",
+    "atomic:prop:b257979ec4bdb56f13935796fc63287a27c6442714b480ec3626f0155c988129",
+    "atomic:prop:c04878b7a95d2e5b4b52391dca7264c8ccc482a402f6bc09fa2691568065d136"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:4b8bcd3a1ace8d9735f40acfae30d59838904bd4f88bf5a272829a8f15e8ba06",
+    "atomic:prop:91e2be2b0322651641041db636fcb4af25b590dff5c5de1c9135fe37ef08f6de",
+    "atomic:prop:f205e19cb9761991272a8bd45d6dcebb5372ca873fc54f1eae32893079bebc64",
+    "atomic:prop:f486475e1dcbc3dee0f08d9fbb653ecebd0ad30328e20fb5da59dc4302a47482"
+  ]
+}

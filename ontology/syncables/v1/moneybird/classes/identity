@@ -1,0 +1,31 @@
+{
+  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/identity",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+  "https://atomicdata.dev/properties/shortname": "identity",
+  "https://atomicdata.dev/properties/name": "identity",
+  "https://atomicdata.dev/properties/description": "The `identity` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:009d0e19b13629f9f9bd423f90cd9134a06997a022375fa1c8077fd9a28df0f7",
+    "atomic:prop:0514679e47e80a92e7e1eb19bae1d372b72bd985034a251919efafa487e820d5",
+    "atomic:prop:1b73752794dac82f2bcf2ab6d3449f518d68910e5ebb836626c37608691686b3",
+    "atomic:prop:43d9726b579a986e57c481225b82a026d636805bf925643380bd6f9ce3950b9f",
+    "atomic:prop:742a6a10ff0906256e7ac32b639773ed7dddf4fbf4b1b4986a3b9504fee8a95d",
+    "atomic:prop:7de2b601207f0ec286221f8dd2deb35a63404c807bc5a3fd08d18550a9b7ba88",
+    "atomic:prop:82629961c0919f107f6e20333415fca815aa614ed7ff10e2050514b1a272b756",
+    "atomic:prop:877f22814d10187ebac192527693f439cc8881503d9089a5017025544e94e2df",
+    "atomic:prop:8fa51c5441b6d32b053f564f7bea4e6059b1d8efe73130b1be4b62e49a9502f5",
+    "atomic:prop:9776986f00855c5c0e897167d1d2bf46298360cf1778f943fb52decc9f335244",
+    "atomic:prop:a33556f3bfb09ef4087e452ec94dc5a6b0c289af600f1ca120e9a8ecf28c8cba",
+    "atomic:prop:a86ebff74dd732c3a547b39a8961ff4d92ca14c933ebb4df16bed68b1bd2309b",
+    "atomic:prop:c3945d40d82036cf6c3700625198d1c763ea2186b49b90be9a976ad5b294ee11",
+    "atomic:prop:cbcea078da7ef814e801dcdbe859d035de553d9883497885af235bf59047d255",
+    "atomic:prop:e8bd63e98c1458e8bd24873523e548b8df75225d0c2a074267f4d71c22e9ecba",
+    "atomic:prop:ec20fef40a57985cb11a664fdede51bfb29eb7a0a94ec37c0fffd02dba09fffd",
+    "atomic:prop:f731a263d12c51ab9246ad0a3725d79c62f3d82c2b889f34ad3d992fb16e1f0b",
+    "atomic:prop:fea245f8df1eff88fb787778e082c74a8cd8f476ecfc607b07e606b18d668874"
+  ]
+}

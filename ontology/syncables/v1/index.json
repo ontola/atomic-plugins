@@ -1,0 +1,486 @@
+{
+  "github": {
+    "githubOrganization": {
+      "collections": [
+        "githubOrganizations"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githuborganization",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githuborganization"
+    },
+    "githubOrganizationAddress": {
+      "collections": [],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githuborganizationaddress",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githuborganizationaddress"
+    },
+    "githubRepository": {
+      "collections": [
+        "githubRepositories",
+        "organizationRepositories"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubrepository",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubrepository"
+    },
+    "githubRepositoryAddress": {
+      "collections": [],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubrepositoryaddress",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubrepositoryaddress"
+    },
+    "githubUser": {
+      "collections": [],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubuser"
+    },
+    "issue": {
+      "collections": [
+        "repositoryIssues"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/issue",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/issue"
+    },
+    "issueComment": {
+      "collections": [
+        "issueComments"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/issuecomment",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/issuecomment"
+    }
+  },
+  "google-calendar": {
+    "calendarListEntry": {
+      "collections": [
+        "calendarList"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/calendarlistentry",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/classes/calendarlistentry"
+    },
+    "event": {
+      "collections": [
+        "events"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/event",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-calendar/classes/event"
+    }
+  },
+  "moneybird": {
+    "asset": {
+      "collections": [
+        "assets"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/asset",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/asset"
+    },
+    "contact": {
+      "collections": [
+        "contacts"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/contact",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/contact"
+    },
+    "contact_additional_charge": {
+      "collections": [
+        "contact_additional_charges"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/contact-additional-charge",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/contact-additional-charge"
+    },
+    "custom_field": {
+      "collections": [
+        "custom_fields"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/custom-field",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/custom-field"
+    },
+    "document_style": {
+      "collections": [
+        "document_styles"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/document-style",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/document-style"
+    },
+    "download": {
+      "collections": [
+        "downloads"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/download",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/download"
+    },
+    "estimate": {
+      "collections": [
+        "estimates"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/estimate"
+    },
+    "external_sales_invoice": {
+      "collections": [
+        "external_sales_invoices"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/external-sales-invoice",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/external-sales-invoice"
+    },
+    "financial_account": {
+      "collections": [
+        "financial_accounts"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/financial-account",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/financial-account"
+    },
+    "financial_mutation": {
+      "collections": [
+        "financial_mutations"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/financial-mutation",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/financial-mutation"
+    },
+    "general_document": {
+      "collections": [
+        "general_documents"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/general-document",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/general-document"
+    },
+    "general_journal_document": {
+      "collections": [
+        "general_journal_documents"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/general-journal-document",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/general-journal-document"
+    },
+    "identity": {
+      "collections": [
+        "identities"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/identity"
+    },
+    "ledger_account": {
+      "collections": [
+        "ledger_accounts"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/ledger-account",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/ledger-account"
+    },
+    "moneybird_payments_mandate": {
+      "collections": [],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/moneybird-payments-mandate"
+    },
+    "product": {
+      "collections": [
+        "products"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/product",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/product"
+    },
+    "project": {
+      "collections": [
+        "projects"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/project",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/project"
+    },
+    "purchase_invoice": {
+      "collections": [
+        "purchase_invoices"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-invoice",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/purchase-invoice"
+    },
+    "purchase_transaction": {
+      "collections": [
+        "purchase_transactions"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-transaction",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/purchase-transaction"
+    },
+    "receipt": {
+      "collections": [
+        "receipts"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/receipt",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/receipt"
+    },
+    "recurring_sales_invoice": {
+      "collections": [
+        "recurring_sales_invoices"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/recurring-sales-invoice",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/recurring-sales-invoice"
+    },
+    "sales_invoice": {
+      "collections": [
+        "sales_invoices"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/sales-invoice",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/sales-invoice"
+    },
+    "subscription": {
+      "collections": [
+        "subscriptions"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/subscription"
+    },
+    "subscription_additional_charge": {
+      "collections": [
+        "subscription_additional_charges"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/subscription-additional-charge"
+    },
+    "subscription_template": {
+      "collections": [
+        "subscription_templates"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-template",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/subscription-template"
+    },
+    "task_list": {
+      "collections": [
+        "task_lists"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/task-list"
+    },
+    "task_list_template": {
+      "collections": [
+        "task_list_templates"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/task-list-template",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/task-list-template"
+    },
+    "tax_rate": {
+      "collections": [
+        "tax_rates"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/tax-rate"
+    },
+    "time_entrie": {
+      "collections": [
+        "time_entries"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/time-entrie",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/time-entrie"
+    },
+    "typeless_document": {
+      "collections": [
+        "typeless_documents"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/typeless-document",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/typeless-document"
+    },
+    "user": {
+      "collections": [
+        "users"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/user",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/user"
+    },
+    "verification": {
+      "collections": [],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/verification",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/verification"
+    },
+    "webhook": {
+      "collections": [
+        "webhooks"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/webhook",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/webhook"
+    },
+    "workflow": {
+      "collections": [
+        "workflows"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/workflow",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/workflow"
+    }
+  },
+  "todoist": {
+    "project": {
+      "collections": [
+        "projects"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/project",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/classes/project"
+    },
+    "task": {
+      "collections": [
+        "tasks"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/classes/task"
+    }
+  },
+  "spotify": {
+    "playlist": {
+      "collections": [
+        "playlists"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/spotify/playlist",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/spotify/classes/playlist"
+    }
+  },
+  "discord": {
+    "guild": {
+      "collections": [
+        "myGuilds"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/classes/guild"
+    },
+    "user": {
+      "collections": [],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/user",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/classes/user"
+    }
+  },
+  "notion": {
+    "data_source": {
+      "collections": [
+        "data_sources"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/data-source",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/classes/data-source"
+    },
+    "page": {
+      "collections": [
+        "pages"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/classes/page"
+    }
+  },
+  "clockify": {
+    "member": {
+      "collections": [
+        "members"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/member",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/classes/member"
+    },
+    "project": {
+      "collections": [
+        "projects"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/project",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/classes/project"
+    },
+    "timeEntry": {
+      "collections": [
+        "timeEntries"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/timeentry",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/classes/timeentry"
+    }
+  },
+  "pets": {
+    "pet": {
+      "collections": [
+        "pets"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/pets/pet",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/pets/classes/pet"
+    }
+  },
+  "asana": {
+    "project": {
+      "collections": [
+        "workspaceProjects"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/project",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/project"
+    },
+    "task": {
+      "collections": [
+        "projectTasks"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/task",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/task"
+    },
+    "user": {
+      "collections": [
+        "users"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/user",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/user"
+    },
+    "workspace": {
+      "collections": [
+        "workspaces"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/workspace",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/workspace"
+    }
+  },
+  "airtable": {
+    "record": {
+      "collections": [
+        "tableRecords"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/airtable/record",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/airtable/classes/record"
+    }
+  },
+  "gitlab": {
+    "issue": {
+      "collections": [
+        "projectIssues"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/gitlab/issue",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/gitlab/classes/issue"
+    },
+    "project": {
+      "collections": [
+        "projects"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/gitlab/project",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/gitlab/classes/project"
+    }
+  },
+  "google-tasks": {
+    "task": {
+      "collections": [
+        "tasks"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/task",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/classes/task"
+    },
+    "taskList": {
+      "collections": [
+        "taskLists"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/classes/tasklist"
+    }
+  },
+  "box": {},
+  "google-keep": {
+    "note": {
+      "collections": [
+        "notes"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-keep/note",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-keep/classes/note"
+    }
+  },
+  "dropbox": {
+    "dropboxEntry": {
+      "collections": [
+        "files"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/dropbox/dropboxentry",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/dropbox/classes/dropboxentry"
+    }
+  },
+  "google-drive": {
+    "driveFile": {
+      "collections": [
+        "files"
+      ],
+      "ontology": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-drive/drivefile",
+      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-drive/classes/drivefile"
+    }
+  }
+}
