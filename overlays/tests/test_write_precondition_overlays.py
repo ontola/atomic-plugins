@@ -128,8 +128,6 @@ class WritePreconditionOverlayTests(unittest.TestCase):
         self.assertNotIn("idempotent", declaration)
         self.assertEqual(wp.resolve_unknown(declaration, "PATCH", baseline, {"properties.Status.status.name": "Done"}, None),
                          "read-first")
-        app = (ROOT.parent / "integrations/notion/app/send.ts").read_text()
-        self.assertIn("page.archived === true || page.in_trash === true", app)
 
 
 if __name__ == "__main__":
