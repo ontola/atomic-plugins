@@ -37,7 +37,10 @@ Still to move, in this order:
    choice when there are several. On the app's own page (no table),
    `main.ts` lists the proxy's services with `store.proxy.platforms()`
    (#2955), remembers the chosen one, and opens the module's platform page
-   for it (`preparePlatformContext`). Still missing: principal apps and flat
+   for it (`preparePlatformContext`). Each connected account is a table the
+   module makes under the app (kind `principal`), not a drive app of its own
+   as in #2865: the host refuses a drive app's writes outside its own
+   resources, so `principalApps` stays empty here. Still missing: flat
    adoption, and live invalidation of a resolved filter (the
    module re-reads the filter before each write instead).
 2. **Execution.** `store.execution('start' | 'state' | 'cancel')` runs a

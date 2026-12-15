@@ -9,6 +9,7 @@ import {
 } from './context.js';
 import { readSelectionKey, type ReadSelection } from 'syncables/browser';
 import { entityTableKey, ruleSourceKey } from './builtinSyncIdentity.js';
+import { sourceKey } from './sourceKey.js';
 import { publishedPlatform } from './publishedSchema.js';
 import { syncablesSchema } from './syncablesTerms.js';
 
@@ -78,6 +79,22 @@ describe('prepareSyncContext', () => {
     expect(context.apiSchema).toEqual(
       publishedPlatform('pets', document).schema,
     );
+  });
+
+  it('reads a principal table the app made under itself', async () => {
+    const context = await prepareSyncContext(
+      storeWith({
+        [P['syncable-source-config']]: { version: 2, ...scope },
+        [P['syncable-source-key']]: sourceKey({ ...scope, kind: 'principal' }),
+      }),
+    );
+
+    expect(context).toMatchObject({
+      subject: TABLE,
+      kind: 'principal',
+      principal: { kind: 'public' },
+      mode: 'public',
+    });
   });
 
   it('picks the only saved filter, or the one asked for', async () => {
