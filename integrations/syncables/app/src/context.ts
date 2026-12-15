@@ -1,0 +1,135 @@
+// @wc-ignore-file
+/**
+ * The frame prepares its own `SyncAppContext`. In atomic-server #2865 the
+ * data browser did this (`builtinSyncablesProfile.ts`, `syncAppContext`)
+ * and handed it over through a Syncables-only `getContext` op. Here it is
+ * read from what any drive app gets: the table it is pointed at
+ * (`store.getData()`), that table's saved source binding, and the public
+ * catalog document of its platform.
+ *
+ * Only the published Syncables terms are read (Michiel, 15 Dec 2026): the
+ * binding is on the fixed `https://atomicdata.dev/syncables/v1` properties,
+ * and the row vocabulary is derived from the document (`publishedSchema.ts`).
+ * A table bound with drive-local terms has no binding here.
+ *
+ * Covered: a collection table (`kind: 'collection'`). Not yet: platform setup,
+ * principal apps, saved filters (rules) and flat adoption; they need the
+ * table UI that is still to move (README, "State of the move").
+ */
+import type { OpenApiDocument, QuerySelection } from 'syncables/browser';
+import type { SyncAppViewContext } from './builtinSyncApp.js';
+import { publishedPlatform } from './publishedSchema.js';
+import {
+  parseSyncableSourceConfig,
+  parseSyncableSourceKey,
+  sourceConfigMatchesKey,
+} from './syncableSource.js';
+import { syncablesSchema } from './syncablesTerms.js';
+import { isPlainObject } from './util.js';
+
+/** The part of a drive app's `store` the context is read from. */
+export interface ContextStore {
+  getData(): Promise<{ table: string; rowClass?: string } | undefined>;
+  getResource(subject: string): Promise<{
+    subject: string;
+    error?: unknown;
+    get(property: string): unknown;
+  }>;
+  proxy?: {
+    /**
+     * The public catalog document of a platform, from the integration proxy
+     * the person configured. Feature-detected: a host without it cannot run
+     * this app yet.
+     */
+    document?(args: {
+      platform: string;
+    }): Promise<{ document: unknown; querySelection?: unknown }>;
+  };
+}
+
+function validDocument(value: unknown): OpenApiDocument {
+  if (
+    !isPlainObject(value) ||
+    !isPlainObject(value.paths) ||
+    !Array.isArray(value.servers)
+  )
+    throw new Error('The integration catalog returned no OpenAPI document');
+
+  return value as unknown as OpenApiDocument;
+}
+
+export async function prepareSyncContext(
+  store: ContextStore,
+): Promise<SyncAppViewContext> {
+  const data = await store.getData();
+  if (!data?.table) throw new Error('This app is not pointed at a table');
+
+  const table = await store.getResource(data.table);
+  if (table.error) throw new Error(`The table cannot be read: ${table.error}`);
+
+  const p = syncablesSchema.properties;
+  const raw = table.get(p['syncable-source-key']);
+  if (raw === undefined)
+    throw new Error('This table has no Syncables source binding');
+
+  const key = parseSyncableSourceKey(raw);
+  if (key.version === 1)
+    throw new Error(
+      'This table uses an old Syncables binding. Set the collection up again.',
+    );
+  const config = parseSyncableSourceConfig(table.get(p['syncable-source-config']));
+  if (typeof raw !== 'string' || !sourceConfigMatchesKey(config, key, raw))
+    throw new Error('The Sync configuration does not match its source identity');
+  if (key.kind === 'record')
+    throw new Error('Open a collection to sync its records');
+  if (
+    key.version === 2 &&
+    key.kind === 'collection' &&
+    !config.collection &&
+    !config.navigation
+  )
+    throw new Error('The collection has no saved binding');
+
+  const fetchDocument = store.proxy?.document;
+  if (!fetchDocument)
+    throw new Error(
+      'This Atomic Server cannot give apps an integration catalog document yet',
+    );
+  const catalog = await fetchDocument({ platform: key.platform });
+  const document = validDocument(catalog.document);
+  const querySelection = isPlainObject(catalog.querySelection)
+    ? (catalog.querySelection as unknown as QuerySelection)
+    : undefined;
+
+  return {
+    subject: data.table,
+    // The frame never names its drive; the host scopes every read and write.
+    drive: '',
+    proxyTransport: 'host',
+    schema: {
+      classes: { ...syncablesSchema.classes },
+      properties: { ...syncablesSchema.properties },
+    },
+    platform: key.platform,
+    proxyOrigin: key.proxyOrigin,
+    kind: key.kind,
+    principal: config.principal,
+    connectionId: config.connectionId,
+    collection: config.collection,
+    navigation: config.navigation,
+    sourceKey: raw,
+    ...(config.version === 3 ? { resource: config.resource } : {}),
+    ...(config.principal.kind === 'public' ? { mode: 'public' as const } : {}),
+    ...(config.principal.kind === 'authenticated' &&
+    config.principal.clientContext
+      ? { clientContext: config.principal.clientContext }
+      : {}),
+    document,
+    ...(querySelection ? { querySelection } : {}),
+    apiSchema: publishedPlatform(
+      key.platform,
+      document as unknown as Record<string, unknown>,
+    ).schema,
+    collectionsNeedPreparation: false,
+  };
+}
