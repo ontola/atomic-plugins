@@ -24,7 +24,7 @@ export async function build({ outfile } = {}) {
   const require = createRequire(path('../../../browser/package.json'));
   const esbuild = require('esbuild');
   const result = await esbuild.build({
-    entryPoints: [path('src/builtinSyncApp.ts')],
+    entryPoints: [path('src/main.ts')],
     // esbuild's `// path` comments are relative to this, so pin it to the
     // repository root: the bytes (and the catalog's integrity hash for them)
     // must not depend on the directory the build was started from.

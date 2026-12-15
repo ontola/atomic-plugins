@@ -32,12 +32,13 @@ Still to move, in this order:
    the frame: the table's source binding from `store.getData()` and
    `store.getResource()`, the API document from `store.proxy.document()`
    (ontola/atomic-server#2955, parsed here as YAML) and the schema from the
-   published terms. Still missing: saved filters and principal apps, and a
-   `main.ts` entry that hands this context to the module.
+   published terms. `app/src/main.ts` is the entry point: it hands that
+   context to the module. Still missing: saved filters and principal apps.
 2. **Execution.** `store.execution('start' | 'state' | 'cancel')` runs a
    sync in a background frame that outlives the page. That is generic (any
    app may want it), so it becomes an atomic-server PR without Syncables
-   names.
+   names. Until a host has it, `main.ts` runs the sync in the view's own
+   frame, one run at a time; closing the view stops it.
 3. **Table UI.** The collection view, filter bar and record actions, which
    were React components inside TablePage.
 4. **Catalog entry** and auto-install when a Syncable Collection table is
@@ -56,5 +57,5 @@ node integrations/tooling/link-atomic-server.mjs   # once per pin, see AGENTS.md
 cd integrations/syncables && pnpm install --frozen-lockfile
 node integrations/tooling/run-lane.mjs syncables --tier typecheck
 node integrations/tooling/run-lane.mjs syncables --tier unit
-node integrations/syncables/app/build.mjs           # dist/ui.js
+node integrations/syncables/app/build.mjs           # dist/ui.js, 248,285 bytes minified (2026-12-15)
 ```
