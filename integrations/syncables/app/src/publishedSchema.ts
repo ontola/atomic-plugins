@@ -159,7 +159,9 @@ export function publishedPlatform(
   if (!declared || !Object.keys(declared).length)
     return { resources, index, schema };
 
-  const doc = prepareDocument(document) as Json & {
+  const doc = prepareDocument(
+    document as unknown as Parameters<typeof prepareDocument>[0],
+  ) as unknown as Json & {
     components: { crudResources: Record<string, Declaration> };
   };
   const namespace = `${SYNCABLES}/${platform}`;
@@ -181,7 +183,7 @@ export function publishedPlatform(
         ...doc.components,
         crudResources: { [resource]: declaration },
       },
-    } as Parameters<typeof deriveOntology>[0]);
+    } as unknown as Parameters<typeof deriveOntology>[0]);
     const row = terms.find(t => t.kind === 'class') as unknown as {
       requires: string[];
       description: string;
@@ -189,7 +191,7 @@ export function publishedPlatform(
     const fields = collectFields(declaration.schema);
     const links = new Map(
       describeResourceFields(
-        doc as Parameters<typeof describeResourceFields>[0],
+        doc as unknown as Parameters<typeof describeResourceFields>[0],
         resource,
       ).map(link => [link.property, link]),
     );
