@@ -2271,6 +2271,33 @@ describe('shared entity tables and independent saved filters', () => {
     ).toContain('syncable-collection');
   });
 
+  it('makes the Sync tab a View of this drive app when it knows its subject', async () => {
+    const set = setup('platform', { appSubject: 'did:ad:syncables-app' });
+    await set.app.openPrincipal('slot');
+
+    for (const [, row] of nodes(set.data, 'collection'))
+      expect(
+        (row[P + 'table-views'] as string[])
+          .map(definition => set.data.get(definition)!)
+          .filter(
+            definition =>
+              (
+                definition[prop('source-config')] as
+                  | { kind?: string }
+                  | undefined
+              )?.kind !== 'rule',
+          )
+          .map(definition => definition[P + 'view-kind']),
+      ).toEqual(['table', 'did:ad:syncables-app']);
+
+    const [[, principal]] = nodes(set.data, 'principal');
+    expect(
+      (principal[P + 'table-views'] as string[]).map(
+        definition => set.data.get(definition)![P + 'view-kind'],
+      ),
+    ).toEqual(['table', 'did:ad:syncables-app']);
+  });
+
   it('opens saved-filter controls without provider reads and pauses only the selected rule', async () => {
     const set = setup();
     const element = document.createElement('div');

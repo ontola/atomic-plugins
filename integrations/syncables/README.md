@@ -44,8 +44,14 @@ Still to move, in this order:
    frame, one run at a time; closing the view stops it.
 3. **Table UI.** The collection view, filter bar and record actions, which
    were React components inside TablePage.
-4. **Catalog entry** and auto-install when a Syncable Collection table is
-   created.
+4. **Sync tab and catalog entry.** Decided by Michiel (15 Dec 2026): the
+   table's own properties decide whether a sync tab shows. The app creates
+   each table it sets up with a `Sync` View in `table-views` whose
+   `view-kind` is the app's subject, which a develop host renders as this
+   app; owning a provider row class never adds a sync tab by itself.
+   `store.getData()` also names that View with ontola/atomic-server#2963.
+   Still to do: the catalog entry, and the first table (platform setup) from
+   the app's own page.
 5. **Terms.** Done in this package: it reads only the
    `https://atomicdata.dev/syncables/v1` ids from ontology/syncables (#776).
    Drives with older drive-local bindings need a migration or a fresh setup.

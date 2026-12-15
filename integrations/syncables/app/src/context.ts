@@ -32,7 +32,11 @@ import { isPlainObject } from './util.js';
 
 /** The part of a drive app's `store` the context is read from. */
 export interface ContextStore extends Pick<RuleStore, 'query'> {
-  getData(): Promise<{ table: string; rowClass?: string } | undefined>;
+  getData(): Promise<
+    { table: string; rowClass?: string; view?: string } | undefined
+  >;
+  /** This app's subject (`store.getApp()`). */
+  getApp?(): Promise<string>;
   getResource(subject: string): Promise<{
     subject: string;
     error?: unknown;
@@ -132,6 +136,8 @@ export async function prepareSyncContext(
     ? (selection as unknown as QuerySelection)
     : undefined;
 
+  const app = await store.getApp?.();
+  const appSubject = typeof app === 'string' && app ? app : undefined;
   let rule: Awaited<ReturnType<typeof resolveRule>> | undefined;
   let filters: SavedFilter[] | undefined;
 
@@ -184,6 +190,7 @@ export async function prepareSyncContext(
       document as unknown as Record<string, unknown>,
     ).schema,
     collectionsNeedPreparation: false,
+    ...(appSubject ? { appSubject } : {}),
     ...(rule ? { rule } : {}),
     ...(filters ? { savedFilters: filters } : {}),
   };

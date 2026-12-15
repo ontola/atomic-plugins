@@ -132,6 +132,11 @@ export interface SyncAppStore {
 }
 
 export interface SyncAppViewContext extends SyncAppContext {
+  /**
+   * This app's subject. A table's Sync tab is a View whose `view-kind` names
+   * it, so the host renders this app there (atomic-server #2963).
+   */
+  appSubject?: string;
   document?: OpenApiDocument;
   collectionsNeedPreparation?: boolean;
   preferredConnectionId?: string;
@@ -574,10 +579,17 @@ export function createSyncApp(
         definition.get(viewKind) === defaultKind,
     )?.subject;
 
+    // A drive-app host renders a View whose kind is an app's subject as
+    // that app. The data browser of #2865 drew its own 'syncables' and
+    // 'syncable-collection' kinds instead; without an app subject, keep those.
+    const syncKind = context.appSubject ?? 'syncables';
+
     for (const [name, kind] of [
-      ...(!entity ? [['Syncable Collections', 'syncable-collection']] : []),
+      ...(!entity && !context.appSubject
+        ? [['Syncable Collections', 'syncable-collection']]
+        : []),
       ['Table', 'table'],
-      ['Sync', 'syncables'],
+      ['Sync', syncKind],
     ]) {
       if (kinds.includes(kind)) continue;
       const definition = await store.newResource({
