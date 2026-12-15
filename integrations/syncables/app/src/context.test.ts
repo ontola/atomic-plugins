@@ -2,7 +2,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
-import { prepareSyncContext, type ContextStore } from './context.js';
+import {
+  preparePlatformContext,
+  prepareSyncContext,
+  type ContextStore,
+} from './context.js';
 import { readSelectionKey, type ReadSelection } from 'syncables/browser';
 import { entityTableKey, ruleSourceKey } from './builtinSyncIdentity.js';
 import { publishedPlatform } from './publishedSchema.js';
@@ -214,5 +218,37 @@ describe('prepareSyncContext', () => {
     await expect(prepareSyncContext(broken)).rejects.toThrow(
       'no OpenAPI document',
     );
+  });
+});
+
+describe('preparePlatformContext', () => {
+  it("sets the app's own page to one service, rooted at the app", async () => {
+    const store: ContextStore = {
+      getData: async () => undefined,
+      getApp: async () => 'did:ad:app',
+      getResource: async subject => ({ subject, get: () => undefined }),
+      query: async () => [],
+      proxy: { document: async () => ({ text: JSON.stringify(document) }) },
+    };
+
+    expect(
+      await preparePlatformContext(store, { id: 'pets', origin }),
+    ).toMatchObject({
+      subject: 'did:ad:app',
+      appSubject: 'did:ad:app',
+      kind: 'platform',
+      platform: 'pets',
+      proxyOrigin: origin,
+      apiSchema: publishedPlatform('pets', document).schema,
+    });
+    await expect(
+      preparePlatformContext(
+        { ...store, getApp: undefined },
+        {
+          id: 'pets',
+          origin,
+        },
+      ),
+    ).rejects.toThrow('does not name the app');
   });
 });

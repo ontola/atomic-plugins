@@ -51,6 +51,11 @@ export interface ContextStore extends Pick<RuleStore, 'query'> {
     document?(args: {
       platform: string;
     }): Promise<{ text: string; selection?: string }>;
+    /** The proxy in use and the services it offers. Feature-detected. */
+    platforms?(): Promise<{
+      origin: string;
+      platforms: { id: string; name: string; description?: string }[];
+    }>;
   };
 }
 
@@ -124,17 +129,10 @@ export async function prepareSyncContext(
   )
     throw new Error('The collection has no saved binding');
 
-  const fetchDocument = store.proxy?.document;
-  if (!fetchDocument)
-    throw new Error(
-      'This Atomic Server cannot give apps an integration catalog document yet',
-    );
-  const catalog = await fetchDocument({ platform: key.platform });
-  const document = validDocument(parseDocument(catalog?.text));
-  const selection = parseSelection(catalog?.selection);
-  const querySelection = isPlainObject(selection)
-    ? (selection as unknown as QuerySelection)
-    : undefined;
+  const { document, querySelection, apiSchema } = await loadPlatform(
+    store,
+    key.platform,
+  );
 
   const app = await store.getApp?.();
   const appSubject = typeof app === 'string' && app ? app : undefined;
@@ -185,14 +183,71 @@ export async function prepareSyncContext(
       : {}),
     document,
     ...(querySelection ? { querySelection } : {}),
-    apiSchema: publishedPlatform(
-      key.platform,
-      document as unknown as Record<string, unknown>,
-    ).schema,
+    apiSchema,
     collectionsNeedPreparation: false,
     ...(appSubject ? { appSubject } : {}),
     ...(rule ? { rule } : {}),
     ...(filters ? { savedFilters: filters } : {}),
+  };
+}
+
+/** A platform's catalog document, its query selection and its row schema. */
+async function loadPlatform(store: ContextStore, platform: string) {
+  const fetchDocument = store.proxy?.document;
+  if (!fetchDocument)
+    throw new Error(
+      'This Atomic Server cannot give apps an integration catalog document yet',
+    );
+  const catalog = await fetchDocument({ platform });
+  const document = validDocument(parseDocument(catalog?.text));
+  const selection = parseSelection(catalog?.selection);
+  const querySelection = isPlainObject(selection)
+    ? (selection as unknown as QuerySelection)
+    : undefined;
+
+  return {
+    document,
+    querySelection,
+    apiSchema: publishedPlatform(
+      platform,
+      document as unknown as Record<string, unknown>,
+    ).schema,
+  };
+}
+
+/**
+ * The app on its own page, set to one service of the person's integration
+ * proxy: connect accounts there and open their collections. Everything it
+ * creates lives under the app, the one place a drive app may always write.
+ */
+export async function preparePlatformContext(
+  store: ContextStore,
+  platform: { id: string; origin: string },
+): Promise<SyncAppViewContext> {
+  const app = await store.getApp?.();
+  if (typeof app !== 'string' || !app)
+    throw new Error('This host does not name the app');
+  const { document, querySelection, apiSchema } = await loadPlatform(
+    store,
+    platform.id,
+  );
+
+  return {
+    subject: app,
+    drive: '',
+    proxyTransport: 'host',
+    schema: {
+      classes: { ...syncablesSchema.classes },
+      properties: { ...syncablesSchema.properties },
+    },
+    platform: platform.id,
+    proxyOrigin: platform.origin,
+    kind: 'platform',
+    appSubject: app,
+    document,
+    ...(querySelection ? { querySelection } : {}),
+    apiSchema,
+    collectionsNeedPreparation: false,
   };
 }
 

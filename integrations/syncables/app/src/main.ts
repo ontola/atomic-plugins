@@ -24,6 +24,7 @@ import {
   type SyncAppViewContext,
 } from './builtinSyncApp.js';
 import {
+  preparePlatformContext,
   prepareSyncContext,
   type ContextStore,
   type SavedFilter,
@@ -47,6 +48,7 @@ export type HostStore = Omit<SyncAppStore, 'getContext' | 'execution' | 'ui'> &
 type PreparedContext = SyncAppViewContext & { savedFilters?: SavedFilter[] };
 
 const RULE_PREFERENCE = 'syncables:rule:';
+const PLATFORM_PREFERENCE = 'syncables:platform';
 const mirrorStatus = syncablesSchema.properties['syncable-mirror-status'];
 const sourceConfig = syncablesSchema.properties['syncable-source-config'];
 const PARENT = 'https://atomicdata.dev/properties/parent';
@@ -59,7 +61,8 @@ export async function view({
   store: HostStore;
 }): Promise<void> {
   const data = await store.getData();
-  const preference = RULE_PREFERENCE + (data?.table ?? '');
+  if (!data?.table) return home(root, store);
+  const preference = RULE_PREFERENCE + data.table;
 
   const render = async (): Promise<void> => {
     const preferences = (await store.ui.getPreferences?.()) ?? {};
@@ -75,6 +78,87 @@ export async function view({
     const context = (await sync.getContext()) as PreparedContext;
     const chooser = filterChooser(root, context, select);
     if (chooser) root.prepend(chooser);
+  };
+
+  await render();
+}
+
+/**
+ * The app on its own page: choose a service of the person's integration
+ * proxy, then connect accounts and open their collections there. The choice
+ * is a browser-local preference.
+ */
+async function home(root: HTMLElement, store: HostStore): Promise<void> {
+  const doc = root.ownerDocument;
+  const list = store.proxy.platforms;
+
+  if (!list) {
+    const note = doc.createElement('p');
+    note.textContent =
+      'This Atomic Server cannot list integration services for apps yet.';
+    root.replaceChildren(note);
+
+    return;
+  }
+
+  const { origin, platforms } = await list();
+  const preferences = (await store.ui.getPreferences?.()) ?? {};
+  let chosen: string | undefined = preferences[PLATFORM_PREFERENCE];
+  if (!platforms.some(platform => platform.id === chosen)) chosen = undefined;
+
+  const choose = async (id: string | undefined) => {
+    await store.ui.setPreference?.(PLATFORM_PREFERENCE, id ?? null);
+    chosen = id;
+    await render();
+  };
+
+  const render = async () => {
+    root.replaceChildren();
+
+    if (!chosen) {
+      const heading = doc.createElement('h2');
+      heading.textContent = 'Choose a service';
+      root.append(heading);
+
+      if (!platforms.length) {
+        const none = doc.createElement('p');
+        none.textContent = `The integration proxy at ${origin} offers no services.`;
+        root.append(none);
+      }
+
+      for (const platform of platforms) {
+        const button = doc.createElement('button');
+        button.type = 'button';
+        button.textContent = platform.name;
+        if (platform.description) button.title = platform.description;
+        button.addEventListener('click', () => void choose(platform.id));
+        root.append(button);
+      }
+
+      return;
+    }
+
+    const id = chosen;
+    const sync = syncStore(store, {
+      platform: { id, origin },
+    });
+
+    try {
+      await syncView({ root, store: sync });
+    } catch (error) {
+      const failure = doc.createElement('p');
+      failure.setAttribute('role', 'alert');
+      failure.textContent = `Could not open ${id}: ${
+        error instanceof Error ? error.message : String(error)
+      }`;
+      root.replaceChildren(failure);
+    }
+
+    const change = doc.createElement('button');
+    change.type = 'button';
+    change.textContent = 'Choose another service';
+    change.addEventListener('click', () => void choose(undefined));
+    root.prepend(change);
   };
 
   await render();
@@ -120,16 +204,22 @@ function filterChooser(
 /** The store the frame module expects, built on a develop host's store. */
 export function syncStore(
   host: HostStore,
-  options: { rule?: string; select?: (rule: string) => Promise<void> } = {},
+  options: {
+    rule?: string;
+    select?: (rule: string) => Promise<void>;
+    platform?: { id: string; origin: string };
+  } = {},
 ): SyncAppStore {
   let prepared: Promise<PreparedContext> | undefined;
   const getContext = () =>
-    (prepared ??= prepareSyncContext(host, { rule: options.rule }).catch(
-      error => {
-        prepared = undefined;
-        throw error;
-      },
-    ));
+    (prepared ??= (
+      options.platform
+        ? preparePlatformContext(host, options.platform)
+        : prepareSyncContext(host, { rule: options.rule })
+    ).catch(error => {
+      prepared = undefined;
+      throw error;
+    }));
 
   /** Opening a saved filter of this table selects it here. */
   const openResource = async (subject: string) => {

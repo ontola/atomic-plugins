@@ -1,6 +1,12 @@
 // @wc-ignore-file
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
-import { foregroundExecution, syncStore, type HostStore } from './main.js';
+import {
+  foregroundExecution,
+  syncStore,
+  view,
+  type HostStore,
+} from './main.js';
 import type { SyncAppStore, SyncAppViewContext } from './builtinSyncApp.js';
 
 /** A context with no saved filter: a run starts and fails at once, as refresh() refuses it. */
@@ -155,5 +161,72 @@ describe('saved filters in the adapter', () => {
     expect(saved[status]).toMatchObject({ rows: 2, run });
     expect(run.startOrder).toBeGreaterThan(0);
     expect(context.rule?.run).toEqual(run);
+  });
+});
+
+describe('the app on its own page', () => {
+  const platforms = {
+    origin: 'https://proxy.example',
+    platforms: [
+      { id: 'pets', name: 'Pets', description: 'Demo' },
+      { id: 'github', name: 'GitHub' },
+    ],
+  };
+  const host = (prefs: Record<string, string> = {}) =>
+    ({
+      getData: async () => undefined,
+      getApp: async () => 'did:ad:app',
+      getResource: vi.fn(),
+      proxy: {
+        platforms: vi.fn(async () => platforms),
+        document: vi.fn(async () => {
+          throw new Error('catalog offline');
+        }),
+      },
+      ui: {
+        openResource: vi.fn(),
+        getPreferences: vi.fn(async () => prefs),
+        setPreference: vi.fn(async (key: string, value: string | null) => {
+          if (value === null) delete prefs[key];
+          else prefs[key] = value;
+        }),
+      },
+    }) as unknown as HostStore;
+
+  it("offers the proxy's services and remembers the choice", async () => {
+    const store = host();
+    const root = document.createElement('div');
+    await view({ root, store });
+
+    const buttons = [...root.querySelectorAll('button')];
+    expect(buttons.map(button => button.textContent)).toEqual([
+      'Pets',
+      'GitHub',
+    ]);
+    expect(buttons[0].title).toBe('Demo');
+
+    buttons[1].click();
+    await settle();
+    await settle();
+    expect(store.ui.setPreference).toHaveBeenCalledWith(
+      'syncables:platform',
+      'github',
+    );
+    // The chosen service's document is read for its context.
+    expect(store.proxy.document).toHaveBeenCalledWith({ platform: 'github' });
+    // A service that fails to load says so, and the person can choose again.
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain(
+      'catalog offline',
+    );
+    expect(root.textContent).toContain('Choose another service');
+  });
+
+  it('forgets a remembered service the proxy no longer offers', async () => {
+    const store = host({ 'syncables:platform': 'gone' });
+    const root = document.createElement('div');
+    await view({ root, store });
+
+    expect(root.textContent).toContain('Choose a service');
+    expect(store.proxy.document).not.toHaveBeenCalled();
   });
 });

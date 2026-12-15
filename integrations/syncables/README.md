@@ -34,8 +34,11 @@ Still to move, in this order:
    (`app/src/rules.ts`). `app/src/main.ts` is the entry point. In #2865 each
    saved filter opened as its own table tab; here one view serves the table,
    remembers the chosen filter as a browser-local preference, and offers a
-   choice when there are several. Still missing: platform setup, principal
-   apps and flat adoption, and live invalidation of a resolved filter (the
+   choice when there are several. On the app's own page (no table),
+   `main.ts` lists the proxy's services with `store.proxy.platforms()`
+   (#2955), remembers the chosen one, and opens the module's platform page
+   for it (`preparePlatformContext`). Still missing: principal apps and flat
+   adoption, and live invalidation of a resolved filter (the
    module re-reads the filter before each write instead).
 2. **Execution.** `store.execution('start' | 'state' | 'cancel')` runs a
    sync in a background frame that outlives the page. That is generic (any
@@ -50,8 +53,7 @@ Still to move, in this order:
    `view-kind` is the app's subject, which a develop host renders as this
    app; owning a provider row class never adds a sync tab by itself.
    `store.getData()` also names that View with ontola/atomic-server#2963.
-   Still to do: the catalog entry, and the first table (platform setup) from
-   the app's own page.
+   Still to do: the catalog entry.
 5. **Terms.** Done in this package: it reads only the
    `https://atomicdata.dev/syncables/v1` ids from ontology/syncables (#776).
    Drives with older drive-local bindings need a migration or a fresh setup.

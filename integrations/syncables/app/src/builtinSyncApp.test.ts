@@ -2290,9 +2290,9 @@ describe('shared entity tables and independent saved filters', () => {
           .map(definition => definition[P + 'view-kind']),
       ).toEqual(['table', 'did:ad:syncables-app']);
 
-    const [[, principal]] = nodes(set.data, 'principal');
+    const [[, principalTable]] = nodes(set.data, 'principal');
     expect(
-      (principal[P + 'table-views'] as string[]).map(
+      (principalTable[P + 'table-views'] as string[]).map(
         definition => set.data.get(definition)![P + 'view-kind'],
       ),
     ).toEqual(['table', 'did:ad:syncables-app']);
