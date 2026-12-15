@@ -6,6 +6,7 @@
   "description": "Syncables: sync a provider collection from the integration catalog into an Atomic table, as a drive app",
   "dependencies": {
     "@noble/hashes": "^2.2.0",
+    "js-yaml": "~4.3.2",
     "syncables": "0.32.0"
   },
   "atomicCertification": {
@@ -20,5 +21,8 @@
     "overrides": {
       "js-yaml": "~4.3.2"
     }
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9"
   }
 }

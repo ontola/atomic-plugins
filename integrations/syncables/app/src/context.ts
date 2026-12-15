@@ -16,6 +16,7 @@
  * principal apps, saved filters (rules) and flat adoption; they need the
  * table UI that is still to move (README, "State of the move").
  */
+import yaml from 'js-yaml';
 import type { OpenApiDocument, QuerySelection } from 'syncables/browser';
 import type { SyncAppViewContext } from './builtinSyncApp.js';
 import { publishedPlatform } from './publishedSchema.js';
@@ -43,8 +44,30 @@ export interface ContextStore {
      */
     document?(args: {
       platform: string;
-    }): Promise<{ document: unknown; querySelection?: unknown }>;
+    }): Promise<{ text: string; selection?: string }>;
   };
+}
+
+/** The YAML the proxy serves; JSON is YAML too. */
+function parseDocument(text: unknown): unknown {
+  if (typeof text !== 'string') return undefined;
+
+  try {
+    return yaml.load(text, { schema: yaml.JSON_SCHEMA });
+  } catch {
+    return undefined;
+  }
+}
+
+/** The optional query selection; a broken one is ignored, not fatal. */
+function parseSelection(text: unknown): unknown {
+  if (typeof text !== 'string') return undefined;
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
 }
 
 function validDocument(value: unknown): OpenApiDocument {
@@ -96,9 +119,10 @@ export async function prepareSyncContext(
       'This Atomic Server cannot give apps an integration catalog document yet',
     );
   const catalog = await fetchDocument({ platform: key.platform });
-  const document = validDocument(catalog.document);
-  const querySelection = isPlainObject(catalog.querySelection)
-    ? (catalog.querySelection as unknown as QuerySelection)
+  const document = validDocument(parseDocument(catalog?.text));
+  const selection = parseSelection(catalog?.selection);
+  const querySelection = isPlainObject(selection)
+    ? (selection as unknown as QuerySelection)
     : undefined;
 
   return {

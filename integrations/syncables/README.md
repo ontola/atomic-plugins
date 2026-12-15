@@ -22,15 +22,18 @@ Moved, unchanged apart from imports:
 | `app/src/hostTypes.ts` | type declarations the module imported from the data browser |
 | `app/src/util.ts` | `isPlainObject` (`@tomic/lib`) and `isHttpsOrLoopback` |
 
-Their tests came along and pass here (85 tests).
+Their tests came along and pass here.
 
 Still to move, in this order:
 
 1. **Context.** The module calls `store.getContext()` and expects a
    `SyncAppContext` that the data browser prepared
-   (`builtinSyncablesProfile.ts`: reading the table's source binding, the
-   catalog document, the API schema, principal apps). The frame has to
-   prepare this itself from `store.getData()` and `store.getResource()`.
+   (`builtinSyncablesProfile.ts`). `app/src/context.ts` now prepares it in
+   the frame: the table's source binding from `store.getData()` and
+   `store.getResource()`, the API document from `store.proxy.document()`
+   (ontola/atomic-server#2955, parsed here as YAML) and the schema from the
+   published terms. Still missing: saved filters and principal apps, and a
+   `main.ts` entry that hands this context to the module.
 2. **Execution.** `store.execution('start' | 'state' | 'cancel')` runs a
    sync in a background frame that outlives the page. That is generic (any
    app may want it), so it becomes an atomic-server PR without Syncables
@@ -39,8 +42,9 @@ Still to move, in this order:
    were React components inside TablePage.
 4. **Catalog entry** and auto-install when a Syncable Collection table is
    created.
-5. **Terms.** Switch to the `https://atomicdata.dev/syncables/v1` ids from
-   ontology/syncables (#776). A follow-up after the move.
+5. **Terms.** Done in this package: it reads only the
+   `https://atomicdata.dev/syncables/v1` ids from ontology/syncables (#776).
+   Drives with older drive-local bindings need a migration or a fresh setup.
 
 Until 1 and 2 are done, this module does not run against an atomic-server
 `develop` host, so the lane has `typecheck` and `unit` tiers only.

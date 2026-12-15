@@ -14,9 +14,16 @@ importers:
       '@noble/hashes':
         specifier: ^2.2.0
         version: 2.5.0
+      js-yaml:
+        specifier: ~4.3.2
+        version: 4.3.3
       syncables:
         specifier: 0.32.0
         version: 0.32.0
+    devDependencies:
+      '@types/js-yaml':
+        specifier: ^4.0.9
+        version: 4.0.9
 
 packages:
 
@@ -26,6 +33,9 @@ packages:
   '@noble/hashes@2.5.0':
     resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
     engines: {node: '>= 20.19.0'}
+
+  '@types/js-yaml@4.0.9':
+    resolution: {integrity: sha512-k4MGaQl5TGo/iipqb2UDG2UwjXziSWkh0uysQelTlJpX1qGlpUZYm8PnO4DxG1qBomtJUdYJ6qR6xdIah10JLg==}
 
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
@@ -192,6 +202,8 @@ snapshots:
   '@bokuweb/zstd-wasm@0.0.27': {}
 
   '@noble/hashes@2.5.0': {}
+
+  '@types/js-yaml@4.0.9': {}
 
   argparse@2.0.1: {}
 

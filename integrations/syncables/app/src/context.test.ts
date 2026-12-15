@@ -1,6 +1,7 @@
 // @wc-ignore-file
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
+import yaml from 'js-yaml';
 import { prepareSyncContext, type ContextStore } from './context.js';
 import { entityTableKey } from './builtinSyncIdentity.js';
 import { publishedPlatform } from './publishedSchema.js';
@@ -24,7 +25,7 @@ const scope = {
 function storeWith(
   props: Record<string, unknown>,
   catalog: ContextStore['proxy'] = {
-    document: vi.fn(async () => ({ document })),
+    document: vi.fn(async () => ({ text: JSON.stringify(document) })),
   },
 ): ContextStore {
   return {
@@ -96,11 +97,44 @@ describe('prepareSyncContext', () => {
     );
   });
 
+  it('reads a YAML document and its query selection', async () => {
+    const yamlText = yaml.dump(document);
+    const store = storeWith(bound, {
+      document: async () => ({
+        text: yamlText,
+        selection: '{"paths":["/pets"]}',
+      }),
+    });
+    const context = await prepareSyncContext(store);
+
+    expect(context.document).toMatchObject({
+      servers: document.servers,
+    });
+    expect(context.querySelection).toEqual({ paths: ['/pets'] });
+  });
+
+  it('ignores a query selection that is not JSON', async () => {
+    const store = storeWith(bound, {
+      document: async () => ({
+        text: JSON.stringify(document),
+        selection: '{broken',
+      }),
+    });
+
+    expect((await prepareSyncContext(store)).querySelection).toBeUndefined();
+  });
+
   it('refuses a catalog answer that is no OpenAPI document', async () => {
     const store = storeWith(bound, {
-      document: async () => ({ document: { paths: {} } }),
+      document: async () => ({ text: 'paths: {}' }),
     });
     await expect(prepareSyncContext(store)).rejects.toThrow(
+      'no OpenAPI document',
+    );
+    const broken = storeWith(bound, {
+      document: async () => ({ text: 'paths: [' }),
+    });
+    await expect(prepareSyncContext(broken)).rejects.toThrow(
       'no OpenAPI document',
     );
   });
