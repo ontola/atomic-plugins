@@ -222,6 +222,7 @@ export function publishedPlatform(
       });
       bindings[term.shortname] = id;
       const path = (term as unknown as { path: string }).path;
+
       // Derived links can be absent while the target row is still syncing.
       if (row.requires.includes(path)) {
         required.push(term.shortname);
@@ -229,6 +230,7 @@ export function publishedPlatform(
       } else {
         recommends.push(id);
       }
+
       if (link?.targets.length === 1)
         constraints[id] = { class: classId(link.targets[0].resource) };
       if (

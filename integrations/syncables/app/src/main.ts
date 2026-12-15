@@ -63,10 +63,12 @@ export async function view({
 
   const render = async (): Promise<void> => {
     const preferences = (await store.ui.getPreferences?.()) ?? {};
+
     const select = async (rule: string) => {
       await store.ui.setPreference?.(preference, rule);
       await render();
     };
+
     const sync = syncStore(store, { rule: preferences[preference], select });
     root.replaceChildren();
     await syncView({ root, store: sync });
@@ -217,6 +219,7 @@ export function foregroundExecution(
       )
       .finally(() => {
         running = undefined;
+
         if (queued) {
           queued = false;
           void run();

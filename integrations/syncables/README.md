@@ -57,7 +57,7 @@ Until 1 and 2 are done, this module does not run against an atomic-server
 
 ```sh
 node integrations/tooling/link-atomic-server.mjs   # once per pin, see AGENTS.md
-cd integrations/syncables && pnpm install --frozen-lockfile
+cd integrations/syncables/app && pnpm install --frozen-lockfile
 node integrations/tooling/run-lane.mjs syncables --tier typecheck
 node integrations/tooling/run-lane.mjs syncables --tier unit
 node integrations/syncables/app/build.mjs           # dist/ui.js, 254,445 bytes minified (2026-12-15)

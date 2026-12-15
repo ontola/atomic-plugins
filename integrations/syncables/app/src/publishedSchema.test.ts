@@ -12,6 +12,7 @@ const json = (path: string) =>
 /** Every published file of a platform, by path under ontology/syncables/v1. */
 function publishedFiles(platform: string): Map<string, unknown> {
   const files = new Map<string, unknown>();
+
   const walk = (dir: string) => {
     for (const name of readdirSync(join(repo, dir))) {
       const path = join(dir, name);
@@ -19,6 +20,7 @@ function publishedFiles(platform: string): Map<string, unknown> {
       else files.set(path, json(path));
     }
   };
+
   walk(`ontology/syncables/v1/${platform}`);
 
   return files;
@@ -37,6 +39,7 @@ describe('publishedPlatform', () => {
     );
 
     expect(files.size).toBeGreaterThan(0);
+
     for (const [path, value] of files) {
       if (path.includes('/classes/')) {
         const klass = value as { '@id': string };
@@ -47,6 +50,7 @@ describe('publishedPlatform', () => {
         for (const term of rest) expect(byId.get(term['@id'])).toEqual(term);
       }
     }
+
     const published = json('ontology/syncables/v1/index.json') as Record<
       string,
       unknown
