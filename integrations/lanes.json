@@ -154,6 +154,13 @@
         "syncables/examples/daemon/google-keep.json"
       ],
       "note": "Retired Drive app source with unit coverage."
+    },
+    {
+      "id": "syncables",
+      "index": 24,
+      "platforms": [],
+      "tiers": ["typecheck", "unit"],
+      "note": "The Syncables drive app, moved from atomic-server #2865. Typecheck and unit only until the frame prepares its own context (integrations/syncables/README.md)."
     }
   ]
 }

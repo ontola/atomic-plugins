@@ -1,0 +1,56 @@
+# Syncables drive app
+
+Syncs a provider collection from the integration catalog into an Atomic
+table. It runs as a drive app: one ES module in a null-origin AppFrame, with
+`view({ root, store })` as its entry point, and every provider call goes
+through the host's `store.proxy`.
+
+This code used to be the built-in Syncables app in atomic-server
+(ontola/atomic-server#2865, `browser/data-browser/src/chunks/PluginRuns`).
+It moves here so that atomic-server keeps only generic plugin machinery.
+
+## State of the move
+
+Moved, unchanged apart from imports:
+
+| File | Was |
+| --- | --- |
+| `app/src/builtinSyncApp.ts` | `PluginRuns/builtinSyncApp.ts`, the frame module |
+| `app/src/builtinSyncIdentity.ts`, `builtinSyncFlatState.ts`, `builtinSyncReferenceIdentity.ts`, `syncablePageProgress.ts` | the same names in `PluginRuns/` |
+| `app/src/syncableSource.ts` | `PluginRuns/syncableSource.ts` |
+| `app/src/sourceKey.ts`, `parseSourceKey.ts` | `helpers/syncableMetadata/` |
+| `app/src/hostTypes.ts` | type declarations the module imported from the data browser |
+| `app/src/util.ts` | `isPlainObject` (`@tomic/lib`) and `isHttpsOrLoopback` |
+
+Their tests came along and pass here (85 tests).
+
+Still to move, in this order:
+
+1. **Context.** The module calls `store.getContext()` and expects a
+   `SyncAppContext` that the data browser prepared
+   (`builtinSyncablesProfile.ts`: reading the table's source binding, the
+   catalog document, the API schema, principal apps). The frame has to
+   prepare this itself from `store.getData()` and `store.getResource()`.
+2. **Execution.** `store.execution('start' | 'state' | 'cancel')` runs a
+   sync in a background frame that outlives the page. That is generic (any
+   app may want it), so it becomes an atomic-server PR without Syncables
+   names.
+3. **Table UI.** The collection view, filter bar and record actions, which
+   were React components inside TablePage.
+4. **Catalog entry** and auto-install when a Syncable Collection table is
+   created.
+5. **Terms.** Switch to the `https://atomicdata.dev/syncables/v1` ids from
+   ontology/syncables (#776). A follow-up after the move.
+
+Until 1 and 2 are done, this module does not run against an atomic-server
+`develop` host, so the lane has `typecheck` and `unit` tiers only.
+
+## Commands
+
+```sh
+node integrations/tooling/link-atomic-server.mjs   # once per pin, see AGENTS.md
+cd integrations/syncables && pnpm install --frozen-lockfile
+node integrations/tooling/run-lane.mjs syncables --tier typecheck
+node integrations/tooling/run-lane.mjs syncables --tier unit
+node integrations/syncables/app/build.mjs           # dist/ui.js
+```
