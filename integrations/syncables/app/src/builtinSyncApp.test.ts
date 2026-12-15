@@ -734,7 +734,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
     const set = setup();
     const schema = set.context.apiSchema;
     const klass =
-      'https://ontola.github.io/atomic-plugins/ontology/syncables/v1/example-service/classes/team';
+      'https://atomicdata.dev/syncables/v1/example-service/classes/team';
     const name = 'atomic:prop:' + 'a'.repeat(64);
     schema.classes.team = klass;
     Object.assign(schema, {
