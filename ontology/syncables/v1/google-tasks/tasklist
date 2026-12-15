@@ -1,6 +1,6 @@
 [
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "@id": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/class/ontology"
     ],
@@ -8,97 +8,97 @@
     "https://atomicdata.dev/properties/name": "google-tasks / taskList",
     "https://atomicdata.dev/properties/description": "The `taskList` resource.",
     "https://atomicdata.dev/properties/classes": [
-      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/classes/tasklist"
+      "https://atomicdata.dev/syncables/v1/google-tasks/classes/tasklist"
     ],
     "https://atomicdata.dev/properties/properties": [
-      "atomic:prop:2d29c8cc6b7cabeda0c9620d2db2aaa454e6a6c1afcdce650918b85be97f570c",
-      "atomic:prop:48210482be1c26ebecf03901c4cb458e256048c80ed5e2564e9506b9c2571390",
-      "atomic:prop:9b3a7ad032cbe662264e317f78cc2c90c483747a538ab80a435a6291602645cb",
-      "atomic:prop:b14137ed542657ae39b3fdd7ccfa8cea7384422dce4b336543e960709024356c",
-      "atomic:prop:dc10d8acda64c44a325dbc47bd4c285df85e8b72eac3148e04e0c690465a4d1f",
-      "atomic:prop:f9bb2c1f4962ad2d0c7f89dabcc50cf48e838e2a16308066ac970f0e466f43c9"
+      "atomic:prop:028b9d3a7da25a2811035d58e8c2b4c2c83cdee12a8e7bc1c370a9baac544075",
+      "atomic:prop:14b17aafc4823a542a1be8523ec87f8e843a5b0f792eb0a9789b044d3917201b",
+      "atomic:prop:5e3e5a66ad6a3eedfc2001a82a44b8afc8c8bd1544fc822dfd4108ed90525d17",
+      "atomic:prop:b450fb20acace0bc5ce84b59afcc6c5ff73a7a57cc9492a7ad29965b2826c0e1",
+      "atomic:prop:cc60adf3c0538626d874c7951d342ccdea8088edba5fcbd99e0bcac07401cd47",
+      "atomic:prop:e488cb0f49c1e625330812aa2899c45bf0c4572819d3d1f29e71b21d92df4a6e"
     ]
   },
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/classes/tasklist",
+    "@id": "https://atomicdata.dev/syncables/v1/google-tasks/classes/tasklist",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Class"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/shortname": "tasklist",
     "https://atomicdata.dev/properties/name": "taskList",
     "https://atomicdata.dev/properties/description": "The `taskList` resource.",
     "https://atomicdata.dev/properties/requires": [],
     "https://atomicdata.dev/properties/recommends": [
-      "atomic:prop:2d29c8cc6b7cabeda0c9620d2db2aaa454e6a6c1afcdce650918b85be97f570c",
-      "atomic:prop:48210482be1c26ebecf03901c4cb458e256048c80ed5e2564e9506b9c2571390",
-      "atomic:prop:9b3a7ad032cbe662264e317f78cc2c90c483747a538ab80a435a6291602645cb",
-      "atomic:prop:b14137ed542657ae39b3fdd7ccfa8cea7384422dce4b336543e960709024356c",
-      "atomic:prop:dc10d8acda64c44a325dbc47bd4c285df85e8b72eac3148e04e0c690465a4d1f",
-      "atomic:prop:f9bb2c1f4962ad2d0c7f89dabcc50cf48e838e2a16308066ac970f0e466f43c9"
+      "atomic:prop:028b9d3a7da25a2811035d58e8c2b4c2c83cdee12a8e7bc1c370a9baac544075",
+      "atomic:prop:14b17aafc4823a542a1be8523ec87f8e843a5b0f792eb0a9789b044d3917201b",
+      "atomic:prop:5e3e5a66ad6a3eedfc2001a82a44b8afc8c8bd1544fc822dfd4108ed90525d17",
+      "atomic:prop:b450fb20acace0bc5ce84b59afcc6c5ff73a7a57cc9492a7ad29965b2826c0e1",
+      "atomic:prop:cc60adf3c0538626d874c7951d342ccdea8088edba5fcbd99e0bcac07401cd47",
+      "atomic:prop:e488cb0f49c1e625330812aa2899c45bf0c4572819d3d1f29e71b21d92df4a6e"
     ]
   },
   {
-    "@id": "atomic:prop:b14137ed542657ae39b3fdd7ccfa8cea7384422dce4b336543e960709024356c",
+    "@id": "atomic:prop:e488cb0f49c1e625330812aa2899c45bf0c4572819d3d1f29e71b21d92df4a6e",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/shortname": "etag",
     "https://atomicdata.dev/properties/name": "etag",
     "https://atomicdata.dev/properties/description": "ETag of the resource.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:f9bb2c1f4962ad2d0c7f89dabcc50cf48e838e2a16308066ac970f0e466f43c9",
+    "@id": "atomic:prop:b450fb20acace0bc5ce84b59afcc6c5ff73a7a57cc9492a7ad29965b2826c0e1",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/shortname": "id",
     "https://atomicdata.dev/properties/name": "id",
     "https://atomicdata.dev/properties/description": "Task list identifier.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:48210482be1c26ebecf03901c4cb458e256048c80ed5e2564e9506b9c2571390",
+    "@id": "atomic:prop:028b9d3a7da25a2811035d58e8c2b4c2c83cdee12a8e7bc1c370a9baac544075",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/shortname": "kind",
     "https://atomicdata.dev/properties/name": "kind",
     "https://atomicdata.dev/properties/description": "Type of the resource. This is always \"tasks#taskList\".",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:2d29c8cc6b7cabeda0c9620d2db2aaa454e6a6c1afcdce650918b85be97f570c",
+    "@id": "atomic:prop:cc60adf3c0538626d874c7951d342ccdea8088edba5fcbd99e0bcac07401cd47",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/shortname": "selflink",
     "https://atomicdata.dev/properties/name": "selfLink",
     "https://atomicdata.dev/properties/description": "URL pointing to this task list. Used to retrieve, update, or delete this task list.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:9b3a7ad032cbe662264e317f78cc2c90c483747a538ab80a435a6291602645cb",
+    "@id": "atomic:prop:14b17aafc4823a542a1be8523ec87f8e843a5b0f792eb0a9789b044d3917201b",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/shortname": "title",
     "https://atomicdata.dev/properties/name": "title",
     "https://atomicdata.dev/properties/description": "Title of the task list.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:dc10d8acda64c44a325dbc47bd4c285df85e8b72eac3148e04e0c690465a4d1f",
+    "@id": "atomic:prop:5e3e5a66ad6a3eedfc2001a82a44b8afc8c8bd1544fc822dfd4108ed90525d17",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/tasklist",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
     "https://atomicdata.dev/properties/shortname": "updated",
     "https://atomicdata.dev/properties/name": "updated",
     "https://atomicdata.dev/properties/description": "Last modification time of the task list (as a RFC 3339 timestamp).",

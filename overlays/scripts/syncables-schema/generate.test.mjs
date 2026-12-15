@@ -3,12 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import {
-  atomic as a,
-  readBase,
-  root,
-} from '../../../ontology-kit/ontology.mjs';
-import { platformFiles, propertyId, publish } from './generate.mjs';
+import { atomic as a, root } from '../../../ontology-kit/ontology.mjs';
+import { platformFiles, propertyId, publish, SYNCABLES } from './generate.mjs';
 
 test('Atomic v1 Property vector', () => {
   assert.equal(
@@ -53,7 +49,8 @@ const json = async path =>
 
 test('every published Ontology resolves its Class, Properties and link targets', async () => {
   const index = await json('index.json');
-  const prefix = readBase() + '/syncables/v1/';
+  const prefix = SYNCABLES + '/';
+  assert.equal(prefix, 'https://atomicdata.dev/syncables/v1/');
   const ids = new Set();
   const targets = new Set();
   for (const resources of Object.values(index)) {

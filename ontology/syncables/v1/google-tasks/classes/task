@@ -1,28 +1,28 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/classes/task",
+  "@id": "https://atomicdata.dev/syncables/v1/google-tasks/classes/task",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/google-tasks/task",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
   "https://atomicdata.dev/properties/shortname": "task",
   "https://atomicdata.dev/properties/name": "task",
   "https://atomicdata.dev/properties/description": "The `task` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:083ff0e2136885a58f189195c870fbc4cafc1786f37b508652d1716866dd1b19",
-    "atomic:prop:1dadc1a667bf542804642169f7e76b17c22b3634161e505cc3cad4c2cbbf2eb5",
-    "atomic:prop:1e1e5598a3c69676340d25a1f3c0976518311f93477b48a7ef5ec677bdf6c314",
-    "atomic:prop:551f3e0b0abc662660ae568fe502fd5f19d228b81a7a00b45ba90f96d5b4117c",
-    "atomic:prop:7e05f6bf627285deb5aa6f0e4dc34d74696ae5c324623449bd6a55a171588c17",
-    "atomic:prop:85042fa5ad34f80214ff26a065d1d91cc64bf84a08d9a533ab0d419f1fe2a793",
-    "atomic:prop:b86bcc440a101d8a739a77e174f8b3c566ed8dba33cf573f5780519575f2d453",
-    "atomic:prop:c17d569943e48f586157ee998fe19f960ec450321b3cfb5cbaf2075b38fd250f",
-    "atomic:prop:c394443934cae91f2419ddef35f20595bdf76f4ea72beeb6de90aef1e5f7c51f",
-    "atomic:prop:dd179467a9c35554c874604ac282c18ddc34fae2c4b5a02f92c7f1515d33e556",
-    "atomic:prop:deb96949bc3ba2e0467aa919943e043ef23b047ee25627bd89b0b133b40bc0cc",
-    "atomic:prop:e13757da8e78837f6b3c3ff7c1d474710c1a6a3666f335a09ffab6e4ada2e6ed",
-    "atomic:prop:e1588d766fd4c6080bea371d6e5b419b14f9bfd5a67083429a075e03f99e7a6b",
-    "atomic:prop:f24a4620b973832ea02cb3913cac0f0226ed61663c6f520d14748fd7466f3be3",
-    "atomic:prop:faba9d78f5d7ba08bdc2a8148b68d3ae13dfd03c785e146140776474f75f1ebf"
+    "atomic:prop:015b96f0c1d796d21e8dfe3c24ed505257b4a597eb83be413d793615c2fb00c0",
+    "atomic:prop:05df56ad4893f651b483340fb94c5efb59b71101555a409597793f19ca9a6a27",
+    "atomic:prop:2599c4f4007428a141fda6d3e770e30e5998ee0f457ce527f057efbec5525767",
+    "atomic:prop:2eefb99ebf9a8c3369eedba503bafd34a489f836b5eacfd0bdf1634f6daf0abf",
+    "atomic:prop:4b5d796e56baa92ef2fd9a44175ea34419e34a911af97c8cb8ab325b0981ba0d",
+    "atomic:prop:6da9a794273dd77e22463acb77939b5481ba0f256a08833a1ad3c8ec100d8820",
+    "atomic:prop:83d80e9ada93f99021de14e907337ccddf45ea9cb9362500b4371cf7e3e19b33",
+    "atomic:prop:9c4822788a5b92cc1ea02d0b97871a59f8b4c4bf1cb18a7620ed7520f20674ed",
+    "atomic:prop:af1ccbde8c91aa316211e3851efc47b720b4fbc62253ca2c7461a5161a3b569d",
+    "atomic:prop:b3ef82d62bcde9bb28e77e29f5656bcdf0e12bce9249e92096035abefc885c9d",
+    "atomic:prop:bb8f7d62f2405d745a99f0d30a3cb6054dadf16bc5c193c3d0087b60eb3b869c",
+    "atomic:prop:c6d122cd6e82b2171d86e50b0e37b7ecd83f4b8824a709d18769bf430c03297b",
+    "atomic:prop:d8e927038cd34a1ef0486b715e698e1676fac7e95560300e64dc19a5ec1bed13",
+    "atomic:prop:da96ba991a129b47e68854e97e8f5228f84d82420520152238d3136cb9998eb7",
+    "atomic:prop:fbc70b2eb930bbb403af9eec73f869102ffb6b9ad7904884c0dc457c3b117059"
   ]
 }

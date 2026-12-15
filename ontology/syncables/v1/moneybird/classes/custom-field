@@ -1,21 +1,21 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/custom-field",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/custom-field",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/custom-field",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/custom-field",
   "https://atomicdata.dev/properties/shortname": "custom-field",
   "https://atomicdata.dev/properties/name": "custom_field",
   "https://atomicdata.dev/properties/description": "The `custom_field` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:168fd3c706944a1328606e1ce6b5eb9f40c9c060dc51f24cf3fb208651f2e74b",
-    "atomic:prop:3898bce8577d2fc55f07c983b1870b16c3df55ef146e3317652d14207d19ee67",
-    "atomic:prop:9ebdb0c1955e34ce4e6ec76f63dd19dce23dfc6ca986f44d511aa86137933521",
-    "atomic:prop:c724e2d05af8a3b1f25d26f3e1d1ec2c66c7bd71419e795cd2889f7a89a1f0dc"
+    "atomic:prop:13151afe5e00a78a5790d1cafe65306c4fa8c95f1b88d9907da2a0fa6a48bd2e",
+    "atomic:prop:2962ee7bbe533fb28215bb522110728b676d63e0de092476e87a05cbf6fee7de",
+    "atomic:prop:6d44a7976e166e0d18f848ebfb390c07f8f353b3c6b86a0d42bdf7f0c7ee8a96",
+    "atomic:prop:7182da4ec9e6e49b5d4feabc2904be3b8454772ee9661066e775a39628d4773e"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:9ebdb0c1955e34ce4e6ec76f63dd19dce23dfc6ca986f44d511aa86137933521": {
+    "atomic:prop:13151afe5e00a78a5790d1cafe65306c4fa8c95f1b88d9907da2a0fa6a48bd2e": {
       "enum": [
         "sales_invoice",
         "estimate",

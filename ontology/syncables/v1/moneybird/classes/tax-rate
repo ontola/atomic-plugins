@@ -1,27 +1,27 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/tax-rate",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/tax-rate",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/tax-rate",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/tax-rate",
   "https://atomicdata.dev/properties/shortname": "tax-rate",
   "https://atomicdata.dev/properties/name": "tax_rate",
   "https://atomicdata.dev/properties/description": "The `tax_rate` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:3284fbe3b4ba4bcbb2103ca8226d3955b41b9587c8c00880e2c6d612f3e109fc",
-    "atomic:prop:4a4d7174b5d6be58e261dff40de6a982687d9a51d8f820a4887440718da5700c",
-    "atomic:prop:62169031c309934830f33ca1d5d90a7df8ef38c73e5b819f21292bfd80cf821f",
-    "atomic:prop:99ad5b8fdeb73d28fe3741a1dd050b64bf9ecbaac87d8d4fb6cb22ed6835416b",
-    "atomic:prop:b2e699ff2037af7a5eedb3fac67c88e4efc913c8e5f5e19e2643ac5a0650847f",
-    "atomic:prop:c5f8a947f5d42841fbb68fa691fce5a926a439d53f1d564ce0f0ff2685efd396",
-    "atomic:prop:c6a0b65b9a0a10c97517b3563ca6e7fdd8a27b7dd88dbee451da0b808d3ce9bc",
-    "atomic:prop:eb9ed27722563a94540875f161dca71216d096280669de4a63799f3b39b4194e",
-    "atomic:prop:f497646334bcb9b2edaa5dce8331bf6b519164da63dfd27f18dbce93aec8d4e5",
-    "atomic:prop:faaf6cad6bf4d3aec4c026db97eae8c079bfae5dacfc7235bcb43b0f88844f3b"
+    "atomic:prop:102324481d09ea7705fd445820baac58476fa2632f86f92872901902fc015610",
+    "atomic:prop:27f321b2ffe7249752d2efa802525d0c1f54cf58a1a3fc23b7d6366fbed00037",
+    "atomic:prop:4c0942417a53b831435dcbf4c3b6a29759f4a11bdfe312d369830a4d60c839ae",
+    "atomic:prop:59a2511cbca84fbc38aa98d5f4c5570fd2549ddf5e5ac87dd3eeeaadc3cdecca",
+    "atomic:prop:79c6f032aae131c6e083bfd92b76d0276d15d42170af4069cbdc831d2a5b4d58",
+    "atomic:prop:85f89dd4e6bf680c5dd1b95f9355d8e1748d083e87176a2938e70594aa0f854c",
+    "atomic:prop:8a19179800a5dfa327a7d37b0a701d367f540495f773c5dd95271e3aff8d15a1",
+    "atomic:prop:b3efbb66aa16bf9992056672b8bfde74807841e89a36f7f32c9b33105571ca69",
+    "atomic:prop:d15dce7db2b922dc3edd6dded2e32ee777b9f42d65b2f30b39c0a01fb24ee68d",
+    "atomic:prop:ed2bdb3876b0fee12edbb043ccde8cf76c49bf215c89e87a332e438fb3f18d95"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:faaf6cad6bf4d3aec4c026db97eae8c079bfae5dacfc7235bcb43b0f88844f3b": {
+    "atomic:prop:27f321b2ffe7249752d2efa802525d0c1f54cf58a1a3fc23b7d6366fbed00037": {
       "enum": [
         "sales_invoice",
         "purchase_invoice",

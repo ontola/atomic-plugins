@@ -1,6 +1,6 @@
 [
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "@id": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/class/ontology"
     ],
@@ -8,137 +8,137 @@
     "https://atomicdata.dev/properties/name": "discord / guild",
     "https://atomicdata.dev/properties/description": "A guild returned from the authenticated user's guild membership list.",
     "https://atomicdata.dev/properties/classes": [
-      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/classes/guild"
+      "https://atomicdata.dev/syncables/v1/discord/classes/guild"
     ],
     "https://atomicdata.dev/properties/properties": [
-      "atomic:prop:34a17cb969cbe8431cd56880dd3ba0ab80f6fcc726df1cd5abe4dca029f251f3",
-      "atomic:prop:4b8bcd3a1ace8d9735f40acfae30d59838904bd4f88bf5a272829a8f15e8ba06",
-      "atomic:prop:590d97f4046bd1d866621baff0220bb91f93c7fe7b7ed928c34004c28cff007b",
-      "atomic:prop:91e2be2b0322651641041db636fcb4af25b590dff5c5de1c9135fe37ef08f6de",
-      "atomic:prop:9903a139cf18a82bd1783820c7a5547ae33d0eb3458e8bd14121c0c590ff7be4",
-      "atomic:prop:b257979ec4bdb56f13935796fc63287a27c6442714b480ec3626f0155c988129",
-      "atomic:prop:c04878b7a95d2e5b4b52391dca7264c8ccc482a402f6bc09fa2691568065d136",
-      "atomic:prop:f205e19cb9761991272a8bd45d6dcebb5372ca873fc54f1eae32893079bebc64",
-      "atomic:prop:f486475e1dcbc3dee0f08d9fbb653ecebd0ad30328e20fb5da59dc4302a47482"
+      "atomic:prop:0b19c262f006b6d588db031581779c2a6c9d0bbb67dad501da62edf944e4b9af",
+      "atomic:prop:7766f8946a1c7fd0ccb5ab02216e59f33068803e138c477d12bf84c1ce05ce37",
+      "atomic:prop:8b81d1bbead5b02fdcf53b38c584ad79561e326d384f44da334acfdef37a354f",
+      "atomic:prop:a57a5499012b9ad4cf3badedc45e1c3ef177ea129916900a96cf228b1669305c",
+      "atomic:prop:b63078de3f261583862038dd3982e284de119d6098ed8e455d23304f80b9dbdc",
+      "atomic:prop:c8a148529966ad3994cc82be1691a9e7bcefdb4f05b67c9319b68a1c663c8b09",
+      "atomic:prop:de5a3520118a2c386cec68a53dfd837bae7f24d0b33435266a5b4679bf563c52",
+      "atomic:prop:df8963d871172b37f6f4e27eea49ab6797732f4f4510f5775eb173f576572cc8",
+      "atomic:prop:f9a2d86d0171c4a634a7458e8c858f28582e2b5f1a1bef9511ca57f614979919"
     ]
   },
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/classes/guild",
+    "@id": "https://atomicdata.dev/syncables/v1/discord/classes/guild",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Class"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "guild",
     "https://atomicdata.dev/properties/name": "guild",
     "https://atomicdata.dev/properties/description": "A guild returned from the authenticated user's guild membership list.",
     "https://atomicdata.dev/properties/requires": [
-      "atomic:prop:34a17cb969cbe8431cd56880dd3ba0ab80f6fcc726df1cd5abe4dca029f251f3",
-      "atomic:prop:590d97f4046bd1d866621baff0220bb91f93c7fe7b7ed928c34004c28cff007b",
-      "atomic:prop:9903a139cf18a82bd1783820c7a5547ae33d0eb3458e8bd14121c0c590ff7be4",
-      "atomic:prop:b257979ec4bdb56f13935796fc63287a27c6442714b480ec3626f0155c988129",
-      "atomic:prop:c04878b7a95d2e5b4b52391dca7264c8ccc482a402f6bc09fa2691568065d136"
+      "atomic:prop:0b19c262f006b6d588db031581779c2a6c9d0bbb67dad501da62edf944e4b9af",
+      "atomic:prop:7766f8946a1c7fd0ccb5ab02216e59f33068803e138c477d12bf84c1ce05ce37",
+      "atomic:prop:8b81d1bbead5b02fdcf53b38c584ad79561e326d384f44da334acfdef37a354f",
+      "atomic:prop:c8a148529966ad3994cc82be1691a9e7bcefdb4f05b67c9319b68a1c663c8b09",
+      "atomic:prop:de5a3520118a2c386cec68a53dfd837bae7f24d0b33435266a5b4679bf563c52"
     ],
     "https://atomicdata.dev/properties/recommends": [
-      "atomic:prop:4b8bcd3a1ace8d9735f40acfae30d59838904bd4f88bf5a272829a8f15e8ba06",
-      "atomic:prop:91e2be2b0322651641041db636fcb4af25b590dff5c5de1c9135fe37ef08f6de",
-      "atomic:prop:f205e19cb9761991272a8bd45d6dcebb5372ca873fc54f1eae32893079bebc64",
-      "atomic:prop:f486475e1dcbc3dee0f08d9fbb653ecebd0ad30328e20fb5da59dc4302a47482"
+      "atomic:prop:a57a5499012b9ad4cf3badedc45e1c3ef177ea129916900a96cf228b1669305c",
+      "atomic:prop:b63078de3f261583862038dd3982e284de119d6098ed8e455d23304f80b9dbdc",
+      "atomic:prop:df8963d871172b37f6f4e27eea49ab6797732f4f4510f5775eb173f576572cc8",
+      "atomic:prop:f9a2d86d0171c4a634a7458e8c858f28582e2b5f1a1bef9511ca57f614979919"
     ]
   },
   {
-    "@id": "atomic:prop:590d97f4046bd1d866621baff0220bb91f93c7fe7b7ed928c34004c28cff007b",
+    "@id": "atomic:prop:0b19c262f006b6d588db031581779c2a6c9d0bbb67dad501da62edf944e4b9af",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "id",
     "https://atomicdata.dev/properties/name": "id",
     "https://atomicdata.dev/properties/description": "`id` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:c04878b7a95d2e5b4b52391dca7264c8ccc482a402f6bc09fa2691568065d136",
+    "@id": "atomic:prop:de5a3520118a2c386cec68a53dfd837bae7f24d0b33435266a5b4679bf563c52",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "name",
     "https://atomicdata.dev/properties/name": "name",
     "https://atomicdata.dev/properties/description": "`name` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:4b8bcd3a1ace8d9735f40acfae30d59838904bd4f88bf5a272829a8f15e8ba06",
+    "@id": "atomic:prop:df8963d871172b37f6f4e27eea49ab6797732f4f4510f5775eb173f576572cc8",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "icon",
     "https://atomicdata.dev/properties/name": "icon",
     "https://atomicdata.dev/properties/description": "`icon` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:f486475e1dcbc3dee0f08d9fbb653ecebd0ad30328e20fb5da59dc4302a47482",
+    "@id": "atomic:prop:b63078de3f261583862038dd3982e284de119d6098ed8e455d23304f80b9dbdc",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "banner",
     "https://atomicdata.dev/properties/name": "banner",
     "https://atomicdata.dev/properties/description": "`banner` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:b257979ec4bdb56f13935796fc63287a27c6442714b480ec3626f0155c988129",
+    "@id": "atomic:prop:c8a148529966ad3994cc82be1691a9e7bcefdb4f05b67c9319b68a1c663c8b09",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "owner",
     "https://atomicdata.dev/properties/name": "owner",
     "https://atomicdata.dev/properties/description": "`owner` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
   },
   {
-    "@id": "atomic:prop:9903a139cf18a82bd1783820c7a5547ae33d0eb3458e8bd14121c0c590ff7be4",
+    "@id": "atomic:prop:8b81d1bbead5b02fdcf53b38c584ad79561e326d384f44da334acfdef37a354f",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "permissions",
     "https://atomicdata.dev/properties/name": "permissions",
     "https://atomicdata.dev/properties/description": "`permissions` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:34a17cb969cbe8431cd56880dd3ba0ab80f6fcc726df1cd5abe4dca029f251f3",
+    "@id": "atomic:prop:7766f8946a1c7fd0ccb5ab02216e59f33068803e138c477d12bf84c1ce05ce37",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "features",
     "https://atomicdata.dev/properties/name": "features",
     "https://atomicdata.dev/properties/description": "`features` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:91e2be2b0322651641041db636fcb4af25b590dff5c5de1c9135fe37ef08f6de",
+    "@id": "atomic:prop:f9a2d86d0171c4a634a7458e8c858f28582e2b5f1a1bef9511ca57f614979919",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "approximate-member-count",
     "https://atomicdata.dev/properties/name": "approximate_member_count",
     "https://atomicdata.dev/properties/description": "`approximate_member_count` of `guild`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
   },
   {
-    "@id": "atomic:prop:f205e19cb9761991272a8bd45d6dcebb5372ca873fc54f1eae32893079bebc64",
+    "@id": "atomic:prop:a57a5499012b9ad4cf3badedc45e1c3ef177ea129916900a96cf228b1669305c",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/discord/guild",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/discord/guild",
     "https://atomicdata.dev/properties/shortname": "approximate-presence-count",
     "https://atomicdata.dev/properties/name": "approximate_presence_count",
     "https://atomicdata.dev/properties/description": "`approximate_presence_count` of `guild`.",

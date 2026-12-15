@@ -1,21 +1,21 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/pets/classes/pet",
+  "@id": "https://atomicdata.dev/syncables/v1/pets/classes/pet",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/pets/pet",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
   "https://atomicdata.dev/properties/shortname": "pet",
   "https://atomicdata.dev/properties/name": "pet",
   "https://atomicdata.dev/properties/description": "The `pet` resource.",
   "https://atomicdata.dev/properties/requires": [
-    "atomic:prop:ba665a9662d750c14577228966556dd515262e92dda1a374020372f7cb585de6",
-    "atomic:prop:ed105f1edd0981cbd18ff4840a5279d505ec7a7d6653e5aef4e98f1caa76cd6b"
+    "atomic:prop:1eacf8ecbe9848014fff212dbd9fb96974fd840a12b78c9efc0f1927227910e4",
+    "atomic:prop:90297fceb8fd87a81a96bd353571c69145b26f4a68423e59e9757a168de961b6"
   ],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:04b77a3f0058552951045764d9852100ca5d612949d684eea4aee979957bcd89",
-    "atomic:prop:36dc1ec993595def17c2a6d64eb092369822c4a3eaa388f06f0ac6b33ca96f29",
-    "atomic:prop:381a7b33bf0c8d594c53c4065333531c6e09191d8e4eb801040613a828188578",
-    "atomic:prop:cf675d4c44b141398a434b42372fa5f8d2ae7e2245498f6b7e4593f9474b96a9",
-    "atomic:prop:f5cea1b9a00af48288b497fe5ac1a94ee7357e7890e50488df09cf65581d2eba"
+    "atomic:prop:295e63e366bb097cf799133ddb7fd39458bc1e2e251d4b17f24ef0f01072dfb4",
+    "atomic:prop:2ab03897e772dae6a03b92fe8b13190a15839749d165e8a3beea90432e5962e7",
+    "atomic:prop:2f28419c7d6c25d842b57bb91d220853ca611795e3b1e5b0b782995127bf7297",
+    "atomic:prop:a1d5716d14a9ab9e85944211462f48b2b7ab485726baeb81da01f342748128f0",
+    "atomic:prop:ef5527d0c9d49757658394cb7d38c58948db6c21de11ba332fdd8f9c1c29c30f"
   ]
 }

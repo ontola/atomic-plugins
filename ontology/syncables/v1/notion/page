@@ -1,6 +1,6 @@
 [
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "@id": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/class/ontology"
     ],
@@ -8,137 +8,137 @@
     "https://atomicdata.dev/properties/name": "notion / page",
     "https://atomicdata.dev/properties/description": "A row of a Notion data source.",
     "https://atomicdata.dev/properties/classes": [
-      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/classes/page"
+      "https://atomicdata.dev/syncables/v1/notion/classes/page"
     ],
     "https://atomicdata.dev/properties/properties": [
-      "atomic:prop:339dbbc16e239c660431165ba9f52e826e707b7fd5c6dc198792982453fa7a4e",
-      "atomic:prop:37a5d74fa384b16220f579fb7b45b162021e3f97b892c8e1a369ec76d3ff0795",
-      "atomic:prop:645acef02000a3baa54517be40633eda9be0fbadb988803bfbc5507ece787600",
-      "atomic:prop:698e65d29b52d1772c4b951198ace52801778e77213f4a1d0f37cf97afa196ed",
-      "atomic:prop:92e89fc25e027a4d61b45237450f5b477ac005871b547e1c90c9ab45924eeeb1",
-      "atomic:prop:9438eb185d2d5662008ff242865504e85203a017d4d25b4c545f9191055f7623",
-      "atomic:prop:ba42d16c72f2e2ddcc37f268241d018e8c004ee75f8432539ac144e7592499be",
-      "atomic:prop:e547237d9872778d1fc4b06e75650683443582438b5540cdd2d5485849464fbf",
-      "atomic:prop:febf49127e7d3819f3937503049eadd2d0ad18cf12c363317bb2cae302953650"
+      "atomic:prop:512461fbd421892cbc7ead5235839aa674605692d6fee09ac91e13b83ee5c21a",
+      "atomic:prop:58d3463d311ebe22af186a6e435a91e2c50a8da27bd4f84411aa0c7f17c6baa9",
+      "atomic:prop:64c0c0a1fdd56d4b74b0b60f6649a510e64da27efd62de603eb2e2fb5a577a01",
+      "atomic:prop:66f88397eb2df16ca19a5873dfd94a7731831b7f53afecc4e684564cc8e3438e",
+      "atomic:prop:6d7a7bc726d612977263aef1e7805fc8527c76cb459efc0094958d322674531a",
+      "atomic:prop:7e9c0da77879ca3e06d7db6269957a7a44dd7321a1301ab17074baf01f8180fe",
+      "atomic:prop:aac57bbaeeb80e707d34dd486fddc51e8826c48527ea482bfabfe50185099567",
+      "atomic:prop:f4e0bae5a535070e5b774a5369dfc460ac6deecba62038c6a5909d950d36f2ab",
+      "atomic:prop:fd2d3dd5ecbdb597237c4dc9250d92da20c72e86dccf0825aa260a6775aba4e8"
     ]
   },
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/classes/page",
+    "@id": "https://atomicdata.dev/syncables/v1/notion/classes/page",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Class"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "page",
     "https://atomicdata.dev/properties/name": "page",
     "https://atomicdata.dev/properties/description": "A row of a Notion data source.",
     "https://atomicdata.dev/properties/requires": [
-      "atomic:prop:9438eb185d2d5662008ff242865504e85203a017d4d25b4c545f9191055f7623",
-      "atomic:prop:e547237d9872778d1fc4b06e75650683443582438b5540cdd2d5485849464fbf"
+      "atomic:prop:512461fbd421892cbc7ead5235839aa674605692d6fee09ac91e13b83ee5c21a",
+      "atomic:prop:7e9c0da77879ca3e06d7db6269957a7a44dd7321a1301ab17074baf01f8180fe"
     ],
     "https://atomicdata.dev/properties/recommends": [
-      "atomic:prop:339dbbc16e239c660431165ba9f52e826e707b7fd5c6dc198792982453fa7a4e",
-      "atomic:prop:37a5d74fa384b16220f579fb7b45b162021e3f97b892c8e1a369ec76d3ff0795",
-      "atomic:prop:645acef02000a3baa54517be40633eda9be0fbadb988803bfbc5507ece787600",
-      "atomic:prop:698e65d29b52d1772c4b951198ace52801778e77213f4a1d0f37cf97afa196ed",
-      "atomic:prop:92e89fc25e027a4d61b45237450f5b477ac005871b547e1c90c9ab45924eeeb1",
-      "atomic:prop:ba42d16c72f2e2ddcc37f268241d018e8c004ee75f8432539ac144e7592499be",
-      "atomic:prop:febf49127e7d3819f3937503049eadd2d0ad18cf12c363317bb2cae302953650"
+      "atomic:prop:58d3463d311ebe22af186a6e435a91e2c50a8da27bd4f84411aa0c7f17c6baa9",
+      "atomic:prop:64c0c0a1fdd56d4b74b0b60f6649a510e64da27efd62de603eb2e2fb5a577a01",
+      "atomic:prop:66f88397eb2df16ca19a5873dfd94a7731831b7f53afecc4e684564cc8e3438e",
+      "atomic:prop:6d7a7bc726d612977263aef1e7805fc8527c76cb459efc0094958d322674531a",
+      "atomic:prop:aac57bbaeeb80e707d34dd486fddc51e8826c48527ea482bfabfe50185099567",
+      "atomic:prop:f4e0bae5a535070e5b774a5369dfc460ac6deecba62038c6a5909d950d36f2ab",
+      "atomic:prop:fd2d3dd5ecbdb597237c4dc9250d92da20c72e86dccf0825aa260a6775aba4e8"
     ]
   },
   {
-    "@id": "atomic:prop:e547237d9872778d1fc4b06e75650683443582438b5540cdd2d5485849464fbf",
+    "@id": "atomic:prop:7e9c0da77879ca3e06d7db6269957a7a44dd7321a1301ab17074baf01f8180fe",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "object",
     "https://atomicdata.dev/properties/name": "object",
     "https://atomicdata.dev/properties/description": "`object` of `page`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:9438eb185d2d5662008ff242865504e85203a017d4d25b4c545f9191055f7623",
+    "@id": "atomic:prop:512461fbd421892cbc7ead5235839aa674605692d6fee09ac91e13b83ee5c21a",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "id",
     "https://atomicdata.dev/properties/name": "id",
     "https://atomicdata.dev/properties/description": "`id` of `page`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:339dbbc16e239c660431165ba9f52e826e707b7fd5c6dc198792982453fa7a4e",
+    "@id": "atomic:prop:fd2d3dd5ecbdb597237c4dc9250d92da20c72e86dccf0825aa260a6775aba4e8",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "created-time",
     "https://atomicdata.dev/properties/name": "created_time",
     "https://atomicdata.dev/properties/description": "`created_time` of `page`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:ba42d16c72f2e2ddcc37f268241d018e8c004ee75f8432539ac144e7592499be",
+    "@id": "atomic:prop:f4e0bae5a535070e5b774a5369dfc460ac6deecba62038c6a5909d950d36f2ab",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "last-edited-time",
     "https://atomicdata.dev/properties/name": "last_edited_time",
     "https://atomicdata.dev/properties/description": "`last_edited_time` of `page`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:92e89fc25e027a4d61b45237450f5b477ac005871b547e1c90c9ab45924eeeb1",
+    "@id": "atomic:prop:aac57bbaeeb80e707d34dd486fddc51e8826c48527ea482bfabfe50185099567",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "properties",
     "https://atomicdata.dev/properties/name": "properties",
     "https://atomicdata.dev/properties/description": "Property values keyed by property name; each value carries its stable property id.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:645acef02000a3baa54517be40633eda9be0fbadb988803bfbc5507ece787600",
+    "@id": "atomic:prop:58d3463d311ebe22af186a6e435a91e2c50a8da27bd4f84411aa0c7f17c6baa9",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "parent",
     "https://atomicdata.dev/properties/name": "parent",
     "https://atomicdata.dev/properties/description": "`parent` of `page`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:698e65d29b52d1772c4b951198ace52801778e77213f4a1d0f37cf97afa196ed",
+    "@id": "atomic:prop:64c0c0a1fdd56d4b74b0b60f6649a510e64da27efd62de603eb2e2fb5a577a01",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "url",
     "https://atomicdata.dev/properties/name": "url",
     "https://atomicdata.dev/properties/description": "`url` of `page`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:37a5d74fa384b16220f579fb7b45b162021e3f97b892c8e1a369ec76d3ff0795",
+    "@id": "atomic:prop:66f88397eb2df16ca19a5873dfd94a7731831b7f53afecc4e684564cc8e3438e",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "archived",
     "https://atomicdata.dev/properties/name": "archived",
     "https://atomicdata.dev/properties/description": "`archived` of `page`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
   },
   {
-    "@id": "atomic:prop:febf49127e7d3819f3937503049eadd2d0ad18cf12c363317bb2cae302953650",
+    "@id": "atomic:prop:6d7a7bc726d612977263aef1e7805fc8527c76cb459efc0094958d322674531a",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/notion/page",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
     "https://atomicdata.dev/properties/shortname": "in-trash",
     "https://atomicdata.dev/properties/name": "in_trash",
     "https://atomicdata.dev/properties/description": "`in_trash` of `page`.",

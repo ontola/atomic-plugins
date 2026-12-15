@@ -1,23 +1,23 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/moneybird-payments-mandate",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/moneybird-payments-mandate",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/moneybird-payments-mandate",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/moneybird-payments-mandate",
   "https://atomicdata.dev/properties/shortname": "moneybird-payments-mandate",
   "https://atomicdata.dev/properties/name": "moneybird_payments_mandate",
   "https://atomicdata.dev/properties/description": "The `moneybird_payments_mandate` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:18c25a9cc1c3bd46e9dadb9af9fab14f116a4a8eab65c89a054b966959650726",
-    "atomic:prop:2b570ee8976d48764d6017592d9c65c95a9774f7ad5e2ec11d36b3c2f61e51ff",
-    "atomic:prop:2c8d25ade1416e457c130f6a5688e35fdc24734fbc15ce9a0945dc862f2d5466",
-    "atomic:prop:3dbf499eb49c440934d090b3c8e9679aeb55a268e18eb3315ea80de7bd0657ff",
-    "atomic:prop:4e797631aa1235ea97aa549f244d687d2d8e4e078dc3038d6d8073546a42d157",
-    "atomic:prop:668821121f60e99a2059c2d55137443a6c6b2379ee415cafbb3ebf2a0402c2fe",
-    "atomic:prop:86aae3944d24ee0bbdcac46a6e0847a4ea2eee68f3373ef796894ac3fe300db4",
-    "atomic:prop:8e2bb5903ee589472d63a26ed7b6915fe25c86933227eca7a7018de22eea3012",
-    "atomic:prop:c7969796690ddc5f962a1b1858b81990eb784b4e1ebde7b320ae47d94486de22",
-    "atomic:prop:de5db2a41d8ff92c4bae8213c0ea3393a91ea8ad001f981964fdc5a884a29b78"
+    "atomic:prop:1ec89c227de381d87932c718f2d86daab3e1a5cb12f972caa0d4decd6256f6b8",
+    "atomic:prop:2a2fff62593330c842f842f53e6c4c5b25518b88ad3fc56f115e273a6b3a4c58",
+    "atomic:prop:303708f95409584935a8197bb406e2003b487496496df603558d89a1e4c2fa71",
+    "atomic:prop:32fd66e4ef608666ea50ace9b177c0a7bbfc397a01caa62cca976e0c295762d8",
+    "atomic:prop:39689ae8c06d0482bfba36b4c9cfef824b01c7a198c72f2f82cb5a8718a2b309",
+    "atomic:prop:3f4d8b2dfb65bd0528c287e319b3aa04a569ec2035ceb39a175025a6331b9b91",
+    "atomic:prop:51b72047587f5059ea391864c96a183100c898089daaf90301bd4c6d06953e04",
+    "atomic:prop:6971648d10c7562212d179664fe3dd692f0125f244c65fb50c8916aa33bf5a05",
+    "atomic:prop:78f91d274bda54ea64d50427d71e008c88d984a1b73f578913c540719574e212",
+    "atomic:prop:d2e97cc651bf0cb33ea80a582e71951bb193abe8e085f65c99a41f2df6dc66d2"
   ]
 }

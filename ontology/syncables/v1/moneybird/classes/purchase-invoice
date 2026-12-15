@@ -1,46 +1,46 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/purchase-invoice",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/purchase-invoice",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/purchase-invoice",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/purchase-invoice",
   "https://atomicdata.dev/properties/shortname": "purchase-invoice",
   "https://atomicdata.dev/properties/name": "purchase_invoice",
   "https://atomicdata.dev/properties/description": "The `purchase_invoice` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:01f9f160f686d2b6d046e56ba44ac49cf059a59efba2c7f530504c7109db4775",
-    "atomic:prop:09f63cfbd963f6852da1ac46a395e81107df6aa5c0a5604185a07b6c4ce2e966",
-    "atomic:prop:10fe7834404cd9aa5aeccefdc63b238953b3ef578a9f8453e7bb928aa7034b57",
-    "atomic:prop:1d06f97bd5c5b6942af7c1c00daa0622866ef200d21bf7e5572757a0edb94b54",
-    "atomic:prop:32164f6089c64422caa42c7b140e2162f976a7ac439d532d55fc5e3c4631db53",
-    "atomic:prop:407012244138d655e87f06a780282aa89e7d6de994ba7591bfd092455ae60330",
-    "atomic:prop:51fc19189cc82ca5a8092ff301fc762d94568c099142fb194915ae10eed6637c",
-    "atomic:prop:57447711172191b6dd5a4dc6beb4317859b8b6eb4166bdad2d563607c3e467be",
-    "atomic:prop:59f72d8cbb6731ea4f9f77430ac0b8e5729f41d597cab402bcccd4b6df313fed",
-    "atomic:prop:5b9afd5ada1ed714d632e90118a2ebaac4cf4194d5128920c2fb036c921d3e98",
-    "atomic:prop:64b0305cc055d3ad6c233c32bf5ae95c38916ebd8c9347706beaf1eaeb47e34f",
-    "atomic:prop:74930a14ea07a14fd464b92115849368102b868e11b71a48dd3cc8a670abee71",
-    "atomic:prop:7631ee4ccc10d9946fdc236da588ab142e32c1a589288eeb70d01485cd560170",
-    "atomic:prop:7c822c681dc9720ea7b4ec53dbd948ca62f20b88d9c964443820c8cdd29aa9c6",
-    "atomic:prop:7d8b89aac01c2ca498c33ecf2768da5eec258b0b2ec299d57587fd726a72f6d7",
-    "atomic:prop:850e67a93691f776095b609b1c31fba7590e420a1fe3fa52b9ae7ab1e9cbf8b8",
-    "atomic:prop:9458ad861bb289ac4254b1cb992eabf31faf01ab08f63021df7a4164130ed88f",
-    "atomic:prop:95f79dfb9bf648f48dec95bea26a87910866701acb0e0becd0251453ee1f574b",
-    "atomic:prop:9cba1ebe241d81d456688093e6d2d36c2ff826e8e53f261f3222403a89ee18df",
-    "atomic:prop:a72939ef3f2fcd6e76d23fba984b903a8a8cfd66756a7303a602331eaa4c2b4d",
-    "atomic:prop:b4a647572c159ba0eef54b82746e57847dc443df53799eef1535c23d1d5dab60",
-    "atomic:prop:b7d123809b6ab8e0dd88f7e8924acb5859a34d631fb25a3bb5d1fcf59a09baa1",
-    "atomic:prop:bad4aa4c9652fe64a45c70b0c1ec61eeb6b43332604518a313731034fe6a2454",
-    "atomic:prop:c0bdc2bc833875bf3463aed9e8630c00cda9fcd105a6fc6c0e331ef14484893d",
-    "atomic:prop:c3b612eac1d8004cef8caa65a5a8a426892f01cb7c2c7a27d1f1b235266bd489",
-    "atomic:prop:e45c30f725cdb066a98cfe79798ea6f2d9c75c1675579b80e695749c710255d3",
-    "atomic:prop:ecce4ecb5721c3e8405e6479559cff3151aa7e123c336017b8d777563c56c76c",
-    "atomic:prop:ee529604e38bcf8b1119471eb5724ac5321ad1827d752ae3dcaf42d09750adfc",
-    "atomic:prop:f9cd702b7d662a0f0ead78063a676efd1b907b81178efebc26fed89e4c7937d1"
+    "atomic:prop:04a89cceffdf9da81c92bc5d9031e236f27b304ca9a3ecc334f882423ea3b7c6",
+    "atomic:prop:0c880e30870c57ed7508c39c6ced1e1f8de0a1510896fb2608d042b8bcb95aab",
+    "atomic:prop:0fafad46e17fc5f0ae441b8c36b451adeb6f61db29b22f8f0b16153b86f4a676",
+    "atomic:prop:14a4b21281a1ce6ab6b9af22abcc4660be22987bb537411be45265ef399c48f0",
+    "atomic:prop:16f5f59ca9f0dfecf641d820b8d7751226d20a97449fcbf0d90357e34a71e36c",
+    "atomic:prop:2ac3b849b5895ab09824805f6ec6855723a6442f48df07b05d169e336fe3e94c",
+    "atomic:prop:43581da7541dd1d08393c1ccf7ace794e59b7644000caeebe1fc218ba841b741",
+    "atomic:prop:4b5504e4e06c851aa3ebb7ee6438b8703ff68fdd9803154088fb916198759864",
+    "atomic:prop:4d2cdab31c2b3d363affd8a42438b36d79f7035b236b2c45e1ccb24b99428334",
+    "atomic:prop:5d7fc0a3f72788fbc74f06dfa8f48a16b3a083e4f7083fa8235b6a0e2108838e",
+    "atomic:prop:6f833178ba743dc1bb7c94ee1e37d0ae0b20d4567835218c619931ee9d51d373",
+    "atomic:prop:7b36cad51a187d652e7a2777e130c3642f38564c0c1766b3f2805abf40f007be",
+    "atomic:prop:81f7e1bd69e341e403b4820526ca10363823536e8d00bc9f2d5f95262b733f78",
+    "atomic:prop:8f522041511a227a4af4dcda2bb53860d50518e2589f7157438c8a08be4c2612",
+    "atomic:prop:8fe44f8a436ca840e3950ced6b96d60eee23a2100d917a21c9dba4ad5a8c3b05",
+    "atomic:prop:9e95d4c0534714e1d748c93861b6427d079fcc8db72873f75e5f23efa50ead42",
+    "atomic:prop:a3c0504aa7ae6073d779962173582f5d99b5165452dda41431d4028a8ff4c08e",
+    "atomic:prop:acdd4d97d57838d72a80dd33719e11cc1a91e362a92d747829db2503bef44325",
+    "atomic:prop:b591cda4b2c5fc39aa4824cc256396d30ca49c298f074c91c52ccac8150de1f4",
+    "atomic:prop:b7118a5981534eb8131e0e436c469f775cb99446a90b7254ed02d30165c504f6",
+    "atomic:prop:be3eb73a2f95913dcd44a98d227aee751913d491b6cd9801573ee52a5f9f0705",
+    "atomic:prop:c4d526af5b01a9b3a08cc1c8b247fba4decd1c8c999db6cd87e2016992257fe2",
+    "atomic:prop:c948e4f350b515a0b94b5524bc547bacf7045dd9e64e84aa7b3d6b5fddfb7361",
+    "atomic:prop:d57c21ca08aa76ccbb3a1026cb27013a2a4a16cffe9069bc9b85d75dbaf99ca5",
+    "atomic:prop:dd57b564e7b3fedc264d26ca3d3a0cc4bf32b2f1bdd6d8a21ca3caacd2f85773",
+    "atomic:prop:df34d7b85672840ba821f0e96cc3e8e40930f464af5986bc5b2829d42e0131c2",
+    "atomic:prop:e6b9a8b4842a4ea7f919632922d8054cddc7970d0f0ed541a94a9cfc5635fa7c",
+    "atomic:prop:eaf5c353cf4299342345d4a573025099a5d14e2f5609dff8e0c13e3576d7bb7f",
+    "atomic:prop:f31f5e5f5d64b03d17a5d10e27b012516db951b01f2a46eed852584696e87a65"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:57447711172191b6dd5a4dc6beb4317859b8b6eb4166bdad2d563607c3e467be": {
+    "atomic:prop:8fe44f8a436ca840e3950ced6b96d60eee23a2100d917a21c9dba4ad5a8c3b05": {
       "enum": [
         "new",
         "open",
@@ -50,7 +50,7 @@
         "pending_payment"
       ]
     },
-    "atomic:prop:9458ad861bb289ac4254b1cb992eabf31faf01ab08f63021df7a4164130ed88f": {
+    "atomic:prop:e6b9a8b4842a4ea7f919632922d8054cddc7970d0f0ed541a94a9cfc5635fa7c": {
       "enum": [
         "upload",
         "endpoint",

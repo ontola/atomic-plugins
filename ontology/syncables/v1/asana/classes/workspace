@@ -1,16 +1,16 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/classes/workspace",
+  "@id": "https://atomicdata.dev/syncables/v1/asana/classes/workspace",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/asana/workspace",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/workspace",
   "https://atomicdata.dev/properties/shortname": "workspace",
   "https://atomicdata.dev/properties/name": "workspace",
   "https://atomicdata.dev/properties/description": "An Asana workspace accessible to the connected user.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:17d5089215e8780f1288a56f58a538120dd79d61395457e502b526fb624050ca",
-    "atomic:prop:d3facb40874d921b898b80af187b357a649f2234ad18bcc676b2564e0c2c16ed",
-    "atomic:prop:f6024484e83f663ec32ceae873412a4f567e71db674938267e6a76ec56d06e54"
+    "atomic:prop:851effb8c06a4eb4e54633506d0d2a588318013e5f62c060bb4cc0aa720f47e4",
+    "atomic:prop:a3dbf10da9e3614bb865ef84d5c7d2a6ccb59f08c523a096ef7e48b1379ee6a1",
+    "atomic:prop:cccbd73b7b88fbdda9a3eb7842fa796d9dfb0dd3e2eb1f6dd7aca7475cc8600d"
   ]
 }

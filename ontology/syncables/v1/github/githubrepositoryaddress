@@ -1,6 +1,6 @@
 [
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubrepositoryaddress",
+    "@id": "https://atomicdata.dev/syncables/v1/github/githubrepositoryaddress",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/class/ontology"
     ],
@@ -8,16 +8,16 @@
     "https://atomicdata.dev/properties/name": "github / githubRepositoryAddress",
     "https://atomicdata.dev/properties/description": "An owner/name transport address for public repository navigation; not an enumerable entity or another stored repository.",
     "https://atomicdata.dev/properties/classes": [
-      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubrepositoryaddress"
+      "https://atomicdata.dev/syncables/v1/github/classes/githubrepositoryaddress"
     ],
     "https://atomicdata.dev/properties/properties": []
   },
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubrepositoryaddress",
+    "@id": "https://atomicdata.dev/syncables/v1/github/classes/githubrepositoryaddress",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Class"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubrepositoryaddress",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubrepositoryaddress",
     "https://atomicdata.dev/properties/shortname": "githubrepositoryaddress",
     "https://atomicdata.dev/properties/name": "githubRepositoryAddress",
     "https://atomicdata.dev/properties/description": "An owner/name transport address for public repository navigation; not an enumerable entity or another stored repository.",

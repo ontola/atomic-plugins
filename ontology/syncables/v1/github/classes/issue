@@ -1,35 +1,35 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/issue",
+  "@id": "https://atomicdata.dev/syncables/v1/github/classes/issue",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/issue",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/issue",
   "https://atomicdata.dev/properties/shortname": "issue",
   "https://atomicdata.dev/properties/name": "issue",
   "https://atomicdata.dev/properties/description": "A repository issue or pull request from the REST Issues API, identified by its per-repository number. This collection includes both issues and pull requests; pull_request marks the latter.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:0c3505dbe71194f774aeea9c61c36212b0aa14b2e0711e7a60053c157719ad8d",
-    "atomic:prop:2c6e09054268c88e6d1da7047e5f7bcb7ae77ef78c1cc0d6a1330f4ba33d32f5",
-    "atomic:prop:42aa6cf7ad8885ed8d153cac1119d8696aa419a3c3592a2d65d353cc2d31bbeb",
-    "atomic:prop:8089a599b3fa84ced6c17d7fd0c8f97e2fc8eb69b4f8509c3b821fe648fbb560",
-    "atomic:prop:94470dee303522217944fc07eb3e077384ca3b1a2785ad6ba9a723937469b62f",
-    "atomic:prop:a8961e296ccd5e2f178114f4bf63c0e8663a56ca557c2c4810e74edb27548c01",
-    "atomic:prop:c0d02ff99d5e54452de46155365fb4f26cbc2bad3337170ea711e9ece052f686",
-    "atomic:prop:ca6c9a5e682add72f949edf6d5bd396ffd50a7a7b893498cae95389bec3f38c2",
-    "atomic:prop:d51cfda5ce925dc87c3c6f39aa7dc93585c7659801c489872ef3eaf0bc07c3bf",
-    "atomic:prop:e1b5331547497aece331620d8dba9da5a5f3e1fd91e64141e8c04f2645c17f58",
-    "atomic:prop:e7c1719c5cf891f938cc116dba28d15e1627cc3eb99bcea8003abc0fed41f80b"
+    "atomic:prop:043a1b9aca9bfeab00b059493377db23b2fe11948ca0fcc403194365ccc3bf3e",
+    "atomic:prop:1106d11c31f02be4f683a0b261566f606ea8b96abc118573f9d78b2fe21302e1",
+    "atomic:prop:390fb0b98b72c475d2cabefed8b7eb5519e67e2d45af1c6adb19f5a635f42b1a",
+    "atomic:prop:572d81eba9991613ac9b16d6d46a79bf189ce3a9662d23a8d306d1ea815a2ff4",
+    "atomic:prop:7f5a2a9f86130a446e8eface2bf9d7d1e265355b609861e25484e5b8ac7d914b",
+    "atomic:prop:97efb35259eadea2798fc9f16f981993ee57fc3c6c9dd635ef0103575e1975a5",
+    "atomic:prop:9c6e0b99d92c8a1927869e4c028fae9aca7efe1dee7464c9a2ecc059cb5167c4",
+    "atomic:prop:c6566708305049fa14e969f991283cce8045fde52a32aba27c6c447904c013b2",
+    "atomic:prop:e29ef8a6cf6c52fde6354d40b23607f3af2dfdc70265fab333f7af6601d7a09b",
+    "atomic:prop:fa04b9f8be2a957d2aaebffaa488614b2dc7c6ee556bbb40cb0c38ce42168c96",
+    "atomic:prop:fdc77e32c558ce1f24af8221fad8ac1a14d6cf7c88a270d1755e6c97b9d05c24"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:e1b5331547497aece331620d8dba9da5a5f3e1fd91e64141e8c04f2645c17f58": {
+    "atomic:prop:043a1b9aca9bfeab00b059493377db23b2fe11948ca0fcc403194365ccc3bf3e": {
       "enum": [
         "open",
         "closed"
       ]
     },
-    "atomic:prop:2c6e09054268c88e6d1da7047e5f7bcb7ae77ef78c1cc0d6a1330f4ba33d32f5": {
-      "class": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubuser"
+    "atomic:prop:97efb35259eadea2798fc9f16f981993ee57fc3c6c9dd635ef0103575e1975a5": {
+      "class": "https://atomicdata.dev/syncables/v1/github/classes/githubuser"
     }
   }
 }

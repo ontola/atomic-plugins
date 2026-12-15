@@ -1,6 +1,6 @@
 [
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/class/ontology"
     ],
@@ -8,253 +8,253 @@
     "https://atomicdata.dev/properties/name": "moneybird / identity",
     "https://atomicdata.dev/properties/description": "The `identity` resource.",
     "https://atomicdata.dev/properties/classes": [
-      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/identity"
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/identity"
     ],
     "https://atomicdata.dev/properties/properties": [
-      "atomic:prop:009d0e19b13629f9f9bd423f90cd9134a06997a022375fa1c8077fd9a28df0f7",
-      "atomic:prop:0514679e47e80a92e7e1eb19bae1d372b72bd985034a251919efafa487e820d5",
-      "atomic:prop:1b73752794dac82f2bcf2ab6d3449f518d68910e5ebb836626c37608691686b3",
-      "atomic:prop:43d9726b579a986e57c481225b82a026d636805bf925643380bd6f9ce3950b9f",
-      "atomic:prop:742a6a10ff0906256e7ac32b639773ed7dddf4fbf4b1b4986a3b9504fee8a95d",
-      "atomic:prop:7de2b601207f0ec286221f8dd2deb35a63404c807bc5a3fd08d18550a9b7ba88",
-      "atomic:prop:82629961c0919f107f6e20333415fca815aa614ed7ff10e2050514b1a272b756",
-      "atomic:prop:877f22814d10187ebac192527693f439cc8881503d9089a5017025544e94e2df",
-      "atomic:prop:8fa51c5441b6d32b053f564f7bea4e6059b1d8efe73130b1be4b62e49a9502f5",
-      "atomic:prop:9776986f00855c5c0e897167d1d2bf46298360cf1778f943fb52decc9f335244",
-      "atomic:prop:a33556f3bfb09ef4087e452ec94dc5a6b0c289af600f1ca120e9a8ecf28c8cba",
-      "atomic:prop:a86ebff74dd732c3a547b39a8961ff4d92ca14c933ebb4df16bed68b1bd2309b",
-      "atomic:prop:c3945d40d82036cf6c3700625198d1c763ea2186b49b90be9a976ad5b294ee11",
-      "atomic:prop:cbcea078da7ef814e801dcdbe859d035de553d9883497885af235bf59047d255",
-      "atomic:prop:e8bd63e98c1458e8bd24873523e548b8df75225d0c2a074267f4d71c22e9ecba",
-      "atomic:prop:ec20fef40a57985cb11a664fdede51bfb29eb7a0a94ec37c0fffd02dba09fffd",
-      "atomic:prop:f731a263d12c51ab9246ad0a3725d79c62f3d82c2b889f34ad3d992fb16e1f0b",
-      "atomic:prop:fea245f8df1eff88fb787778e082c74a8cd8f476ecfc607b07e606b18d668874"
+      "atomic:prop:03d39db47b773aa8908832c599d7af9df7fa02d449347e7284185bbb5ec329da",
+      "atomic:prop:2519a0a5c911efc4839bca375d528cf3500b606ca0cf0695d0612c055f8801eb",
+      "atomic:prop:3000889c867b2d5a0968ee68487b73a31975c7c80f79f905aea63da38a68c4ba",
+      "atomic:prop:34ae2131feac8414c6d271958a40887d0708b6e8ba57f041c68e172f793f19f7",
+      "atomic:prop:51f7938766f8f2ed0c7643a4d23ab013c983e31b051028c3afd9b7429bbbcbb2",
+      "atomic:prop:5e8b5158a2f922844b97051ac734ee41fe2fe1d79f3a82d1f18109d5f741ffdd",
+      "atomic:prop:61c07dbe6efd8b8831f90d8f64a560b7a829676011c9e96f74e3d2b5fd4955e9",
+      "atomic:prop:68f4fd475da74615ea69fc7d5b070e6bd11d79f0387a2eedc2618f5fe4e70bce",
+      "atomic:prop:6dc3c0c36b01ac717d1a8dfbc8ec3a2ef4f7dcbd84ac4e855d8f4083929165ea",
+      "atomic:prop:6f54ebac2c36ffc21ace4033ae19f007746473e5fcae9d30a4e204aa83a703f3",
+      "atomic:prop:93d768841bc6a09459848288f471f502b446e7573fc32444eff9a62378cb6f1d",
+      "atomic:prop:ab8480a6ef596b5dd317e1ada6f56d306fceb60bd8191c5d116a77edea5bccf4",
+      "atomic:prop:aed60b1232cb764d44ecacfd801f8a020666d4cbe44a55d1a50b96dbe09e4e9d",
+      "atomic:prop:b0f53013558bf46d8aa14b1820b095785e20ea8f4d96d9313c560eca6d1687cf",
+      "atomic:prop:b6f4ace74da4b83e2127a59e5467125ab878faa32f95e086e0e0f89f98ecbf67",
+      "atomic:prop:cd0b754a8b56122029d581980233ff6f72250006109a92acdaec9f6149f207fc",
+      "atomic:prop:dd1fd65133153732082c06d837101a81e159eb300b8de9afc2463a1b2222e1c4",
+      "atomic:prop:eacd9f04a5be12f447d0f0f0e2a95e159a96d77acf9fccbd368bb26584e343d7"
     ]
   },
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/identity",
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/identity",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Class"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "identity",
     "https://atomicdata.dev/properties/name": "identity",
     "https://atomicdata.dev/properties/description": "The `identity` resource.",
     "https://atomicdata.dev/properties/requires": [],
     "https://atomicdata.dev/properties/recommends": [
-      "atomic:prop:009d0e19b13629f9f9bd423f90cd9134a06997a022375fa1c8077fd9a28df0f7",
-      "atomic:prop:0514679e47e80a92e7e1eb19bae1d372b72bd985034a251919efafa487e820d5",
-      "atomic:prop:1b73752794dac82f2bcf2ab6d3449f518d68910e5ebb836626c37608691686b3",
-      "atomic:prop:43d9726b579a986e57c481225b82a026d636805bf925643380bd6f9ce3950b9f",
-      "atomic:prop:742a6a10ff0906256e7ac32b639773ed7dddf4fbf4b1b4986a3b9504fee8a95d",
-      "atomic:prop:7de2b601207f0ec286221f8dd2deb35a63404c807bc5a3fd08d18550a9b7ba88",
-      "atomic:prop:82629961c0919f107f6e20333415fca815aa614ed7ff10e2050514b1a272b756",
-      "atomic:prop:877f22814d10187ebac192527693f439cc8881503d9089a5017025544e94e2df",
-      "atomic:prop:8fa51c5441b6d32b053f564f7bea4e6059b1d8efe73130b1be4b62e49a9502f5",
-      "atomic:prop:9776986f00855c5c0e897167d1d2bf46298360cf1778f943fb52decc9f335244",
-      "atomic:prop:a33556f3bfb09ef4087e452ec94dc5a6b0c289af600f1ca120e9a8ecf28c8cba",
-      "atomic:prop:a86ebff74dd732c3a547b39a8961ff4d92ca14c933ebb4df16bed68b1bd2309b",
-      "atomic:prop:c3945d40d82036cf6c3700625198d1c763ea2186b49b90be9a976ad5b294ee11",
-      "atomic:prop:cbcea078da7ef814e801dcdbe859d035de553d9883497885af235bf59047d255",
-      "atomic:prop:e8bd63e98c1458e8bd24873523e548b8df75225d0c2a074267f4d71c22e9ecba",
-      "atomic:prop:ec20fef40a57985cb11a664fdede51bfb29eb7a0a94ec37c0fffd02dba09fffd",
-      "atomic:prop:f731a263d12c51ab9246ad0a3725d79c62f3d82c2b889f34ad3d992fb16e1f0b",
-      "atomic:prop:fea245f8df1eff88fb787778e082c74a8cd8f476ecfc607b07e606b18d668874"
+      "atomic:prop:03d39db47b773aa8908832c599d7af9df7fa02d449347e7284185bbb5ec329da",
+      "atomic:prop:2519a0a5c911efc4839bca375d528cf3500b606ca0cf0695d0612c055f8801eb",
+      "atomic:prop:3000889c867b2d5a0968ee68487b73a31975c7c80f79f905aea63da38a68c4ba",
+      "atomic:prop:34ae2131feac8414c6d271958a40887d0708b6e8ba57f041c68e172f793f19f7",
+      "atomic:prop:51f7938766f8f2ed0c7643a4d23ab013c983e31b051028c3afd9b7429bbbcbb2",
+      "atomic:prop:5e8b5158a2f922844b97051ac734ee41fe2fe1d79f3a82d1f18109d5f741ffdd",
+      "atomic:prop:61c07dbe6efd8b8831f90d8f64a560b7a829676011c9e96f74e3d2b5fd4955e9",
+      "atomic:prop:68f4fd475da74615ea69fc7d5b070e6bd11d79f0387a2eedc2618f5fe4e70bce",
+      "atomic:prop:6dc3c0c36b01ac717d1a8dfbc8ec3a2ef4f7dcbd84ac4e855d8f4083929165ea",
+      "atomic:prop:6f54ebac2c36ffc21ace4033ae19f007746473e5fcae9d30a4e204aa83a703f3",
+      "atomic:prop:93d768841bc6a09459848288f471f502b446e7573fc32444eff9a62378cb6f1d",
+      "atomic:prop:ab8480a6ef596b5dd317e1ada6f56d306fceb60bd8191c5d116a77edea5bccf4",
+      "atomic:prop:aed60b1232cb764d44ecacfd801f8a020666d4cbe44a55d1a50b96dbe09e4e9d",
+      "atomic:prop:b0f53013558bf46d8aa14b1820b095785e20ea8f4d96d9313c560eca6d1687cf",
+      "atomic:prop:b6f4ace74da4b83e2127a59e5467125ab878faa32f95e086e0e0f89f98ecbf67",
+      "atomic:prop:cd0b754a8b56122029d581980233ff6f72250006109a92acdaec9f6149f207fc",
+      "atomic:prop:dd1fd65133153732082c06d837101a81e159eb300b8de9afc2463a1b2222e1c4",
+      "atomic:prop:eacd9f04a5be12f447d0f0f0e2a95e159a96d77acf9fccbd368bb26584e343d7"
     ]
   },
   {
-    "@id": "atomic:prop:8fa51c5441b6d32b053f564f7bea4e6059b1d8efe73130b1be4b62e49a9502f5",
+    "@id": "atomic:prop:2519a0a5c911efc4839bca375d528cf3500b606ca0cf0695d0612c055f8801eb",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "id",
     "https://atomicdata.dev/properties/name": "id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:7de2b601207f0ec286221f8dd2deb35a63404c807bc5a3fd08d18550a9b7ba88",
+    "@id": "atomic:prop:03d39db47b773aa8908832c599d7af9df7fa02d449347e7284185bbb5ec329da",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "administration-id",
     "https://atomicdata.dev/properties/name": "administration_id",
     "https://atomicdata.dev/properties/description": "`administration_id` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:877f22814d10187ebac192527693f439cc8881503d9089a5017025544e94e2df",
+    "@id": "atomic:prop:b6f4ace74da4b83e2127a59e5467125ab878faa32f95e086e0e0f89f98ecbf67",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "company-name",
     "https://atomicdata.dev/properties/name": "company_name",
     "https://atomicdata.dev/properties/description": "`company_name` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:c3945d40d82036cf6c3700625198d1c763ea2186b49b90be9a976ad5b294ee11",
+    "@id": "atomic:prop:eacd9f04a5be12f447d0f0f0e2a95e159a96d77acf9fccbd368bb26584e343d7",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "city",
     "https://atomicdata.dev/properties/name": "city",
     "https://atomicdata.dev/properties/description": "`city` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:82629961c0919f107f6e20333415fca815aa614ed7ff10e2050514b1a272b756",
+    "@id": "atomic:prop:93d768841bc6a09459848288f471f502b446e7573fc32444eff9a62378cb6f1d",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "country",
     "https://atomicdata.dev/properties/name": "country",
     "https://atomicdata.dev/properties/description": "`country` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:a86ebff74dd732c3a547b39a8961ff4d92ca14c933ebb4df16bed68b1bd2309b",
+    "@id": "atomic:prop:dd1fd65133153732082c06d837101a81e159eb300b8de9afc2463a1b2222e1c4",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "zipcode",
     "https://atomicdata.dev/properties/name": "zipcode",
     "https://atomicdata.dev/properties/description": "`zipcode` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:a33556f3bfb09ef4087e452ec94dc5a6b0c289af600f1ca120e9a8ecf28c8cba",
+    "@id": "atomic:prop:68f4fd475da74615ea69fc7d5b070e6bd11d79f0387a2eedc2618f5fe4e70bce",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "address1",
     "https://atomicdata.dev/properties/name": "address1",
     "https://atomicdata.dev/properties/description": "`address1` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:009d0e19b13629f9f9bd423f90cd9134a06997a022375fa1c8077fd9a28df0f7",
+    "@id": "atomic:prop:61c07dbe6efd8b8831f90d8f64a560b7a829676011c9e96f74e3d2b5fd4955e9",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "address2",
     "https://atomicdata.dev/properties/name": "address2",
     "https://atomicdata.dev/properties/description": "`address2` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:43d9726b579a986e57c481225b82a026d636805bf925643380bd6f9ce3950b9f",
+    "@id": "atomic:prop:cd0b754a8b56122029d581980233ff6f72250006109a92acdaec9f6149f207fc",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "email",
     "https://atomicdata.dev/properties/name": "email",
     "https://atomicdata.dev/properties/description": "`email` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:fea245f8df1eff88fb787778e082c74a8cd8f476ecfc607b07e606b18d668874",
+    "@id": "atomic:prop:34ae2131feac8414c6d271958a40887d0708b6e8ba57f041c68e172f793f19f7",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "phone",
     "https://atomicdata.dev/properties/name": "phone",
     "https://atomicdata.dev/properties/description": "`phone` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:0514679e47e80a92e7e1eb19bae1d372b72bd985034a251919efafa487e820d5",
+    "@id": "atomic:prop:5e8b5158a2f922844b97051ac734ee41fe2fe1d79f3a82d1f18109d5f741ffdd",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "bank-account-name",
     "https://atomicdata.dev/properties/name": "bank_account_name",
     "https://atomicdata.dev/properties/description": "`bank_account_name` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:e8bd63e98c1458e8bd24873523e548b8df75225d0c2a074267f4d71c22e9ecba",
+    "@id": "atomic:prop:3000889c867b2d5a0968ee68487b73a31975c7c80f79f905aea63da38a68c4ba",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "bank-account-number",
     "https://atomicdata.dev/properties/name": "bank_account_number",
     "https://atomicdata.dev/properties/description": "`bank_account_number` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:9776986f00855c5c0e897167d1d2bf46298360cf1778f943fb52decc9f335244",
+    "@id": "atomic:prop:51f7938766f8f2ed0c7643a4d23ab013c983e31b051028c3afd9b7429bbbcbb2",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "bank-account-bic",
     "https://atomicdata.dev/properties/name": "bank_account_bic",
     "https://atomicdata.dev/properties/description": "`bank_account_bic` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:742a6a10ff0906256e7ac32b639773ed7dddf4fbf4b1b4986a3b9504fee8a95d",
+    "@id": "atomic:prop:ab8480a6ef596b5dd317e1ada6f56d306fceb60bd8191c5d116a77edea5bccf4",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "custom-fields",
     "https://atomicdata.dev/properties/name": "custom_fields",
     "https://atomicdata.dev/properties/description": "`custom_fields` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:1b73752794dac82f2bcf2ab6d3449f518d68910e5ebb836626c37608691686b3",
+    "@id": "atomic:prop:6f54ebac2c36ffc21ace4033ae19f007746473e5fcae9d30a4e204aa83a703f3",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "updated-at",
     "https://atomicdata.dev/properties/name": "updated_at",
     "https://atomicdata.dev/properties/description": "`updated_at` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:cbcea078da7ef814e801dcdbe859d035de553d9883497885af235bf59047d255",
+    "@id": "atomic:prop:b0f53013558bf46d8aa14b1820b095785e20ea8f4d96d9313c560eca6d1687cf",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "created-at",
     "https://atomicdata.dev/properties/name": "created_at",
     "https://atomicdata.dev/properties/description": "`created_at` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:f731a263d12c51ab9246ad0a3725d79c62f3d82c2b889f34ad3d992fb16e1f0b",
+    "@id": "atomic:prop:6dc3c0c36b01ac717d1a8dfbc8ec3a2ef4f7dcbd84ac4e855d8f4083929165ea",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "chamber-of-commerce",
     "https://atomicdata.dev/properties/name": "chamber_of_commerce",
     "https://atomicdata.dev/properties/description": "`chamber_of_commerce` of `identity`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:ec20fef40a57985cb11a664fdede51bfb29eb7a0a94ec37c0fffd02dba09fffd",
+    "@id": "atomic:prop:aed60b1232cb764d44ecacfd801f8a020666d4cbe44a55d1a50b96dbe09e4e9d",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/identity",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/identity",
     "https://atomicdata.dev/properties/shortname": "tax-number",
     "https://atomicdata.dev/properties/name": "tax_number",
     "https://atomicdata.dev/properties/description": "`tax_number` of `identity`.",

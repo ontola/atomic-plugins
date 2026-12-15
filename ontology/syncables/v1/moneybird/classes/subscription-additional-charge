@@ -1,23 +1,23 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/subscription-additional-charge",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/subscription-additional-charge",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/subscription-additional-charge",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/subscription-additional-charge",
   "https://atomicdata.dev/properties/shortname": "subscription-additional-charge",
   "https://atomicdata.dev/properties/name": "subscription_additional_charge",
   "https://atomicdata.dev/properties/description": "The `subscription_additional_charge` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:20e5a9c10736f2651e162ade11f3a7555e235097fcc0700a0b739f256363bc0a",
-    "atomic:prop:28f7141eca1c8b582f7037c8dda0850e3b5130e6c0dc75f36e5b621e270fa70f",
-    "atomic:prop:3eebc4f9ec30753231235671fd1612c9126d89069e1e4b02081273afe2b60d78",
-    "atomic:prop:41804d9c5ebb0f6acff8a228ae5a739f05e70addff22a3402d46bb1af6cfbea7",
-    "atomic:prop:66e9ced77dd65faf7de6728cb0d1dca6dceb711da6001402d0085455a97c4797",
-    "atomic:prop:8e12c55a8414a3d7f4cfa7e49bb2ee1b23b1e206412efb33259131c15130ed3e",
-    "atomic:prop:aa1db4064b77b83753ea2c26311cb2b748bef1b7e38c177800a8c072e2f85693",
-    "atomic:prop:b71adf5e76cd95aafcb286c41ec9aa0e9b29eeda8c3a76ab20393ad8c6224784",
-    "atomic:prop:bdab1a3dc6cbc570e3dee5e14d4493d97c09ab6fd8466a2efc7b688325fd6982",
-    "atomic:prop:d0234061c085b01b2113f73caa5d5703430421492ef965b4dc14dd0ba6fbbc37"
+    "atomic:prop:0bad1ba87fc8ac07dceb6cf06f470fce18e6414767b04b15de5ca3e332362643",
+    "atomic:prop:1471a653c01345f975e517f2198e0529a5a776e75f9a3561a1f48686665d17bc",
+    "atomic:prop:32af0b898aee060bc933944d2dc7cf1887ab3f1a651077ed39d61fe90be8af9f",
+    "atomic:prop:43af5483f3583d082c9da47c068b7f2de7dd8db5ff585e5ed16745d7f987d8c2",
+    "atomic:prop:9e8ecc51262f348e5e74e15b6e7a9ff223aae711959649e3f434643fd356c0b9",
+    "atomic:prop:bae50a032895a068ce6871e51fc0d77fda3997ffb49d66fd7937c2cf544dc623",
+    "atomic:prop:ca44341ffddef5e51955e87267de52f1cf30a385a5b0d8d3081a710644f349e8",
+    "atomic:prop:d1a9358b22c0239b9fc806c97fd6e1a34f42be8b6257ab14ffe267b5654f8118",
+    "atomic:prop:e86a6eccefdb9fc92b48706c9d640c99520fd2958121546578a7d58db457c50e",
+    "atomic:prop:fef79405be0b79ef3c923d4415c892add71fe3a77e92937ff332367b47dc4eb6"
   ]
 }

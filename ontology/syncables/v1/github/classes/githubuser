@@ -1,19 +1,19 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/githubuser",
+  "@id": "https://atomicdata.dev/syncables/v1/github/classes/githubuser",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/githubuser",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubuser",
   "https://atomicdata.dev/properties/shortname": "githubuser",
   "https://atomicdata.dev/properties/name": "githubUser",
   "https://atomicdata.dev/properties/description": "A supplied GitHub user representation identified by its durable numeric account id. Login is mutable. This declaration establishes no enumerable collection, target fetch, or completeness of embedded data.",
   "https://atomicdata.dev/properties/requires": [
-    "atomic:prop:929b8baf1b1a09e5b4ffaddb08169c494666dd9cf0fc4b76a547019bf161985e",
-    "atomic:prop:d0b1188b6fa7e57480dd1c723043f4a7805c00f7646091fc5fc0bbf290ecd00d"
+    "atomic:prop:00d8e9b83217950a8a15ceb97a912bd05896fbe8cdc373edb6d4096eadff6966",
+    "atomic:prop:6f929996c476305b6757369ef4b2cec5730b8b65ce743f3a252a32b71b64edce"
   ],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:998142d17589946c305e95c19eeffc305abd1247f4fa297664785dc2c52b8432",
-    "atomic:prop:bbf162b498eb3161a1b8b774973041d12bb694b179526ad4430053254169a315",
-    "atomic:prop:f3d2f25189d0fe295b1b2a91f559d4d96d5aed3276a5236e59712470723c66e8"
+    "atomic:prop:90939a89877f322203abe08511b91a05d77e62dba654a675b2ddca93db24fbf7",
+    "atomic:prop:b2ccac23ba050609353d037ddc0b7c2a2c46fdea744ed703193cd1141e128a05",
+    "atomic:prop:bb682229557939fa420bab183380b489a8a416553435743deec8c953fc3f6278"
   ]
 }

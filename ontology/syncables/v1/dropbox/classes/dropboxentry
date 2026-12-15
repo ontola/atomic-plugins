@@ -1,28 +1,28 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/dropbox/classes/dropboxentry",
+  "@id": "https://atomicdata.dev/syncables/v1/dropbox/classes/dropboxentry",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/dropbox/dropboxentry",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
   "https://atomicdata.dev/properties/shortname": "dropboxentry",
   "https://atomicdata.dev/properties/name": "dropboxEntry",
   "https://atomicdata.dev/properties/description": "File and folder metadata visible in the connected Dropbox namespace.",
   "https://atomicdata.dev/properties/requires": [
-    "atomic:prop:5dff356d38bf076f410495d22775f1dbfe22397ff6df200f2c8d781b17495324",
-    "atomic:prop:82f8b767a638258b4a635cdc7b8837ab2ca6602b3baf3d3f2cea59548ebf7d58"
+    "atomic:prop:70f2c595dff78eda303f73642568280d23df58969cf3c4da5d12c334d10df601",
+    "atomic:prop:7ffeb5a6a710f8d9e98f32f392d9141e2ab3e2b549ef295857098c65425efcaa"
   ],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:3a2a20194360bc467bc4aa89c7b3e1d88d9634ff7185b84f877a119ae1144e63",
-    "atomic:prop:3cfa38ece544174466cebf8f7cba764fdbcda7ea11b1dcc5e42c54677b73022e",
-    "atomic:prop:6551e505237dac1de349206c45804de3e5155aaeffea8c9073560034c18c4f3a",
-    "atomic:prop:7296c081aaaf20aaed18a9fed6d20c8f61147fba1aee65c68e0b95beb4390e48",
-    "atomic:prop:81bdbe89da1087290ef7265eaa58d5f9a37749eba0a0137ce4953ac270e1e643",
-    "atomic:prop:8322b53943c49cce526ce2c9d813f60b7103e9031acba12de2c01962505f0e1b",
-    "atomic:prop:c1d77c5bb9307ef7c869b32a61d404ac89f6bda99d44472f3081071b47be3189",
-    "atomic:prop:dead0f51789a6e014ec27df1e03cd8a610979010883abffdb117bcc4976fa53e"
+    "atomic:prop:20cd86d597f539125ba6b627c6f2e33871a18e1932358633ee33284ddccfa594",
+    "atomic:prop:4041dee46722500ff26fefed6460eb69886526c483926b5fdbcc94931c789f2f",
+    "atomic:prop:5d3b2ea0b554fc09391a985a40319071cdb1738db90c3cfa1ead8dbeeaa83cf8",
+    "atomic:prop:71268836a4d93d7a4b0983c29d30752aefc91e99e9f2b6e4841a20d75c4ed9b0",
+    "atomic:prop:a569eace030417f30bf1912fe7ae8f4a2541042cf12b21f2d18261a2a679038e",
+    "atomic:prop:d7d83cc48001c31834a210c55504151b8bdcc0982692a2395beb79b48081616f",
+    "atomic:prop:e564779d63a45534c2b77dfe516bb367a61fe7940f22970cd7f88cb694214f7b",
+    "atomic:prop:e5f66fcd2b82968fc14dca7325554a1f5456414f39021347930d9d7756414091"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:82f8b767a638258b4a635cdc7b8837ab2ca6602b3baf3d3f2cea59548ebf7d58": {
+    "atomic:prop:70f2c595dff78eda303f73642568280d23df58969cf3c4da5d12c334d10df601": {
       "enum": [
         "file",
         "folder",

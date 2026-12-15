@@ -29,13 +29,16 @@ Overlays CI checks those generated files independently. The shared build leaves
 them in place. The same published-file protection and Pages verification cover
 both sets of files.
 
-To retrieve the GitHub issue vocabulary after publication, fetch
-[the issue Ontology](https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/issue).
-Its JSON-AD array contains the Ontology, Class and every Property definition.
-The Class also resolves at its own [URL](https://ontola.github.io/atomic-plugins/ontology/syncables/v1/github/classes/issue).
-A Property's `atomic:prop:` ID is derived from the Ontology URL, field shortname
-and datatype using Atomic v1. Load the definitions from the array to resolve
-these non-HTTP IDs offline.
+Syncables terms have one namespace, `https://atomicdata.dev/syncables/v1`.
+Each resource is an Ontology at `<namespace>/<platform>/<resource>` with its
+Class at `<namespace>/<platform>/classes/<resource>`, for example
+`https://atomicdata.dev/syncables/v1/github/issue` and
+`https://atomicdata.dev/syncables/v1/github/classes/issue`. The file
+`ontology/syncables/v1/github/issue` holds that Ontology's JSON-AD array: the
+Ontology, Class and every Property definition. `github/classes/issue` holds the
+Class alone. A Property's `atomic:prop:` ID is derived from the Ontology URL,
+field shortname and datatype using Atomic v1. Load the definitions from the
+array to resolve these non-HTTP IDs offline.
 
 Run from the repository root with Node 22 or later.
 

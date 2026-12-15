@@ -1,30 +1,30 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/typeless-document",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/typeless-document",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/typeless-document",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
   "https://atomicdata.dev/properties/shortname": "typeless-document",
   "https://atomicdata.dev/properties/name": "typeless_document",
   "https://atomicdata.dev/properties/description": "The `typeless_document` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:042db91692026dc721d1d149e4d5e301032c4d29cc07d3d41ab93b59639e0d14",
-    "atomic:prop:1053842fc76746d9a4242c3424148e00713873535ab8923371fc3fa76bf9a6fb",
-    "atomic:prop:206d86e269afd13a2c4fed274985dde38ce9295a3425c52b5592e29e8945f073",
-    "atomic:prop:30259b1ca4eec9d5ce83fb8d9ce322dc8a2bebd0d3a7cf731e6653ae565884ab",
-    "atomic:prop:3811a74ba23ff793815e885f11b5ce9c52c23d9bd04e1a6ad759bceb7079b159",
-    "atomic:prop:64c1f756d9bc3a92a281f0749cacde6d315cdee4786424168efe15a846bea6c0",
-    "atomic:prop:768f605520b49efd93ec2f79146c3bc85c3dd086b75acbdcb0ba0eb70157c4b0",
-    "atomic:prop:9b8f4e231d7f83796e5990e2addb1f29d953f2baa81673dc6efe5e227de59b19",
-    "atomic:prop:b6224305ef133fa8ec7889262d236e677491908fb9ee149c22aa6538adc9e6ce",
-    "atomic:prop:bf33842d3a8b21ff954fd6f94350277360b1cfc1336a17d2477368b7bf47cd02",
-    "atomic:prop:c3d3d17105520f4e5f4b8a0f2e2732452c1004bd721310cb3fadd78e06dc735a",
-    "atomic:prop:d58d087c65d2aea36966bd4fb0f5993954a946610794fdaf0f3420badc7028ee",
-    "atomic:prop:f534189d005bce50f68ab74c7d8cd1b633bb62546034579c921c7bbdef75e41b"
+    "atomic:prop:0277640ec07a3365e711e0390e50973ff47b56c69085dd875f73e9092d36520c",
+    "atomic:prop:12af1d414f44ddc5e21624b32dbdcd93dac26fcb42f76832de8fb1f1826408a8",
+    "atomic:prop:2320f538117fcc194ff32dd7867e08d45dc095efe5930789b80445f28f76b7f1",
+    "atomic:prop:5941d49315f5f1003c8416375d578b6a6d263b54f8247d1d0ee705c2dfcb620c",
+    "atomic:prop:5981d2328ae95dfc5f28057df08eb0b9572dd5848cbd83c87818e1bc62dac9e7",
+    "atomic:prop:647e8aa9e77a084bf14cdda4e7e5e2da11fff22476eefc4b071a003fb18d5964",
+    "atomic:prop:67ac0c71c391b72b1d3450f4d59e6f3e2ac3266620e3902de396688ef4c537dd",
+    "atomic:prop:8590940da958c2189d543fe7ac6ebfdbb0930fa6d5cbfa7164953d4e9c070e86",
+    "atomic:prop:9d6c9c9be5c0892a90a429b99c227992c1c3b92efe49023d178664906329bd93",
+    "atomic:prop:b406d5a24a647fa4a6fecbe54cf703462c7ceea062a22cd77df8741ef172a028",
+    "atomic:prop:d01ba356a5065607a3d01faf3fea23760fe9e9d61e021b27c30c2af64498d557",
+    "atomic:prop:f74db79ba672eaf9d871587d6a05ab5faec2fd1eca8be18be1756cde14a72997",
+    "atomic:prop:f89ed4d133810ffc2129f56eb12443912142974a22b053823ebb32d0162b35a3"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:9b8f4e231d7f83796e5990e2addb1f29d953f2baa81673dc6efe5e227de59b19": {
+    "atomic:prop:f89ed4d133810ffc2129f56eb12443912142974a22b053823ebb32d0162b35a3": {
       "enum": [
         "new",
         "open",
@@ -34,7 +34,7 @@
         "pending_payment"
       ]
     },
-    "atomic:prop:b6224305ef133fa8ec7889262d236e677491908fb9ee149c22aa6538adc9e6ce": {
+    "atomic:prop:f74db79ba672eaf9d871587d6a05ab5faec2fd1eca8be18be1756cde14a72997": {
       "enum": [
         "upload",
         "endpoint",

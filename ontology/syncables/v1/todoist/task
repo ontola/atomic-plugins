@@ -1,6 +1,6 @@
 [
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "@id": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/class/ontology"
     ],
@@ -8,202 +8,202 @@
     "https://atomicdata.dev/properties/name": "todoist / task",
     "https://atomicdata.dev/properties/description": "An active task in the authenticated Todoist account.",
     "https://atomicdata.dev/properties/classes": [
-      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/classes/task"
+      "https://atomicdata.dev/syncables/v1/todoist/classes/task"
     ],
     "https://atomicdata.dev/properties/properties": [
-      "atomic:prop:0636df272ccd98d35f29b8ae8d55d89042dc4e2e044b16aad55a70ab2217f68e",
-      "atomic:prop:0eff8ed2496b80d1147f61988f882774ae946c1ac200a3e47fd26d5ff3b834ba",
-      "atomic:prop:2945f2d5483c33ecec6db16d82dac7f0b226aceaa3ca589be01c8e2961086353",
-      "atomic:prop:2f8518201999214438976a6eaa322724bcbf6ec9a58b77cc6b2a8a691529af5a",
-      "atomic:prop:32db6ded0a7dd9fb781d93a7af278aa60c9e7242b29b71260b038583f48480a9",
-      "atomic:prop:357061e8a50a5d218bdfc2c30cf2e031d62ebd8794dbd36002d34731332283bf",
-      "atomic:prop:7544178c2c5cc7bc1b4d1c914031e7b4e2a64f7c6c13ffe312c6445568343e75",
-      "atomic:prop:89a650ab1750facadc649405fdc90840f5c04a5634c75b61ed19a6d0b74f02c4",
-      "atomic:prop:bf611a3d2837d857ecfdcea0feb94b30fb008b9a96a97268c6b5a49f19d606a9",
-      "atomic:prop:d20b1cf5910d9ef82c0369b08e19efd4c5d7ec458920a5c61ecb0070e02741f3",
-      "atomic:prop:f2ce313f9494faab64f3fca68615e1817ab52f5bb134a5dc535a33ac861057dc",
-      "atomic:prop:f32d3f2b2d6d6e2df92147347fedc26eca6c2c05e0acd5492c59f14079695850",
-      "atomic:prop:f535bfd82f451c8f80a17f69c24d1fa209f6a4958f97c73a7b64dd09fc08bdfc",
-      "atomic:prop:fbb3ceb7c1bf33b469ac7d42278a589f104aa517292ced5051bd74328318e46b"
+      "atomic:prop:0dfa56bf7e85b29f037f903dd190887f54cee46afcc826b792384dc146b0c523",
+      "atomic:prop:2e8cb590768c5c4e9a49744d5cac86fffd2e1a2d648bd57c35fa980fcf41b4e1",
+      "atomic:prop:472c08e56bc177f418936f24557799dfbefa98dd15b85172e55c1f9debbe4d1b",
+      "atomic:prop:5969b236285723fdb2ac9baddf5663d9d14236f3035cb1cefe9282ba8eee9b7b",
+      "atomic:prop:5b8ba926600bccdc804e32969282b0971ea0cc3d700fd6a5ab8d2336902bb950",
+      "atomic:prop:6f428e19e3ee788b1452abaec6c158cc5fdea279c6a267968939e47478c3365c",
+      "atomic:prop:804b32d1466c4268fdcd9e43375dc7da584a4fca7172951f39a9ce8a6e5d97a7",
+      "atomic:prop:a478ef676a3d58c2c258f60b2b0f963aa88f911f73511bb17374ba0693709c74",
+      "atomic:prop:a7784a401c89638f531432d04b631d06ea5a7461ca86a8e6e3368e098ef8acb5",
+      "atomic:prop:baa642cae5ee2708e1c4590ee33bdfad04fece15f8d47906ae0d8e7bd9cb1161",
+      "atomic:prop:c300a7543f990b71289f8cf3d81dfcc078a652d9c3f63ebca018d4f9921e1595",
+      "atomic:prop:caeb033b3a42a2042b31a216aff0891ae16090dac35e9640628d734ca262ca75",
+      "atomic:prop:cd4d7c37fa895417f7fbb2d9542f1601ab2b47f8d8e48271aa829ff3406f9709",
+      "atomic:prop:d31275cf312f0e12a1b6c21e4b754642b3929f82cfe9f01ef0cb8dce0333b2cd"
     ]
   },
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/classes/task",
+    "@id": "https://atomicdata.dev/syncables/v1/todoist/classes/task",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Class"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "task",
     "https://atomicdata.dev/properties/name": "task",
     "https://atomicdata.dev/properties/description": "An active task in the authenticated Todoist account.",
     "https://atomicdata.dev/properties/requires": [
-      "atomic:prop:2f8518201999214438976a6eaa322724bcbf6ec9a58b77cc6b2a8a691529af5a",
-      "atomic:prop:d20b1cf5910d9ef82c0369b08e19efd4c5d7ec458920a5c61ecb0070e02741f3",
-      "atomic:prop:fbb3ceb7c1bf33b469ac7d42278a589f104aa517292ced5051bd74328318e46b"
+      "atomic:prop:5b8ba926600bccdc804e32969282b0971ea0cc3d700fd6a5ab8d2336902bb950",
+      "atomic:prop:a478ef676a3d58c2c258f60b2b0f963aa88f911f73511bb17374ba0693709c74",
+      "atomic:prop:c300a7543f990b71289f8cf3d81dfcc078a652d9c3f63ebca018d4f9921e1595"
     ],
     "https://atomicdata.dev/properties/recommends": [
-      "atomic:prop:0636df272ccd98d35f29b8ae8d55d89042dc4e2e044b16aad55a70ab2217f68e",
-      "atomic:prop:0eff8ed2496b80d1147f61988f882774ae946c1ac200a3e47fd26d5ff3b834ba",
-      "atomic:prop:2945f2d5483c33ecec6db16d82dac7f0b226aceaa3ca589be01c8e2961086353",
-      "atomic:prop:32db6ded0a7dd9fb781d93a7af278aa60c9e7242b29b71260b038583f48480a9",
-      "atomic:prop:357061e8a50a5d218bdfc2c30cf2e031d62ebd8794dbd36002d34731332283bf",
-      "atomic:prop:7544178c2c5cc7bc1b4d1c914031e7b4e2a64f7c6c13ffe312c6445568343e75",
-      "atomic:prop:89a650ab1750facadc649405fdc90840f5c04a5634c75b61ed19a6d0b74f02c4",
-      "atomic:prop:bf611a3d2837d857ecfdcea0feb94b30fb008b9a96a97268c6b5a49f19d606a9",
-      "atomic:prop:f2ce313f9494faab64f3fca68615e1817ab52f5bb134a5dc535a33ac861057dc",
-      "atomic:prop:f32d3f2b2d6d6e2df92147347fedc26eca6c2c05e0acd5492c59f14079695850",
-      "atomic:prop:f535bfd82f451c8f80a17f69c24d1fa209f6a4958f97c73a7b64dd09fc08bdfc"
+      "atomic:prop:0dfa56bf7e85b29f037f903dd190887f54cee46afcc826b792384dc146b0c523",
+      "atomic:prop:2e8cb590768c5c4e9a49744d5cac86fffd2e1a2d648bd57c35fa980fcf41b4e1",
+      "atomic:prop:472c08e56bc177f418936f24557799dfbefa98dd15b85172e55c1f9debbe4d1b",
+      "atomic:prop:5969b236285723fdb2ac9baddf5663d9d14236f3035cb1cefe9282ba8eee9b7b",
+      "atomic:prop:6f428e19e3ee788b1452abaec6c158cc5fdea279c6a267968939e47478c3365c",
+      "atomic:prop:804b32d1466c4268fdcd9e43375dc7da584a4fca7172951f39a9ce8a6e5d97a7",
+      "atomic:prop:a7784a401c89638f531432d04b631d06ea5a7461ca86a8e6e3368e098ef8acb5",
+      "atomic:prop:baa642cae5ee2708e1c4590ee33bdfad04fece15f8d47906ae0d8e7bd9cb1161",
+      "atomic:prop:caeb033b3a42a2042b31a216aff0891ae16090dac35e9640628d734ca262ca75",
+      "atomic:prop:cd4d7c37fa895417f7fbb2d9542f1601ab2b47f8d8e48271aa829ff3406f9709",
+      "atomic:prop:d31275cf312f0e12a1b6c21e4b754642b3929f82cfe9f01ef0cb8dce0333b2cd"
     ]
   },
   {
-    "@id": "atomic:prop:fbb3ceb7c1bf33b469ac7d42278a589f104aa517292ced5051bd74328318e46b",
+    "@id": "atomic:prop:a478ef676a3d58c2c258f60b2b0f963aa88f911f73511bb17374ba0693709c74",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "id",
     "https://atomicdata.dev/properties/name": "id",
     "https://atomicdata.dev/properties/description": "`id` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:2f8518201999214438976a6eaa322724bcbf6ec9a58b77cc6b2a8a691529af5a",
+    "@id": "atomic:prop:5b8ba926600bccdc804e32969282b0971ea0cc3d700fd6a5ab8d2336902bb950",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "project-id",
     "https://atomicdata.dev/properties/name": "project_id",
     "https://atomicdata.dev/properties/description": "`project_id` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:0eff8ed2496b80d1147f61988f882774ae946c1ac200a3e47fd26d5ff3b834ba",
+    "@id": "atomic:prop:2e8cb590768c5c4e9a49744d5cac86fffd2e1a2d648bd57c35fa980fcf41b4e1",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "section-id",
     "https://atomicdata.dev/properties/name": "section_id",
     "https://atomicdata.dev/properties/description": "`section_id` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:0636df272ccd98d35f29b8ae8d55d89042dc4e2e044b16aad55a70ab2217f68e",
+    "@id": "atomic:prop:d31275cf312f0e12a1b6c21e4b754642b3929f82cfe9f01ef0cb8dce0333b2cd",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "parent-id",
     "https://atomicdata.dev/properties/name": "parent_id",
     "https://atomicdata.dev/properties/description": "`parent_id` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:d20b1cf5910d9ef82c0369b08e19efd4c5d7ec458920a5c61ecb0070e02741f3",
+    "@id": "atomic:prop:c300a7543f990b71289f8cf3d81dfcc078a652d9c3f63ebca018d4f9921e1595",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "content",
     "https://atomicdata.dev/properties/name": "content",
     "https://atomicdata.dev/properties/description": "`content` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:7544178c2c5cc7bc1b4d1c914031e7b4e2a64f7c6c13ffe312c6445568343e75",
+    "@id": "atomic:prop:a7784a401c89638f531432d04b631d06ea5a7461ca86a8e6e3368e098ef8acb5",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "description",
     "https://atomicdata.dev/properties/name": "description",
     "https://atomicdata.dev/properties/description": "`description` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:32db6ded0a7dd9fb781d93a7af278aa60c9e7242b29b71260b038583f48480a9",
+    "@id": "atomic:prop:472c08e56bc177f418936f24557799dfbefa98dd15b85172e55c1f9debbe4d1b",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "labels",
     "https://atomicdata.dev/properties/name": "labels",
     "https://atomicdata.dev/properties/description": "`labels` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:f2ce313f9494faab64f3fca68615e1817ab52f5bb134a5dc535a33ac861057dc",
+    "@id": "atomic:prop:5969b236285723fdb2ac9baddf5663d9d14236f3035cb1cefe9282ba8eee9b7b",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "priority",
     "https://atomicdata.dev/properties/name": "priority",
     "https://atomicdata.dev/properties/description": "`priority` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
   },
   {
-    "@id": "atomic:prop:bf611a3d2837d857ecfdcea0feb94b30fb008b9a96a97268c6b5a49f19d606a9",
+    "@id": "atomic:prop:baa642cae5ee2708e1c4590ee33bdfad04fece15f8d47906ae0d8e7bd9cb1161",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "due",
     "https://atomicdata.dev/properties/name": "due",
     "https://atomicdata.dev/properties/description": "`due` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:357061e8a50a5d218bdfc2c30cf2e031d62ebd8794dbd36002d34731332283bf",
+    "@id": "atomic:prop:0dfa56bf7e85b29f037f903dd190887f54cee46afcc826b792384dc146b0c523",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "checked",
     "https://atomicdata.dev/properties/name": "checked",
     "https://atomicdata.dev/properties/description": "`checked` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
   },
   {
-    "@id": "atomic:prop:89a650ab1750facadc649405fdc90840f5c04a5634c75b61ed19a6d0b74f02c4",
+    "@id": "atomic:prop:cd4d7c37fa895417f7fbb2d9542f1601ab2b47f8d8e48271aa829ff3406f9709",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "is-deleted",
     "https://atomicdata.dev/properties/name": "is_deleted",
     "https://atomicdata.dev/properties/description": "`is_deleted` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
   },
   {
-    "@id": "atomic:prop:f32d3f2b2d6d6e2df92147347fedc26eca6c2c05e0acd5492c59f14079695850",
+    "@id": "atomic:prop:804b32d1466c4268fdcd9e43375dc7da584a4fca7172951f39a9ce8a6e5d97a7",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "added-at",
     "https://atomicdata.dev/properties/name": "added_at",
     "https://atomicdata.dev/properties/description": "`added_at` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:2945f2d5483c33ecec6db16d82dac7f0b226aceaa3ca589be01c8e2961086353",
+    "@id": "atomic:prop:caeb033b3a42a2042b31a216aff0891ae16090dac35e9640628d734ca262ca75",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "updated-at",
     "https://atomicdata.dev/properties/name": "updated_at",
     "https://atomicdata.dev/properties/description": "`updated_at` of `task`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:f535bfd82f451c8f80a17f69c24d1fa209f6a4958f97c73a7b64dd09fc08bdfc",
+    "@id": "atomic:prop:6f428e19e3ee788b1452abaec6c158cc5fdea279c6a267968939e47478c3365c",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/todoist/task",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/todoist/task",
     "https://atomicdata.dev/properties/shortname": "url",
     "https://atomicdata.dev/properties/name": "url",
     "https://atomicdata.dev/properties/description": "`url` of `task`.",

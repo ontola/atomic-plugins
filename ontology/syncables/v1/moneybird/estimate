@@ -1,6 +1,6 @@
 [
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/class/ontology"
     ],
@@ -8,119 +8,119 @@
     "https://atomicdata.dev/properties/name": "moneybird / estimate",
     "https://atomicdata.dev/properties/description": "The `estimate` resource.",
     "https://atomicdata.dev/properties/classes": [
-      "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/estimate"
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/estimate"
     ],
     "https://atomicdata.dev/properties/properties": [
-      "atomic:prop:03d8d7a4612320ee8b812aead47efc1f265b5c1affacb83881aaa644e31e7cfc",
-      "atomic:prop:04173875f8e8a8f5345033b95d9249beab0e31411de717e3a45db6a1954c5daf",
-      "atomic:prop:14dcc455970b3a154d94fc11613d8e407026ca357c559a936931dc5109c4a47e",
-      "atomic:prop:1526c947fa4cce67edabcca52a155b9bf61105967ec4f1a0f99b4395db5fdeee",
-      "atomic:prop:1b388e9e93780ded4081f3d9df6fa155afce17d37b527cc207e4f8d2652413cd",
-      "atomic:prop:26dd9c422ab108fa12692da6e60b4174f9a634c9c3c70ddd1899f62c5b6f04ee",
-      "atomic:prop:2ba21e0fc23b32d6814d1b4f87539c5cfb70b0fa01b52de3f7ccdedcf2a9ec80",
-      "atomic:prop:2ca4b1b770c10cafc59e96aabec2ad3dcf3a4b3f7b100ce00721e8d86c7cb667",
-      "atomic:prop:33e3411c465943c43a0a4413345c3b834543cdd0fa593c5e3dd1659d4fc6d776",
-      "atomic:prop:3fe9c065faab6a0620274430a1c80458c31137d59f2690c3b832a758187f535b",
-      "atomic:prop:42c98e6dff08b97f599e80c81cbe8bbb148da900637d8b3fea40cf2fe227b192",
-      "atomic:prop:4d5b83b84aff845ba8f71651dd206ecdab99d847552e05ad93b718253fda064e",
-      "atomic:prop:5aeea03ff40fe5e6b16ab2ec57c516b16b75dacff7b96b36a07fb22d455268d8",
-      "atomic:prop:5b6971ab3dbb76f18b157aab07ad2ca1239f6c5f4bb8c6ec1aff107d1d0fa9bb",
-      "atomic:prop:5bfbe78d08b46ce1841dc6fdd5bd706ab364312961df844713bcb5766da64ffc",
-      "atomic:prop:5ec62a97909b969a944e43739668f0c380ac79690e3c75192c45b577025f1ebf",
-      "atomic:prop:60996642c193204da37e7501ba8c00e43918c61f5f3d3847e97ef615c897bdc2",
-      "atomic:prop:649776acabb64c837b2d04b591ae93a9738904c3e35d424447ddea2523cbf19e",
-      "atomic:prop:6b36b4b830c70c2822cd13cf21c9724c237bb00351d7ef0a0285241132698a1c",
-      "atomic:prop:6e12f7abd36587fb0a3a2b2a5d803a686d539a0abefa466d013df7d39ffabfa1",
-      "atomic:prop:70cf3529c7b0e13f72487a9ce9b17dfa23d43e07934da09d79728bf991ed8cde",
-      "atomic:prop:75250add5f254e69488415e34d4103f98b537fa13f82afc0eeab14430270d7a3",
-      "atomic:prop:77a693aee5a5e3ca4318bce81db6df8ab10eed13b7eeabac9432a5ac51a7c8be",
-      "atomic:prop:7c265544db14610db9ac55911830b685f0043731fdd743152564ac575150a2e7",
-      "atomic:prop:84b7e07dc24951e44f1a814fa7f1d8a74dd33a9037a4aac0079425fe4f39a645",
-      "atomic:prop:85447d03bfb40d874389c6c7cacb81fd767c3f75cae18a7b3b5d0fa2ebf9aa0a",
-      "atomic:prop:8a80702f83f5d421a403a6a6fb079e8e30b71aa38b3c7a932d05c8e760defef7",
-      "atomic:prop:8de15d6c9171276d1ad2f70950e6ad9cc2abd1de06e1ff54ed01aacd3791acc8",
-      "atomic:prop:9188f06cba0b2e1b581a3fcef6ab21694045525dbcd72e8f43935886bef6ddf8",
-      "atomic:prop:982371c72b69015b8b00f74f4dd3e7a82e7566caaba23c49ecc29399fd0e07a6",
-      "atomic:prop:a0d1e8ba0f5a58d8107598d948bd86860e1a6a5c04fe478b0d18c1215c94062b",
-      "atomic:prop:b19a341c41217f6623852b935baa317118cf22a049e5507180733c7ac2831c3b",
-      "atomic:prop:b6d7c6b2a31b9a9b7fd2a210d307a78fd19cafd9f9afe2d2dcee263e34819455",
-      "atomic:prop:b7512808cfe7c24074481f1abe40af01062dea6ec5d84067388e563711049dd4",
-      "atomic:prop:b9291842022218b7a94ba638e62b5f572a3b14758ed74dac1de4171c903c586e",
-      "atomic:prop:c0877a14ba5d8bb6f95a44401ef86942a5ec9e3654655bd0689d8325249a94e8",
-      "atomic:prop:d02dcd80ceb6d60db9ed07631857105604c1599f5ccfc89754e2b3a063a0cf5f",
-      "atomic:prop:d23f35db0f4f3a2efb469b38f3ed8629a6de581660cd8137867360419fd68b66",
-      "atomic:prop:d3fb0d213567af9c5578cea14486eb1c6a021ec4a25132f08d79ee7f33874631",
-      "atomic:prop:d53343bfe246f0f030ab09cb07fc28f51ff7ebad1975927c2ea9d2707b805f21",
-      "atomic:prop:d7357ea0c8fc722bdecf301014ee4e4f17de56d2152b75996f8f836fbe8003a5",
-      "atomic:prop:d8a6b1c1a98f4b5d287d33e6322a7a92d160247c38337ee4895d399d131bae4a",
-      "atomic:prop:e0e9912859fe550bc9e7b171450920f726254f061f6725e9ccb14fbbb2cfc244",
-      "atomic:prop:e9e501befbeb8e5a24aaf7599bfdfb18ecda73b86aa6fff29966952a4cfb97a8",
-      "atomic:prop:f41d09e2319e10bca57d24d56f1d46bd91f5dad1c29a47801bb6893a768cce7a",
-      "atomic:prop:f51514060a606af8d0009f05201109200d85f59f73efe0643ebcc780ae1ae362",
-      "atomic:prop:fcbc2b71f600dad7bbc89aa4b5efe001918d614cb484d102b5ee455c022003ae"
+      "atomic:prop:0e11c01e1db60600ecb92a2c09c77b13c8c1dd6236a316369f3972874691b822",
+      "atomic:prop:106a55470964c487f2e7739843a6cc68d438dc14d80ca31f3085ebf7fa69a05c",
+      "atomic:prop:189b025ecedad7caf980c12cb8058878b49a6cf481d9b5e7556d82e5c7153abb",
+      "atomic:prop:2745c094395a51c138ffb71f25ff96a027a927a98d2bb8a6467e0adac251def9",
+      "atomic:prop:2d92c088efb4948f3e0bbf11553233653e7917c50390a5d8d173acfa20eb9b55",
+      "atomic:prop:3a72106de4e3334b0e8391ad67f3ad4cbb8c65644644f8faac748c23b4cd3707",
+      "atomic:prop:3af23508dc36435cc0078094039927633e8cda14615bcac72252c66b4a0bb638",
+      "atomic:prop:3baf5d74faef49097abba2d55891d59a3e5dd82777210d5b8c5d2eae6f31dab2",
+      "atomic:prop:40dce96e5c4ce9f16af0424886449ddceb2b272199fe7bcfefbc0265d0b30a9e",
+      "atomic:prop:52310390545a18bae51a41b7a555d223592fb7576e3526cc9ec84c6f1142cfc0",
+      "atomic:prop:5476e8fed9bce7ef644dbb2a29ca04ef8a3c4c0c477e5d72d820e119329f403d",
+      "atomic:prop:54fd485e48f765563137bf4fe3a0f849d91a11a78adbd2e59d629bfeedc8bd5d",
+      "atomic:prop:5705c8b06713443ab19eea7d125b55f2923bca93b0a1eb46f003467aa6178901",
+      "atomic:prop:57cf5dc6f7f3dae29546d32df550beba222b548dfea3040ad80b0823f672790a",
+      "atomic:prop:591462b87a974a932300aa82078f232cf03ad67b91e93cbb144146202402fbd0",
+      "atomic:prop:5cfad151b35d6edb74abe8ac2d57c493ff2e01e4cfccdc89039579b9f6cadefb",
+      "atomic:prop:5ff4ac59e5557e9730c0997b29c4a4600420e8916c0af876e9655c27e37e26b8",
+      "atomic:prop:6fa5e62f43d0efd3c469fae47537acb9f97bec0dfa31593e58b48c57f94fe55a",
+      "atomic:prop:8b64af6e2be5d973ff0d555502b037e4e015910ca847d308ee7a59ff40a0fa06",
+      "atomic:prop:8dc7200f18f08a2a59f4c002e6b7ad030aeb698b448ad91edbbe5849461f55c2",
+      "atomic:prop:932c54ffebc0cc976263628437b7ec84e1c66781a207247351b5a5eb3bd29bd3",
+      "atomic:prop:94c596e66840ee914d5410e0401e95f768950b6eee9b5fabbd4c69ce4a7f1de0",
+      "atomic:prop:a3433d90b9c8a69bc316f17d186f978b100dbf31b68e69a237f7051694a0a4dd",
+      "atomic:prop:a474d862e05e5e9a279b2c176b0efba0d6bd42680801ad915c1625bbc84c7c00",
+      "atomic:prop:a7daf82dc6c6333f60d609461bfde853d11f6f614281c7ea5449bf69527ac4ce",
+      "atomic:prop:a8780323997e7280c33a8542ee16664a69022d4a9370fe4f5c1349f1e385df76",
+      "atomic:prop:aa1db61c86c6f7676fdeb067b5d165a7e947c3999902b8b42c6b92f62c80fe3c",
+      "atomic:prop:abfa8c9871d00c2a232a8051478b55270aa6ce2fe6822af9eb3fc5597018dfb9",
+      "atomic:prop:b842ae316d923299532d9cc8779c9b4d462da1239c70adfd854bee8fd4b989c5",
+      "atomic:prop:ba7797c621220bf7525f1089e6b9fb01bc64e0e2ce32fafde6f5fd37b4e99ac0",
+      "atomic:prop:c2a69def50cf5f9b5b79564ca83447f28f725a419001c9478924e197226c3656",
+      "atomic:prop:ccb26c2a5508ab64c571f635df7a77046817d1b2e70b8ed5952bbefa1db0d45a",
+      "atomic:prop:ccb53136509133eda23a4fbf4ac1585fb350568df945993e4a2c2a70bb41cbfd",
+      "atomic:prop:d4b7f5fe467a02e8889b04f88d5938c182ac5496edcd339b5833f7c9426652c0",
+      "atomic:prop:d4ed5a1197cbd6c8705867d8dace21c5da9e2c68c26390f12f91c61c6818d716",
+      "atomic:prop:d714ff1fd2405a979fe771709d3cb78a53c3f508d1233a6120e5741ae9589f07",
+      "atomic:prop:e28401383c7738f50a306f5df53f602f6f9369e302a1b9cb4016770983bc60ad",
+      "atomic:prop:e55d868e64e9d9822428dddd44185dedcdc30c3dad4997782a040986a97d4c40",
+      "atomic:prop:e67eda825d212f2a9800cc2d34c33fc9b0118000bc20d47bea23aacdfbaf40ac",
+      "atomic:prop:eb0d6c0c43c9d4ca5fb0c303ddb9bfa32a28273570457043a4a45030c2d29b4c",
+      "atomic:prop:ec130ddfce2500da140e2642f5d0b8cfb32aeb23a7c9001aea5df60841600a0e",
+      "atomic:prop:ec7f8eefa81184a8c745617aec3c177608be3727c82880dd5679feb30219bf3b",
+      "atomic:prop:efa3258d546303c827c3978156b57b4d69d5af688f06f4d645ffa414bb62f30d",
+      "atomic:prop:f63171e7ab5e72a50b9b8b0ff4a3e384f006159b0b54c155fda16b310a9be75e",
+      "atomic:prop:f9a236e3599bfdd58f5b3ed88123903a8d5d89621bbefca6847012a4ed946eae",
+      "atomic:prop:f9d1d34ee08b4d64659148e5473e35ed9c2da29790469523446a57e0ec38d6e9",
+      "atomic:prop:fb22e6b4d96594ad851151bfd03072bfba797865b7e2c2f26fc1362c2d9b780d"
     ]
   },
   {
-    "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/estimate",
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/estimate",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Class"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "estimate",
     "https://atomicdata.dev/properties/name": "estimate",
     "https://atomicdata.dev/properties/description": "The `estimate` resource.",
     "https://atomicdata.dev/properties/requires": [],
     "https://atomicdata.dev/properties/recommends": [
-      "atomic:prop:03d8d7a4612320ee8b812aead47efc1f265b5c1affacb83881aaa644e31e7cfc",
-      "atomic:prop:04173875f8e8a8f5345033b95d9249beab0e31411de717e3a45db6a1954c5daf",
-      "atomic:prop:14dcc455970b3a154d94fc11613d8e407026ca357c559a936931dc5109c4a47e",
-      "atomic:prop:1526c947fa4cce67edabcca52a155b9bf61105967ec4f1a0f99b4395db5fdeee",
-      "atomic:prop:1b388e9e93780ded4081f3d9df6fa155afce17d37b527cc207e4f8d2652413cd",
-      "atomic:prop:26dd9c422ab108fa12692da6e60b4174f9a634c9c3c70ddd1899f62c5b6f04ee",
-      "atomic:prop:2ba21e0fc23b32d6814d1b4f87539c5cfb70b0fa01b52de3f7ccdedcf2a9ec80",
-      "atomic:prop:2ca4b1b770c10cafc59e96aabec2ad3dcf3a4b3f7b100ce00721e8d86c7cb667",
-      "atomic:prop:33e3411c465943c43a0a4413345c3b834543cdd0fa593c5e3dd1659d4fc6d776",
-      "atomic:prop:3fe9c065faab6a0620274430a1c80458c31137d59f2690c3b832a758187f535b",
-      "atomic:prop:42c98e6dff08b97f599e80c81cbe8bbb148da900637d8b3fea40cf2fe227b192",
-      "atomic:prop:4d5b83b84aff845ba8f71651dd206ecdab99d847552e05ad93b718253fda064e",
-      "atomic:prop:5aeea03ff40fe5e6b16ab2ec57c516b16b75dacff7b96b36a07fb22d455268d8",
-      "atomic:prop:5b6971ab3dbb76f18b157aab07ad2ca1239f6c5f4bb8c6ec1aff107d1d0fa9bb",
-      "atomic:prop:5bfbe78d08b46ce1841dc6fdd5bd706ab364312961df844713bcb5766da64ffc",
-      "atomic:prop:5ec62a97909b969a944e43739668f0c380ac79690e3c75192c45b577025f1ebf",
-      "atomic:prop:60996642c193204da37e7501ba8c00e43918c61f5f3d3847e97ef615c897bdc2",
-      "atomic:prop:649776acabb64c837b2d04b591ae93a9738904c3e35d424447ddea2523cbf19e",
-      "atomic:prop:6b36b4b830c70c2822cd13cf21c9724c237bb00351d7ef0a0285241132698a1c",
-      "atomic:prop:6e12f7abd36587fb0a3a2b2a5d803a686d539a0abefa466d013df7d39ffabfa1",
-      "atomic:prop:70cf3529c7b0e13f72487a9ce9b17dfa23d43e07934da09d79728bf991ed8cde",
-      "atomic:prop:75250add5f254e69488415e34d4103f98b537fa13f82afc0eeab14430270d7a3",
-      "atomic:prop:77a693aee5a5e3ca4318bce81db6df8ab10eed13b7eeabac9432a5ac51a7c8be",
-      "atomic:prop:7c265544db14610db9ac55911830b685f0043731fdd743152564ac575150a2e7",
-      "atomic:prop:84b7e07dc24951e44f1a814fa7f1d8a74dd33a9037a4aac0079425fe4f39a645",
-      "atomic:prop:85447d03bfb40d874389c6c7cacb81fd767c3f75cae18a7b3b5d0fa2ebf9aa0a",
-      "atomic:prop:8a80702f83f5d421a403a6a6fb079e8e30b71aa38b3c7a932d05c8e760defef7",
-      "atomic:prop:8de15d6c9171276d1ad2f70950e6ad9cc2abd1de06e1ff54ed01aacd3791acc8",
-      "atomic:prop:9188f06cba0b2e1b581a3fcef6ab21694045525dbcd72e8f43935886bef6ddf8",
-      "atomic:prop:982371c72b69015b8b00f74f4dd3e7a82e7566caaba23c49ecc29399fd0e07a6",
-      "atomic:prop:a0d1e8ba0f5a58d8107598d948bd86860e1a6a5c04fe478b0d18c1215c94062b",
-      "atomic:prop:b19a341c41217f6623852b935baa317118cf22a049e5507180733c7ac2831c3b",
-      "atomic:prop:b6d7c6b2a31b9a9b7fd2a210d307a78fd19cafd9f9afe2d2dcee263e34819455",
-      "atomic:prop:b7512808cfe7c24074481f1abe40af01062dea6ec5d84067388e563711049dd4",
-      "atomic:prop:b9291842022218b7a94ba638e62b5f572a3b14758ed74dac1de4171c903c586e",
-      "atomic:prop:c0877a14ba5d8bb6f95a44401ef86942a5ec9e3654655bd0689d8325249a94e8",
-      "atomic:prop:d02dcd80ceb6d60db9ed07631857105604c1599f5ccfc89754e2b3a063a0cf5f",
-      "atomic:prop:d23f35db0f4f3a2efb469b38f3ed8629a6de581660cd8137867360419fd68b66",
-      "atomic:prop:d3fb0d213567af9c5578cea14486eb1c6a021ec4a25132f08d79ee7f33874631",
-      "atomic:prop:d53343bfe246f0f030ab09cb07fc28f51ff7ebad1975927c2ea9d2707b805f21",
-      "atomic:prop:d7357ea0c8fc722bdecf301014ee4e4f17de56d2152b75996f8f836fbe8003a5",
-      "atomic:prop:d8a6b1c1a98f4b5d287d33e6322a7a92d160247c38337ee4895d399d131bae4a",
-      "atomic:prop:e0e9912859fe550bc9e7b171450920f726254f061f6725e9ccb14fbbb2cfc244",
-      "atomic:prop:e9e501befbeb8e5a24aaf7599bfdfb18ecda73b86aa6fff29966952a4cfb97a8",
-      "atomic:prop:f41d09e2319e10bca57d24d56f1d46bd91f5dad1c29a47801bb6893a768cce7a",
-      "atomic:prop:f51514060a606af8d0009f05201109200d85f59f73efe0643ebcc780ae1ae362",
-      "atomic:prop:fcbc2b71f600dad7bbc89aa4b5efe001918d614cb484d102b5ee455c022003ae"
+      "atomic:prop:0e11c01e1db60600ecb92a2c09c77b13c8c1dd6236a316369f3972874691b822",
+      "atomic:prop:106a55470964c487f2e7739843a6cc68d438dc14d80ca31f3085ebf7fa69a05c",
+      "atomic:prop:189b025ecedad7caf980c12cb8058878b49a6cf481d9b5e7556d82e5c7153abb",
+      "atomic:prop:2745c094395a51c138ffb71f25ff96a027a927a98d2bb8a6467e0adac251def9",
+      "atomic:prop:2d92c088efb4948f3e0bbf11553233653e7917c50390a5d8d173acfa20eb9b55",
+      "atomic:prop:3a72106de4e3334b0e8391ad67f3ad4cbb8c65644644f8faac748c23b4cd3707",
+      "atomic:prop:3af23508dc36435cc0078094039927633e8cda14615bcac72252c66b4a0bb638",
+      "atomic:prop:3baf5d74faef49097abba2d55891d59a3e5dd82777210d5b8c5d2eae6f31dab2",
+      "atomic:prop:40dce96e5c4ce9f16af0424886449ddceb2b272199fe7bcfefbc0265d0b30a9e",
+      "atomic:prop:52310390545a18bae51a41b7a555d223592fb7576e3526cc9ec84c6f1142cfc0",
+      "atomic:prop:5476e8fed9bce7ef644dbb2a29ca04ef8a3c4c0c477e5d72d820e119329f403d",
+      "atomic:prop:54fd485e48f765563137bf4fe3a0f849d91a11a78adbd2e59d629bfeedc8bd5d",
+      "atomic:prop:5705c8b06713443ab19eea7d125b55f2923bca93b0a1eb46f003467aa6178901",
+      "atomic:prop:57cf5dc6f7f3dae29546d32df550beba222b548dfea3040ad80b0823f672790a",
+      "atomic:prop:591462b87a974a932300aa82078f232cf03ad67b91e93cbb144146202402fbd0",
+      "atomic:prop:5cfad151b35d6edb74abe8ac2d57c493ff2e01e4cfccdc89039579b9f6cadefb",
+      "atomic:prop:5ff4ac59e5557e9730c0997b29c4a4600420e8916c0af876e9655c27e37e26b8",
+      "atomic:prop:6fa5e62f43d0efd3c469fae47537acb9f97bec0dfa31593e58b48c57f94fe55a",
+      "atomic:prop:8b64af6e2be5d973ff0d555502b037e4e015910ca847d308ee7a59ff40a0fa06",
+      "atomic:prop:8dc7200f18f08a2a59f4c002e6b7ad030aeb698b448ad91edbbe5849461f55c2",
+      "atomic:prop:932c54ffebc0cc976263628437b7ec84e1c66781a207247351b5a5eb3bd29bd3",
+      "atomic:prop:94c596e66840ee914d5410e0401e95f768950b6eee9b5fabbd4c69ce4a7f1de0",
+      "atomic:prop:a3433d90b9c8a69bc316f17d186f978b100dbf31b68e69a237f7051694a0a4dd",
+      "atomic:prop:a474d862e05e5e9a279b2c176b0efba0d6bd42680801ad915c1625bbc84c7c00",
+      "atomic:prop:a7daf82dc6c6333f60d609461bfde853d11f6f614281c7ea5449bf69527ac4ce",
+      "atomic:prop:a8780323997e7280c33a8542ee16664a69022d4a9370fe4f5c1349f1e385df76",
+      "atomic:prop:aa1db61c86c6f7676fdeb067b5d165a7e947c3999902b8b42c6b92f62c80fe3c",
+      "atomic:prop:abfa8c9871d00c2a232a8051478b55270aa6ce2fe6822af9eb3fc5597018dfb9",
+      "atomic:prop:b842ae316d923299532d9cc8779c9b4d462da1239c70adfd854bee8fd4b989c5",
+      "atomic:prop:ba7797c621220bf7525f1089e6b9fb01bc64e0e2ce32fafde6f5fd37b4e99ac0",
+      "atomic:prop:c2a69def50cf5f9b5b79564ca83447f28f725a419001c9478924e197226c3656",
+      "atomic:prop:ccb26c2a5508ab64c571f635df7a77046817d1b2e70b8ed5952bbefa1db0d45a",
+      "atomic:prop:ccb53136509133eda23a4fbf4ac1585fb350568df945993e4a2c2a70bb41cbfd",
+      "atomic:prop:d4b7f5fe467a02e8889b04f88d5938c182ac5496edcd339b5833f7c9426652c0",
+      "atomic:prop:d4ed5a1197cbd6c8705867d8dace21c5da9e2c68c26390f12f91c61c6818d716",
+      "atomic:prop:d714ff1fd2405a979fe771709d3cb78a53c3f508d1233a6120e5741ae9589f07",
+      "atomic:prop:e28401383c7738f50a306f5df53f602f6f9369e302a1b9cb4016770983bc60ad",
+      "atomic:prop:e55d868e64e9d9822428dddd44185dedcdc30c3dad4997782a040986a97d4c40",
+      "atomic:prop:e67eda825d212f2a9800cc2d34c33fc9b0118000bc20d47bea23aacdfbaf40ac",
+      "atomic:prop:eb0d6c0c43c9d4ca5fb0c303ddb9bfa32a28273570457043a4a45030c2d29b4c",
+      "atomic:prop:ec130ddfce2500da140e2642f5d0b8cfb32aeb23a7c9001aea5df60841600a0e",
+      "atomic:prop:ec7f8eefa81184a8c745617aec3c177608be3727c82880dd5679feb30219bf3b",
+      "atomic:prop:efa3258d546303c827c3978156b57b4d69d5af688f06f4d645ffa414bb62f30d",
+      "atomic:prop:f63171e7ab5e72a50b9b8b0ff4a3e384f006159b0b54c155fda16b310a9be75e",
+      "atomic:prop:f9a236e3599bfdd58f5b3ed88123903a8d5d89621bbefca6847012a4ed946eae",
+      "atomic:prop:f9d1d34ee08b4d64659148e5473e35ed9c2da29790469523446a57e0ec38d6e9",
+      "atomic:prop:fb22e6b4d96594ad851151bfd03072bfba797865b7e2c2f26fc1362c2d9b780d"
     ],
     "https://atomicdata.dev/properties/constraints": {
-      "atomic:prop:2ba21e0fc23b32d6814d1b4f87539c5cfb70b0fa01b52de3f7ccdedcf2a9ec80": {
+      "atomic:prop:f9d1d34ee08b4d64659148e5473e35ed9c2da29790469523446a57e0ec38d6e9": {
         "enum": [
           "draft",
           "open",
@@ -134,517 +134,517 @@
     }
   },
   {
-    "@id": "atomic:prop:d02dcd80ceb6d60db9ed07631857105604c1599f5ccfc89754e2b3a063a0cf5f",
+    "@id": "atomic:prop:54fd485e48f765563137bf4fe3a0f849d91a11a78adbd2e59d629bfeedc8bd5d",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "id",
     "https://atomicdata.dev/properties/name": "id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:b6d7c6b2a31b9a9b7fd2a210d307a78fd19cafd9f9afe2d2dcee263e34819455",
+    "@id": "atomic:prop:eb0d6c0c43c9d4ca5fb0c303ddb9bfa32a28273570457043a4a45030c2d29b4c",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "administration-id",
     "https://atomicdata.dev/properties/name": "administration_id",
     "https://atomicdata.dev/properties/description": "`administration_id` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:26dd9c422ab108fa12692da6e60b4174f9a634c9c3c70ddd1899f62c5b6f04ee",
+    "@id": "atomic:prop:8dc7200f18f08a2a59f4c002e6b7ad030aeb698b448ad91edbbe5849461f55c2",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "contact-id",
     "https://atomicdata.dev/properties/name": "contact_id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:5ec62a97909b969a944e43739668f0c380ac79690e3c75192c45b577025f1ebf",
+    "@id": "atomic:prop:6fa5e62f43d0efd3c469fae47537acb9f97bec0dfa31593e58b48c57f94fe55a",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "contact",
     "https://atomicdata.dev/properties/name": "contact",
     "https://atomicdata.dev/properties/description": "`contact` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:8a80702f83f5d421a403a6a6fb079e8e30b71aa38b3c7a932d05c8e760defef7",
+    "@id": "atomic:prop:0e11c01e1db60600ecb92a2c09c77b13c8c1dd6236a316369f3972874691b822",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "contact-person-id",
     "https://atomicdata.dev/properties/name": "contact_person_id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:e9e501befbeb8e5a24aaf7599bfdfb18ecda73b86aa6fff29966952a4cfb97a8",
+    "@id": "atomic:prop:932c54ffebc0cc976263628437b7ec84e1c66781a207247351b5a5eb3bd29bd3",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "contact-person",
     "https://atomicdata.dev/properties/name": "contact_person",
     "https://atomicdata.dev/properties/description": "`contact_person` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:42c98e6dff08b97f599e80c81cbe8bbb148da900637d8b3fea40cf2fe227b192",
+    "@id": "atomic:prop:2745c094395a51c138ffb71f25ff96a027a927a98d2bb8a6467e0adac251def9",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "estimate-id",
     "https://atomicdata.dev/properties/name": "estimate_id",
     "https://atomicdata.dev/properties/description": "`estimate_id` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:d53343bfe246f0f030ab09cb07fc28f51ff7ebad1975927c2ea9d2707b805f21",
+    "@id": "atomic:prop:591462b87a974a932300aa82078f232cf03ad67b91e93cbb144146202402fbd0",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "estimate-sequence-id",
     "https://atomicdata.dev/properties/name": "estimate_sequence_id",
     "https://atomicdata.dev/properties/description": "`estimate_sequence_id` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:c0877a14ba5d8bb6f95a44401ef86942a5ec9e3654655bd0689d8325249a94e8",
+    "@id": "atomic:prop:e28401383c7738f50a306f5df53f602f6f9369e302a1b9cb4016770983bc60ad",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "workflow-id",
     "https://atomicdata.dev/properties/name": "workflow_id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:e0e9912859fe550bc9e7b171450920f726254f061f6725e9ccb14fbbb2cfc244",
+    "@id": "atomic:prop:c2a69def50cf5f9b5b79564ca83447f28f725a419001c9478924e197226c3656",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "document-style-id",
     "https://atomicdata.dev/properties/name": "document_style_id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:70cf3529c7b0e13f72487a9ce9b17dfa23d43e07934da09d79728bf991ed8cde",
+    "@id": "atomic:prop:57cf5dc6f7f3dae29546d32df550beba222b548dfea3040ad80b0823f672790a",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "identity-id",
     "https://atomicdata.dev/properties/name": "identity_id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:60996642c193204da37e7501ba8c00e43918c61f5f3d3847e97ef615c897bdc2",
+    "@id": "atomic:prop:ccb53136509133eda23a4fbf4ac1585fb350568df945993e4a2c2a70bb41cbfd",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "draft-id",
     "https://atomicdata.dev/properties/name": "draft_id",
     "https://atomicdata.dev/properties/description": "`draft_id` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
   },
   {
-    "@id": "atomic:prop:2ba21e0fc23b32d6814d1b4f87539c5cfb70b0fa01b52de3f7ccdedcf2a9ec80",
+    "@id": "atomic:prop:f9d1d34ee08b4d64659148e5473e35ed9c2da29790469523446a57e0ec38d6e9",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "state",
     "https://atomicdata.dev/properties/name": "state",
     "https://atomicdata.dev/properties/description": "`state` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:fcbc2b71f600dad7bbc89aa4b5efe001918d614cb484d102b5ee455c022003ae",
+    "@id": "atomic:prop:189b025ecedad7caf980c12cb8058878b49a6cf481d9b5e7556d82e5c7153abb",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "estimate-date",
     "https://atomicdata.dev/properties/name": "estimate_date",
     "https://atomicdata.dev/properties/description": "`estimate_date` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
   },
   {
-    "@id": "atomic:prop:5b6971ab3dbb76f18b157aab07ad2ca1239f6c5f4bb8c6ec1aff107d1d0fa9bb",
+    "@id": "atomic:prop:5705c8b06713443ab19eea7d125b55f2923bca93b0a1eb46f003467aa6178901",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "due-date",
     "https://atomicdata.dev/properties/name": "due_date",
     "https://atomicdata.dev/properties/description": "`due_date` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
   },
   {
-    "@id": "atomic:prop:7c265544db14610db9ac55911830b685f0043731fdd743152564ac575150a2e7",
+    "@id": "atomic:prop:5476e8fed9bce7ef644dbb2a29ca04ef8a3c4c0c477e5d72d820e119329f403d",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "reference",
     "https://atomicdata.dev/properties/name": "reference",
     "https://atomicdata.dev/properties/description": "`reference` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:9188f06cba0b2e1b581a3fcef6ab21694045525dbcd72e8f43935886bef6ddf8",
+    "@id": "atomic:prop:52310390545a18bae51a41b7a555d223592fb7576e3526cc9ec84c6f1142cfc0",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "language",
     "https://atomicdata.dev/properties/name": "language",
     "https://atomicdata.dev/properties/description": "`language` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:4d5b83b84aff845ba8f71651dd206ecdab99d847552e05ad93b718253fda064e",
+    "@id": "atomic:prop:3a72106de4e3334b0e8391ad67f3ad4cbb8c65644644f8faac748c23b4cd3707",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "currency",
     "https://atomicdata.dev/properties/name": "currency",
     "https://atomicdata.dev/properties/description": "`currency` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:75250add5f254e69488415e34d4103f98b537fa13f82afc0eeab14430270d7a3",
+    "@id": "atomic:prop:8b64af6e2be5d973ff0d555502b037e4e015910ca847d308ee7a59ff40a0fa06",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "exchange-rate",
     "https://atomicdata.dev/properties/name": "exchange_rate",
     "https://atomicdata.dev/properties/description": "`exchange_rate` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:d8a6b1c1a98f4b5d287d33e6322a7a92d160247c38337ee4895d399d131bae4a",
+    "@id": "atomic:prop:aa1db61c86c6f7676fdeb067b5d165a7e947c3999902b8b42c6b92f62c80fe3c",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "discount",
     "https://atomicdata.dev/properties/name": "discount",
     "https://atomicdata.dev/properties/description": "`discount` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:14dcc455970b3a154d94fc11613d8e407026ca357c559a936931dc5109c4a47e",
+    "@id": "atomic:prop:a3433d90b9c8a69bc316f17d186f978b100dbf31b68e69a237f7051694a0a4dd",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "original-estimate-id",
     "https://atomicdata.dev/properties/name": "original_estimate_id",
     "https://atomicdata.dev/properties/description": "A unique record identifier",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:b19a341c41217f6623852b935baa317118cf22a049e5507180733c7ac2831c3b",
+    "@id": "atomic:prop:a8780323997e7280c33a8542ee16664a69022d4a9370fe4f5c1349f1e385df76",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "show-tax",
     "https://atomicdata.dev/properties/name": "show_tax",
     "https://atomicdata.dev/properties/description": "`show_tax` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
   },
   {
-    "@id": "atomic:prop:d23f35db0f4f3a2efb469b38f3ed8629a6de581660cd8137867360419fd68b66",
+    "@id": "atomic:prop:f63171e7ab5e72a50b9b8b0ff4a3e384f006159b0b54c155fda16b310a9be75e",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "sign-online",
     "https://atomicdata.dev/properties/name": "sign_online",
     "https://atomicdata.dev/properties/description": "`sign_online` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
   },
   {
-    "@id": "atomic:prop:d3fb0d213567af9c5578cea14486eb1c6a021ec4a25132f08d79ee7f33874631",
+    "@id": "atomic:prop:ba7797c621220bf7525f1089e6b9fb01bc64e0e2ce32fafde6f5fd37b4e99ac0",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "sent-at",
     "https://atomicdata.dev/properties/name": "sent_at",
     "https://atomicdata.dev/properties/description": "`sent_at` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
   },
   {
-    "@id": "atomic:prop:982371c72b69015b8b00f74f4dd3e7a82e7566caaba23c49ecc29399fd0e07a6",
+    "@id": "atomic:prop:3af23508dc36435cc0078094039927633e8cda14615bcac72252c66b4a0bb638",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "accepted-at",
     "https://atomicdata.dev/properties/name": "accepted_at",
     "https://atomicdata.dev/properties/description": "`accepted_at` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
   },
   {
-    "@id": "atomic:prop:b7512808cfe7c24074481f1abe40af01062dea6ec5d84067388e563711049dd4",
+    "@id": "atomic:prop:2d92c088efb4948f3e0bbf11553233653e7917c50390a5d8d173acfa20eb9b55",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "rejected-at",
     "https://atomicdata.dev/properties/name": "rejected_at",
     "https://atomicdata.dev/properties/description": "`rejected_at` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
   },
   {
-    "@id": "atomic:prop:a0d1e8ba0f5a58d8107598d948bd86860e1a6a5c04fe478b0d18c1215c94062b",
+    "@id": "atomic:prop:fb22e6b4d96594ad851151bfd03072bfba797865b7e2c2f26fc1362c2d9b780d",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "archived-at",
     "https://atomicdata.dev/properties/name": "archived_at",
     "https://atomicdata.dev/properties/description": "`archived_at` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
   },
   {
-    "@id": "atomic:prop:5bfbe78d08b46ce1841dc6fdd5bd706ab364312961df844713bcb5766da64ffc",
+    "@id": "atomic:prop:f9a236e3599bfdd58f5b3ed88123903a8d5d89621bbefca6847012a4ed946eae",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "created-at",
     "https://atomicdata.dev/properties/name": "created_at",
     "https://atomicdata.dev/properties/description": "`created_at` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:2ca4b1b770c10cafc59e96aabec2ad3dcf3a4b3f7b100ce00721e8d86c7cb667",
+    "@id": "atomic:prop:e55d868e64e9d9822428dddd44185dedcdc30c3dad4997782a040986a97d4c40",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "updated-at",
     "https://atomicdata.dev/properties/name": "updated_at",
     "https://atomicdata.dev/properties/description": "`updated_at` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:85447d03bfb40d874389c6c7cacb81fd767c3f75cae18a7b3b5d0fa2ebf9aa0a",
+    "@id": "atomic:prop:3baf5d74faef49097abba2d55891d59a3e5dd82777210d5b8c5d2eae6f31dab2",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "public-view-code",
     "https://atomicdata.dev/properties/name": "public_view_code",
     "https://atomicdata.dev/properties/description": "`public_view_code` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:3fe9c065faab6a0620274430a1c80458c31137d59f2690c3b832a758187f535b",
+    "@id": "atomic:prop:ec130ddfce2500da140e2642f5d0b8cfb32aeb23a7c9001aea5df60841600a0e",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "public-view-code-expires-at",
     "https://atomicdata.dev/properties/name": "public_view_code_expires_at",
     "https://atomicdata.dev/properties/description": "`public_view_code_expires_at` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
   },
   {
-    "@id": "atomic:prop:33e3411c465943c43a0a4413345c3b834543cdd0fa593c5e3dd1659d4fc6d776",
+    "@id": "atomic:prop:efa3258d546303c827c3978156b57b4d69d5af688f06f4d645ffa414bb62f30d",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "version",
     "https://atomicdata.dev/properties/name": "version",
     "https://atomicdata.dev/properties/description": "`version` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
   },
   {
-    "@id": "atomic:prop:04173875f8e8a8f5345033b95d9249beab0e31411de717e3a45db6a1954c5daf",
+    "@id": "atomic:prop:e67eda825d212f2a9800cc2d34c33fc9b0118000bc20d47bea23aacdfbaf40ac",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "pre-text",
     "https://atomicdata.dev/properties/name": "pre_text",
     "https://atomicdata.dev/properties/description": "`pre_text` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:6e12f7abd36587fb0a3a2b2a5d803a686d539a0abefa466d013df7d39ffabfa1",
+    "@id": "atomic:prop:b842ae316d923299532d9cc8779c9b4d462da1239c70adfd854bee8fd4b989c5",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "post-text",
     "https://atomicdata.dev/properties/name": "post_text",
     "https://atomicdata.dev/properties/description": "`post_text` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:6b36b4b830c70c2822cd13cf21c9724c237bb00351d7ef0a0285241132698a1c",
+    "@id": "atomic:prop:94c596e66840ee914d5410e0401e95f768950b6eee9b5fabbd4c69ce4a7f1de0",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "details",
     "https://atomicdata.dev/properties/name": "details",
     "https://atomicdata.dev/properties/description": "`details` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:f51514060a606af8d0009f05201109200d85f59f73efe0643ebcc780ae1ae362",
+    "@id": "atomic:prop:a474d862e05e5e9a279b2c176b0efba0d6bd42680801ad915c1625bbc84c7c00",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "prices-are-incl-tax",
     "https://atomicdata.dev/properties/name": "prices_are_incl_tax",
     "https://atomicdata.dev/properties/description": "`prices_are_incl_tax` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
   },
   {
-    "@id": "atomic:prop:77a693aee5a5e3ca4318bce81db6df8ab10eed13b7eeabac9432a5ac51a7c8be",
+    "@id": "atomic:prop:a7daf82dc6c6333f60d609461bfde853d11f6f614281c7ea5449bf69527ac4ce",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "total-price-excl-tax",
     "https://atomicdata.dev/properties/name": "total_price_excl_tax",
     "https://atomicdata.dev/properties/description": "`total_price_excl_tax` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:d7357ea0c8fc722bdecf301014ee4e4f17de56d2152b75996f8f836fbe8003a5",
+    "@id": "atomic:prop:d4b7f5fe467a02e8889b04f88d5938c182ac5496edcd339b5833f7c9426652c0",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "total-price-excl-tax-base",
     "https://atomicdata.dev/properties/name": "total_price_excl_tax_base",
     "https://atomicdata.dev/properties/description": "`total_price_excl_tax_base` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:03d8d7a4612320ee8b812aead47efc1f265b5c1affacb83881aaa644e31e7cfc",
+    "@id": "atomic:prop:d714ff1fd2405a979fe771709d3cb78a53c3f508d1233a6120e5741ae9589f07",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "total-price-incl-tax",
     "https://atomicdata.dev/properties/name": "total_price_incl_tax",
     "https://atomicdata.dev/properties/description": "`total_price_incl_tax` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:1b388e9e93780ded4081f3d9df6fa155afce17d37b527cc207e4f8d2652413cd",
+    "@id": "atomic:prop:40dce96e5c4ce9f16af0424886449ddceb2b272199fe7bcfefbc0265d0b30a9e",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "total-price-incl-tax-base",
     "https://atomicdata.dev/properties/name": "total_price_incl_tax_base",
     "https://atomicdata.dev/properties/description": "`total_price_incl_tax_base` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:649776acabb64c837b2d04b591ae93a9738904c3e35d424447ddea2523cbf19e",
+    "@id": "atomic:prop:106a55470964c487f2e7739843a6cc68d438dc14d80ca31f3085ebf7fa69a05c",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "total-discount",
     "https://atomicdata.dev/properties/name": "total_discount",
     "https://atomicdata.dev/properties/description": "`total_discount` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:84b7e07dc24951e44f1a814fa7f1d8a74dd33a9037a4aac0079425fe4f39a645",
+    "@id": "atomic:prop:abfa8c9871d00c2a232a8051478b55270aa6ce2fe6822af9eb3fc5597018dfb9",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "url",
     "https://atomicdata.dev/properties/name": "url",
     "https://atomicdata.dev/properties/description": "`url` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
   },
   {
-    "@id": "atomic:prop:5aeea03ff40fe5e6b16ab2ec57c516b16b75dacff7b96b36a07fb22d455268d8",
+    "@id": "atomic:prop:ccb26c2a5508ab64c571f635df7a77046817d1b2e70b8ed5952bbefa1db0d45a",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "custom-fields",
     "https://atomicdata.dev/properties/name": "custom_fields",
     "https://atomicdata.dev/properties/description": "`custom_fields` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:8de15d6c9171276d1ad2f70950e6ad9cc2abd1de06e1ff54ed01aacd3791acc8",
+    "@id": "atomic:prop:ec7f8eefa81184a8c745617aec3c177608be3727c82880dd5679feb30219bf3b",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "notes",
     "https://atomicdata.dev/properties/name": "notes",
     "https://atomicdata.dev/properties/description": "`notes` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:b9291842022218b7a94ba638e62b5f572a3b14758ed74dac1de4171c903c586e",
+    "@id": "atomic:prop:5cfad151b35d6edb74abe8ac2d57c493ff2e01e4cfccdc89039579b9f6cadefb",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "attachments",
     "https://atomicdata.dev/properties/name": "attachments",
     "https://atomicdata.dev/properties/description": "`attachments` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:1526c947fa4cce67edabcca52a155b9bf61105967ec4f1a0f99b4395db5fdeee",
+    "@id": "atomic:prop:d4ed5a1197cbd6c8705867d8dace21c5da9e2c68c26390f12f91c61c6818d716",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "events",
     "https://atomicdata.dev/properties/name": "events",
     "https://atomicdata.dev/properties/description": "`events` of `estimate`.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
   },
   {
-    "@id": "atomic:prop:f41d09e2319e10bca57d24d56f1d46bd91f5dad1c29a47801bb6893a768cce7a",
+    "@id": "atomic:prop:5ff4ac59e5557e9730c0997b29c4a4600420e8916c0af876e9655c27e37e26b8",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
-    "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/estimate",
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/estimate",
     "https://atomicdata.dev/properties/shortname": "tax-totals",
     "https://atomicdata.dev/properties/name": "tax_totals",
     "https://atomicdata.dev/properties/description": "`tax_totals` of `estimate`.",

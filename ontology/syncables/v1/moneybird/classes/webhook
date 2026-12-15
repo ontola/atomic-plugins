@@ -1,22 +1,22 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/webhook",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/webhook",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/webhook",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/webhook",
   "https://atomicdata.dev/properties/shortname": "webhook",
   "https://atomicdata.dev/properties/name": "webhook",
   "https://atomicdata.dev/properties/description": "The `webhook` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:003e73d3afb019c7cd3386f23109c1c65ce97d79e2acdb146d98afdae127f654",
-    "atomic:prop:249e5025f56aa824beabcfe3e461f9b8b762b68fe172395b0eaca14b87446862",
-    "atomic:prop:39f2d85e017f44de4fd4f74eed95793b6719f79289aebcccf1ff9496889cff77",
-    "atomic:prop:617f0a0dbbe34ef8fdb30400f9e1c4478ff3b077867982d8453aaa24c53736e7",
-    "atomic:prop:a17899a490de03851a8b20c6f791a1bb33b16693dbd4d7af84849f69f9b94ef6",
-    "atomic:prop:b62f0d72d2a92a553698c720dae5d5f645e42075c76cc85be7bf6d6d91083289",
-    "atomic:prop:d5e765f39fd7297e3d30a56ef9cadf6169c324a8e3a6083708e765e55b6b6a33",
-    "atomic:prop:e9a03dd94932e98898518be022cb589547cb90eefe866b81fbc819a3af56a236",
-    "atomic:prop:f68cb9ac3e7b8b8533e7861180d8b639e87b4d8110bbde53e848faadeb825e67"
+    "atomic:prop:2cea1ffadfae1cc95efa4337af519af0319d75eb72c951d0a85dd2a239308de8",
+    "atomic:prop:3866391c4e5b81414553e7a544632ef9ed542833c7af9606764bfde5caddd9cd",
+    "atomic:prop:5f8090ae60228a39fd3f0e32a7181b24341748f9c06bc5bb454a9581a439ec98",
+    "atomic:prop:8787024ee88ccb59f75622a8f133a95d298d3699c469324d53a6c5b92249f060",
+    "atomic:prop:a98caa4e030e7c0b126e0c371c97fb27a328d4d907f01fe2a33725bd0cea4af6",
+    "atomic:prop:b5f75cd203975899d5e64ae4aee120c9da06b88b68adfbe5652ade6bdf84bd5c",
+    "atomic:prop:c701dfd3c79e9b5ddc21a24a2dc4beca6a3acae9d0fec02ce8fa1dc226e7c0c4",
+    "atomic:prop:ce317ffbcec722db5368bb19dd473775cfd3c60e2c59456be8c6d0bf64762477",
+    "atomic:prop:ed3faa8be8d2825e64c80348193649d651e5a050da44adf07f424e0ade87a00a"
   ]
 }

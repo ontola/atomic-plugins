@@ -1,30 +1,30 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/classes/timeentry",
+  "@id": "https://atomicdata.dev/syncables/v1/clockify/classes/timeentry",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/timeentry",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
   "https://atomicdata.dev/properties/shortname": "timeentry",
   "https://atomicdata.dev/properties/name": "timeEntry",
   "https://atomicdata.dev/properties/description": "A time entry on a Clockify workspace.",
   "https://atomicdata.dev/properties/requires": [
-    "atomic:prop:13ba0468ad57df931d2ae368c2c835857e0c17c1005029af55e188434bd17c0c",
-    "atomic:prop:7f4e2d23edb6e2d7fb649035aeb0120612f6439ac81b33c4ea6c799a3626333d",
-    "atomic:prop:d0b66816ad694a27f41e8f234117f7d561312bda7af8e1206b0f413d6def3c05"
+    "atomic:prop:17cf7fce6174cf83d635200264a33cac32f33cdd121e98da05b59804b5581273",
+    "atomic:prop:6bdc568241e4bfe8cf01a29e6cc0ac51c2fd3c402f27273cc4074ca55bebae8a",
+    "atomic:prop:868361f47911acdc95f866ad13e67e8258f82b54f851411c80e08d25ef9f40aa"
   ],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:066265f6aaf35d4af8b7c65353014aba845b2924f0d0c435fac5dba0e783a1c2",
-    "atomic:prop:0d410c8908059b38585f24c49ffaddaeee95e194a195e42ed827cfc660fcacbe",
-    "atomic:prop:246d47e71daf3bd233849f92e88520d5896d2ab3acb74a87237ba58f1cfc0d75",
-    "atomic:prop:285f67274490380c82d8c20e437a425051ace66e02feda5af7504acd6e6339d8",
-    "atomic:prop:586b737897ff34558c0c6207a85ce2cf3144d38d13e0f84c730ad75863f0e4e5",
-    "atomic:prop:5ea269f103af51eb425e48677a4a124cb10f2f13116e2d0105db35dc5380cf3c",
-    "atomic:prop:9245efa7423bfdf3eb97cf7787f9545c98625561033ebe9844d1ebce5d69e150",
-    "atomic:prop:92c4ac15b8f93d9ddd1799730f55c6424c59028d37b931da7a639c47b95ea263",
-    "atomic:prop:d9b2f199f7e6e765301dc1806f84f359223e269ead8b7ac285470da204966eb4"
+    "atomic:prop:0132c99627955fa8977a52303f1dd2f688440849d5df792c93c939f431d2554c",
+    "atomic:prop:24f3b98830f0feda89d09aa39bba83799563e9ca1b3a38c58841e6f553fa8db5",
+    "atomic:prop:4c092e5cf62087a7d0406e3f3a8d320c9293fa440a6ff0ada103a4487e286951",
+    "atomic:prop:607b5567e7218fb183357696b5aebae89d396a96b4f9dfa8aa7f2e3060f72dbb",
+    "atomic:prop:6e7e6d5ab03db182bdd2e371912ed2d5be3c36e9cdec9a7be12976886470bab2",
+    "atomic:prop:9d9c111a3ea67a19723e404a9263520670f8ba1e6a2ca166a7ed40f35dc5900d",
+    "atomic:prop:b17d1a058da19d399b37f762d2fad25596e51fed512f823a5ab6cb60c0110eee",
+    "atomic:prop:ed6f997cc1db4e8a95b3ec9bdc6c4c322c8d3ac2b8092888ec016352e5e4996b",
+    "atomic:prop:f5a48416e6ed022aff20d4517219227b35dc7332a3b2332f836e22895677a88a"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:5ea269f103af51eb425e48677a4a124cb10f2f13116e2d0105db35dc5380cf3c": {
+    "atomic:prop:6e7e6d5ab03db182bdd2e371912ed2d5be3c36e9cdec9a7be12976886470bab2": {
       "enum": [
         "REGULAR",
         "BREAK"

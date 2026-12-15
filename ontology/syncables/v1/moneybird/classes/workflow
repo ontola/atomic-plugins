@@ -1,29 +1,29 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/workflow",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/workflow",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/workflow",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/workflow",
   "https://atomicdata.dev/properties/shortname": "workflow",
   "https://atomicdata.dev/properties/name": "workflow",
   "https://atomicdata.dev/properties/description": "The `workflow` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:075994a1cf69bf38473dbc340756758e5883cba33d1fbf88d12eb4370fd6624a",
-    "atomic:prop:0d4f6eec4441c94e92926d5c8b7876a744ae144bf5a6d5be5041ac2e06aaaa2b",
-    "atomic:prop:1722fab16b4315fdf232e3546c6d86879166f7611dd9aa70c4af3b87cd5938b0",
-    "atomic:prop:3789eae2c75710b222a036dbd5aa4fe179819f4630a606e0172151a7f6b18b38",
-    "atomic:prop:3f9b5c434165c48ddd908595340e37f3f99c7a31e00fb57b728661dae8ba34cd",
-    "atomic:prop:42369b3073d4f0c53a235090ffb57847c3190e03ce35599e5a75b7b035a47166",
-    "atomic:prop:5dbbfb72af87b9f50938d725e9a14dfc377b5a02f318ce1e18f9d522ffd31550",
-    "atomic:prop:61c52c3d04559dc413a0fc718453782a44cc06bb4e3d8da7f100e1b59eb08689",
-    "atomic:prop:976b3a3b786c5fdabaf54044f17a6cddef5379ca7f6dea3bcafc05b5dadb6f0e",
-    "atomic:prop:b80587b7a3fdf6e8deb31a77eb52d47c09f9894980bef7380244c1eafea4b70e",
-    "atomic:prop:ce322761d0cac7de9dccf824c484669fd1ee11f2de4a91c93de14bf17cd81a7f",
-    "atomic:prop:dc32a01402ecc2a0fb7e68537ee819fed14e3c5ef0433ad2879511356131e045",
-    "atomic:prop:df877fa3a2f97a6659e52d9ce2b5402e9e1bcaae19bf913690e66cec54398a5a",
-    "atomic:prop:f5fc4ce2cd1305431dd1bc8465961f95f945cfe74d8d916ac9e8466445f2d9d1",
-    "atomic:prop:f8d4dbf2d3a0f01985a88deb53a0ee48fa183cee20ab7493f68ea2eabdf0f9d4",
-    "atomic:prop:fcaeaaa649188021925d6b4b489fb9b2ee71f12f275155d2a59f996bbc2f777d"
+    "atomic:prop:05967eb249485993d75dfa3219e76d5ecfbaed5921032faf3f34f14e227d28a3",
+    "atomic:prop:1f3097e65f7c730089fe3ac8bb81977bcad29bfcf0d776d7b5df4885c1480c10",
+    "atomic:prop:27ac1b29d044f985911cb490e7fce8b44a09bd3d4e1a4b4635f1a302f774183a",
+    "atomic:prop:4359ce1aadd9a8079c1d9d9c2963017e9590185dac0a897eeaee5c3f8bbe04a4",
+    "atomic:prop:4f2f78cfea530c83ef1bd221acf779b2ed8b7ab87f93d130694b68a212f044b3",
+    "atomic:prop:5118496f2d02025e5887951dc853ce5389ffaa1c074cc0720c9147b8f1be0e13",
+    "atomic:prop:77278a9e316363ac4703dacc855bfa0283e774020fcb655af13a9dded1f24f08",
+    "atomic:prop:89bf9ca0e09e00fd389c8f42c291df0f253d354189b271ea469556d90c0d5f36",
+    "atomic:prop:8df0c9f10f0464ecdb152c252fb8cb109728c77bb2479ccbfe7681db110274d0",
+    "atomic:prop:9543bae72f541000772737415b78c0ce7f0976f7dbc714a755702a0bab34cc14",
+    "atomic:prop:a7a00321fd65687719a395fe75cece306a402e383ab18d8a1f846f4fe3066fca",
+    "atomic:prop:a9b25c1743071f49b817870e98e4561ba72b7d247fa7849a4da3130b76834244",
+    "atomic:prop:af3e1f88e700a5d51e6f4e354f758b678f8e87bd580de58bf08bc4ae772cc8a4",
+    "atomic:prop:c78c7c900f89b1ee7f88cb0e7798a2df452c1f0f47bf127a0f0dbc6d18b3eaf0",
+    "atomic:prop:cc8750f93a8c54b9ce2a82249ac72c2d14051d354a39c4a0457cf72d50d5e70d",
+    "atomic:prop:e2011ce540960c8886400685342679ae0e32fed942cf0d6f213f6a0adae3bb64"
   ]
 }

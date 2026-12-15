@@ -13,11 +13,13 @@ import {
 import {
   atomic as a,
   DATATYPES,
-  readBase,
   root,
 } from '../../../ontology-kit/ontology.mjs';
 
 const version = 'v1';
+// Syncables terms have one source, served at atomicdata.dev. The files under
+// ontology/syncables/v1/ are the published definitions, not the subjects.
+export const SYNCABLES = 'https://atomicdata.dev/syncables/' + version;
 const catalog = 'catalog/2026-11-20-reference-links.json';
 const overlays = new URL('../../', import.meta.url);
 const pages = 'https://ontola.github.io/atomic-plugins/overlays/';
@@ -54,14 +56,14 @@ function withItemSchema(doc, declaration) {
   return { ...declaration, schema };
 }
 
-export function platformFiles(platform, document, base = readBase()) {
+export function platformFiles(platform, document, base = SYNCABLES) {
   if (!slug.test(platform)) throw new Error('Invalid platform ' + platform);
   const files = new Map();
   const index = Object.create(null);
   if (!Object.keys(document.components?.crudResources ?? {}).length)
     return { files, index };
   const doc = prepareDocument(document);
-  const namespace = base + '/syncables/' + version + '/' + platform;
+  const namespace = base + '/' + platform;
   const classId = resource =>
     namespace + '/classes/' + ontologyShortname(resource);
   for (const resource of Object.keys(doc.components.crudResources).sort()) {

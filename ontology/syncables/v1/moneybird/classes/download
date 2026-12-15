@@ -1,22 +1,22 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/download",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/download",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/download",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
   "https://atomicdata.dev/properties/shortname": "download",
   "https://atomicdata.dev/properties/name": "download",
   "https://atomicdata.dev/properties/description": "The `download` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:27433da99ba17a792936abcd28d8dda7adb5f15f2c0b3992cb7a5246f5ee6fe8",
-    "atomic:prop:47f8f8974b94f5b172593f62648e9f646cf2fdac2409588866ea675346c9af8c",
-    "atomic:prop:9c7c4816de68495f98aa21161fff5a73a330dd479cb8e42bdbf255ceee667514",
-    "atomic:prop:a92e82129852341df0c258cad43ca14176fd055ab71e827e4918e8699e63fca2",
-    "atomic:prop:b4e4690231674d23253875568c469b79861a1d18076782bc0506771d194cdf2a",
-    "atomic:prop:cf934514bb2265c1bd3cf0fe6dabaa1da1777e13a10f8312e64f23c1b9fe6f02",
-    "atomic:prop:e0df14b5aca32739eae02f7f5c15b9c1b7aa1b296e75f5e44c9d11b3b269d266",
-    "atomic:prop:f19cb69f11fc529199b5192d2ad30713b7db593c45fdddc831b60038acf072c6",
-    "atomic:prop:f2a766b6c64405a0cf3c3eb46a2d612c31929286b30974389bd94e3b25062084"
+    "atomic:prop:00e00fac246eef225366a4255ae5052c0cee619a85b2652ad98e7c8dcaa172d8",
+    "atomic:prop:33191e6eb386c433eddcbe46d423c1cbf4c952887c2388471181c61f812bcddd",
+    "atomic:prop:3ea71078ce37a243766fc0b9281800b15304e52ca242cd74d87f8bea51350bfa",
+    "atomic:prop:4aa5992b37366a6837355983bd6ecc47efdffde47e578a0c942866738654d2ab",
+    "atomic:prop:764c8309e60ac7009f6ec673c0780fdd26bd73e6f6a80a111d560ab3b222fa0e",
+    "atomic:prop:7bf2b07d05b74526f215e3bab828ca4eb979721dd4c82d6a733c3c363452268c",
+    "atomic:prop:c72ae5832609d6690b2ff9403815f72e931f265e29a8d8d39390ece8cc414e88",
+    "atomic:prop:ca2cde8c1451d0dfda5864b09cbf8c1009d9767ad0b5ab1b9e6e14b454c66bb7",
+    "atomic:prop:eb1b14213ca2b3d48f4008120aa5bb398a90966cea11d432c7a708572f64b617"
   ]
 }

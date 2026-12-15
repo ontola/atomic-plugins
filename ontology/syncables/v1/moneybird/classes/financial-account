@@ -1,24 +1,24 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/financial-account",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/financial-account",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/financial-account",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-account",
   "https://atomicdata.dev/properties/shortname": "financial-account",
   "https://atomicdata.dev/properties/name": "financial_account",
   "https://atomicdata.dev/properties/description": "The `financial_account` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:0a1f697d09f3d3eb912b9bda748043001a0ce48baa4010bebe3dd72b97c5ccbd",
-    "atomic:prop:0a723c89c49654226f020c2db8589370f1de3e2decf030f40012fcb391eef3ca",
-    "atomic:prop:1729e26d7f08ad6f36e9250edeb82ed76c02f8b571b6906f48d20ef7426f1458",
-    "atomic:prop:26f184652807606d2a230126d2b10601d5239b21e45a1c9f46c28d52bb8eb245",
-    "atomic:prop:441289628bafe7033ba0bed4bd6458ae663e29d7acf0b32838a680f771d959fb",
-    "atomic:prop:4be599a72c0c256cde80ee88545cb849a42319e4f3fce9b1d446857f99619b51",
-    "atomic:prop:5668cf77663206b6af1d91d01334ff17d3348e0eb8d1efdd73e5f3868ca6214b",
-    "atomic:prop:7b45d871d048dbd03488e74a2f4f8dd86d801d65fbd591db90681694fa48cd82",
-    "atomic:prop:87cd025ba8795ac97986587ef03ba9cd9307895cf0d23e65e0a07c59e144b540",
-    "atomic:prop:b5eae6c2be87cefd33b834d3541497e58c6bed9bd55ae0907528ae9e5f7e4a83",
-    "atomic:prop:c99ac400748935eb4648fd77e01d13844974c093bd153494e7d798e888bfccd2"
+    "atomic:prop:1d241896b9bb5200a4104c3b4c230eb2f0ebee0c947b70536e84bdea8e601165",
+    "atomic:prop:4cb8328377f2e32f72834cd037d4ece67d3a35cde79f45db58d9674397de769a",
+    "atomic:prop:5b3fe3ae7087f73827df082379f9879bd918b1661d502fb44c307e5215862566",
+    "atomic:prop:67482ba3c9baf7504c12cedb246b9625c96dda950025f8bef7088dd6bf1dec6b",
+    "atomic:prop:77edfe58727ac0abcca0a9e08e9ed585d97994c0c0670b7856af81814fa86aba",
+    "atomic:prop:84b78c5338a5bdadfce54041f56f3a2d6d066c300e78f9131a3653d86eead1b0",
+    "atomic:prop:994897332879820f369599e54f37c0a51f3898edab521512b2d213188499fb19",
+    "atomic:prop:9ae502428c74c23a1e90b8d4632dd9014c9846505188c0f411b3909b6b72095f",
+    "atomic:prop:9c7a3911507cc6db4c0bf5b5b574ba3bd8700200d1931f5ff411e4397dc47629",
+    "atomic:prop:a040289289d5351d32ee736cf7af3d023ac546294f3d08d62be29ab45a58a116",
+    "atomic:prop:c1211e2e9f9d29516b98e285cbb76fb928ae9436b4eda7f92bae8c01c54525f1"
   ]
 }

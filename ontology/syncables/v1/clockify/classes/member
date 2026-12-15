@@ -1,19 +1,19 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/classes/member",
+  "@id": "https://atomicdata.dev/syncables/v1/clockify/classes/member",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/clockify/member",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/member",
   "https://atomicdata.dev/properties/shortname": "member",
   "https://atomicdata.dev/properties/name": "member",
   "https://atomicdata.dev/properties/description": "A member of a Clockify workspace, referenced by time entries' userId.",
   "https://atomicdata.dev/properties/requires": [
-    "atomic:prop:1b6261e323449b5702289313b072e0da719c69483e1df3f4569b101de4ae82a2",
-    "atomic:prop:9455cda40b19fa1744b007da48e2958c6c56c1d01186e6a4962a197b22b2cfd0",
-    "atomic:prop:b164b4d298455ede0a11b235441a62ca49154572b3c9617078bcc68e339f1df4"
+    "atomic:prop:3dec6f91b52c55fa85eadc43de927c3b5ec02c0e711a5c00afe3fd265b1e06ba",
+    "atomic:prop:ad667b20d6dea33266407c3f93e642f405465e020e463a18974dabddb2a82f67",
+    "atomic:prop:e4d40b48fd6d0a309543797763d5e50a89d18fb50c890006365d3cd1f9046d97"
   ],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:47f35b38b9a99a7a023692e8996fb7b136e0721bfe942a82fcb5ca5cd668b969",
-    "atomic:prop:593941a82e17539ccfdd47c6a766b7e850ce005e500bfabbb90dde47946384cb"
+    "atomic:prop:483b0a4e69a4de32df8df125b791f506e1b4b131134e4284e13b8247fad95753",
+    "atomic:prop:7f481f18090229996c3903a03c26a4cf096fea7bf87ecda96fff8e13a315c573"
   ]
 }

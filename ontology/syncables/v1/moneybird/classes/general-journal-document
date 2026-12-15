@@ -1,29 +1,29 @@
 {
-  "@id": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/classes/general-journal-document",
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/general-journal-document",
   "https://atomicdata.dev/properties/isA": [
     "https://atomicdata.dev/classes/Class"
   ],
-  "https://atomicdata.dev/properties/parent": "https://ontola.github.io/atomic-plugins/ontology/syncables/v1/moneybird/general-journal-document",
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-journal-document",
   "https://atomicdata.dev/properties/shortname": "general-journal-document",
   "https://atomicdata.dev/properties/name": "general_journal_document",
   "https://atomicdata.dev/properties/description": "The `general_journal_document` resource.",
   "https://atomicdata.dev/properties/requires": [],
   "https://atomicdata.dev/properties/recommends": [
-    "atomic:prop:18f9150985388a9985b1fbd802801471a9f63dffaa029199aa6857db8c30ca72",
-    "atomic:prop:20701c39d0176285c72e6819ec284f41ca8330b7ad1e04027811fce8aa2e402e",
-    "atomic:prop:2a5c0f480af25d3459b7a6002105455e5603e822f9063730c557e38a2ebc6dfc",
-    "atomic:prop:2a9dce12d7caaa28d7ff32e6b4384a9577520f47b727d53fa9f60245067b0c17",
-    "atomic:prop:5b1440a06bddcd62db94f24b5bc78626719cddc2cf6f48b7b43d1405a8525ab3",
-    "atomic:prop:7730a32f4bed37608ac7f952a6c0e5b44e7ecfc3af5e084e7a4ddb7a2d0007f6",
-    "atomic:prop:8e2ed7847987ea56b20ba19e4b949b17120d5e3ad6841992ccf586b215f9d2d7",
-    "atomic:prop:a671827dba7caf6086a7da3be8d9df0b5fd3dae39cb38f7b4778e39e3129a728",
-    "atomic:prop:b30301a8f035fc91ed8539818846ac6422948ee1011ad28a85c88317254d582c",
-    "atomic:prop:c41b39f8d4c86538ff80d1d6abafe9b404bb4058fbd039818b3b0b5fcde52db4",
-    "atomic:prop:d0479560f4fd2f4a6607e4af6240b036db45b7f978241ca6eed1c58bfb76578b",
-    "atomic:prop:e1aa379bfb450381dd9e2d17df7ae8222293dbe941f417c145b217eac3eb9946"
+    "atomic:prop:0dc4f43e9fd638f85ac6c5232753354d510eba44f34b68cc40e0dac8af100c11",
+    "atomic:prop:0ed957d6c376db146831430648be5ac4c6dc0fbd26f0ba5952850fdd724c9e69",
+    "atomic:prop:0f9900bbd76b67790bedc4c5d89cf37011aa3a07d29c30e9b084805253ce721a",
+    "atomic:prop:2b36e640be0dc5e5f1510fbaeb0b484d657645819d0a6a7b089a821a27449f0a",
+    "atomic:prop:324d17ec5b24ab8ab2b7e3f46e93b9bb48c34b0b3beee6d9fdb674ae41952304",
+    "atomic:prop:36a0e8d2e246c229a65f31ede30eefe80a6ba795d09aa7531117032f0f8dea91",
+    "atomic:prop:3795b2202f8535b3539ca8abe519add36d430b262e66358bd058fbc6daf3c078",
+    "atomic:prop:501e6910cf63fa1eaade0615d030cc37c83485b910089b054e85a58c6df05cb2",
+    "atomic:prop:9c05405dc7717ca23cdb7a121e009b10ab7d7a47b8ed805b57b07950f9eaa9f3",
+    "atomic:prop:bd1da8b89eb6e46448fad8cb70b89ec87eb346b29063fd3d2d277d5297d16768",
+    "atomic:prop:c84a7e6d747c163f80ab9e68d69151369d9beb617e6ef130df8793825f644f2a",
+    "atomic:prop:d1e0331d685118a3cbd84e5fe782899d3651bb25e835b65d6db7113ae432ed33"
   ],
   "https://atomicdata.dev/properties/constraints": {
-    "atomic:prop:e1aa379bfb450381dd9e2d17df7ae8222293dbe941f417c145b217eac3eb9946": {
+    "atomic:prop:9c05405dc7717ca23cdb7a121e009b10ab7d7a47b8ed805b57b07950f9eaa9f3": {
       "enum": [
         "fiscal_year_ending",
         null
