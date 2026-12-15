@@ -1,0 +1,341 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "gitlab-project",
+    "https://atomicdata.dev/properties/name": "gitlab / project",
+    "https://atomicdata.dev/properties/description": "The `project` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/gitlab/classes/project"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0041d89fa6ff3b9bad84deb2be598e69df1962a211a60170810fc59f56af7df6",
+      "atomic:prop:06c38f408b28fef730456a24273d004f707128a6f8b74fb1111890a0f339e281",
+      "atomic:prop:092cbe50522adc976558d885de55f2aab8f2f0b60bfdca0aa45644fab675ee97",
+      "atomic:prop:123a10fc13dfca339628ddf69e780932badce2b2f17bfb74a5dba061efbd97e9",
+      "atomic:prop:2069f759ad9ce9a98132bbd8e5ef02e390890ab712f5d8250b5e920b8220fc23",
+      "atomic:prop:3a9550a7fcb66af474d12a489188f37f3641c972e27e4350cabb23219d44a560",
+      "atomic:prop:4f2232ea8fc56ca77af2c01ae4476c01ea3f97524074c558796023b366188151",
+      "atomic:prop:5c5121a7ef1f582dfc5d321eed2f94220de4bffe6d3c24135a7db7394928a989",
+      "atomic:prop:6fa72d9341b8a67488eec36e0ede40895f1fd331c908efe00a90255811c7aa2e",
+      "atomic:prop:772657cfc0064ab4928058e7a2996d7cf13754f2ec28dce45e41412f285f30f0",
+      "atomic:prop:90379e280e7541918d2ec9ac00c1787a5b1cbf41c8b80eb95846d1c873520588",
+      "atomic:prop:9cc73494218bd58e33c9487ce12681bf53c4a908e06fdfd4b9b8e4489eca6dc2",
+      "atomic:prop:af6a72935808ec228b66cb16269c29000f578d763ba401ca35388916d50555c4",
+      "atomic:prop:b178a60935327bc3ed83365411e691217a47d0d0704dfe58b0f8c6663fbf414d",
+      "atomic:prop:b5f241fc03acf280284a3296c045671757480616d16b366b9e47f7cb443e8aae",
+      "atomic:prop:cdcba49c04e49ef39447b40ef1580be431f6dfd4e50f1b88a3cae3cc03ca378f",
+      "atomic:prop:d25ab02ffda7abb0306c7c92e5d5843bb876bfba3e4b4efcc718540ffc748a3b",
+      "atomic:prop:db5fd49b29d09189478d7013b7220a62981351046811751c6e19d5531e7426e9",
+      "atomic:prop:e4fa634b2230d9606072d8df2d012ca4a5cc61f12eb128386f08861868546632",
+      "atomic:prop:ed1ec6e450ff843c079d1822c498f146f9645a7b194eb6d989a156b35c08a4ad",
+      "atomic:prop:ee066eacfd0a47c84010470d721371e1ad070f7a2d0e28d7494fdad97b139345",
+      "atomic:prop:f0a919f8bb131c87b470c08197b6ed30894290179c5cf88428bb5d1aed02de3f",
+      "atomic:prop:f3e89128463635e5c0caa2c6d0762f0556fba91e28bd9fe69b50780a0d459469",
+      "atomic:prop:fd56adb209bf37e6132ccd275c7999776d07274d31182a4436d988e2c3a42087"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/gitlab/classes/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "project",
+    "https://atomicdata.dev/properties/name": "project",
+    "https://atomicdata.dev/properties/description": "The `project` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0041d89fa6ff3b9bad84deb2be598e69df1962a211a60170810fc59f56af7df6",
+      "atomic:prop:06c38f408b28fef730456a24273d004f707128a6f8b74fb1111890a0f339e281",
+      "atomic:prop:092cbe50522adc976558d885de55f2aab8f2f0b60bfdca0aa45644fab675ee97",
+      "atomic:prop:123a10fc13dfca339628ddf69e780932badce2b2f17bfb74a5dba061efbd97e9",
+      "atomic:prop:2069f759ad9ce9a98132bbd8e5ef02e390890ab712f5d8250b5e920b8220fc23",
+      "atomic:prop:3a9550a7fcb66af474d12a489188f37f3641c972e27e4350cabb23219d44a560",
+      "atomic:prop:4f2232ea8fc56ca77af2c01ae4476c01ea3f97524074c558796023b366188151",
+      "atomic:prop:5c5121a7ef1f582dfc5d321eed2f94220de4bffe6d3c24135a7db7394928a989",
+      "atomic:prop:6fa72d9341b8a67488eec36e0ede40895f1fd331c908efe00a90255811c7aa2e",
+      "atomic:prop:772657cfc0064ab4928058e7a2996d7cf13754f2ec28dce45e41412f285f30f0",
+      "atomic:prop:90379e280e7541918d2ec9ac00c1787a5b1cbf41c8b80eb95846d1c873520588",
+      "atomic:prop:9cc73494218bd58e33c9487ce12681bf53c4a908e06fdfd4b9b8e4489eca6dc2",
+      "atomic:prop:af6a72935808ec228b66cb16269c29000f578d763ba401ca35388916d50555c4",
+      "atomic:prop:b178a60935327bc3ed83365411e691217a47d0d0704dfe58b0f8c6663fbf414d",
+      "atomic:prop:b5f241fc03acf280284a3296c045671757480616d16b366b9e47f7cb443e8aae",
+      "atomic:prop:cdcba49c04e49ef39447b40ef1580be431f6dfd4e50f1b88a3cae3cc03ca378f",
+      "atomic:prop:d25ab02ffda7abb0306c7c92e5d5843bb876bfba3e4b4efcc718540ffc748a3b",
+      "atomic:prop:db5fd49b29d09189478d7013b7220a62981351046811751c6e19d5531e7426e9",
+      "atomic:prop:e4fa634b2230d9606072d8df2d012ca4a5cc61f12eb128386f08861868546632",
+      "atomic:prop:ed1ec6e450ff843c079d1822c498f146f9645a7b194eb6d989a156b35c08a4ad",
+      "atomic:prop:ee066eacfd0a47c84010470d721371e1ad070f7a2d0e28d7494fdad97b139345",
+      "atomic:prop:f0a919f8bb131c87b470c08197b6ed30894290179c5cf88428bb5d1aed02de3f",
+      "atomic:prop:f3e89128463635e5c0caa2c6d0762f0556fba91e28bd9fe69b50780a0d459469",
+      "atomic:prop:fd56adb209bf37e6132ccd275c7999776d07274d31182a4436d988e2c3a42087"
+    ]
+  },
+  {
+    "@id": "atomic:prop:db5fd49b29d09189478d7013b7220a62981351046811751c6e19d5531e7426e9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:772657cfc0064ab4928058e7a2996d7cf13754f2ec28dce45e41412f285f30f0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:e4fa634b2230d9606072d8df2d012ca4a5cc61f12eb128386f08861868546632",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b178a60935327bc3ed83365411e691217a47d0d0704dfe58b0f8c6663fbf414d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "name-with-namespace",
+    "https://atomicdata.dev/properties/name": "name_with_namespace",
+    "https://atomicdata.dev/properties/description": "`name_with_namespace` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:06c38f408b28fef730456a24273d004f707128a6f8b74fb1111890a0f339e281",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "path",
+    "https://atomicdata.dev/properties/name": "path",
+    "https://atomicdata.dev/properties/description": "`path` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0041d89fa6ff3b9bad84deb2be598e69df1962a211a60170810fc59f56af7df6",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "path-with-namespace",
+    "https://atomicdata.dev/properties/name": "path_with_namespace",
+    "https://atomicdata.dev/properties/description": "`path_with_namespace` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d25ab02ffda7abb0306c7c92e5d5843bb876bfba3e4b4efcc718540ffc748a3b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:af6a72935808ec228b66cb16269c29000f578d763ba401ca35388916d50555c4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "default-branch",
+    "https://atomicdata.dev/properties/name": "default_branch",
+    "https://atomicdata.dev/properties/description": "`default_branch` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:5c5121a7ef1f582dfc5d321eed2f94220de4bffe6d3c24135a7db7394928a989",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "tag-list",
+    "https://atomicdata.dev/properties/name": "tag_list",
+    "https://atomicdata.dev/properties/description": "`tag_list` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:3a9550a7fcb66af474d12a489188f37f3641c972e27e4350cabb23219d44a560",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "topics",
+    "https://atomicdata.dev/properties/name": "topics",
+    "https://atomicdata.dev/properties/description": "`topics` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ee066eacfd0a47c84010470d721371e1ad070f7a2d0e28d7494fdad97b139345",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "ssh-url-to-repo",
+    "https://atomicdata.dev/properties/name": "ssh_url_to_repo",
+    "https://atomicdata.dev/properties/description": "`ssh_url_to_repo` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:90379e280e7541918d2ec9ac00c1787a5b1cbf41c8b80eb95846d1c873520588",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "http-url-to-repo",
+    "https://atomicdata.dev/properties/name": "http_url_to_repo",
+    "https://atomicdata.dev/properties/description": "`http_url_to_repo` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:fd56adb209bf37e6132ccd275c7999776d07274d31182a4436d988e2c3a42087",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "web-url",
+    "https://atomicdata.dev/properties/name": "web_url",
+    "https://atomicdata.dev/properties/description": "`web_url` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:cdcba49c04e49ef39447b40ef1580be431f6dfd4e50f1b88a3cae3cc03ca378f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "readme-url",
+    "https://atomicdata.dev/properties/name": "readme_url",
+    "https://atomicdata.dev/properties/description": "`readme_url` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:f0a919f8bb131c87b470c08197b6ed30894290179c5cf88428bb5d1aed02de3f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "forks-count",
+    "https://atomicdata.dev/properties/name": "forks_count",
+    "https://atomicdata.dev/properties/description": "`forks_count` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:4f2232ea8fc56ca77af2c01ae4476c01ea3f97524074c558796023b366188151",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "license-url",
+    "https://atomicdata.dev/properties/name": "license_url",
+    "https://atomicdata.dev/properties/description": "`license_url` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:ed1ec6e450ff843c079d1822c498f146f9645a7b194eb6d989a156b35c08a4ad",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "license",
+    "https://atomicdata.dev/properties/name": "license",
+    "https://atomicdata.dev/properties/description": "`license` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:092cbe50522adc976558d885de55f2aab8f2f0b60bfdca0aa45644fab675ee97",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "avatar-url",
+    "https://atomicdata.dev/properties/name": "avatar_url",
+    "https://atomicdata.dev/properties/description": "`avatar_url` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:6fa72d9341b8a67488eec36e0ede40895f1fd331c908efe00a90255811c7aa2e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "star-count",
+    "https://atomicdata.dev/properties/name": "star_count",
+    "https://atomicdata.dev/properties/description": "`star_count` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:f3e89128463635e5c0caa2c6d0762f0556fba91e28bd9fe69b50780a0d459469",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "last-activity-at",
+    "https://atomicdata.dev/properties/name": "last_activity_at",
+    "https://atomicdata.dev/properties/description": "`last_activity_at` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:2069f759ad9ce9a98132bbd8e5ef02e390890ab712f5d8250b5e920b8220fc23",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "visibility",
+    "https://atomicdata.dev/properties/name": "visibility",
+    "https://atomicdata.dev/properties/description": "`visibility` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9cc73494218bd58e33c9487ce12681bf53c4a908e06fdfd4b9b8e4489eca6dc2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "namespace",
+    "https://atomicdata.dev/properties/name": "namespace",
+    "https://atomicdata.dev/properties/description": "`namespace` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b5f241fc03acf280284a3296c045671757480616d16b366b9e47f7cb443e8aae",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "custom-attributes",
+    "https://atomicdata.dev/properties/name": "custom_attributes",
+    "https://atomicdata.dev/properties/description": "`custom_attributes` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:123a10fc13dfca339628ddf69e780932badce2b2f17bfb74a5dba061efbd97e9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/project",
+    "https://atomicdata.dev/properties/shortname": "repository-storage",
+    "https://atomicdata.dev/properties/name": "repository_storage",
+    "https://atomicdata.dev/properties/description": "`repository_storage` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

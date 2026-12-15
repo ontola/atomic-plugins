@@ -1,0 +1,194 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "clockify-timeentry",
+    "https://atomicdata.dev/properties/name": "clockify / timeEntry",
+    "https://atomicdata.dev/properties/description": "A time entry on a Clockify workspace.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/clockify/classes/timeentry"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0132c99627955fa8977a52303f1dd2f688440849d5df792c93c939f431d2554c",
+      "atomic:prop:17cf7fce6174cf83d635200264a33cac32f33cdd121e98da05b59804b5581273",
+      "atomic:prop:24f3b98830f0feda89d09aa39bba83799563e9ca1b3a38c58841e6f553fa8db5",
+      "atomic:prop:4c092e5cf62087a7d0406e3f3a8d320c9293fa440a6ff0ada103a4487e286951",
+      "atomic:prop:607b5567e7218fb183357696b5aebae89d396a96b4f9dfa8aa7f2e3060f72dbb",
+      "atomic:prop:6bdc568241e4bfe8cf01a29e6cc0ac51c2fd3c402f27273cc4074ca55bebae8a",
+      "atomic:prop:6e7e6d5ab03db182bdd2e371912ed2d5be3c36e9cdec9a7be12976886470bab2",
+      "atomic:prop:868361f47911acdc95f866ad13e67e8258f82b54f851411c80e08d25ef9f40aa",
+      "atomic:prop:9d9c111a3ea67a19723e404a9263520670f8ba1e6a2ca166a7ed40f35dc5900d",
+      "atomic:prop:b17d1a058da19d399b37f762d2fad25596e51fed512f823a5ab6cb60c0110eee",
+      "atomic:prop:ed6f997cc1db4e8a95b3ec9bdc6c4c322c8d3ac2b8092888ec016352e5e4996b",
+      "atomic:prop:f5a48416e6ed022aff20d4517219227b35dc7332a3b2332f836e22895677a88a"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/clockify/classes/timeentry",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "timeentry",
+    "https://atomicdata.dev/properties/name": "timeEntry",
+    "https://atomicdata.dev/properties/description": "A time entry on a Clockify workspace.",
+    "https://atomicdata.dev/properties/requires": [
+      "atomic:prop:17cf7fce6174cf83d635200264a33cac32f33cdd121e98da05b59804b5581273",
+      "atomic:prop:6bdc568241e4bfe8cf01a29e6cc0ac51c2fd3c402f27273cc4074ca55bebae8a",
+      "atomic:prop:868361f47911acdc95f866ad13e67e8258f82b54f851411c80e08d25ef9f40aa"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0132c99627955fa8977a52303f1dd2f688440849d5df792c93c939f431d2554c",
+      "atomic:prop:24f3b98830f0feda89d09aa39bba83799563e9ca1b3a38c58841e6f553fa8db5",
+      "atomic:prop:4c092e5cf62087a7d0406e3f3a8d320c9293fa440a6ff0ada103a4487e286951",
+      "atomic:prop:607b5567e7218fb183357696b5aebae89d396a96b4f9dfa8aa7f2e3060f72dbb",
+      "atomic:prop:6e7e6d5ab03db182bdd2e371912ed2d5be3c36e9cdec9a7be12976886470bab2",
+      "atomic:prop:9d9c111a3ea67a19723e404a9263520670f8ba1e6a2ca166a7ed40f35dc5900d",
+      "atomic:prop:b17d1a058da19d399b37f762d2fad25596e51fed512f823a5ab6cb60c0110eee",
+      "atomic:prop:ed6f997cc1db4e8a95b3ec9bdc6c4c322c8d3ac2b8092888ec016352e5e4996b",
+      "atomic:prop:f5a48416e6ed022aff20d4517219227b35dc7332a3b2332f836e22895677a88a"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:6e7e6d5ab03db182bdd2e371912ed2d5be3c36e9cdec9a7be12976886470bab2": {
+        "enum": [
+          "REGULAR",
+          "BREAK"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:868361f47911acdc95f866ad13e67e8258f82b54f851411c80e08d25ef9f40aa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:6bdc568241e4bfe8cf01a29e6cc0ac51c2fd3c402f27273cc4074ca55bebae8a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "workspaceid",
+    "https://atomicdata.dev/properties/name": "workspaceId",
+    "https://atomicdata.dev/properties/description": "`workspaceId` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:17cf7fce6174cf83d635200264a33cac32f33cdd121e98da05b59804b5581273",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "userid",
+    "https://atomicdata.dev/properties/name": "userId",
+    "https://atomicdata.dev/properties/description": "`userId` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9d9c111a3ea67a19723e404a9263520670f8ba1e6a2ca166a7ed40f35dc5900d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b17d1a058da19d399b37f762d2fad25596e51fed512f823a5ab6cb60c0110eee",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "billable",
+    "https://atomicdata.dev/properties/name": "billable",
+    "https://atomicdata.dev/properties/description": "`billable` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:4c092e5cf62087a7d0406e3f3a8d320c9293fa440a6ff0ada103a4487e286951",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "projectid",
+    "https://atomicdata.dev/properties/name": "projectId",
+    "https://atomicdata.dev/properties/description": "`projectId` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:f5a48416e6ed022aff20d4517219227b35dc7332a3b2332f836e22895677a88a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "taskid",
+    "https://atomicdata.dev/properties/name": "taskId",
+    "https://atomicdata.dev/properties/description": "`taskId` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0132c99627955fa8977a52303f1dd2f688440849d5df792c93c939f431d2554c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "tagids",
+    "https://atomicdata.dev/properties/name": "tagIds",
+    "https://atomicdata.dev/properties/description": "`tagIds` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:607b5567e7218fb183357696b5aebae89d396a96b4f9dfa8aa7f2e3060f72dbb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "timeinterval",
+    "https://atomicdata.dev/properties/name": "timeInterval",
+    "https://atomicdata.dev/properties/description": "`timeInterval` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:6e7e6d5ab03db182bdd2e371912ed2d5be3c36e9cdec9a7be12976886470bab2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "type",
+    "https://atomicdata.dev/properties/name": "type",
+    "https://atomicdata.dev/properties/description": "`type` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:24f3b98830f0feda89d09aa39bba83799563e9ca1b3a38c58841e6f553fa8db5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "islocked",
+    "https://atomicdata.dev/properties/name": "isLocked",
+    "https://atomicdata.dev/properties/description": "`isLocked` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:ed6f997cc1db4e8a95b3ec9bdc6c4c322c8d3ac2b8092888ec016352e5e4996b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/timeentry",
+    "https://atomicdata.dev/properties/shortname": "kioskid",
+    "https://atomicdata.dev/properties/name": "kioskId",
+    "https://atomicdata.dev/properties/description": "`kioskId` of `timeEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

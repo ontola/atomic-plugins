@@ -1,0 +1,147 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "clockify-project",
+    "https://atomicdata.dev/properties/name": "clockify / project",
+    "https://atomicdata.dev/properties/description": "A project on a Clockify workspace, referenced by time entries' projectId.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/clockify/classes/project"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:008d3a7ee2f58ef1f8344f341154f52c197e00a8b96c45b0b240f6b7d478c2db",
+      "atomic:prop:08c78c7889d966266ee0ba47ea49655d2650dab41c01065a87041e5e4e14ec41",
+      "atomic:prop:21838598485e3714d54c5af3fcfcbdfef4ec2da3b27ffda14548004f5fbac302",
+      "atomic:prop:35c11b6a23294d7ade2279376757b4a2ef3a7d493e1f419e9e6abc12acbaedf9",
+      "atomic:prop:37af1f9ab0b297decadafaf4f0cd30eb9a20d2ad0b6fd34765287d1cb9698f74",
+      "atomic:prop:38e0e2df65aa851e2d73cc2856a42164d9d8e4588628de44e2f690556051bc20",
+      "atomic:prop:581d0ce155ea2a79c11e026e2620795210d2143b479e87ad80e502bbbfa13380",
+      "atomic:prop:732503ff1ca01ec15c066af2fe88776026967dc03702a62cf5210bfa150520ab",
+      "atomic:prop:8a9b76aa7746e27b478125a8e0c1ae75c2e30bf49fe5879791f9c1a82b008eb1"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/clockify/classes/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "project",
+    "https://atomicdata.dev/properties/name": "project",
+    "https://atomicdata.dev/properties/description": "A project on a Clockify workspace, referenced by time entries' projectId.",
+    "https://atomicdata.dev/properties/requires": [
+      "atomic:prop:008d3a7ee2f58ef1f8344f341154f52c197e00a8b96c45b0b240f6b7d478c2db",
+      "atomic:prop:21838598485e3714d54c5af3fcfcbdfef4ec2da3b27ffda14548004f5fbac302",
+      "atomic:prop:8a9b76aa7746e27b478125a8e0c1ae75c2e30bf49fe5879791f9c1a82b008eb1"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:08c78c7889d966266ee0ba47ea49655d2650dab41c01065a87041e5e4e14ec41",
+      "atomic:prop:35c11b6a23294d7ade2279376757b4a2ef3a7d493e1f419e9e6abc12acbaedf9",
+      "atomic:prop:37af1f9ab0b297decadafaf4f0cd30eb9a20d2ad0b6fd34765287d1cb9698f74",
+      "atomic:prop:38e0e2df65aa851e2d73cc2856a42164d9d8e4588628de44e2f690556051bc20",
+      "atomic:prop:581d0ce155ea2a79c11e026e2620795210d2143b479e87ad80e502bbbfa13380",
+      "atomic:prop:732503ff1ca01ec15c066af2fe88776026967dc03702a62cf5210bfa150520ab"
+    ]
+  },
+  {
+    "@id": "atomic:prop:21838598485e3714d54c5af3fcfcbdfef4ec2da3b27ffda14548004f5fbac302",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:8a9b76aa7746e27b478125a8e0c1ae75c2e30bf49fe5879791f9c1a82b008eb1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "workspaceid",
+    "https://atomicdata.dev/properties/name": "workspaceId",
+    "https://atomicdata.dev/properties/description": "`workspaceId` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:008d3a7ee2f58ef1f8344f341154f52c197e00a8b96c45b0b240f6b7d478c2db",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:35c11b6a23294d7ade2279376757b4a2ef3a7d493e1f419e9e6abc12acbaedf9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "clientid",
+    "https://atomicdata.dev/properties/name": "clientId",
+    "https://atomicdata.dev/properties/description": "`clientId` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:732503ff1ca01ec15c066af2fe88776026967dc03702a62cf5210bfa150520ab",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "color",
+    "https://atomicdata.dev/properties/name": "color",
+    "https://atomicdata.dev/properties/description": "`color` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:37af1f9ab0b297decadafaf4f0cd30eb9a20d2ad0b6fd34765287d1cb9698f74",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "note",
+    "https://atomicdata.dev/properties/name": "note",
+    "https://atomicdata.dev/properties/description": "`note` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:581d0ce155ea2a79c11e026e2620795210d2143b479e87ad80e502bbbfa13380",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "ispublic",
+    "https://atomicdata.dev/properties/name": "isPublic",
+    "https://atomicdata.dev/properties/description": "`isPublic` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:38e0e2df65aa851e2d73cc2856a42164d9d8e4588628de44e2f690556051bc20",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "billable",
+    "https://atomicdata.dev/properties/name": "billable",
+    "https://atomicdata.dev/properties/description": "`billable` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:08c78c7889d966266ee0ba47ea49655d2650dab41c01065a87041e5e4e14ec41",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/clockify/project",
+    "https://atomicdata.dev/properties/shortname": "archived",
+    "https://atomicdata.dev/properties/name": "archived",
+    "https://atomicdata.dev/properties/description": "`archived` of `project`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  }
+]

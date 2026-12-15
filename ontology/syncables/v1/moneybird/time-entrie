@@ -1,0 +1,276 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-time-entrie",
+    "https://atomicdata.dev/properties/name": "moneybird / time_entrie",
+    "https://atomicdata.dev/properties/description": "The `time_entrie` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/time-entrie"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0359c5dfd72a363d349d06a59f8e7849b3a3e1c2f31adaacb2fcec3f6a507b7b",
+      "atomic:prop:0945246fd967bceb629ae3bf61e44c0db3c299f8b65ecd3d315247e2227d8859",
+      "atomic:prop:1c5da79f9470666dbd006e0b06dbb34d870ad371f1bebf2cb223d2f177134120",
+      "atomic:prop:48625a1e3c18eb8f297f0fa820697cfdecad504c0c65d428e26ef65251186964",
+      "atomic:prop:4edcf5dfd68f33988b9b124c96b7aa412ce8222ff32a410a0d7b3cc80c1c0969",
+      "atomic:prop:547ad17c93a4fa8ac383da369e4d74a26cd6331c88feec238164c9549303e6f7",
+      "atomic:prop:635e9ce9ef307ea1bda13b89c11d442af6efcbcff16b13004c9389c0913d3414",
+      "atomic:prop:70b332b7c077d771b4ab15b9be3da144770d059f5f92c8e2e4da5a773e643245",
+      "atomic:prop:7485524626f4c6269c91f516fd78da495e2ee6da0036d3e182f8d73f42a24236",
+      "atomic:prop:785b7457951c50279f3bab7fd49e3361212fe56bb23ac558aca5df16e82fbebe",
+      "atomic:prop:86366a9327d70dccc9696e417da1f9c738927c14d5e447357ff1d6de81baa714",
+      "atomic:prop:8904d21a312a67260e7d6c1b7670e5535e3393d2712ea9c11e989593d44cda8c",
+      "atomic:prop:9b026f8b3129c4d0245e1c55afd089a93ffc49276665c78d353e51eaba18ae8e",
+      "atomic:prop:9d433583fb0ee82a5e204b1eefe3b5a0d65d0edf1f2b46326d307183ce0aa767",
+      "atomic:prop:a01f1b83c6020b07624a6206dc723d147c8e239b3a4824f738cc1cc20295b1cc",
+      "atomic:prop:aaa2ba13ca00d5a90089fa4b6e9dcdbe7e28bec24211f22266f64bf7b3d11f16",
+      "atomic:prop:b44f5081247d964ac43dbf0fd9fdb8f6ef762dac6878ef774e30118f1c93adb3",
+      "atomic:prop:f12c8c0910e8eb751e3ba37d6ef65022d88389fd702393a1b1c73b1ba3b160ce",
+      "atomic:prop:f928ca8c7399da656bcebf75232334eb839af4d89d96b8419d958394cec7d4e4"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/time-entrie",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "time-entrie",
+    "https://atomicdata.dev/properties/name": "time_entrie",
+    "https://atomicdata.dev/properties/description": "The `time_entrie` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0359c5dfd72a363d349d06a59f8e7849b3a3e1c2f31adaacb2fcec3f6a507b7b",
+      "atomic:prop:0945246fd967bceb629ae3bf61e44c0db3c299f8b65ecd3d315247e2227d8859",
+      "atomic:prop:1c5da79f9470666dbd006e0b06dbb34d870ad371f1bebf2cb223d2f177134120",
+      "atomic:prop:48625a1e3c18eb8f297f0fa820697cfdecad504c0c65d428e26ef65251186964",
+      "atomic:prop:4edcf5dfd68f33988b9b124c96b7aa412ce8222ff32a410a0d7b3cc80c1c0969",
+      "atomic:prop:547ad17c93a4fa8ac383da369e4d74a26cd6331c88feec238164c9549303e6f7",
+      "atomic:prop:635e9ce9ef307ea1bda13b89c11d442af6efcbcff16b13004c9389c0913d3414",
+      "atomic:prop:70b332b7c077d771b4ab15b9be3da144770d059f5f92c8e2e4da5a773e643245",
+      "atomic:prop:7485524626f4c6269c91f516fd78da495e2ee6da0036d3e182f8d73f42a24236",
+      "atomic:prop:785b7457951c50279f3bab7fd49e3361212fe56bb23ac558aca5df16e82fbebe",
+      "atomic:prop:86366a9327d70dccc9696e417da1f9c738927c14d5e447357ff1d6de81baa714",
+      "atomic:prop:8904d21a312a67260e7d6c1b7670e5535e3393d2712ea9c11e989593d44cda8c",
+      "atomic:prop:9b026f8b3129c4d0245e1c55afd089a93ffc49276665c78d353e51eaba18ae8e",
+      "atomic:prop:9d433583fb0ee82a5e204b1eefe3b5a0d65d0edf1f2b46326d307183ce0aa767",
+      "atomic:prop:a01f1b83c6020b07624a6206dc723d147c8e239b3a4824f738cc1cc20295b1cc",
+      "atomic:prop:aaa2ba13ca00d5a90089fa4b6e9dcdbe7e28bec24211f22266f64bf7b3d11f16",
+      "atomic:prop:b44f5081247d964ac43dbf0fd9fdb8f6ef762dac6878ef774e30118f1c93adb3",
+      "atomic:prop:f12c8c0910e8eb751e3ba37d6ef65022d88389fd702393a1b1c73b1ba3b160ce",
+      "atomic:prop:f928ca8c7399da656bcebf75232334eb839af4d89d96b8419d958394cec7d4e4"
+    ]
+  },
+  {
+    "@id": "atomic:prop:86366a9327d70dccc9696e417da1f9c738927c14d5e447357ff1d6de81baa714",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:f928ca8c7399da656bcebf75232334eb839af4d89d96b8419d958394cec7d4e4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:4edcf5dfd68f33988b9b124c96b7aa412ce8222ff32a410a0d7b3cc80c1c0969",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:9b026f8b3129c4d0245e1c55afd089a93ffc49276665c78d353e51eaba18ae8e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "project-id",
+    "https://atomicdata.dev/properties/name": "project_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:48625a1e3c18eb8f297f0fa820697cfdecad504c0c65d428e26ef65251186964",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "sales-invoice-id",
+    "https://atomicdata.dev/properties/name": "sales_invoice_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:f12c8c0910e8eb751e3ba37d6ef65022d88389fd702393a1b1c73b1ba3b160ce",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "user-id",
+    "https://atomicdata.dev/properties/name": "user_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:1c5da79f9470666dbd006e0b06dbb34d870ad371f1bebf2cb223d2f177134120",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "started-at",
+    "https://atomicdata.dev/properties/name": "started_at",
+    "https://atomicdata.dev/properties/description": "`started_at` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:0945246fd967bceb629ae3bf61e44c0db3c299f8b65ecd3d315247e2227d8859",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "ended-at",
+    "https://atomicdata.dev/properties/name": "ended_at",
+    "https://atomicdata.dev/properties/description": "`ended_at` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:9d433583fb0ee82a5e204b1eefe3b5a0d65d0edf1f2b46326d307183ce0aa767",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:70b332b7c077d771b4ab15b9be3da144770d059f5f92c8e2e4da5a773e643245",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "paused-duration",
+    "https://atomicdata.dev/properties/name": "paused_duration",
+    "https://atomicdata.dev/properties/description": "`paused_duration` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:785b7457951c50279f3bab7fd49e3361212fe56bb23ac558aca5df16e82fbebe",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "billable",
+    "https://atomicdata.dev/properties/name": "billable",
+    "https://atomicdata.dev/properties/description": "`billable` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:b44f5081247d964ac43dbf0fd9fdb8f6ef762dac6878ef774e30118f1c93adb3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:8904d21a312a67260e7d6c1b7670e5535e3393d2712ea9c11e989593d44cda8c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:7485524626f4c6269c91f516fd78da495e2ee6da0036d3e182f8d73f42a24236",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "`contact` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:aaa2ba13ca00d5a90089fa4b6e9dcdbe7e28bec24211f22266f64bf7b3d11f16",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "user",
+    "https://atomicdata.dev/properties/name": "user",
+    "https://atomicdata.dev/properties/description": "`user` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:a01f1b83c6020b07624a6206dc723d147c8e239b3a4824f738cc1cc20295b1cc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "project",
+    "https://atomicdata.dev/properties/name": "project",
+    "https://atomicdata.dev/properties/description": "`project` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:547ad17c93a4fa8ac383da369e4d74a26cd6331c88feec238164c9549303e6f7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "sales-invoice",
+    "https://atomicdata.dev/properties/name": "sales_invoice",
+    "https://atomicdata.dev/properties/description": "`sales_invoice` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:635e9ce9ef307ea1bda13b89c11d442af6efcbcff16b13004c9389c0913d3414",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "events",
+    "https://atomicdata.dev/properties/name": "events",
+    "https://atomicdata.dev/properties/description": "`events` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:0359c5dfd72a363d349d06a59f8e7849b3a3e1c2f31adaacb2fcec3f6a507b7b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/time-entrie",
+    "https://atomicdata.dev/properties/shortname": "notes",
+    "https://atomicdata.dev/properties/name": "notes",
+    "https://atomicdata.dev/properties/description": "`notes` of `time_entrie`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

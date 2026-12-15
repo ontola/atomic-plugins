@@ -1,0 +1,159 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-contact-additional-charge",
+    "https://atomicdata.dev/properties/name": "moneybird / contact_additional_charge",
+    "https://atomicdata.dev/properties/description": "The `contact_additional_charge` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/contact-additional-charge"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0a3d69f71c281256d3bc001071a68da5997e8575dc4000c7ca60d5b9d3395142",
+      "atomic:prop:579aa1db13479cf40e7093aaff5952add2c1994bebd8c4d67b853138330f6901",
+      "atomic:prop:6aee3070a58653d7c91941bf96728e29cfa6be0bcc0668f83e07414998a7e438",
+      "atomic:prop:6be5c6d6d36f9248175512ca9b6e381e9123ed121ca9dd1457d9928031ebf21e",
+      "atomic:prop:770703e1f73911e958cb6b028653180de6b35f985a3f1c8a1c3b5006e72aad73",
+      "atomic:prop:7a4a090a46598e021082c7c2ebb65591e79f41ab35aada82dd8705d52871be9e",
+      "atomic:prop:88451bd735eefb4fb7ccd772855e49049b3d068b8e8209415823d644dc858760",
+      "atomic:prop:8d4a249b796ab789c8795409a32d8a26530a55828a038dba7012a6a7ac18af52",
+      "atomic:prop:9505ba0dc0014100c30d74d48403314637652a034305fdd70606aab54cccfa78",
+      "atomic:prop:e50ee58b22954c54ccd350d498a5ca8ac48fc74cec722f7338a7ca6234a5bc70"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/contact-additional-charge",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "contact-additional-charge",
+    "https://atomicdata.dev/properties/name": "contact_additional_charge",
+    "https://atomicdata.dev/properties/description": "The `contact_additional_charge` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0a3d69f71c281256d3bc001071a68da5997e8575dc4000c7ca60d5b9d3395142",
+      "atomic:prop:579aa1db13479cf40e7093aaff5952add2c1994bebd8c4d67b853138330f6901",
+      "atomic:prop:6aee3070a58653d7c91941bf96728e29cfa6be0bcc0668f83e07414998a7e438",
+      "atomic:prop:6be5c6d6d36f9248175512ca9b6e381e9123ed121ca9dd1457d9928031ebf21e",
+      "atomic:prop:770703e1f73911e958cb6b028653180de6b35f985a3f1c8a1c3b5006e72aad73",
+      "atomic:prop:7a4a090a46598e021082c7c2ebb65591e79f41ab35aada82dd8705d52871be9e",
+      "atomic:prop:88451bd735eefb4fb7ccd772855e49049b3d068b8e8209415823d644dc858760",
+      "atomic:prop:8d4a249b796ab789c8795409a32d8a26530a55828a038dba7012a6a7ac18af52",
+      "atomic:prop:9505ba0dc0014100c30d74d48403314637652a034305fdd70606aab54cccfa78",
+      "atomic:prop:e50ee58b22954c54ccd350d498a5ca8ac48fc74cec722f7338a7ca6234a5bc70"
+    ]
+  },
+  {
+    "@id": "atomic:prop:6aee3070a58653d7c91941bf96728e29cfa6be0bcc0668f83e07414998a7e438",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:8d4a249b796ab789c8795409a32d8a26530a55828a038dba7012a6a7ac18af52",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `contact_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:7a4a090a46598e021082c7c2ebb65591e79f41ab35aada82dd8705d52871be9e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:88451bd735eefb4fb7ccd772855e49049b3d068b8e8209415823d644dc858760",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "subscription-id",
+    "https://atomicdata.dev/properties/name": "subscription_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:6be5c6d6d36f9248175512ca9b6e381e9123ed121ca9dd1457d9928031ebf21e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "product-id",
+    "https://atomicdata.dev/properties/name": "product_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:579aa1db13479cf40e7093aaff5952add2c1994bebd8c4d67b853138330f6901",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "detail-id",
+    "https://atomicdata.dev/properties/name": "detail_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:770703e1f73911e958cb6b028653180de6b35f985a3f1c8a1c3b5006e72aad73",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "amount",
+    "https://atomicdata.dev/properties/name": "amount",
+    "https://atomicdata.dev/properties/description": "`amount` of `contact_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0a3d69f71c281256d3bc001071a68da5997e8575dc4000c7ca60d5b9d3395142",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "price",
+    "https://atomicdata.dev/properties/name": "price",
+    "https://atomicdata.dev/properties/description": "`price` of `contact_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9505ba0dc0014100c30d74d48403314637652a034305fdd70606aab54cccfa78",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "period",
+    "https://atomicdata.dev/properties/name": "period",
+    "https://atomicdata.dev/properties/description": "`period` of `contact_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:e50ee58b22954c54ccd350d498a5ca8ac48fc74cec722f7338a7ca6234a5bc70",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact-additional-charge",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `contact_additional_charge`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

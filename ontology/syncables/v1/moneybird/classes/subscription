@@ -1,0 +1,41 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/subscription",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/subscription",
+  "https://atomicdata.dev/properties/shortname": "subscription",
+  "https://atomicdata.dev/properties/name": "subscription",
+  "https://atomicdata.dev/properties/description": "The `subscription` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0ab19f884bef38124d4d770a9109ec573918c8f6e2aa917b9d69659d24c5a054",
+    "atomic:prop:1343492efa26a8e498c32fbaa19fda95f773fbd232f59a6232c596fb4b8b53bf",
+    "atomic:prop:178648e0bccc316852c749e7c02f521fd2fc940eadbfeb6c0594c2e24b93f566",
+    "atomic:prop:2314c88065577e6886c82776e9e4beaed1f5960936bea3e2e808fb477181293b",
+    "atomic:prop:2d0626610ef115d37f10619fb3aa38cdd1aab38fe8e4e5748591bab7ec4065a7",
+    "atomic:prop:31b2fdd2cc010ed5c7bc37dc5c134ce6f899a3fc18e8a1d62f65f5843873de42",
+    "atomic:prop:3ce8a16ae1cfe5520efb633d2df7c1c7f7fec54d2190e01d64e2939e079ce651",
+    "atomic:prop:4f56c62b79630fed6610666a5e9d7c6b6c421ad68a1d4ab4a5363ca4d9b64501",
+    "atomic:prop:54716a7e701ef89c62182cc549aa91df3d3eb569684e6cf3298e41bd985e5dfa",
+    "atomic:prop:5fbaa90d192d9a8528328514819ca46621df7137f59a157c4c512f7acda30099",
+    "atomic:prop:9f6c5fef386377f4e0d6057380355031f33f9b0d75626863149285bc5c143487",
+    "atomic:prop:b608d33b671cba2076f61ba4ef3c51b3bcf7bbc633d813e0ee873f11a65bfc98",
+    "atomic:prop:b61c080537f597bb5e03b5382444bc41c2fb1fe78c203fed94909b6636758b72",
+    "atomic:prop:c30a3c459f492141730df2446e31feff0a7af125a1e4815d7bea89c6f2c65d15",
+    "atomic:prop:caf6c5f7197d11da7426f412a61858d24a9379f50e15d7a59f06962238efa158",
+    "atomic:prop:d2b6c3ea812ee7ec99b9e9ec2219d69c93be57e39e7afbff89616e7e43f668cb"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:caf6c5f7197d11da7426f412a61858d24a9379f50e15d7a59f06962238efa158": {
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year",
+        null
+      ]
+    }
+  }
+}

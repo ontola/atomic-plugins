@@ -1,0 +1,622 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "gitlab-issue",
+    "https://atomicdata.dev/properties/name": "gitlab / issue",
+    "https://atomicdata.dev/properties/description": "The `issue` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/gitlab/classes/issue"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:01d2b56db0d00c47580169c8599643b7a5671d8d135a2912ca7d8216ad3c68f5",
+      "atomic:prop:04bbb49d39296be96bcbfdf2347483c182bd323f6208e70421a89402bb41e4f0",
+      "atomic:prop:0d88a6bf1076282e43146ea5397fd3e78d7d8de377029a6ae6690cdaa7b19e2d",
+      "atomic:prop:17336f6fd0287fa5e6b33635bd8f7f4ea79bab69dc09c525b5b10c054832e198",
+      "atomic:prop:1fbed88448d3cfef4e364a960c6dea9bb62ba3ade47a624a5cddd20429d2a734",
+      "atomic:prop:20e2a564295e6b727346834a069ec6cc090b3fcd72f8880d77e0e26092d08969",
+      "atomic:prop:235d44b66e3e275032634f42024bbe9b8bb46fc74730ad30ddb4ff89171b3100",
+      "atomic:prop:2d72b03761bbba7e7947e346a6c0fc844b30a5a5bfef9123a5de6c86723f9580",
+      "atomic:prop:30764b0ebf138202282d8d93acda51bc944440fab303e9a1ddfa385b20e05ca0",
+      "atomic:prop:31fa39826b29861cb2fedf06e176f08f8787292b81724fe983b457df9462e8ce",
+      "atomic:prop:338f238dffb167b678f837c931b5f6d6b1e17d4d8444993a1deacd7dd80922ab",
+      "atomic:prop:4249773c1baa944db807a57265b941cba046186eccbc0c4003346675c288f53f",
+      "atomic:prop:486c8f23a2768b69c2ce4203b7fc2d0e86d599c342720c175963d1bf0fb6ee2e",
+      "atomic:prop:4f51b88740a0e1f1b58fc04fcc03277b12291c0767761448a1a0d60db071c5b6",
+      "atomic:prop:51a4a14b2bd2d2b5975de65f9756cdf1c7e095d34a845f19c72d42f1a46a1ba3",
+      "atomic:prop:531c0ce1d8f03bacdbf42297a1387016ceb72628edd0844910332fec2f0042fa",
+      "atomic:prop:59626cf6822b23633a16c53b95270edb7131e4ed535e1e7e0b0d7b457021fc02",
+      "atomic:prop:5bdef28fea9647a09affe6852b1d96c97044d264d4f76d90b0429f489a9e5a48",
+      "atomic:prop:63193f1614215b52c7d27cb3382af959cd646ceb18644c537009b07fff0b03e0",
+      "atomic:prop:647d8bba95fbcc168e83f89f7331b5d28f82c060d8f41e426cba3a9df889bede",
+      "atomic:prop:689efce2812f769467f46dad4f1f4dc065d7834a892b39336439d0f33bac95cb",
+      "atomic:prop:6bcc96a2ba3bca161770553f09614f8a679d621f52d2f23fd62005be09abdab2",
+      "atomic:prop:6d1557b3801564b11cd8404d2c2e97264d40c124a18de402b3fe390beb4a21e8",
+      "atomic:prop:703a74ec6ddac2112ba5240e48bfaf27ebceb8362adacb00ac32a5c7ca63496c",
+      "atomic:prop:744a40bb461db0561c68e07fbc19cbb148ded15923ad6031e22281ff94054887",
+      "atomic:prop:814f05ac93963220f86642417b1db3cddb43fa2bb4ca863c8f7fcad6d41f5d4b",
+      "atomic:prop:877aa9fa8fb5ae54aec5d53ff99374113eb5e04fcc45d3c612b8b465f43ec9a7",
+      "atomic:prop:88f031d5b7ff13f46c2929e34baf16612dcab5e21cbfbf9513edf64a8e489496",
+      "atomic:prop:91b5d23bcee76ad3653c0bec4bcfb7937452fbf699af86531c030bb0e2d4e27e",
+      "atomic:prop:9a3ccf6155ae63b21608ef31e5cc2b7360948d018d5a81903ee46e885d769cb2",
+      "atomic:prop:a738ec8df03ea322e5646e69aeb866d90a91b41f4b4b05a209ffe5fd8792089a",
+      "atomic:prop:aa25e38efc9dbabfd8e6ea91e6046d9df0a73a9f89fcd84b15b2b052aa378352",
+      "atomic:prop:b42a0d2f976ca010b65d47a3555cad328bb7d4eb6c2479e5ac6d49f5183ddc73",
+      "atomic:prop:b47d2df61267bb75e603a29f995b6e0f6c00155f1ed59607ed171c1cda424614",
+      "atomic:prop:b4d9c67a3b195362b8d7d80f7d87e1dfb21d092b8fd3a5d962e3a59ad6d31411",
+      "atomic:prop:bca8371c5e6b6206ee8fa89a9f3c0d833951a918b124b5896dea8812f0b4bcc3",
+      "atomic:prop:c71e6304ce4b27a6fb3992fa3001c38f25633a8133295f727b430864a7371242",
+      "atomic:prop:d41a8e6c4b7a93a5a0abe565b5d88cc20569dfb915b9b380126bfa0395fb9141",
+      "atomic:prop:d4227f317db73f3f8b63590a4e1f1461c6f98a2b95664114c110474816ba1c97",
+      "atomic:prop:d63b46cba50d48e22723f05bcae117c2abda849672729f3a9fac5c4cc204ace4",
+      "atomic:prop:d6fcc1d1b8c5b989c0145ebacb490906b7beb95cdbe102920464651c5e50ce18",
+      "atomic:prop:d98fc9efde8e927350cf7b09c80e95d7950b20279644317f949d6e6c97885bcc",
+      "atomic:prop:dc84e58e8723e49d340127d34dc12b67a489476e151bd88b0095d2c0d3f3456f",
+      "atomic:prop:e3439063cfb4660b914d07e4846a7f495e08a4477221e42d3d9ecd8a3aa22de9"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/gitlab/classes/issue",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "issue",
+    "https://atomicdata.dev/properties/name": "issue",
+    "https://atomicdata.dev/properties/description": "The `issue` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:01d2b56db0d00c47580169c8599643b7a5671d8d135a2912ca7d8216ad3c68f5",
+      "atomic:prop:04bbb49d39296be96bcbfdf2347483c182bd323f6208e70421a89402bb41e4f0",
+      "atomic:prop:0d88a6bf1076282e43146ea5397fd3e78d7d8de377029a6ae6690cdaa7b19e2d",
+      "atomic:prop:17336f6fd0287fa5e6b33635bd8f7f4ea79bab69dc09c525b5b10c054832e198",
+      "atomic:prop:1fbed88448d3cfef4e364a960c6dea9bb62ba3ade47a624a5cddd20429d2a734",
+      "atomic:prop:20e2a564295e6b727346834a069ec6cc090b3fcd72f8880d77e0e26092d08969",
+      "atomic:prop:235d44b66e3e275032634f42024bbe9b8bb46fc74730ad30ddb4ff89171b3100",
+      "atomic:prop:2d72b03761bbba7e7947e346a6c0fc844b30a5a5bfef9123a5de6c86723f9580",
+      "atomic:prop:30764b0ebf138202282d8d93acda51bc944440fab303e9a1ddfa385b20e05ca0",
+      "atomic:prop:31fa39826b29861cb2fedf06e176f08f8787292b81724fe983b457df9462e8ce",
+      "atomic:prop:338f238dffb167b678f837c931b5f6d6b1e17d4d8444993a1deacd7dd80922ab",
+      "atomic:prop:4249773c1baa944db807a57265b941cba046186eccbc0c4003346675c288f53f",
+      "atomic:prop:486c8f23a2768b69c2ce4203b7fc2d0e86d599c342720c175963d1bf0fb6ee2e",
+      "atomic:prop:4f51b88740a0e1f1b58fc04fcc03277b12291c0767761448a1a0d60db071c5b6",
+      "atomic:prop:51a4a14b2bd2d2b5975de65f9756cdf1c7e095d34a845f19c72d42f1a46a1ba3",
+      "atomic:prop:531c0ce1d8f03bacdbf42297a1387016ceb72628edd0844910332fec2f0042fa",
+      "atomic:prop:59626cf6822b23633a16c53b95270edb7131e4ed535e1e7e0b0d7b457021fc02",
+      "atomic:prop:5bdef28fea9647a09affe6852b1d96c97044d264d4f76d90b0429f489a9e5a48",
+      "atomic:prop:63193f1614215b52c7d27cb3382af959cd646ceb18644c537009b07fff0b03e0",
+      "atomic:prop:647d8bba95fbcc168e83f89f7331b5d28f82c060d8f41e426cba3a9df889bede",
+      "atomic:prop:689efce2812f769467f46dad4f1f4dc065d7834a892b39336439d0f33bac95cb",
+      "atomic:prop:6bcc96a2ba3bca161770553f09614f8a679d621f52d2f23fd62005be09abdab2",
+      "atomic:prop:6d1557b3801564b11cd8404d2c2e97264d40c124a18de402b3fe390beb4a21e8",
+      "atomic:prop:703a74ec6ddac2112ba5240e48bfaf27ebceb8362adacb00ac32a5c7ca63496c",
+      "atomic:prop:744a40bb461db0561c68e07fbc19cbb148ded15923ad6031e22281ff94054887",
+      "atomic:prop:814f05ac93963220f86642417b1db3cddb43fa2bb4ca863c8f7fcad6d41f5d4b",
+      "atomic:prop:877aa9fa8fb5ae54aec5d53ff99374113eb5e04fcc45d3c612b8b465f43ec9a7",
+      "atomic:prop:88f031d5b7ff13f46c2929e34baf16612dcab5e21cbfbf9513edf64a8e489496",
+      "atomic:prop:91b5d23bcee76ad3653c0bec4bcfb7937452fbf699af86531c030bb0e2d4e27e",
+      "atomic:prop:9a3ccf6155ae63b21608ef31e5cc2b7360948d018d5a81903ee46e885d769cb2",
+      "atomic:prop:a738ec8df03ea322e5646e69aeb866d90a91b41f4b4b05a209ffe5fd8792089a",
+      "atomic:prop:aa25e38efc9dbabfd8e6ea91e6046d9df0a73a9f89fcd84b15b2b052aa378352",
+      "atomic:prop:b42a0d2f976ca010b65d47a3555cad328bb7d4eb6c2479e5ac6d49f5183ddc73",
+      "atomic:prop:b47d2df61267bb75e603a29f995b6e0f6c00155f1ed59607ed171c1cda424614",
+      "atomic:prop:b4d9c67a3b195362b8d7d80f7d87e1dfb21d092b8fd3a5d962e3a59ad6d31411",
+      "atomic:prop:bca8371c5e6b6206ee8fa89a9f3c0d833951a918b124b5896dea8812f0b4bcc3",
+      "atomic:prop:c71e6304ce4b27a6fb3992fa3001c38f25633a8133295f727b430864a7371242",
+      "atomic:prop:d41a8e6c4b7a93a5a0abe565b5d88cc20569dfb915b9b380126bfa0395fb9141",
+      "atomic:prop:d4227f317db73f3f8b63590a4e1f1461c6f98a2b95664114c110474816ba1c97",
+      "atomic:prop:d63b46cba50d48e22723f05bcae117c2abda849672729f3a9fac5c4cc204ace4",
+      "atomic:prop:d6fcc1d1b8c5b989c0145ebacb490906b7beb95cdbe102920464651c5e50ce18",
+      "atomic:prop:d98fc9efde8e927350cf7b09c80e95d7950b20279644317f949d6e6c97885bcc",
+      "atomic:prop:dc84e58e8723e49d340127d34dc12b67a489476e151bd88b0095d2c0d3f3456f",
+      "atomic:prop:e3439063cfb4660b914d07e4846a7f495e08a4477221e42d3d9ecd8a3aa22de9"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:17336f6fd0287fa5e6b33635bd8f7f4ea79bab69dc09c525b5b10c054832e198": {
+        "enum": [
+          "ISSUE",
+          "INCIDENT",
+          "TEST_CASE",
+          "REQUIREMENT",
+          "TASK",
+          "TICKET"
+        ]
+      },
+      "atomic:prop:235d44b66e3e275032634f42024bbe9b8bb46fc74730ad30ddb4ff89171b3100": {
+        "enum": [
+          "UNKNOWN",
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:689efce2812f769467f46dad4f1f4dc065d7834a892b39336439d0f33bac95cb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:d4227f317db73f3f8b63590a4e1f1461c6f98a2b95664114c110474816ba1c97",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "iid",
+    "https://atomicdata.dev/properties/name": "iid",
+    "https://atomicdata.dev/properties/description": "`iid` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:b4d9c67a3b195362b8d7d80f7d87e1dfb21d092b8fd3a5d962e3a59ad6d31411",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "project-id",
+    "https://atomicdata.dev/properties/name": "project_id",
+    "https://atomicdata.dev/properties/description": "`project_id` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:51a4a14b2bd2d2b5975de65f9756cdf1c7e095d34a845f19c72d42f1a46a1ba3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "title",
+    "https://atomicdata.dev/properties/name": "title",
+    "https://atomicdata.dev/properties/description": "`title` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d63b46cba50d48e22723f05bcae117c2abda849672729f3a9fac5c4cc204ace4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:703a74ec6ddac2112ba5240e48bfaf27ebceb8362adacb00ac32a5c7ca63496c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:6d1557b3801564b11cd8404d2c2e97264d40c124a18de402b3fe390beb4a21e8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:a738ec8df03ea322e5646e69aeb866d90a91b41f4b4b05a209ffe5fd8792089a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:d98fc9efde8e927350cf7b09c80e95d7950b20279644317f949d6e6c97885bcc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "closed-at",
+    "https://atomicdata.dev/properties/name": "closed_at",
+    "https://atomicdata.dev/properties/description": "`closed_at` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:c71e6304ce4b27a6fb3992fa3001c38f25633a8133295f727b430864a7371242",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "closed-by",
+    "https://atomicdata.dev/properties/name": "closed_by",
+    "https://atomicdata.dev/properties/description": "`closed_by` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:647d8bba95fbcc168e83f89f7331b5d28f82c060d8f41e426cba3a9df889bede",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "labels",
+    "https://atomicdata.dev/properties/name": "labels",
+    "https://atomicdata.dev/properties/description": "`labels` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:e3439063cfb4660b914d07e4846a7f495e08a4477221e42d3d9ecd8a3aa22de9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "milestone",
+    "https://atomicdata.dev/properties/name": "milestone",
+    "https://atomicdata.dev/properties/description": "`milestone` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:30764b0ebf138202282d8d93acda51bc944440fab303e9a1ddfa385b20e05ca0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "assignees",
+    "https://atomicdata.dev/properties/name": "assignees",
+    "https://atomicdata.dev/properties/description": "`assignees` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:814f05ac93963220f86642417b1db3cddb43fa2bb4ca863c8f7fcad6d41f5d4b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "author",
+    "https://atomicdata.dev/properties/name": "author",
+    "https://atomicdata.dev/properties/description": "`author` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:17336f6fd0287fa5e6b33635bd8f7f4ea79bab69dc09c525b5b10c054832e198",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "type",
+    "https://atomicdata.dev/properties/name": "type",
+    "https://atomicdata.dev/properties/description": "The type of the issue.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4249773c1baa944db807a57265b941cba046186eccbc0c4003346675c288f53f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "assignee",
+    "https://atomicdata.dev/properties/name": "assignee",
+    "https://atomicdata.dev/properties/description": "`assignee` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:9a3ccf6155ae63b21608ef31e5cc2b7360948d018d5a81903ee46e885d769cb2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "user-notes-count",
+    "https://atomicdata.dev/properties/name": "user_notes_count",
+    "https://atomicdata.dev/properties/description": "`user_notes_count` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:b42a0d2f976ca010b65d47a3555cad328bb7d4eb6c2479e5ac6d49f5183ddc73",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "merge-requests-count",
+    "https://atomicdata.dev/properties/name": "merge_requests_count",
+    "https://atomicdata.dev/properties/description": "`merge_requests_count` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:01d2b56db0d00c47580169c8599643b7a5671d8d135a2912ca7d8216ad3c68f5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "upvotes",
+    "https://atomicdata.dev/properties/name": "upvotes",
+    "https://atomicdata.dev/properties/description": "`upvotes` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:5bdef28fea9647a09affe6852b1d96c97044d264d4f76d90b0429f489a9e5a48",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "downvotes",
+    "https://atomicdata.dev/properties/name": "downvotes",
+    "https://atomicdata.dev/properties/description": "`downvotes` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:6bcc96a2ba3bca161770553f09614f8a679d621f52d2f23fd62005be09abdab2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "start-date",
+    "https://atomicdata.dev/properties/name": "start_date",
+    "https://atomicdata.dev/properties/description": "`start_date` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:4f51b88740a0e1f1b58fc04fcc03277b12291c0767761448a1a0d60db071c5b6",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "due-date",
+    "https://atomicdata.dev/properties/name": "due_date",
+    "https://atomicdata.dev/properties/description": "`due_date` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:338f238dffb167b678f837c931b5f6d6b1e17d4d8444993a1deacd7dd80922ab",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "confidential",
+    "https://atomicdata.dev/properties/name": "confidential",
+    "https://atomicdata.dev/properties/description": "`confidential` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:bca8371c5e6b6206ee8fa89a9f3c0d833951a918b124b5896dea8812f0b4bcc3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "discussion-locked",
+    "https://atomicdata.dev/properties/name": "discussion_locked",
+    "https://atomicdata.dev/properties/description": "`discussion_locked` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:88f031d5b7ff13f46c2929e34baf16612dcab5e21cbfbf9513edf64a8e489496",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "issue-type",
+    "https://atomicdata.dev/properties/name": "issue_type",
+    "https://atomicdata.dev/properties/description": "`issue_type` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1fbed88448d3cfef4e364a960c6dea9bb62ba3ade47a624a5cddd20429d2a734",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "web-url",
+    "https://atomicdata.dev/properties/name": "web_url",
+    "https://atomicdata.dev/properties/description": "`web_url` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:dc84e58e8723e49d340127d34dc12b67a489476e151bd88b0095d2c0d3f3456f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "time-stats",
+    "https://atomicdata.dev/properties/name": "time_stats",
+    "https://atomicdata.dev/properties/description": "`time_stats` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:63193f1614215b52c7d27cb3382af959cd646ceb18644c537009b07fff0b03e0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "task-completion-status",
+    "https://atomicdata.dev/properties/name": "task_completion_status",
+    "https://atomicdata.dev/properties/description": "`task_completion_status` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b47d2df61267bb75e603a29f995b6e0f6c00155f1ed59607ed171c1cda424614",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "weight",
+    "https://atomicdata.dev/properties/name": "weight",
+    "https://atomicdata.dev/properties/description": "`weight` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:486c8f23a2768b69c2ce4203b7fc2d0e86d599c342720c175963d1bf0fb6ee2e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "blocking-issues-count",
+    "https://atomicdata.dev/properties/name": "blocking_issues_count",
+    "https://atomicdata.dev/properties/description": "`blocking_issues_count` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:aa25e38efc9dbabfd8e6ea91e6046d9df0a73a9f89fcd84b15b2b052aa378352",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "has-tasks",
+    "https://atomicdata.dev/properties/name": "has_tasks",
+    "https://atomicdata.dev/properties/description": "`has_tasks` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:744a40bb461db0561c68e07fbc19cbb148ded15923ad6031e22281ff94054887",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "task-status",
+    "https://atomicdata.dev/properties/name": "task_status",
+    "https://atomicdata.dev/properties/description": "`task_status` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:531c0ce1d8f03bacdbf42297a1387016ceb72628edd0844910332fec2f0042fa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "links",
+    "https://atomicdata.dev/properties/name": "_links",
+    "https://atomicdata.dev/properties/description": "`_links` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:91b5d23bcee76ad3653c0bec4bcfb7937452fbf699af86531c030bb0e2d4e27e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "references",
+    "https://atomicdata.dev/properties/name": "references",
+    "https://atomicdata.dev/properties/description": "`references` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:235d44b66e3e275032634f42024bbe9b8bb46fc74730ad30ddb4ff89171b3100",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "severity",
+    "https://atomicdata.dev/properties/name": "severity",
+    "https://atomicdata.dev/properties/description": "The severity of the issue.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:20e2a564295e6b727346834a069ec6cc090b3fcd72f8880d77e0e26092d08969",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "subscribed",
+    "https://atomicdata.dev/properties/name": "subscribed",
+    "https://atomicdata.dev/properties/description": "`subscribed` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:d6fcc1d1b8c5b989c0145ebacb490906b7beb95cdbe102920464651c5e50ce18",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "moved-to-id",
+    "https://atomicdata.dev/properties/name": "moved_to_id",
+    "https://atomicdata.dev/properties/description": "`moved_to_id` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:d41a8e6c4b7a93a5a0abe565b5d88cc20569dfb915b9b380126bfa0395fb9141",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "imported",
+    "https://atomicdata.dev/properties/name": "imported",
+    "https://atomicdata.dev/properties/description": "`imported` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:04bbb49d39296be96bcbfdf2347483c182bd323f6208e70421a89402bb41e4f0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "imported-from",
+    "https://atomicdata.dev/properties/name": "imported_from",
+    "https://atomicdata.dev/properties/description": "`imported_from` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:31fa39826b29861cb2fedf06e176f08f8787292b81724fe983b457df9462e8ce",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "service-desk-reply-to",
+    "https://atomicdata.dev/properties/name": "service_desk_reply_to",
+    "https://atomicdata.dev/properties/description": "`service_desk_reply_to` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0d88a6bf1076282e43146ea5397fd3e78d7d8de377029a6ae6690cdaa7b19e2d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "epic-iid",
+    "https://atomicdata.dev/properties/name": "epic_iid",
+    "https://atomicdata.dev/properties/description": "`epic_iid` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2d72b03761bbba7e7947e346a6c0fc844b30a5a5bfef9123a5de6c86723f9580",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "epic",
+    "https://atomicdata.dev/properties/name": "epic",
+    "https://atomicdata.dev/properties/description": "`epic` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:59626cf6822b23633a16c53b95270edb7131e4ed535e1e7e0b0d7b457021fc02",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "iteration",
+    "https://atomicdata.dev/properties/name": "iteration",
+    "https://atomicdata.dev/properties/description": "`iteration` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:877aa9fa8fb5ae54aec5d53ff99374113eb5e04fcc45d3c612b8b465f43ec9a7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/gitlab/issue",
+    "https://atomicdata.dev/properties/shortname": "health-status",
+    "https://atomicdata.dev/properties/name": "health_status",
+    "https://atomicdata.dev/properties/description": "`health_status` of `issue`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

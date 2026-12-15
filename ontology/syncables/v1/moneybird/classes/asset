@@ -1,0 +1,25 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/asset",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/asset",
+  "https://atomicdata.dev/properties/shortname": "asset",
+  "https://atomicdata.dev/properties/name": "asset",
+  "https://atomicdata.dev/properties/description": "The `asset` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:004b455932c209037c15ddb68d2b8d0ec2f3a73c5212d8925ca66f45db717e9a",
+    "atomic:prop:313cd86770ec4d2febf5f50152d33493cced23609ccdc8d107b9e34f25558d0d",
+    "atomic:prop:3c706d9746e6033612aac75db925f4b96b5f95223b12361194afd1421fb219ee",
+    "atomic:prop:5100ef7be46fdfee650ca3cc069116014be15630b4f0e4c9618308eb8a97b609",
+    "atomic:prop:55d54159ec419f6da6607c19259d6ee45d3dc208f2f160d11b1107d837449c45",
+    "atomic:prop:74479237e67f9c22f5d07873e5fcab478195ade3c5033b73259711193813d8d4",
+    "atomic:prop:8034a96a5126fdf1979ed6f03a335ccbd28aa08fe2d7d5ce273b5c0302f01799",
+    "atomic:prop:a8b790966318682a2dcd591d3e8b8dd8a744a7ab34b59264f02e8e317cdae71b",
+    "atomic:prop:aa4ce7c1d14c73a4127ba4ea7a81ba2f0d9bbcd39c7461e6aa96ca7781d1b6e6",
+    "atomic:prop:af2e34b1db52afa9a985015875da96eaf907022142e35f553667a222fddda5de",
+    "atomic:prop:cf4c623c1cfe2071467648327e36664bb88aa4bfd45160d52223a2ab31029ffe",
+    "atomic:prop:ea0cb12055688998e53ad0192659b9260e8412c93049d3e235bddc9c0072b70b"
+  ]
+}

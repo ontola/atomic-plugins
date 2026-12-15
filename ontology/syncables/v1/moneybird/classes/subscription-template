@@ -1,0 +1,20 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/subscription-template",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/subscription-template",
+  "https://atomicdata.dev/properties/shortname": "subscription-template",
+  "https://atomicdata.dev/properties/name": "subscription_template",
+  "https://atomicdata.dev/properties/description": "The `subscription_template` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0a35e0825494347dbd3445e03307ea3544171868c0e765c4b7ec292aebd28b5a",
+    "atomic:prop:0afd51d64e9fba3b5e12638986a4bb8779d1953299c3aae896ac608f32228787",
+    "atomic:prop:1505c01b9981ddb64097d9505152d5ec47e11ebd98cbbd207c7e98e22ae6541c",
+    "atomic:prop:50bbe71e4bdd3834d081190a543df4363be77da9568b5f1904903f66ca61291a",
+    "atomic:prop:83ed04613ecd0e04a65c6d7eb53d5331f92338eb0284b1ef9d024a9de180bd02",
+    "atomic:prop:db75c6ecaaa90f4459d72928f3318838391b3f2ab78df3c8ff01fea5e5636dc4",
+    "atomic:prop:f8d83b2b963958a1ccf6497786d2b53dddd932b851903372362430d94f0432a1"
+  ]
+}

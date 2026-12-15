@@ -79,6 +79,7 @@ export const atomic = {
   classtype: `${A}properties/classtype`,
   requires: `${A}properties/requires`,
   recommends: `${A}properties/recommends`,
+  constraints: `${A}properties/constraints`,
   classes: `${A}properties/classes`,
   properties: `${A}properties/properties`,
   Class: `${A}classes/Class`,
@@ -634,6 +635,14 @@ function filesUnder(dir, base) {
   return found.sort();
 }
 
+// Syncables has a separate generator and freshness check in Overlays CI.
+// The shared published-file checks still cover the entire namespace.
+function sharedTermPaths(base) {
+  return filesUnder(resolve(base, TERMS_DIR), base).filter(
+    path => !path.startsWith(`${TERMS_DIR}/syncables/v1/`),
+  );
+}
+
 /**
  * Writes the generated files, and removes files under ontology/ that the
  * build no longer produces (which `check --published` then reports if they
@@ -647,7 +656,7 @@ export function build({ base = root } = {}) {
     base,
   );
 
-  for (const stale of filesUnder(resolve(base, TERMS_DIR), base))
+  for (const stale of sharedTermPaths(base))
     if (!files.has(stale)) rmSync(resolve(base, stale));
 
   for (const [path, text] of files) {
@@ -677,7 +686,7 @@ export function freshnessProblems(base = root) {
       problems.push(`${path} differs from a fresh build; ${fix}`);
   }
 
-  for (const path of filesUnder(resolve(base, TERMS_DIR), base))
+  for (const path of sharedTermPaths(base))
     if (!files.has(path))
       problems.push(
         `${path}: ${TERMS_DIR}/ holds only the build's files (term files v<N>, classes/, properties/, and the lens catalog lenses/)`,
@@ -1044,7 +1053,7 @@ if (
     const problems = check({ published });
     for (const p of problems) console.error(p);
     if (problems.length) process.exit(1);
-    const all = filesUnder(resolve(root, TERMS_DIR), root);
+    const all = sharedTermPaths(root);
     const lenses = all.filter(p => p.startsWith(`${TERMS_DIR}/lenses/`));
     console.info(
       `ontology: ${all.length - lenses.length} term file(s) and ${lenses.length} lens catalog file(s) match a fresh build from ${readBase()}` +

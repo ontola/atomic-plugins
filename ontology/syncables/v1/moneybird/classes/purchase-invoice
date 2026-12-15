@@ -1,0 +1,68 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/purchase-invoice",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/purchase-invoice",
+  "https://atomicdata.dev/properties/shortname": "purchase-invoice",
+  "https://atomicdata.dev/properties/name": "purchase_invoice",
+  "https://atomicdata.dev/properties/description": "The `purchase_invoice` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:04a89cceffdf9da81c92bc5d9031e236f27b304ca9a3ecc334f882423ea3b7c6",
+    "atomic:prop:0c880e30870c57ed7508c39c6ced1e1f8de0a1510896fb2608d042b8bcb95aab",
+    "atomic:prop:0fafad46e17fc5f0ae441b8c36b451adeb6f61db29b22f8f0b16153b86f4a676",
+    "atomic:prop:14a4b21281a1ce6ab6b9af22abcc4660be22987bb537411be45265ef399c48f0",
+    "atomic:prop:16f5f59ca9f0dfecf641d820b8d7751226d20a97449fcbf0d90357e34a71e36c",
+    "atomic:prop:2ac3b849b5895ab09824805f6ec6855723a6442f48df07b05d169e336fe3e94c",
+    "atomic:prop:43581da7541dd1d08393c1ccf7ace794e59b7644000caeebe1fc218ba841b741",
+    "atomic:prop:4b5504e4e06c851aa3ebb7ee6438b8703ff68fdd9803154088fb916198759864",
+    "atomic:prop:4d2cdab31c2b3d363affd8a42438b36d79f7035b236b2c45e1ccb24b99428334",
+    "atomic:prop:5d7fc0a3f72788fbc74f06dfa8f48a16b3a083e4f7083fa8235b6a0e2108838e",
+    "atomic:prop:6f833178ba743dc1bb7c94ee1e37d0ae0b20d4567835218c619931ee9d51d373",
+    "atomic:prop:7b36cad51a187d652e7a2777e130c3642f38564c0c1766b3f2805abf40f007be",
+    "atomic:prop:81f7e1bd69e341e403b4820526ca10363823536e8d00bc9f2d5f95262b733f78",
+    "atomic:prop:8f522041511a227a4af4dcda2bb53860d50518e2589f7157438c8a08be4c2612",
+    "atomic:prop:8fe44f8a436ca840e3950ced6b96d60eee23a2100d917a21c9dba4ad5a8c3b05",
+    "atomic:prop:9e95d4c0534714e1d748c93861b6427d079fcc8db72873f75e5f23efa50ead42",
+    "atomic:prop:a3c0504aa7ae6073d779962173582f5d99b5165452dda41431d4028a8ff4c08e",
+    "atomic:prop:acdd4d97d57838d72a80dd33719e11cc1a91e362a92d747829db2503bef44325",
+    "atomic:prop:b591cda4b2c5fc39aa4824cc256396d30ca49c298f074c91c52ccac8150de1f4",
+    "atomic:prop:b7118a5981534eb8131e0e436c469f775cb99446a90b7254ed02d30165c504f6",
+    "atomic:prop:be3eb73a2f95913dcd44a98d227aee751913d491b6cd9801573ee52a5f9f0705",
+    "atomic:prop:c4d526af5b01a9b3a08cc1c8b247fba4decd1c8c999db6cd87e2016992257fe2",
+    "atomic:prop:c948e4f350b515a0b94b5524bc547bacf7045dd9e64e84aa7b3d6b5fddfb7361",
+    "atomic:prop:d57c21ca08aa76ccbb3a1026cb27013a2a4a16cffe9069bc9b85d75dbaf99ca5",
+    "atomic:prop:dd57b564e7b3fedc264d26ca3d3a0cc4bf32b2f1bdd6d8a21ca3caacd2f85773",
+    "atomic:prop:df34d7b85672840ba821f0e96cc3e8e40930f464af5986bc5b2829d42e0131c2",
+    "atomic:prop:e6b9a8b4842a4ea7f919632922d8054cddc7970d0f0ed541a94a9cfc5635fa7c",
+    "atomic:prop:eaf5c353cf4299342345d4a573025099a5d14e2f5609dff8e0c13e3576d7bb7f",
+    "atomic:prop:f31f5e5f5d64b03d17a5d10e27b012516db951b01f2a46eed852584696e87a65"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:8fe44f8a436ca840e3950ced6b96d60eee23a2100d917a21c9dba4ad5a8c3b05": {
+      "enum": [
+        "new",
+        "open",
+        "late",
+        "paid",
+        "saved",
+        "pending_payment"
+      ]
+    },
+    "atomic:prop:e6b9a8b4842a4ea7f919632922d8054cddc7970d0f0ed541a94a9cfc5635fa7c": {
+      "enum": [
+        "upload",
+        "endpoint",
+        "si",
+        "email",
+        "si_local",
+        "si_peppol",
+        "api",
+        "moneybird_bv",
+        "mollie",
+        null
+      ]
+    }
+  }
+}

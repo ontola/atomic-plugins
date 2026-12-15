@@ -1,0 +1,37 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/user",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/user",
+  "https://atomicdata.dev/properties/shortname": "user",
+  "https://atomicdata.dev/properties/name": "user",
+  "https://atomicdata.dev/properties/description": "The `user` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:1b8ea7711ab20432643e9669110a2119a340997569bb3c9fa0270fc04528050b",
+    "atomic:prop:3a830440b1f4c4a2424a88c314f0e16d2869d7c15aadc71b9e0e563a583ea4bc",
+    "atomic:prop:49359db74d1b25b901b184d91612eaf57d47c0622b5c50ec115992e619d19847",
+    "atomic:prop:681abb57d892f42ebe5236875b28f5a7c8646b2d3b4b84b0b273d04f7a99e280",
+    "atomic:prop:8cbaf4220bb039e5b0d7bea345f0a0af7564b4e4b655dad17216ac6ea3ff1b73",
+    "atomic:prop:c47a3aefefdd5e83dffae2281e04210b0c4bb93083326050922050a651f25c68",
+    "atomic:prop:c9b05f52ca8214f9a8137361ac202bebd833b74695defbd2d2e2dab49eb0607d",
+    "atomic:prop:cb5585ba6b4c482657d5e551e6310bba4272d4e9e264f75d1e20c9e9e3814e66",
+    "atomic:prop:ebc0501aa9e9b41b071241cf9d94e9be6ad5a95dd3406148f81163f759bc8434",
+    "atomic:prop:ec0a56d13071a7f4d2de410ea0e5e710ecd774c4ac3d1a04d345b6ffe6596536"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:cb5585ba6b4c482657d5e551e6310bba4272d4e9e264f75d1e20c9e9e3814e66": {
+      "enum": [
+        "end_user",
+        "api_user",
+        "system_user",
+        "deleted_end_user",
+        "deleted_api_user",
+        "owner",
+        "accountant",
+        "employee"
+      ]
+    }
+  }
+}

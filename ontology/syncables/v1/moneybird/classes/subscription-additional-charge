@@ -1,0 +1,23 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/subscription-additional-charge",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/subscription-additional-charge",
+  "https://atomicdata.dev/properties/shortname": "subscription-additional-charge",
+  "https://atomicdata.dev/properties/name": "subscription_additional_charge",
+  "https://atomicdata.dev/properties/description": "The `subscription_additional_charge` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0bad1ba87fc8ac07dceb6cf06f470fce18e6414767b04b15de5ca3e332362643",
+    "atomic:prop:1471a653c01345f975e517f2198e0529a5a776e75f9a3561a1f48686665d17bc",
+    "atomic:prop:32af0b898aee060bc933944d2dc7cf1887ab3f1a651077ed39d61fe90be8af9f",
+    "atomic:prop:43af5483f3583d082c9da47c068b7f2de7dd8db5ff585e5ed16745d7f987d8c2",
+    "atomic:prop:9e8ecc51262f348e5e74e15b6e7a9ff223aae711959649e3f434643fd356c0b9",
+    "atomic:prop:bae50a032895a068ce6871e51fc0d77fda3997ffb49d66fd7937c2cf544dc623",
+    "atomic:prop:ca44341ffddef5e51955e87267de52f1cf30a385a5b0d8d3081a710644f349e8",
+    "atomic:prop:d1a9358b22c0239b9fc806c97fd6e1a34f42be8b6257ab14ffe267b5654f8118",
+    "atomic:prop:e86a6eccefdb9fc92b48706c9d640c99520fd2958121546578a7d58db457c50e",
+    "atomic:prop:fef79405be0b79ef3c923d4415c892add71fe3a77e92937ff332367b47dc4eb6"
+  ]
+}

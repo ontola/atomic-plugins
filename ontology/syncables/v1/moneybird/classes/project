@@ -1,0 +1,25 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/project",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/project",
+  "https://atomicdata.dev/properties/shortname": "project",
+  "https://atomicdata.dev/properties/name": "project",
+  "https://atomicdata.dev/properties/description": "The `project` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:1ae7e8d1abba5aa34ce618240af7614a71cdd8185ed4346e183e01fdeaea2bcf",
+    "atomic:prop:4a6133b1a19114a8ed2a01ebe8ac573544399dda62776698b6ea8fedf4685c08",
+    "atomic:prop:736d1a743fc4804101a869cc6faf6bd05790021aa2c935d4cd67fb782929a092",
+    "atomic:prop:f7b1de0ef13f9951e4750dff0670543556d56ae0dc0f63a3aa37f025b377567c"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:736d1a743fc4804101a869cc6faf6bd05790021aa2c935d4cd67fb782929a092": {
+      "enum": [
+        "active",
+        "archived"
+      ]
+    }
+  }
+}

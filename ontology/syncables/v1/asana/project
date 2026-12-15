@@ -1,0 +1,89 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/asana/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "asana-project",
+    "https://atomicdata.dev/properties/name": "asana / project",
+    "https://atomicdata.dev/properties/description": "An Asana project in an accessible workspace.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/asana/classes/project"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:7cf3dbeb27a4c9978c1dd17f8d8004c801e66702d1b77844a146fe1b40527c63",
+      "atomic:prop:a977e4d9984e100f3faa9473e15fafb8068d82880ad1ca4050b06942e162fe15",
+      "atomic:prop:d3d1335620070964017b27a1e47108b1f41798778b931d60f21d20ba60f36609",
+      "atomic:prop:dbe333a26bbc4fe460cb5639781b45560636c8d0fc669c7fb96b05e45cd9ac3e"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/asana/classes/project",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/project",
+    "https://atomicdata.dev/properties/shortname": "project",
+    "https://atomicdata.dev/properties/name": "project",
+    "https://atomicdata.dev/properties/description": "An Asana project in an accessible workspace.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:7cf3dbeb27a4c9978c1dd17f8d8004c801e66702d1b77844a146fe1b40527c63",
+      "atomic:prop:a977e4d9984e100f3faa9473e15fafb8068d82880ad1ca4050b06942e162fe15",
+      "atomic:prop:d3d1335620070964017b27a1e47108b1f41798778b931d60f21d20ba60f36609",
+      "atomic:prop:dbe333a26bbc4fe460cb5639781b45560636c8d0fc669c7fb96b05e45cd9ac3e"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:7cf3dbeb27a4c9978c1dd17f8d8004c801e66702d1b77844a146fe1b40527c63": {
+        "enum": [
+          "default_project",
+          "custom"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:d3d1335620070964017b27a1e47108b1f41798778b931d60f21d20ba60f36609",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/project",
+    "https://atomicdata.dev/properties/shortname": "gid",
+    "https://atomicdata.dev/properties/name": "gid",
+    "https://atomicdata.dev/properties/description": "Globally unique identifier of the resource, as a string.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:dbe333a26bbc4fe460cb5639781b45560636c8d0fc669c7fb96b05e45cd9ac3e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/project",
+    "https://atomicdata.dev/properties/shortname": "resource-type",
+    "https://atomicdata.dev/properties/name": "resource_type",
+    "https://atomicdata.dev/properties/description": "The base type of this resource.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a977e4d9984e100f3faa9473e15fafb8068d82880ad1ca4050b06942e162fe15",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/project",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "Name of the project. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:7cf3dbeb27a4c9978c1dd17f8d8004c801e66702d1b77844a146fe1b40527c63",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/project",
+    "https://atomicdata.dev/properties/shortname": "resource-subtype",
+    "https://atomicdata.dev/properties/name": "resource_subtype",
+    "https://atomicdata.dev/properties/description": "The subtype of this resource. Different subtypes retain many of the same fields and behavior, but may render differently in Asana or represent resources with different semantic meaning.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

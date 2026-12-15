@@ -1,0 +1,46 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/purchase-transaction",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/purchase-transaction",
+  "https://atomicdata.dev/properties/shortname": "purchase-transaction",
+  "https://atomicdata.dev/properties/name": "purchase_transaction",
+  "https://atomicdata.dev/properties/description": "The `purchase_transaction` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0fc5f2388d764d01fdb0708acc17026956153831a439464c2972b0f98e3599e6",
+    "atomic:prop:353248c173098878df8d333023da1a5f2dd41fb586e9d57f40bc2de4f1508f46",
+    "atomic:prop:40fb259b401dbc1bbab78aeb701b13a19ddfb3c692d46cf5bf0ce714c6aab6c2",
+    "atomic:prop:473ce79fb909f656cd05263eacf3b60187aefc77f08b1f1c72c89bc218275542",
+    "atomic:prop:53005db369577c989b82c857650b8eabbaa8cfc67c307d666e0d63e81b690524",
+    "atomic:prop:5cacfa6ce75bceea56c6cad4b6557bb4c91cd525bf85aa46250267ad1895daf9",
+    "atomic:prop:704f6f54e2966741b5a7127804ccd7e9170af7d7c4385ec6eb39b6ad02010d2f",
+    "atomic:prop:72ea95c9786ebd10f11c01dc884b8f9c27a31c3bc329876d41c644ed31dd96b2",
+    "atomic:prop:77593efbfc5b5a3f81b82d42ba19085d2d6ef475006cadad4ae38556b9936176",
+    "atomic:prop:7e5f35d4ea7e97a4a403244adf89b13589fcc1fea945164386b8d83b1bef7f5e",
+    "atomic:prop:85287fb182b21400da766686fab719526a9ec325fa03dd07d5d960bd9bd850fb",
+    "atomic:prop:8e2839de75e1c16718f6d2dd4667fbd1e69a0b95e79b5ff48d387cd65d622c0a",
+    "atomic:prop:908449510f17c8e2823671723c4823adf30b7bf30700a9ccef6ba0e122d1ef29",
+    "atomic:prop:987673e1ce86d34abd3ef80939cae7bc580e773869a9f0c87a40b4c471258e43",
+    "atomic:prop:b8c2811be6cf5dd4e6f4d0b32ae290b32107155f068d5f968fa4d90e1a4873ab",
+    "atomic:prop:cb951bfe09c54d8509137107bd1a0e68d682edfa9c8ed1abd15656456799a6ad",
+    "atomic:prop:d84e66e2325d625fb11de2af92bfc04013b52eff3bad1f26dc7a3c8338d1de3c",
+    "atomic:prop:dc456be619cd9c714ee1eef40079dfaa08da6e2a3cb572420457d82b68b1fa20",
+    "atomic:prop:f3beb8efac3bfb17f7940d698bb3a8dbf7e7688ffbfb4df52525ac4495391c75",
+    "atomic:prop:f69b41cba7a0856ca5d88e4d2530f7f3165038a442ecc3ccee4c2cab5556051b"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:77593efbfc5b5a3f81b82d42ba19085d2d6ef475006cadad4ae38556b9936176": {
+      "enum": [
+        "open",
+        "cancelled",
+        "paid",
+        "pending_payment",
+        "error",
+        "awaiting_authorization",
+        "preparing"
+      ]
+    }
+  }
+}

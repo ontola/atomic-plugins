@@ -1,0 +1,68 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "asana-user",
+    "https://atomicdata.dev/properties/name": "asana / user",
+    "https://atomicdata.dev/properties/description": "An Asana user visible to the connected account.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/asana/classes/user"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:9d5109f6cdc22ff9f39aa3715127d1ee60c34df5043a6791e4c41ac18aabdf0b",
+      "atomic:prop:a0543defe494be9b03a2ea5aa091198c33a2595423a7379a043143ca59e79813",
+      "atomic:prop:f99756594003fd04e6750a63d0824929eb026c5bf25f1efbd2313a35eeddc3c9"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/asana/classes/user",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "user",
+    "https://atomicdata.dev/properties/name": "user",
+    "https://atomicdata.dev/properties/description": "An Asana user visible to the connected account.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:9d5109f6cdc22ff9f39aa3715127d1ee60c34df5043a6791e4c41ac18aabdf0b",
+      "atomic:prop:a0543defe494be9b03a2ea5aa091198c33a2595423a7379a043143ca59e79813",
+      "atomic:prop:f99756594003fd04e6750a63d0824929eb026c5bf25f1efbd2313a35eeddc3c9"
+    ]
+  },
+  {
+    "@id": "atomic:prop:a0543defe494be9b03a2ea5aa091198c33a2595423a7379a043143ca59e79813",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "gid",
+    "https://atomicdata.dev/properties/name": "gid",
+    "https://atomicdata.dev/properties/description": "Globally unique identifier of the resource, as a string.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9d5109f6cdc22ff9f39aa3715127d1ee60c34df5043a6791e4c41ac18aabdf0b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "resource-type",
+    "https://atomicdata.dev/properties/name": "resource_type",
+    "https://atomicdata.dev/properties/description": "The base type of this resource.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:f99756594003fd04e6750a63d0824929eb026c5bf25f1efbd2313a35eeddc3c9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/user",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "*Read-only except when same user as requester*. The user's name.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

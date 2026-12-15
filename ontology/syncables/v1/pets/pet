@@ -1,0 +1,121 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "pets-pet",
+    "https://atomicdata.dev/properties/name": "pets / pet",
+    "https://atomicdata.dev/properties/description": "The `pet` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/pets/classes/pet"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:1eacf8ecbe9848014fff212dbd9fb96974fd840a12b78c9efc0f1927227910e4",
+      "atomic:prop:295e63e366bb097cf799133ddb7fd39458bc1e2e251d4b17f24ef0f01072dfb4",
+      "atomic:prop:2ab03897e772dae6a03b92fe8b13190a15839749d165e8a3beea90432e5962e7",
+      "atomic:prop:2f28419c7d6c25d842b57bb91d220853ca611795e3b1e5b0b782995127bf7297",
+      "atomic:prop:90297fceb8fd87a81a96bd353571c69145b26f4a68423e59e9757a168de961b6",
+      "atomic:prop:a1d5716d14a9ab9e85944211462f48b2b7ab485726baeb81da01f342748128f0",
+      "atomic:prop:ef5527d0c9d49757658394cb7d38c58948db6c21de11ba332fdd8f9c1c29c30f"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/pets/classes/pet",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "pet",
+    "https://atomicdata.dev/properties/name": "pet",
+    "https://atomicdata.dev/properties/description": "The `pet` resource.",
+    "https://atomicdata.dev/properties/requires": [
+      "atomic:prop:1eacf8ecbe9848014fff212dbd9fb96974fd840a12b78c9efc0f1927227910e4",
+      "atomic:prop:90297fceb8fd87a81a96bd353571c69145b26f4a68423e59e9757a168de961b6"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:295e63e366bb097cf799133ddb7fd39458bc1e2e251d4b17f24ef0f01072dfb4",
+      "atomic:prop:2ab03897e772dae6a03b92fe8b13190a15839749d165e8a3beea90432e5962e7",
+      "atomic:prop:2f28419c7d6c25d842b57bb91d220853ca611795e3b1e5b0b782995127bf7297",
+      "atomic:prop:a1d5716d14a9ab9e85944211462f48b2b7ab485726baeb81da01f342748128f0",
+      "atomic:prop:ef5527d0c9d49757658394cb7d38c58948db6c21de11ba332fdd8f9c1c29c30f"
+    ]
+  },
+  {
+    "@id": "atomic:prop:1eacf8ecbe9848014fff212dbd9fb96974fd840a12b78c9efc0f1927227910e4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `pet`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:90297fceb8fd87a81a96bd353571c69145b26f4a68423e59e9757a168de961b6",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `pet`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a1d5716d14a9ab9e85944211462f48b2b7ab485726baeb81da01f342748128f0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "species",
+    "https://atomicdata.dev/properties/name": "species",
+    "https://atomicdata.dev/properties/description": "`species` of `pet`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2f28419c7d6c25d842b57bb91d220853ca611795e3b1e5b0b782995127bf7297",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "age",
+    "https://atomicdata.dev/properties/name": "age",
+    "https://atomicdata.dev/properties/description": "`age` of `pet`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:ef5527d0c9d49757658394cb7d38c58948db6c21de11ba332fdd8f9c1c29c30f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "vaccinated",
+    "https://atomicdata.dev/properties/name": "vaccinated",
+    "https://atomicdata.dev/properties/description": "`vaccinated` of `pet`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:2ab03897e772dae6a03b92fe8b13190a15839749d165e8a3beea90432e5962e7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "weight",
+    "https://atomicdata.dev/properties/name": "weight",
+    "https://atomicdata.dev/properties/description": "`weight` of `pet`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/float"
+  },
+  {
+    "@id": "atomic:prop:295e63e366bb097cf799133ddb7fd39458bc1e2e251d4b17f24ef0f01072dfb4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/pets/pet",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `pet`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  }
+]

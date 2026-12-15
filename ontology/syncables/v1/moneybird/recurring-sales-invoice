@@ -1,0 +1,508 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-recurring-sales-invoice",
+    "https://atomicdata.dev/properties/name": "moneybird / recurring_sales_invoice",
+    "https://atomicdata.dev/properties/description": "The `recurring_sales_invoice` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/recurring-sales-invoice"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0532c969eef571a2f2eed36e9f2d901c5cd91828fe8344ff75b5dcd8814f89cb",
+      "atomic:prop:0a9ffff2714ca090b5b346618647ede6d86982e3343127e3946d59713aee9196",
+      "atomic:prop:24ec6abd77fd3c9d5e97bafd2a9e2b908ade2b713c71886fa1d9264f9e75203f",
+      "atomic:prop:2991720f7bd17163fcbfdaf79b7960d7cead8ef1e08d6c0c0cb6a2d5f02f12af",
+      "atomic:prop:2bd75d5e99ebef690af8d768816419ce463fc93dc3e734ea79235f01be840cbc",
+      "atomic:prop:2e0e243a0b29b57a71079a6b6e1edbbdb53ecf4cff86a589668f0c483831eafe",
+      "atomic:prop:402735d6a6c00dae36d95d9a171b3bfeb01450f50513a6c1db534b3407c2388d",
+      "atomic:prop:469758984d769d35c2f713f58ed668b647d8b53c78c04328f30f1c6905b222e1",
+      "atomic:prop:4852b5cccaa2f7c77227787ad0351388c7f444247e219937173119acda8473c4",
+      "atomic:prop:4ab116a52a9ccbc45bb3547688edc488534c56c380cb006f48ec5c15da3c4eeb",
+      "atomic:prop:4f2b3736a0a741892a78ec1846d077c96b7694036262fa32ef6fc9552d66a915",
+      "atomic:prop:5b9165cb7f5198dfda266414955b3679337a88db1922204d27fc7d0815135b8f",
+      "atomic:prop:5c3fa024681ecf4bbf9b1ad97606b8c3817c5d3d30d0d3cae0d943be259d412a",
+      "atomic:prop:5da1db903ef9f7d8b5d75a4d011a12398531875c3de6b06520a4f7f2da60f994",
+      "atomic:prop:61c2281e72add45f4088bbf4a900d4a50b113e9165058100f3ffb8a0ad4b81a2",
+      "atomic:prop:647ac7fde3525ef335fea2f077c0088ff6a092c6ded54f3506692b40ed9d7d38",
+      "atomic:prop:68a90a84578da9883b293a4a09e2c4ae234d9b9df2776eaf327e0d5c96d0b6f2",
+      "atomic:prop:69eaaa0213dc3dee6dad452790831fb2fbfe30a0b5bf4c3784c9548950a2e218",
+      "atomic:prop:79cb85e156172d69f8bbf2c4f61176972a658913f3154e9648b3f0ac0e82d915",
+      "atomic:prop:8710fb6c3aa4c846f359bfb781ec45e52a37f40ace222670fbfec9bc53f12d10",
+      "atomic:prop:88ee6f7024bc8222cd8cc41b19d09aaacc29380a15e4b25d8b9eed69ba916596",
+      "atomic:prop:8d20fd383f6742f57c19bac111a3d113eb128a48fb8aba9a19df1c636b9e00bd",
+      "atomic:prop:9383e3f25fb37147c0759fa7811203b5856542cc31085c3cba292f9ead5a5a4d",
+      "atomic:prop:a2fc93971fa0a7db0a430d9a8390e13cb086f4d5815a77533d6445e841675e71",
+      "atomic:prop:a5e205100e6f5995cbf56947da744d6a0f89df503a5186d2d93ec197b96a9bdf",
+      "atomic:prop:a88c788820592397fac38d6d7702346938bba660f11adfe318e635c90282389c",
+      "atomic:prop:a8961e79bb56748d6dbc1afcab7904b6619d73421db1783a60d65643008be3f3",
+      "atomic:prop:cefef66950b19af1bb28eca5444b574821c0bc3928f1229ca9bc7492e996ecf1",
+      "atomic:prop:d66917e4ae48fcccdb3d9bc2f1e6ce453f97a46f0bbf57b3aa456ff887da96c1",
+      "atomic:prop:d69ab1d4fba3e18e363a95bd8dfdfcb43678fabd162c6ccd13a947c9728b40ba",
+      "atomic:prop:d715f50d1d50ec829f0a42e7fe9cca0d2d848a354330ab9ddfbef3ae4219e97f",
+      "atomic:prop:dc81949464cd67e93e833b954a128ed3bebd29615d3923a257b59f1d72c73971",
+      "atomic:prop:e20f58b37e924d4aca852047b832342e16a5aefc149e370205a857fa971f9ba7",
+      "atomic:prop:e81197016307b45187603cd8f1513d36b4fcda104a1788a75d28544e1591b188",
+      "atomic:prop:edc431333d913a7f4b874fb4eee9735ccdbab26d57ee53e7d677a1752a6217a8",
+      "atomic:prop:fa6abe4ec7e5d4da42a4fac31a3e93332794b2b761d593f687184eabfd14edb0"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "recurring-sales-invoice",
+    "https://atomicdata.dev/properties/name": "recurring_sales_invoice",
+    "https://atomicdata.dev/properties/description": "The `recurring_sales_invoice` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0532c969eef571a2f2eed36e9f2d901c5cd91828fe8344ff75b5dcd8814f89cb",
+      "atomic:prop:0a9ffff2714ca090b5b346618647ede6d86982e3343127e3946d59713aee9196",
+      "atomic:prop:24ec6abd77fd3c9d5e97bafd2a9e2b908ade2b713c71886fa1d9264f9e75203f",
+      "atomic:prop:2991720f7bd17163fcbfdaf79b7960d7cead8ef1e08d6c0c0cb6a2d5f02f12af",
+      "atomic:prop:2bd75d5e99ebef690af8d768816419ce463fc93dc3e734ea79235f01be840cbc",
+      "atomic:prop:2e0e243a0b29b57a71079a6b6e1edbbdb53ecf4cff86a589668f0c483831eafe",
+      "atomic:prop:402735d6a6c00dae36d95d9a171b3bfeb01450f50513a6c1db534b3407c2388d",
+      "atomic:prop:469758984d769d35c2f713f58ed668b647d8b53c78c04328f30f1c6905b222e1",
+      "atomic:prop:4852b5cccaa2f7c77227787ad0351388c7f444247e219937173119acda8473c4",
+      "atomic:prop:4ab116a52a9ccbc45bb3547688edc488534c56c380cb006f48ec5c15da3c4eeb",
+      "atomic:prop:4f2b3736a0a741892a78ec1846d077c96b7694036262fa32ef6fc9552d66a915",
+      "atomic:prop:5b9165cb7f5198dfda266414955b3679337a88db1922204d27fc7d0815135b8f",
+      "atomic:prop:5c3fa024681ecf4bbf9b1ad97606b8c3817c5d3d30d0d3cae0d943be259d412a",
+      "atomic:prop:5da1db903ef9f7d8b5d75a4d011a12398531875c3de6b06520a4f7f2da60f994",
+      "atomic:prop:61c2281e72add45f4088bbf4a900d4a50b113e9165058100f3ffb8a0ad4b81a2",
+      "atomic:prop:647ac7fde3525ef335fea2f077c0088ff6a092c6ded54f3506692b40ed9d7d38",
+      "atomic:prop:68a90a84578da9883b293a4a09e2c4ae234d9b9df2776eaf327e0d5c96d0b6f2",
+      "atomic:prop:69eaaa0213dc3dee6dad452790831fb2fbfe30a0b5bf4c3784c9548950a2e218",
+      "atomic:prop:79cb85e156172d69f8bbf2c4f61176972a658913f3154e9648b3f0ac0e82d915",
+      "atomic:prop:8710fb6c3aa4c846f359bfb781ec45e52a37f40ace222670fbfec9bc53f12d10",
+      "atomic:prop:88ee6f7024bc8222cd8cc41b19d09aaacc29380a15e4b25d8b9eed69ba916596",
+      "atomic:prop:8d20fd383f6742f57c19bac111a3d113eb128a48fb8aba9a19df1c636b9e00bd",
+      "atomic:prop:9383e3f25fb37147c0759fa7811203b5856542cc31085c3cba292f9ead5a5a4d",
+      "atomic:prop:a2fc93971fa0a7db0a430d9a8390e13cb086f4d5815a77533d6445e841675e71",
+      "atomic:prop:a5e205100e6f5995cbf56947da744d6a0f89df503a5186d2d93ec197b96a9bdf",
+      "atomic:prop:a88c788820592397fac38d6d7702346938bba660f11adfe318e635c90282389c",
+      "atomic:prop:a8961e79bb56748d6dbc1afcab7904b6619d73421db1783a60d65643008be3f3",
+      "atomic:prop:cefef66950b19af1bb28eca5444b574821c0bc3928f1229ca9bc7492e996ecf1",
+      "atomic:prop:d66917e4ae48fcccdb3d9bc2f1e6ce453f97a46f0bbf57b3aa456ff887da96c1",
+      "atomic:prop:d69ab1d4fba3e18e363a95bd8dfdfcb43678fabd162c6ccd13a947c9728b40ba",
+      "atomic:prop:d715f50d1d50ec829f0a42e7fe9cca0d2d848a354330ab9ddfbef3ae4219e97f",
+      "atomic:prop:dc81949464cd67e93e833b954a128ed3bebd29615d3923a257b59f1d72c73971",
+      "atomic:prop:e20f58b37e924d4aca852047b832342e16a5aefc149e370205a857fa971f9ba7",
+      "atomic:prop:e81197016307b45187603cd8f1513d36b4fcda104a1788a75d28544e1591b188",
+      "atomic:prop:edc431333d913a7f4b874fb4eee9735ccdbab26d57ee53e7d677a1752a6217a8",
+      "atomic:prop:fa6abe4ec7e5d4da42a4fac31a3e93332794b2b761d593f687184eabfd14edb0"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:4ab116a52a9ccbc45bb3547688edc488534c56c380cb006f48ec5c15da3c4eeb": {
+        "enum": [
+          "day",
+          "week",
+          "month",
+          "quarter",
+          "year"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:e81197016307b45187603cd8f1513d36b4fcda104a1788a75d28544e1591b188",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:a2fc93971fa0a7db0a430d9a8390e13cb086f4d5815a77533d6445e841675e71",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:647ac7fde3525ef335fea2f077c0088ff6a092c6ded54f3506692b40ed9d7d38",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:61c2281e72add45f4088bbf4a900d4a50b113e9165058100f3ffb8a0ad4b81a2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "`contact` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:79cb85e156172d69f8bbf2c4f61176972a658913f3154e9648b3f0ac0e82d915",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "contact-person-id",
+    "https://atomicdata.dev/properties/name": "contact_person_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:4f2b3736a0a741892a78ec1846d077c96b7694036262fa32ef6fc9552d66a915",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "contact-person",
+    "https://atomicdata.dev/properties/name": "contact_person",
+    "https://atomicdata.dev/properties/description": "`contact_person` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:a88c788820592397fac38d6d7702346938bba660f11adfe318e635c90282389c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "workflow-id",
+    "https://atomicdata.dev/properties/name": "workflow_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:68a90a84578da9883b293a4a09e2c4ae234d9b9df2776eaf327e0d5c96d0b6f2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "start-date",
+    "https://atomicdata.dev/properties/name": "start_date",
+    "https://atomicdata.dev/properties/description": "`start_date` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:d69ab1d4fba3e18e363a95bd8dfdfcb43678fabd162c6ccd13a947c9728b40ba",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "invoice-date",
+    "https://atomicdata.dev/properties/name": "invoice_date",
+    "https://atomicdata.dev/properties/description": "`invoice_date` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:a5e205100e6f5995cbf56947da744d6a0f89df503a5186d2d93ec197b96a9bdf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "last-date",
+    "https://atomicdata.dev/properties/name": "last_date",
+    "https://atomicdata.dev/properties/description": "`last_date` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:5da1db903ef9f7d8b5d75a4d011a12398531875c3de6b06520a4f7f2da60f994",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "active",
+    "https://atomicdata.dev/properties/name": "active",
+    "https://atomicdata.dev/properties/description": "`active` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:a8961e79bb56748d6dbc1afcab7904b6619d73421db1783a60d65643008be3f3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "payment-conditions",
+    "https://atomicdata.dev/properties/name": "payment_conditions",
+    "https://atomicdata.dev/properties/description": "`payment_conditions` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:402735d6a6c00dae36d95d9a171b3bfeb01450f50513a6c1db534b3407c2388d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "reference",
+    "https://atomicdata.dev/properties/name": "reference",
+    "https://atomicdata.dev/properties/description": "`reference` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d66917e4ae48fcccdb3d9bc2f1e6ce453f97a46f0bbf57b3aa456ff887da96c1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "language",
+    "https://atomicdata.dev/properties/name": "language",
+    "https://atomicdata.dev/properties/description": "`language` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:88ee6f7024bc8222cd8cc41b19d09aaacc29380a15e4b25d8b9eed69ba916596",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "currency",
+    "https://atomicdata.dev/properties/name": "currency",
+    "https://atomicdata.dev/properties/description": "`currency` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0532c969eef571a2f2eed36e9f2d901c5cd91828fe8344ff75b5dcd8814f89cb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "discount",
+    "https://atomicdata.dev/properties/name": "discount",
+    "https://atomicdata.dev/properties/description": "`discount` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9383e3f25fb37147c0759fa7811203b5856542cc31085c3cba292f9ead5a5a4d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "first-due-interval",
+    "https://atomicdata.dev/properties/name": "first_due_interval",
+    "https://atomicdata.dev/properties/description": "`first_due_interval` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:2bd75d5e99ebef690af8d768816419ce463fc93dc3e734ea79235f01be840cbc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "auto-send",
+    "https://atomicdata.dev/properties/name": "auto_send",
+    "https://atomicdata.dev/properties/description": "`auto_send` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:dc81949464cd67e93e833b954a128ed3bebd29615d3923a257b59f1d72c73971",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "sending-scheduled-at",
+    "https://atomicdata.dev/properties/name": "sending_scheduled_at",
+    "https://atomicdata.dev/properties/description": "`sending_scheduled_at` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:edc431333d913a7f4b874fb4eee9735ccdbab26d57ee53e7d677a1752a6217a8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "sending-scheduled-user-id",
+    "https://atomicdata.dev/properties/name": "sending_scheduled_user_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:4ab116a52a9ccbc45bb3547688edc488534c56c380cb006f48ec5c15da3c4eeb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "frequency-type",
+    "https://atomicdata.dev/properties/name": "frequency_type",
+    "https://atomicdata.dev/properties/description": "`frequency_type` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:8d20fd383f6742f57c19bac111a3d113eb128a48fb8aba9a19df1c636b9e00bd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "frequency",
+    "https://atomicdata.dev/properties/name": "frequency",
+    "https://atomicdata.dev/properties/description": "`frequency` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:2991720f7bd17163fcbfdaf79b7960d7cead8ef1e08d6c0c0cb6a2d5f02f12af",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:d715f50d1d50ec829f0a42e7fe9cca0d2d848a354330ab9ddfbef3ae4219e97f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:4852b5cccaa2f7c77227787ad0351388c7f444247e219937173119acda8473c4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "version",
+    "https://atomicdata.dev/properties/name": "version",
+    "https://atomicdata.dev/properties/description": "`version` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:e20f58b37e924d4aca852047b832342e16a5aefc149e370205a857fa971f9ba7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "prices-are-incl-tax",
+    "https://atomicdata.dev/properties/name": "prices_are_incl_tax",
+    "https://atomicdata.dev/properties/description": "`prices_are_incl_tax` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:469758984d769d35c2f713f58ed668b647d8b53c78c04328f30f1c6905b222e1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-excl-tax",
+    "https://atomicdata.dev/properties/name": "total_price_excl_tax",
+    "https://atomicdata.dev/properties/description": "`total_price_excl_tax` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2e0e243a0b29b57a71079a6b6e1edbbdb53ecf4cff86a589668f0c483831eafe",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-excl-tax-base",
+    "https://atomicdata.dev/properties/name": "total_price_excl_tax_base",
+    "https://atomicdata.dev/properties/description": "`total_price_excl_tax_base` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:69eaaa0213dc3dee6dad452790831fb2fbfe30a0b5bf4c3784c9548950a2e218",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-incl-tax",
+    "https://atomicdata.dev/properties/name": "total_price_incl_tax",
+    "https://atomicdata.dev/properties/description": "`total_price_incl_tax` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:5b9165cb7f5198dfda266414955b3679337a88db1922204d27fc7d0815135b8f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "total-price-incl-tax-base",
+    "https://atomicdata.dev/properties/name": "total_price_incl_tax_base",
+    "https://atomicdata.dev/properties/description": "`total_price_incl_tax_base` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:8710fb6c3aa4c846f359bfb781ec45e52a37f40ace222670fbfec9bc53f12d10",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "details",
+    "https://atomicdata.dev/properties/name": "details",
+    "https://atomicdata.dev/properties/description": "`details` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:0a9ffff2714ca090b5b346618647ede6d86982e3343127e3946d59713aee9196",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "custom-fields",
+    "https://atomicdata.dev/properties/name": "custom_fields",
+    "https://atomicdata.dev/properties/description": "`custom_fields` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:fa6abe4ec7e5d4da42a4fac31a3e93332794b2b761d593f687184eabfd14edb0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "notes",
+    "https://atomicdata.dev/properties/name": "notes",
+    "https://atomicdata.dev/properties/description": "`notes` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:5c3fa024681ecf4bbf9b1ad97606b8c3817c5d3d30d0d3cae0d943be259d412a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "attachments",
+    "https://atomicdata.dev/properties/name": "attachments",
+    "https://atomicdata.dev/properties/description": "`attachments` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:24ec6abd77fd3c9d5e97bafd2a9e2b908ade2b713c71886fa1d9264f9e75203f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "events",
+    "https://atomicdata.dev/properties/name": "events",
+    "https://atomicdata.dev/properties/description": "`events` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:cefef66950b19af1bb28eca5444b574821c0bc3928f1229ca9bc7492e996ecf1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/recurring-sales-invoice",
+    "https://atomicdata.dev/properties/shortname": "subscription",
+    "https://atomicdata.dev/properties/name": "subscription",
+    "https://atomicdata.dev/properties/description": "`subscription` of `recurring_sales_invoice`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

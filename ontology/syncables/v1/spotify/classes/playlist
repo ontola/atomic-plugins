@@ -1,0 +1,32 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/spotify/classes/playlist",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/spotify/playlist",
+  "https://atomicdata.dev/properties/shortname": "playlist",
+  "https://atomicdata.dev/properties/name": "playlist",
+  "https://atomicdata.dev/properties/description": "A playlist visible to the authenticated Spotify user.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:2fc0ea89191dac7bf6d6f29eab3e776ddbfd05c1e0d6e3079e1ed2806952f978",
+    "atomic:prop:4f616e03c9cd2fd57e7b3f19bd8a9c3f564740d506cfb44cd08431eb18fbda8c",
+    "atomic:prop:9120d3bfc1f6665497bd5ab1bcd0adec33d20738a405eab025e27ec6c7a26884",
+    "atomic:prop:93eb42c0edfde4bb2be8cb926b757d7acd39deea064cbdc4afb99c67c8a9ca4a",
+    "atomic:prop:cca125684580366fb7649bde61045cd6c038a585fdadb34d814b3090666932ea"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0b9bd599d39382c0610b7c02dae007a72379251b523758684bd2f764981ae515",
+    "atomic:prop:8d3d515655626117f1db7416c582ecb33e88c40cf4a08484c5a56ca27a8ff3cf",
+    "atomic:prop:90a07be80305e15a0718bbe09d858a1e9b235fe6f101bc7e3a6cc71a23b83e93",
+    "atomic:prop:bc42f62fd98c1fd4bae45af79bea171f224a6d178e5f26906153adf4650f6250",
+    "atomic:prop:d0a68664cda776489ed0fa8e3b492cd49cf6ea67e7ff6af47f1573dcd97fe382",
+    "atomic:prop:ff5e32fa15add0fb59e58faf99406e8ed604bd2e92c3798bc6eaa676aedd2820"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:2fc0ea89191dac7bf6d6f29eab3e776ddbfd05c1e0d6e3079e1ed2806952f978": {
+      "enum": [
+        "playlist"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/github/classes/githuborganization",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githuborganization",
+  "https://atomicdata.dev/properties/shortname": "githuborganization",
+  "https://atomicdata.dev/properties/name": "githubOrganization",
+  "https://atomicdata.dev/properties/description": "The `githubOrganization` resource.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:a8fca1b7b93afcc3d633483534ca503d14f62e68df1ebdb18f46adae5fcde36d",
+    "atomic:prop:fd7a703516215d40c26500bbcfa704773f1c137ad3780dc4ec2b6fe62ea849bd"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:02526fd690663a2a77b48d1d2fc118b6b22cf255247497a577a09430176191de",
+    "atomic:prop:321fa9b8a9850a8e48ba807e8da32f6afbe9850dddec1944567b253521570825"
+  ]
+}

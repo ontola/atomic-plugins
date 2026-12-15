@@ -1,0 +1,23 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/notion/classes/page",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/page",
+  "https://atomicdata.dev/properties/shortname": "page",
+  "https://atomicdata.dev/properties/name": "page",
+  "https://atomicdata.dev/properties/description": "A row of a Notion data source.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:512461fbd421892cbc7ead5235839aa674605692d6fee09ac91e13b83ee5c21a",
+    "atomic:prop:7e9c0da77879ca3e06d7db6269957a7a44dd7321a1301ab17074baf01f8180fe"
+  ],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:58d3463d311ebe22af186a6e435a91e2c50a8da27bd4f84411aa0c7f17c6baa9",
+    "atomic:prop:64c0c0a1fdd56d4b74b0b60f6649a510e64da27efd62de603eb2e2fb5a577a01",
+    "atomic:prop:66f88397eb2df16ca19a5873dfd94a7731831b7f53afecc4e684564cc8e3438e",
+    "atomic:prop:6d7a7bc726d612977263aef1e7805fc8527c76cb459efc0094958d322674531a",
+    "atomic:prop:aac57bbaeeb80e707d34dd486fddc51e8826c48527ea482bfabfe50185099567",
+    "atomic:prop:f4e0bae5a535070e5b774a5369dfc460ac6deecba62038c6a5909d950d36f2ab",
+    "atomic:prop:fd2d3dd5ecbdb597237c4dc9250d92da20c72e86dccf0825aa260a6775aba4e8"
+  ]
+}

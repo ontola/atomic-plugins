@@ -1,0 +1,43 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/ledger-account",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/ledger-account",
+  "https://atomicdata.dev/properties/shortname": "ledger-account",
+  "https://atomicdata.dev/properties/name": "ledger_account",
+  "https://atomicdata.dev/properties/description": "The `ledger_account` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:151d508b44870b8d978eb53a3777a9f75417f2e45ba46e452f56b9b772900c96",
+    "atomic:prop:37500ef5008d28109f8f3a03c168e4defa6826da14f7bc90f84b325ba0997009",
+    "atomic:prop:381bfd2fc026854130c66deccabe95d969e6c41c0f7a32ce7d9afe79d62e230e",
+    "atomic:prop:519ac8ccb11d4aaea270716dfc2258b9eddc9e65c487555d986c02cbf2bf8058",
+    "atomic:prop:5e01172069a2e234eda4c68864ea74a1e26b059492c17027943da9a932ab7944",
+    "atomic:prop:66909576b0357ac2053d1c8a8e2d09749a72ba47e46631723bdc966e384b2f1e",
+    "atomic:prop:8b2717bcd9dba1cdcc5ea6b36d4e03040975a9c827442f08c9f273b97f1d9b67",
+    "atomic:prop:c0106e79b620a9e590b4fd0bde30a9f0b14c51708c9d7657c9b13b3efa84b265",
+    "atomic:prop:d6e4420a5ff34dc9eae28ff81782b16d5b1424e0338d20c4cba3a2c53917fe33",
+    "atomic:prop:dae0075a70dbd428b0e415e6d36dba25c9389eb90840f0c1763c54c4ba8ce9cb",
+    "atomic:prop:e463e06a8400145e0444550b283ae2d218da3107632af7707d9153850c2b049f",
+    "atomic:prop:ecad626bce271796c04000c56ef9417bc63c119d310d33858a711578086d37ea"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:151d508b44870b8d978eb53a3777a9f75417f2e45ba46e452f56b9b772900c96": {
+      "enum": [
+        "non_current_assets",
+        "current_assets",
+        "equity",
+        "non_current_liabilities",
+        "current_liabilities",
+        "revenue",
+        "direct_costs",
+        "expenses",
+        "other_income_expenses",
+        "other",
+        "temporary",
+        "provisions"
+      ]
+    }
+  }
+}

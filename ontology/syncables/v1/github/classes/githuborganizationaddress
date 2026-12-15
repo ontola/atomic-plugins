@@ -1,0 +1,12 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/github/classes/githuborganizationaddress",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githuborganizationaddress",
+  "https://atomicdata.dev/properties/shortname": "githuborganizationaddress",
+  "https://atomicdata.dev/properties/name": "githubOrganizationAddress",
+  "https://atomicdata.dev/properties/description": "A mutable transport address for an existing organization. Not an enumerable entity or a separate stored parent. The canonical organization identity remains its numeric id.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": []
+}

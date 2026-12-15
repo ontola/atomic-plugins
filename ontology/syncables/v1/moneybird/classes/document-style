@@ -1,0 +1,58 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/document-style",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/document-style",
+  "https://atomicdata.dev/properties/shortname": "document-style",
+  "https://atomicdata.dev/properties/name": "document_style",
+  "https://atomicdata.dev/properties/description": "The `document_style` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:1908195211edebcb5bf7143452b58ac36f9d25e13e5fc03e11d724674597e46f",
+    "atomic:prop:30d3b9ec412f9af85c80d57dfa67b11327a34dc22742e710b7d58374ef96d34b",
+    "atomic:prop:318df4dd4d3de00db3c6ed3c526cf3505ed9323afc504fcc0506896712004c96",
+    "atomic:prop:372800a239815c866d513161b3bfa8d6814f870996994447e1f718f9b972547e",
+    "atomic:prop:4ea74686cc3d16559d90072bb7392ea761c05237153b951957a9a5619e67d81e",
+    "atomic:prop:4fc5e21973ebcc5815aed03bddb1d34252e7f89e6f0b74046c08662278c0b0c2",
+    "atomic:prop:51a0964f402af44e8daa4aa17e2b97c047c1b88010b753577e8b2985f7cd1ea6",
+    "atomic:prop:58a0707f8a1ba7af13f4177406a2500490338fc535ffdd2c1dd23d88dc21bb24",
+    "atomic:prop:5a29dbcd0cf87016d6f143dafb36823387a06479df3c02a49ef046cf3cced44d",
+    "atomic:prop:5b4deb5c0a5264be1fa50acd5699ffb89db27461b469f02ccba056e20328d8ff",
+    "atomic:prop:6f47fce9b238888833c5eb31c9547b86ff74ca64ab43be60947e76da654db73a",
+    "atomic:prop:7c57bff71c1e15d3b94f9630f7881afaec53d2a4206e8b47ef7cdb8f2b9bd05c",
+    "atomic:prop:7cd6b306ffff0af534f4d1c76995fa44decccca830bc814ba4025e465149074b",
+    "atomic:prop:897c8f8026ebb9685aba3be0a86fc5046113feb65fdd311b3cf89bf173d2564c",
+    "atomic:prop:9f14f1b1033d381c2bc5007ed0c42f1ed03f2b4dfc153321ac555a2b14d6af99",
+    "atomic:prop:a839c64ee0d2f9db147bcc05f42420fa582147f204dfd25be09bcfac75e9bc1c",
+    "atomic:prop:ab720c89bbd3c8787606504b9854d3c682e81ae509c6290148ff93fd227f6731",
+    "atomic:prop:b24ec69d823fc315f66dfeceeac2e7fef6d0d735396add85a7dd43e586fbfa6f",
+    "atomic:prop:b4a009bb0a23dde8db0b0d60886428316cf9eccbb83f53a26c8f8ed326fbec15",
+    "atomic:prop:c50b53c99dd2718d708740f0257b6f98e1d8f1727c09f2edd23e96e22a8cdb30",
+    "atomic:prop:cfdd12b6f4ed690a5a7116dd24af69da5d67b803095a21ea21bef56946f28eeb",
+    "atomic:prop:d64d95649e18307f25592b338bd0a8e080b5af7ab3d4de1cfd214f1ab9295132",
+    "atomic:prop:d8c0906e0275215851408591fcd0b4b3773d77bb399c9dad0fc043ac4dbacd37",
+    "atomic:prop:ebb4cc834967c819fa07f53438823f6235f60f9013ab693e86207420edd5f176"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:7c57bff71c1e15d3b94f9630f7881afaec53d2a4206e8b47ef7cdb8f2b9bd05c": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "atomic:prop:4fc5e21973ebcc5815aed03bddb1d34252e7f89e6f0b74046c08662278c0b0c2": {
+      "enum": [
+        "A4",
+        "letter"
+      ]
+    },
+    "atomic:prop:5b4deb5c0a5264be1fa50acd5699ffb89db27461b469f02ccba056e20328d8ff": {
+      "enum": [
+        "left",
+        "right"
+      ]
+    }
+  }
+}

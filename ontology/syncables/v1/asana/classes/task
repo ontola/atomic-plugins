@@ -1,0 +1,28 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/asana/classes/task",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/task",
+  "https://atomicdata.dev/properties/shortname": "task",
+  "https://atomicdata.dev/properties/name": "task",
+  "https://atomicdata.dev/properties/description": "A task in an accessible project.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:46fa4a2e384787ae2e71f47654a522ab2478873bd8f4ddade70407edfc381ebf",
+    "atomic:prop:616dd721608cbd591c53556aa4af0f6c8a12989d44d36a1237c1d340b86b0c90",
+    "atomic:prop:a8ce7bd8fc70bde7649c6eddf4fa9c312a81ca5dcc08f86747117d76bba78de7",
+    "atomic:prop:adcf6c320159de54e64d14e925dbb1f38789ff023ee7f2ea638c172c8fa831df",
+    "atomic:prop:aef976721cede5445d1b5cdd396bc678c8844e5b3b7cddf34103627db979a2e4"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:aef976721cede5445d1b5cdd396bc678c8844e5b3b7cddf34103627db979a2e4": {
+      "enum": [
+        "default_task",
+        "milestone",
+        "approval",
+        "custom"
+      ]
+    }
+  }
+}

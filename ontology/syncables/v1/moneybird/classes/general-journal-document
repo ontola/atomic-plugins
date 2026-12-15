@@ -1,0 +1,33 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/general-journal-document",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-journal-document",
+  "https://atomicdata.dev/properties/shortname": "general-journal-document",
+  "https://atomicdata.dev/properties/name": "general_journal_document",
+  "https://atomicdata.dev/properties/description": "The `general_journal_document` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:0dc4f43e9fd638f85ac6c5232753354d510eba44f34b68cc40e0dac8af100c11",
+    "atomic:prop:0ed957d6c376db146831430648be5ac4c6dc0fbd26f0ba5952850fdd724c9e69",
+    "atomic:prop:0f9900bbd76b67790bedc4c5d89cf37011aa3a07d29c30e9b084805253ce721a",
+    "atomic:prop:2b36e640be0dc5e5f1510fbaeb0b484d657645819d0a6a7b089a821a27449f0a",
+    "atomic:prop:324d17ec5b24ab8ab2b7e3f46e93b9bb48c34b0b3beee6d9fdb674ae41952304",
+    "atomic:prop:36a0e8d2e246c229a65f31ede30eefe80a6ba795d09aa7531117032f0f8dea91",
+    "atomic:prop:3795b2202f8535b3539ca8abe519add36d430b262e66358bd058fbc6daf3c078",
+    "atomic:prop:501e6910cf63fa1eaade0615d030cc37c83485b910089b054e85a58c6df05cb2",
+    "atomic:prop:9c05405dc7717ca23cdb7a121e009b10ab7d7a47b8ed805b57b07950f9eaa9f3",
+    "atomic:prop:bd1da8b89eb6e46448fad8cb70b89ec87eb346b29063fd3d2d277d5297d16768",
+    "atomic:prop:c84a7e6d747c163f80ab9e68d69151369d9beb617e6ef130df8793825f644f2a",
+    "atomic:prop:d1e0331d685118a3cbd84e5fe782899d3651bb25e835b65d6db7113ae432ed33"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:9c05405dc7717ca23cdb7a121e009b10ab7d7a47b8ed805b57b07950f9eaa9f3": {
+      "enum": [
+        "fiscal_year_ending",
+        null
+      ]
+    }
+  }
+}

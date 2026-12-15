@@ -1,0 +1,12 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/github/classes/githubrepositoryaddress",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubrepositoryaddress",
+  "https://atomicdata.dev/properties/shortname": "githubrepositoryaddress",
+  "https://atomicdata.dev/properties/name": "githubRepositoryAddress",
+  "https://atomicdata.dev/properties/description": "An owner/name transport address for public repository navigation; not an enumerable entity or another stored repository.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": []
+}

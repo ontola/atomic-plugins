@@ -1,0 +1,210 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-product",
+    "https://atomicdata.dev/properties/name": "moneybird / product",
+    "https://atomicdata.dev/properties/description": "The `product` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/product"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0d78c04d4a611e1deb4e775c3711bab3ba246c44e15f378f2605d76027dec10f",
+      "atomic:prop:16e9f24d5cebb06c666841c8b16f81761accde79e5a05e1326a14be2b000e893",
+      "atomic:prop:1bd31d47ca652a366e642797d0981b900fa1fdcbaccdaf28539ed4568f994b18",
+      "atomic:prop:32f4f72e16bd58d423dcf945153a0368a276871a2f798992c234df4683f089da",
+      "atomic:prop:4afb4f95688dad1f40623ad732c42e54474a1fb7126297c1b9719c277af1685d",
+      "atomic:prop:4b5b83143ca9ea5cd8a2c5469f5d35985b9ac89d1e08438ff20eb66d1556eb26",
+      "atomic:prop:4c0a1aae81282758fc5732c7461ab464de532f5074daf8b36dfc45be74720120",
+      "atomic:prop:976b2f52f009abbc4cb6dbbc0ad0cf8cf160a92b15c7c8bb2526065ca65c40a4",
+      "atomic:prop:9cb66df2ccb99ee4f84f7e98052b3eac3406d4d8056744e8705718e43bbc255e",
+      "atomic:prop:b165c44e8a2cc54cb565bac9f32136a5f52f0761a892bb425935acf4606a110b",
+      "atomic:prop:dec381764443e49289468ac723a719d6c0ab8c49addb1710acbaf74d20e43dc9",
+      "atomic:prop:ed62c49bf3c93ec3abc886d29be108e36fdebdc72ce006480bdecde6122b5b69",
+      "atomic:prop:f45ed377ae8a4a2dc1ba1e817208bb24ea31c780afd78fa2b01f25ccac3594e8"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/product",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "product",
+    "https://atomicdata.dev/properties/name": "product",
+    "https://atomicdata.dev/properties/description": "The `product` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0d78c04d4a611e1deb4e775c3711bab3ba246c44e15f378f2605d76027dec10f",
+      "atomic:prop:16e9f24d5cebb06c666841c8b16f81761accde79e5a05e1326a14be2b000e893",
+      "atomic:prop:1bd31d47ca652a366e642797d0981b900fa1fdcbaccdaf28539ed4568f994b18",
+      "atomic:prop:32f4f72e16bd58d423dcf945153a0368a276871a2f798992c234df4683f089da",
+      "atomic:prop:4afb4f95688dad1f40623ad732c42e54474a1fb7126297c1b9719c277af1685d",
+      "atomic:prop:4b5b83143ca9ea5cd8a2c5469f5d35985b9ac89d1e08438ff20eb66d1556eb26",
+      "atomic:prop:4c0a1aae81282758fc5732c7461ab464de532f5074daf8b36dfc45be74720120",
+      "atomic:prop:976b2f52f009abbc4cb6dbbc0ad0cf8cf160a92b15c7c8bb2526065ca65c40a4",
+      "atomic:prop:9cb66df2ccb99ee4f84f7e98052b3eac3406d4d8056744e8705718e43bbc255e",
+      "atomic:prop:b165c44e8a2cc54cb565bac9f32136a5f52f0761a892bb425935acf4606a110b",
+      "atomic:prop:dec381764443e49289468ac723a719d6c0ab8c49addb1710acbaf74d20e43dc9",
+      "atomic:prop:ed62c49bf3c93ec3abc886d29be108e36fdebdc72ce006480bdecde6122b5b69",
+      "atomic:prop:f45ed377ae8a4a2dc1ba1e817208bb24ea31c780afd78fa2b01f25ccac3594e8"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:f45ed377ae8a4a2dc1ba1e817208bb24ea31c780afd78fa2b01f25ccac3594e8": {
+        "enum": [
+          "day",
+          "week",
+          "month",
+          "quarter",
+          "year",
+          null
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:4b5b83143ca9ea5cd8a2c5469f5d35985b9ac89d1e08438ff20eb66d1556eb26",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:16e9f24d5cebb06c666841c8b16f81761accde79e5a05e1326a14be2b000e893",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b165c44e8a2cc54cb565bac9f32136a5f52f0761a892bb425935acf4606a110b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "description",
+    "https://atomicdata.dev/properties/name": "description",
+    "https://atomicdata.dev/properties/description": "`description` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1bd31d47ca652a366e642797d0981b900fa1fdcbaccdaf28539ed4568f994b18",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "title",
+    "https://atomicdata.dev/properties/name": "title",
+    "https://atomicdata.dev/properties/description": "`title` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:32f4f72e16bd58d423dcf945153a0368a276871a2f798992c234df4683f089da",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "identifier",
+    "https://atomicdata.dev/properties/name": "identifier",
+    "https://atomicdata.dev/properties/description": "`identifier` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:976b2f52f009abbc4cb6dbbc0ad0cf8cf160a92b15c7c8bb2526065ca65c40a4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "price",
+    "https://atomicdata.dev/properties/name": "price",
+    "https://atomicdata.dev/properties/description": "`price` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4afb4f95688dad1f40623ad732c42e54474a1fb7126297c1b9719c277af1685d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "currency",
+    "https://atomicdata.dev/properties/name": "currency",
+    "https://atomicdata.dev/properties/description": "`currency` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9cb66df2ccb99ee4f84f7e98052b3eac3406d4d8056744e8705718e43bbc255e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "frequency",
+    "https://atomicdata.dev/properties/name": "frequency",
+    "https://atomicdata.dev/properties/description": "`frequency` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:f45ed377ae8a4a2dc1ba1e817208bb24ea31c780afd78fa2b01f25ccac3594e8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "frequency-type",
+    "https://atomicdata.dev/properties/name": "frequency_type",
+    "https://atomicdata.dev/properties/description": "`frequency_type` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:dec381764443e49289468ac723a719d6c0ab8c49addb1710acbaf74d20e43dc9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "tax-rate-id",
+    "https://atomicdata.dev/properties/name": "tax_rate_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:0d78c04d4a611e1deb4e775c3711bab3ba246c44e15f378f2605d76027dec10f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "ledger-account-id",
+    "https://atomicdata.dev/properties/name": "ledger_account_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:4c0a1aae81282758fc5732c7461ab464de532f5074daf8b36dfc45be74720120",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:ed62c49bf3c93ec3abc886d29be108e36fdebdc72ce006480bdecde6122b5b69",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/product",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `product`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  }
+]

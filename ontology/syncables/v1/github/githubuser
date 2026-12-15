@@ -1,0 +1,95 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "github-githubuser",
+    "https://atomicdata.dev/properties/name": "github / githubUser",
+    "https://atomicdata.dev/properties/description": "A supplied GitHub user representation identified by its durable numeric account id. Login is mutable. This declaration establishes no enumerable collection, target fetch, or completeness of embedded data.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/github/classes/githubuser"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:00d8e9b83217950a8a15ceb97a912bd05896fbe8cdc373edb6d4096eadff6966",
+      "atomic:prop:6f929996c476305b6757369ef4b2cec5730b8b65ce743f3a252a32b71b64edce",
+      "atomic:prop:90939a89877f322203abe08511b91a05d77e62dba654a675b2ddca93db24fbf7",
+      "atomic:prop:b2ccac23ba050609353d037ddc0b7c2a2c46fdea744ed703193cd1141e128a05",
+      "atomic:prop:bb682229557939fa420bab183380b489a8a416553435743deec8c953fc3f6278"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/github/classes/githubuser",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "githubuser",
+    "https://atomicdata.dev/properties/name": "githubUser",
+    "https://atomicdata.dev/properties/description": "A supplied GitHub user representation identified by its durable numeric account id. Login is mutable. This declaration establishes no enumerable collection, target fetch, or completeness of embedded data.",
+    "https://atomicdata.dev/properties/requires": [
+      "atomic:prop:00d8e9b83217950a8a15ceb97a912bd05896fbe8cdc373edb6d4096eadff6966",
+      "atomic:prop:6f929996c476305b6757369ef4b2cec5730b8b65ce743f3a252a32b71b64edce"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:90939a89877f322203abe08511b91a05d77e62dba654a675b2ddca93db24fbf7",
+      "atomic:prop:b2ccac23ba050609353d037ddc0b7c2a2c46fdea744ed703193cd1141e128a05",
+      "atomic:prop:bb682229557939fa420bab183380b489a8a416553435743deec8c953fc3f6278"
+    ]
+  },
+  {
+    "@id": "atomic:prop:6f929996c476305b6757369ef4b2cec5730b8b65ce743f3a252a32b71b64edce",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:00d8e9b83217950a8a15ceb97a912bd05896fbe8cdc373edb6d4096eadff6966",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "login",
+    "https://atomicdata.dev/properties/name": "login",
+    "https://atomicdata.dev/properties/description": "`login` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b2ccac23ba050609353d037ddc0b7c2a2c46fdea744ed703193cd1141e128a05",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "type",
+    "https://atomicdata.dev/properties/name": "type",
+    "https://atomicdata.dev/properties/description": "`type` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:bb682229557939fa420bab183380b489a8a416553435743deec8c953fc3f6278",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "avatar-url",
+    "https://atomicdata.dev/properties/name": "avatar_url",
+    "https://atomicdata.dev/properties/description": "`avatar_url` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:90939a89877f322203abe08511b91a05d77e62dba654a675b2ddca93db24fbf7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/githubuser",
+    "https://atomicdata.dev/properties/shortname": "html-url",
+    "https://atomicdata.dev/properties/name": "html_url",
+    "https://atomicdata.dev/properties/description": "`html_url` of `githubUser`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

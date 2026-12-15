@@ -1,0 +1,432 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-receipt",
+    "https://atomicdata.dev/properties/name": "moneybird / receipt",
+    "https://atomicdata.dev/properties/description": "The `receipt` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/receipt"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:03150cf032540fc5101d7164c11577c3784de50cc07d93ea935b9503d41f2a10",
+      "atomic:prop:109cc08b5972cee088b04a29f95191f360ca1c999ba25157b5f65a542d050ccc",
+      "atomic:prop:11b4566e4c120eed0803d4c4abbd387248506a876d4a9070e0d5e19cf3c6126a",
+      "atomic:prop:1c4986797839c5671b196d51021a8c21a55b342ae4f3a229dc7014b164e7980d",
+      "atomic:prop:23ec62ee61e961a58a23973b230732ce6123c3cf87541d88ab09010482cecb46",
+      "atomic:prop:26fab3b5e1b2884619a49ce5545c1641ed880a34ed28e81cd89cf0d75a88dfb3",
+      "atomic:prop:313523c322daa6cf47272e9a5b5e4df24e8324051777901a5be28a1e9d366e03",
+      "atomic:prop:3c2178f1e8062e25988e5d1505c6d1e3901dead31fc534347728aa9308a141f4",
+      "atomic:prop:3c4833a7ad3d964261326b86d0c56badbf18fffbe54663f2d96c3161fa136f07",
+      "atomic:prop:45d8ed85da50e0fb4f1869ba7868ad33a5ec1ec2ca2115e7281ac435d922c647",
+      "atomic:prop:4d925a3b52e964784e91ef7402ee79c747fbf6de76ca7a1f4e2acc53a495ad75",
+      "atomic:prop:4ff202724e4568d9058f187d43fa878412c5b963ff555844f932f2ad2a6203ec",
+      "atomic:prop:5163b0b5c881e21fa2aee3780b8e516736ac71a731718d12b506e7a57fdde247",
+      "atomic:prop:598b74661b244d7add4f2fa06b1ac5a24d3a0187fa048d59e3ee420b74214332",
+      "atomic:prop:72b25c323bb8041d3baf6c91823f0167992fb06d31322e371c09f7067a4b206c",
+      "atomic:prop:90244704ffef3ef3f519283eb43b6779e11e4788d5a1bf4ac089c001acd97e6e",
+      "atomic:prop:921beb0c74f62f5def753d0f54436320b63267cc0db36bf04e5f5efc44c67285",
+      "atomic:prop:a48495636af25df84b09e6e413186a0d4c83fdcc27fada39a29c797b70f5d74d",
+      "atomic:prop:b49c2050a7ec61aa9d829a00a6123bf0d8bbf71cc27965359ff6ebc524a242cd",
+      "atomic:prop:bfa6f0ba59d5a8c0879b2b4f0745ae11d0f00ef379e192046b65366a5f4803f5",
+      "atomic:prop:c72124c5ca6496f5b1cf22abf159e007047fb07f48db181d7f6e0b42f37856d7",
+      "atomic:prop:c94cbfc58e05c594a48c732b1d757188da163d64f3b021f891d10e2938793da5",
+      "atomic:prop:ca02ff4ac5c6304898ed4150485ae01c89caf3d2beb3772bd66a41b47e73f418",
+      "atomic:prop:ca800f58628160fe6262f999eb31cca5c3b5123afcede836b43dc75388d4d787",
+      "atomic:prop:ce4247db2bf8b246fbaa18032e283152af17653f39f58bb4bdf8bfc538f637df",
+      "atomic:prop:d28efab6f7ae19baed353bedc04fb42d8c60d5d840b038ef3588f33aa99c4df0",
+      "atomic:prop:df382a05564868a089c69030b7b1b977cc53c0be0e77c8125307db75ac1cf168",
+      "atomic:prop:e2094e8ad73ef084d458946710ba661726db76fb595da806e63b6200c3055818",
+      "atomic:prop:ec5d75a135a801f759a680b3a5525a927f8708b183a5971646c9f68c2fa28e82"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/receipt",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "receipt",
+    "https://atomicdata.dev/properties/name": "receipt",
+    "https://atomicdata.dev/properties/description": "The `receipt` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:03150cf032540fc5101d7164c11577c3784de50cc07d93ea935b9503d41f2a10",
+      "atomic:prop:109cc08b5972cee088b04a29f95191f360ca1c999ba25157b5f65a542d050ccc",
+      "atomic:prop:11b4566e4c120eed0803d4c4abbd387248506a876d4a9070e0d5e19cf3c6126a",
+      "atomic:prop:1c4986797839c5671b196d51021a8c21a55b342ae4f3a229dc7014b164e7980d",
+      "atomic:prop:23ec62ee61e961a58a23973b230732ce6123c3cf87541d88ab09010482cecb46",
+      "atomic:prop:26fab3b5e1b2884619a49ce5545c1641ed880a34ed28e81cd89cf0d75a88dfb3",
+      "atomic:prop:313523c322daa6cf47272e9a5b5e4df24e8324051777901a5be28a1e9d366e03",
+      "atomic:prop:3c2178f1e8062e25988e5d1505c6d1e3901dead31fc534347728aa9308a141f4",
+      "atomic:prop:3c4833a7ad3d964261326b86d0c56badbf18fffbe54663f2d96c3161fa136f07",
+      "atomic:prop:45d8ed85da50e0fb4f1869ba7868ad33a5ec1ec2ca2115e7281ac435d922c647",
+      "atomic:prop:4d925a3b52e964784e91ef7402ee79c747fbf6de76ca7a1f4e2acc53a495ad75",
+      "atomic:prop:4ff202724e4568d9058f187d43fa878412c5b963ff555844f932f2ad2a6203ec",
+      "atomic:prop:5163b0b5c881e21fa2aee3780b8e516736ac71a731718d12b506e7a57fdde247",
+      "atomic:prop:598b74661b244d7add4f2fa06b1ac5a24d3a0187fa048d59e3ee420b74214332",
+      "atomic:prop:72b25c323bb8041d3baf6c91823f0167992fb06d31322e371c09f7067a4b206c",
+      "atomic:prop:90244704ffef3ef3f519283eb43b6779e11e4788d5a1bf4ac089c001acd97e6e",
+      "atomic:prop:921beb0c74f62f5def753d0f54436320b63267cc0db36bf04e5f5efc44c67285",
+      "atomic:prop:a48495636af25df84b09e6e413186a0d4c83fdcc27fada39a29c797b70f5d74d",
+      "atomic:prop:b49c2050a7ec61aa9d829a00a6123bf0d8bbf71cc27965359ff6ebc524a242cd",
+      "atomic:prop:bfa6f0ba59d5a8c0879b2b4f0745ae11d0f00ef379e192046b65366a5f4803f5",
+      "atomic:prop:c72124c5ca6496f5b1cf22abf159e007047fb07f48db181d7f6e0b42f37856d7",
+      "atomic:prop:c94cbfc58e05c594a48c732b1d757188da163d64f3b021f891d10e2938793da5",
+      "atomic:prop:ca02ff4ac5c6304898ed4150485ae01c89caf3d2beb3772bd66a41b47e73f418",
+      "atomic:prop:ca800f58628160fe6262f999eb31cca5c3b5123afcede836b43dc75388d4d787",
+      "atomic:prop:ce4247db2bf8b246fbaa18032e283152af17653f39f58bb4bdf8bfc538f637df",
+      "atomic:prop:d28efab6f7ae19baed353bedc04fb42d8c60d5d840b038ef3588f33aa99c4df0",
+      "atomic:prop:df382a05564868a089c69030b7b1b977cc53c0be0e77c8125307db75ac1cf168",
+      "atomic:prop:e2094e8ad73ef084d458946710ba661726db76fb595da806e63b6200c3055818",
+      "atomic:prop:ec5d75a135a801f759a680b3a5525a927f8708b183a5971646c9f68c2fa28e82"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:df382a05564868a089c69030b7b1b977cc53c0be0e77c8125307db75ac1cf168": {
+        "enum": [
+          "new",
+          "open",
+          "late",
+          "paid",
+          "saved",
+          "pending_payment"
+        ]
+      },
+      "atomic:prop:1c4986797839c5671b196d51021a8c21a55b342ae4f3a229dc7014b164e7980d": {
+        "enum": [
+          "upload",
+          "endpoint",
+          "si",
+          "email",
+          "si_local",
+          "si_peppol",
+          "api",
+          "moneybird_bv",
+          "mollie",
+          null
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:11b4566e4c120eed0803d4c4abbd387248506a876d4a9070e0d5e19cf3c6126a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:3c2178f1e8062e25988e5d1505c6d1e3901dead31fc534347728aa9308a141f4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:598b74661b244d7add4f2fa06b1ac5a24d3a0187fa048d59e3ee420b74214332",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ec5d75a135a801f759a680b3a5525a927f8708b183a5971646c9f68c2fa28e82",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "`contact` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:23ec62ee61e961a58a23973b230732ce6123c3cf87541d88ab09010482cecb46",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "reference",
+    "https://atomicdata.dev/properties/name": "reference",
+    "https://atomicdata.dev/properties/description": "`reference` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b49c2050a7ec61aa9d829a00a6123bf0d8bbf71cc27965359ff6ebc524a242cd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "date",
+    "https://atomicdata.dev/properties/name": "date",
+    "https://atomicdata.dev/properties/description": "`date` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:45d8ed85da50e0fb4f1869ba7868ad33a5ec1ec2ca2115e7281ac435d922c647",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "due-date",
+    "https://atomicdata.dev/properties/name": "due_date",
+    "https://atomicdata.dev/properties/description": "`due_date` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:921beb0c74f62f5def753d0f54436320b63267cc0db36bf04e5f5efc44c67285",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "entry-number",
+    "https://atomicdata.dev/properties/name": "entry_number",
+    "https://atomicdata.dev/properties/description": "`entry_number` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:df382a05564868a089c69030b7b1b977cc53c0be0e77c8125307db75ac1cf168",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3c4833a7ad3d964261326b86d0c56badbf18fffbe54663f2d96c3161fa136f07",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "currency",
+    "https://atomicdata.dev/properties/name": "currency",
+    "https://atomicdata.dev/properties/description": "`currency` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:313523c322daa6cf47272e9a5b5e4df24e8324051777901a5be28a1e9d366e03",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "exchange-rate",
+    "https://atomicdata.dev/properties/name": "exchange_rate",
+    "https://atomicdata.dev/properties/description": "`exchange_rate` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:109cc08b5972cee088b04a29f95191f360ca1c999ba25157b5f65a542d050ccc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "revenue-invoice",
+    "https://atomicdata.dev/properties/name": "revenue_invoice",
+    "https://atomicdata.dev/properties/description": "`revenue_invoice` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:bfa6f0ba59d5a8c0879b2b4f0745ae11d0f00ef379e192046b65366a5f4803f5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "prices-are-incl-tax",
+    "https://atomicdata.dev/properties/name": "prices_are_incl_tax",
+    "https://atomicdata.dev/properties/description": "`prices_are_incl_tax` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:1c4986797839c5671b196d51021a8c21a55b342ae4f3a229dc7014b164e7980d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "origin",
+    "https://atomicdata.dev/properties/name": "origin",
+    "https://atomicdata.dev/properties/description": "`origin` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:26fab3b5e1b2884619a49ce5545c1641ed880a34ed28e81cd89cf0d75a88dfb3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "paid-at",
+    "https://atomicdata.dev/properties/name": "paid_at",
+    "https://atomicdata.dev/properties/description": "`paid_at` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:03150cf032540fc5101d7164c11577c3784de50cc07d93ea935b9503d41f2a10",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "tax-number",
+    "https://atomicdata.dev/properties/name": "tax_number",
+    "https://atomicdata.dev/properties/description": "`tax_number` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:90244704ffef3ef3f519283eb43b6779e11e4788d5a1bf4ac089c001acd97e6e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "total-price-excl-tax",
+    "https://atomicdata.dev/properties/name": "total_price_excl_tax",
+    "https://atomicdata.dev/properties/description": "`total_price_excl_tax` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4ff202724e4568d9058f187d43fa878412c5b963ff555844f932f2ad2a6203ec",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "total-price-excl-tax-base",
+    "https://atomicdata.dev/properties/name": "total_price_excl_tax_base",
+    "https://atomicdata.dev/properties/description": "`total_price_excl_tax_base` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4d925a3b52e964784e91ef7402ee79c747fbf6de76ca7a1f4e2acc53a495ad75",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "total-price-incl-tax",
+    "https://atomicdata.dev/properties/name": "total_price_incl_tax",
+    "https://atomicdata.dev/properties/description": "`total_price_incl_tax` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:5163b0b5c881e21fa2aee3780b8e516736ac71a731718d12b506e7a57fdde247",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "total-price-incl-tax-base",
+    "https://atomicdata.dev/properties/name": "total_price_incl_tax_base",
+    "https://atomicdata.dev/properties/description": "`total_price_incl_tax_base` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:e2094e8ad73ef084d458946710ba661726db76fb595da806e63b6200c3055818",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:c94cbfc58e05c594a48c732b1d757188da163d64f3b021f891d10e2938793da5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:ce4247db2bf8b246fbaa18032e283152af17653f39f58bb4bdf8bfc538f637df",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "version",
+    "https://atomicdata.dev/properties/name": "version",
+    "https://atomicdata.dev/properties/description": "`version` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:ca800f58628160fe6262f999eb31cca5c3b5123afcede836b43dc75388d4d787",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "details",
+    "https://atomicdata.dev/properties/name": "details",
+    "https://atomicdata.dev/properties/description": "`details` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d28efab6f7ae19baed353bedc04fb42d8c60d5d840b038ef3588f33aa99c4df0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "fiscal-allocations",
+    "https://atomicdata.dev/properties/name": "fiscal_allocations",
+    "https://atomicdata.dev/properties/description": "`fiscal_allocations` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ca02ff4ac5c6304898ed4150485ae01c89caf3d2beb3772bd66a41b47e73f418",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "payments",
+    "https://atomicdata.dev/properties/name": "payments",
+    "https://atomicdata.dev/properties/description": "`payments` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:a48495636af25df84b09e6e413186a0d4c83fdcc27fada39a29c797b70f5d74d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "notes",
+    "https://atomicdata.dev/properties/name": "notes",
+    "https://atomicdata.dev/properties/description": "`notes` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:72b25c323bb8041d3baf6c91823f0167992fb06d31322e371c09f7067a4b206c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "attachments",
+    "https://atomicdata.dev/properties/name": "attachments",
+    "https://atomicdata.dev/properties/description": "`attachments` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:c72124c5ca6496f5b1cf22abf159e007047fb07f48db181d7f6e0b42f37856d7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/receipt",
+    "https://atomicdata.dev/properties/shortname": "events",
+    "https://atomicdata.dev/properties/name": "events",
+    "https://atomicdata.dev/properties/description": "`events` of `receipt`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

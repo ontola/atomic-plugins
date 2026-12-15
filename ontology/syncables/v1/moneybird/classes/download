@@ -1,0 +1,22 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/download",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+  "https://atomicdata.dev/properties/shortname": "download",
+  "https://atomicdata.dev/properties/name": "download",
+  "https://atomicdata.dev/properties/description": "The `download` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:00e00fac246eef225366a4255ae5052c0cee619a85b2652ad98e7c8dcaa172d8",
+    "atomic:prop:33191e6eb386c433eddcbe46d423c1cbf4c952887c2388471181c61f812bcddd",
+    "atomic:prop:3ea71078ce37a243766fc0b9281800b15304e52ca242cd74d87f8bea51350bfa",
+    "atomic:prop:4aa5992b37366a6837355983bd6ecc47efdffde47e578a0c942866738654d2ab",
+    "atomic:prop:764c8309e60ac7009f6ec673c0780fdd26bd73e6f6a80a111d560ab3b222fa0e",
+    "atomic:prop:7bf2b07d05b74526f215e3bab828ca4eb979721dd4c82d6a733c3c363452268c",
+    "atomic:prop:c72ae5832609d6690b2ff9403815f72e931f265e29a8d8d39390ece8cc414e88",
+    "atomic:prop:ca2cde8c1451d0dfda5864b09cbf8c1009d9767ad0b5ab1b9e6e14b454c66bb7",
+    "atomic:prop:eb1b14213ca2b3d48f4008120aa5bb398a90966cea11d432c7a708572f64b617"
+  ]
+}

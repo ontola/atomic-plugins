@@ -1,0 +1,72 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/external-sales-invoice",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/external-sales-invoice",
+  "https://atomicdata.dev/properties/shortname": "external-sales-invoice",
+  "https://atomicdata.dev/properties/name": "external_sales_invoice",
+  "https://atomicdata.dev/properties/description": "The `external_sales_invoice` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:05ede2c64166aa1654e4a0135cb7c78cb13d07a5d033bf968250f3acf61b1164",
+    "atomic:prop:15f0a96bdc1d29592b6543cf7e0ab1726030765f97ce33f8c376e3f602e4a2a0",
+    "atomic:prop:16d8625a230c361be9722bf15135201bf3e91c75f8b3df4d55de9164ba86bc6b",
+    "atomic:prop:1f3940f81902510eefeae0fe68186dd507b8afd594a09f687885dba1db97cb02",
+    "atomic:prop:2709e81998c92feb45d332843abafbd8f890a948cfe556a57564297de5e39ce4",
+    "atomic:prop:2942731cbc1fda9e4e3787e119803bb9f5a703ff05a741d87849655c43c3ceb1",
+    "atomic:prop:303a8541fcb4bb14bb116c022a4aa702cd5015137b4c5027944000c4799038e8",
+    "atomic:prop:35034b3624e39b9db81439551351aec9510931b29d922212ef277eda079183b7",
+    "atomic:prop:3dce6a6855eb6c21cc71c3f4a83f9f88f05e4ec7975035f5ab6da9b8559d67d4",
+    "atomic:prop:3e7829da68018840c776470c2b39226aba4e1ae73fa1063c69eaf6b2f403b854",
+    "atomic:prop:447f4c049d273d6f15759ae062968031e23f3cb4db26411841a4842d17cf676d",
+    "atomic:prop:47c0eb84d12753d9c1d41286e7d8cb84326bbe182d64f0f7c9ee9b8ee6e00197",
+    "atomic:prop:4fabc13ac089347ff224d79f0721bdabfd0f6bf7b11ca7d81ae080668458ee36",
+    "atomic:prop:7721c7f53fa6971ab5cadb867ed7f48d5095d2b6a6b57da437119399aaab1e00",
+    "atomic:prop:842e060988a5877897aef09e42edd18a9f2208b28b36fdeb67cb7fdb3d95645c",
+    "atomic:prop:8533c51eb30ebd3953e01d80ff74a59b69f9487c89f7a5212e05f570b3f48aab",
+    "atomic:prop:86a291ffe65ce4835eaa1d0dfc13860160c17fb6c9825aecccb2f427ffbfe6d6",
+    "atomic:prop:8c537a120027682cee4ec2b3f6d5d9ec8c11c3bf1af73a033fe70455eb4d7a6e",
+    "atomic:prop:91bcb83ca6cfef12367fbd0d739d0f614447fc655347ef0fb372089debf7e5d5",
+    "atomic:prop:9c1dc8d37e77e0e14008520e073ad356d97ed85124a980b89b6d0feef96d4b0b",
+    "atomic:prop:a37a59f61fb4a8928d9d61bd56cbd1da03f43b2835afe940f14f31053345d3aa",
+    "atomic:prop:b6dd583e494735ec4af91f024a7657d960b6d930290939938971611ff9ceaee9",
+    "atomic:prop:b6eb03bfbd427361bf889c02a8622880b7d0fb27ae6960066f26b106b0cdcdff",
+    "atomic:prop:b857bee0f1151134d789490c587f6831a1f5bc97005135d50e1bbedb21568c71",
+    "atomic:prop:ba88ca74186dba40e192370015c74c88ce89cedef01acf16c5568eb1f15921e4",
+    "atomic:prop:c65e1a541f1bcb8ea05bc3624f9fbbf7b09b2e18998643f0ff0f5020fd8078f1",
+    "atomic:prop:c953bbe2207b89a7dc0a170c9870d2c387cc9dd2ce7fc283f7e23abb624d0355",
+    "atomic:prop:cfbf76e21b88f84c9ebd3785fec68c0d4cdfaa8cf2aaba525e0df48a3747ef96",
+    "atomic:prop:d38776bfb415693f25c7f3caa6fbd68e3cecd3b305e4694d93189efd62552a06",
+    "atomic:prop:d7d3b5b88b9c1218fba2236b8b6dd35999574a0f420caa5651ab447880b24d14",
+    "atomic:prop:edd5f123d6c5f29a9a52c5f2863e11da70f4a3b35ea26804b58edc3505cb9639",
+    "atomic:prop:f398e00f9b83a47de16bbe4d6eca4e27a37e6450f4e9fc39b4d9891c9f107220",
+    "atomic:prop:f9e5d0d04858edda485bc12875316ea2552eb14d559fb69a49ea5ba0c5d53d6b"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:4fabc13ac089347ff224d79f0721bdabfd0f6bf7b11ca7d81ae080668458ee36": {
+      "enum": [
+        "new",
+        "open",
+        "late",
+        "paid",
+        "uncollectible",
+        "pending_payment"
+      ]
+    },
+    "atomic:prop:c65e1a541f1bcb8ea05bc3624f9fbbf7b09b2e18998643f0ff0f5020fd8078f1": {
+      "enum": [
+        "upload",
+        "endpoint",
+        "si",
+        "email",
+        "si_local",
+        "si_peppol",
+        "api",
+        "moneybird_bv",
+        "mollie",
+        null
+      ]
+    }
+  }
+}

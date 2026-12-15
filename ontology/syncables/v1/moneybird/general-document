@@ -1,0 +1,249 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-general-document",
+    "https://atomicdata.dev/properties/name": "moneybird / general_document",
+    "https://atomicdata.dev/properties/description": "The `general_document` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/general-document"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:07aa59d652de3d37e695a75a93a7f40ed99fa363d3a58b35e91f6e43552fd98e",
+      "atomic:prop:09cab4b76b1f79a10c0b1c60c1f070dd2494c5aed1ee70e23d0e923f540f0a6a",
+      "atomic:prop:13623d74160c932839bba333a727544b3c69dd9f771b7f9c884e57ec5c7d3f58",
+      "atomic:prop:15350a874c15f9f7226e2bdb27b2c06a7b8b991ea06f095924ed5f8f66a2d36b",
+      "atomic:prop:17a1eb318f0c05e64c24678b308cccefe8e9cfb80eca7b0d9a264a86668b383d",
+      "atomic:prop:2ba3b52f82d7f0cc602bae092e97a2a859252d7cc1cc100fd21a49a0ddd33a6e",
+      "atomic:prop:3bf7c15cb7bb5922ca0d119cec71574f2d3a0c44675147c3f66719b401176a54",
+      "atomic:prop:3f65ae6299c9d2e3c8e0d7f45820ac58542d0c4ec36099a77593452668535ab2",
+      "atomic:prop:4365a01f65db70b869fb7c9bca767e23f38315bc6246b129285e4afc418b7161",
+      "atomic:prop:6a0b714a08dba2d038d2ffc6808a6d4f6437eff5ea6b5f3256524d46c4e694ab",
+      "atomic:prop:9fe46ac7fcfe09bb15a49f03f8184ed23ef9720de9a1530c67fcba466aa92d7d",
+      "atomic:prop:a2b0c4debeae167982409c66e593fe281fc9a527004c2f90471a32e1d4af98cf",
+      "atomic:prop:bc3ffbf012e5cd54babb8ef42d93644a31efd25bb1c0880254dd7cb72facc7b7",
+      "atomic:prop:d32b145e1bec25162ee10a4e811037523c2562d8266ce5cfcc0a38124af6a121",
+      "atomic:prop:d5fe68ea0ad5f47272581a7b977ae48facc5ac783cce42f78e1093558da1d1ec",
+      "atomic:prop:d72effb65e2771730de2fcdde37fc64344452282ff52903cdd75141178abcd48"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/general-document",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "general-document",
+    "https://atomicdata.dev/properties/name": "general_document",
+    "https://atomicdata.dev/properties/description": "The `general_document` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:07aa59d652de3d37e695a75a93a7f40ed99fa363d3a58b35e91f6e43552fd98e",
+      "atomic:prop:09cab4b76b1f79a10c0b1c60c1f070dd2494c5aed1ee70e23d0e923f540f0a6a",
+      "atomic:prop:13623d74160c932839bba333a727544b3c69dd9f771b7f9c884e57ec5c7d3f58",
+      "atomic:prop:15350a874c15f9f7226e2bdb27b2c06a7b8b991ea06f095924ed5f8f66a2d36b",
+      "atomic:prop:17a1eb318f0c05e64c24678b308cccefe8e9cfb80eca7b0d9a264a86668b383d",
+      "atomic:prop:2ba3b52f82d7f0cc602bae092e97a2a859252d7cc1cc100fd21a49a0ddd33a6e",
+      "atomic:prop:3bf7c15cb7bb5922ca0d119cec71574f2d3a0c44675147c3f66719b401176a54",
+      "atomic:prop:3f65ae6299c9d2e3c8e0d7f45820ac58542d0c4ec36099a77593452668535ab2",
+      "atomic:prop:4365a01f65db70b869fb7c9bca767e23f38315bc6246b129285e4afc418b7161",
+      "atomic:prop:6a0b714a08dba2d038d2ffc6808a6d4f6437eff5ea6b5f3256524d46c4e694ab",
+      "atomic:prop:9fe46ac7fcfe09bb15a49f03f8184ed23ef9720de9a1530c67fcba466aa92d7d",
+      "atomic:prop:a2b0c4debeae167982409c66e593fe281fc9a527004c2f90471a32e1d4af98cf",
+      "atomic:prop:bc3ffbf012e5cd54babb8ef42d93644a31efd25bb1c0880254dd7cb72facc7b7",
+      "atomic:prop:d32b145e1bec25162ee10a4e811037523c2562d8266ce5cfcc0a38124af6a121",
+      "atomic:prop:d5fe68ea0ad5f47272581a7b977ae48facc5ac783cce42f78e1093558da1d1ec",
+      "atomic:prop:d72effb65e2771730de2fcdde37fc64344452282ff52903cdd75141178abcd48"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:07aa59d652de3d37e695a75a93a7f40ed99fa363d3a58b35e91f6e43552fd98e": {
+        "enum": [
+          "new",
+          "open",
+          "late",
+          "paid",
+          "saved",
+          "pending_payment"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:3f65ae6299c9d2e3c8e0d7f45820ac58542d0c4ec36099a77593452668535ab2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:6a0b714a08dba2d038d2ffc6808a6d4f6437eff5ea6b5f3256524d46c4e694ab",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d5fe68ea0ad5f47272581a7b977ae48facc5ac783cce42f78e1093558da1d1ec",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:9fe46ac7fcfe09bb15a49f03f8184ed23ef9720de9a1530c67fcba466aa92d7d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "`contact` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:15350a874c15f9f7226e2bdb27b2c06a7b8b991ea06f095924ed5f8f66a2d36b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "reference",
+    "https://atomicdata.dev/properties/name": "reference",
+    "https://atomicdata.dev/properties/description": "`reference` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a2b0c4debeae167982409c66e593fe281fc9a527004c2f90471a32e1d4af98cf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "date",
+    "https://atomicdata.dev/properties/name": "date",
+    "https://atomicdata.dev/properties/description": "`date` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:09cab4b76b1f79a10c0b1c60c1f070dd2494c5aed1ee70e23d0e923f540f0a6a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "due-date",
+    "https://atomicdata.dev/properties/name": "due_date",
+    "https://atomicdata.dev/properties/description": "`due_date` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:d72effb65e2771730de2fcdde37fc64344452282ff52903cdd75141178abcd48",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "entry-number",
+    "https://atomicdata.dev/properties/name": "entry_number",
+    "https://atomicdata.dev/properties/description": "`entry_number` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:07aa59d652de3d37e695a75a93a7f40ed99fa363d3a58b35e91f6e43552fd98e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d32b145e1bec25162ee10a4e811037523c2562d8266ce5cfcc0a38124af6a121",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "exchange-rate",
+    "https://atomicdata.dev/properties/name": "exchange_rate",
+    "https://atomicdata.dev/properties/description": "`exchange_rate` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3bf7c15cb7bb5922ca0d119cec71574f2d3a0c44675147c3f66719b401176a54",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:2ba3b52f82d7f0cc602bae092e97a2a859252d7cc1cc100fd21a49a0ddd33a6e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:4365a01f65db70b869fb7c9bca767e23f38315bc6246b129285e4afc418b7161",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "version",
+    "https://atomicdata.dev/properties/name": "version",
+    "https://atomicdata.dev/properties/description": "`version` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:17a1eb318f0c05e64c24678b308cccefe8e9cfb80eca7b0d9a264a86668b383d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "notes",
+    "https://atomicdata.dev/properties/name": "notes",
+    "https://atomicdata.dev/properties/description": "`notes` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:13623d74160c932839bba333a727544b3c69dd9f771b7f9c884e57ec5c7d3f58",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "attachments",
+    "https://atomicdata.dev/properties/name": "attachments",
+    "https://atomicdata.dev/properties/description": "`attachments` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:bc3ffbf012e5cd54babb8ef42d93644a31efd25bb1c0880254dd7cb72facc7b7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/general-document",
+    "https://atomicdata.dev/properties/shortname": "events",
+    "https://atomicdata.dev/properties/name": "events",
+    "https://atomicdata.dev/properties/description": "`events` of `general_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

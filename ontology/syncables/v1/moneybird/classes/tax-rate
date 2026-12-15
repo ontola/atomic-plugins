@@ -1,0 +1,32 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/tax-rate",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/tax-rate",
+  "https://atomicdata.dev/properties/shortname": "tax-rate",
+  "https://atomicdata.dev/properties/name": "tax_rate",
+  "https://atomicdata.dev/properties/description": "The `tax_rate` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:102324481d09ea7705fd445820baac58476fa2632f86f92872901902fc015610",
+    "atomic:prop:27f321b2ffe7249752d2efa802525d0c1f54cf58a1a3fc23b7d6366fbed00037",
+    "atomic:prop:4c0942417a53b831435dcbf4c3b6a29759f4a11bdfe312d369830a4d60c839ae",
+    "atomic:prop:59a2511cbca84fbc38aa98d5f4c5570fd2549ddf5e5ac87dd3eeeaadc3cdecca",
+    "atomic:prop:79c6f032aae131c6e083bfd92b76d0276d15d42170af4069cbdc831d2a5b4d58",
+    "atomic:prop:85f89dd4e6bf680c5dd1b95f9355d8e1748d083e87176a2938e70594aa0f854c",
+    "atomic:prop:8a19179800a5dfa327a7d37b0a701d367f540495f773c5dd95271e3aff8d15a1",
+    "atomic:prop:b3efbb66aa16bf9992056672b8bfde74807841e89a36f7f32c9b33105571ca69",
+    "atomic:prop:d15dce7db2b922dc3edd6dded2e32ee777b9f42d65b2f30b39c0a01fb24ee68d",
+    "atomic:prop:ed2bdb3876b0fee12edbb043ccde8cf76c49bf215c89e87a332e438fb3f18d95"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:27f321b2ffe7249752d2efa802525d0c1f54cf58a1a3fc23b7d6366fbed00037": {
+      "enum": [
+        "sales_invoice",
+        "purchase_invoice",
+        "general_journal_document"
+      ]
+    }
+  }
+}

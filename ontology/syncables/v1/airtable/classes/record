@@ -1,0 +1,16 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/airtable/classes/record",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/airtable/record",
+  "https://atomicdata.dev/properties/shortname": "record",
+  "https://atomicdata.dev/properties/name": "record",
+  "https://atomicdata.dev/properties/description": "A record in an Airtable table.",
+  "https://atomicdata.dev/properties/requires": [
+    "atomic:prop:8ff5b8cab36bd47d3f7c0a184345db91de67a633c8ad15d19d49408546122f7b",
+    "atomic:prop:96d68754df41efae09c87d368b5a7f50be3853bc88bd7cae77e7bb05e3051050",
+    "atomic:prop:990b5e6d5a7c0532d101586b477788d783e897f71855898a4cc42db3adaa96ff"
+  ],
+  "https://atomicdata.dev/properties/recommends": []
+}

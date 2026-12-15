@@ -1,0 +1,92 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/custom-field",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-custom-field",
+    "https://atomicdata.dev/properties/name": "moneybird / custom_field",
+    "https://atomicdata.dev/properties/description": "The `custom_field` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/custom-field"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:13151afe5e00a78a5790d1cafe65306c4fa8c95f1b88d9907da2a0fa6a48bd2e",
+      "atomic:prop:2962ee7bbe533fb28215bb522110728b676d63e0de092476e87a05cbf6fee7de",
+      "atomic:prop:6d44a7976e166e0d18f848ebfb390c07f8f353b3c6b86a0d42bdf7f0c7ee8a96",
+      "atomic:prop:7182da4ec9e6e49b5d4feabc2904be3b8454772ee9661066e775a39628d4773e"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/custom-field",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/custom-field",
+    "https://atomicdata.dev/properties/shortname": "custom-field",
+    "https://atomicdata.dev/properties/name": "custom_field",
+    "https://atomicdata.dev/properties/description": "The `custom_field` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:13151afe5e00a78a5790d1cafe65306c4fa8c95f1b88d9907da2a0fa6a48bd2e",
+      "atomic:prop:2962ee7bbe533fb28215bb522110728b676d63e0de092476e87a05cbf6fee7de",
+      "atomic:prop:6d44a7976e166e0d18f848ebfb390c07f8f353b3c6b86a0d42bdf7f0c7ee8a96",
+      "atomic:prop:7182da4ec9e6e49b5d4feabc2904be3b8454772ee9661066e775a39628d4773e"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:13151afe5e00a78a5790d1cafe65306c4fa8c95f1b88d9907da2a0fa6a48bd2e": {
+        "enum": [
+          "sales_invoice",
+          "estimate",
+          "contact",
+          "identity",
+          null
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:7182da4ec9e6e49b5d4feabc2904be3b8454772ee9661066e775a39628d4773e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/custom-field",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:6d44a7976e166e0d18f848ebfb390c07f8f353b3c6b86a0d42bdf7f0c7ee8a96",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/custom-field",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `custom_field`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:2962ee7bbe533fb28215bb522110728b676d63e0de092476e87a05cbf6fee7de",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/custom-field",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `custom_field`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:13151afe5e00a78a5790d1cafe65306c4fa8c95f1b88d9907da2a0fa6a48bd2e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/custom-field",
+    "https://atomicdata.dev/properties/shortname": "source",
+    "https://atomicdata.dev/properties/name": "source",
+    "https://atomicdata.dev/properties/description": "`source` of `custom_field`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

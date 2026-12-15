@@ -1,0 +1,22 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/webhook",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/webhook",
+  "https://atomicdata.dev/properties/shortname": "webhook",
+  "https://atomicdata.dev/properties/name": "webhook",
+  "https://atomicdata.dev/properties/description": "The `webhook` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:2cea1ffadfae1cc95efa4337af519af0319d75eb72c951d0a85dd2a239308de8",
+    "atomic:prop:3866391c4e5b81414553e7a544632ef9ed542833c7af9606764bfde5caddd9cd",
+    "atomic:prop:5f8090ae60228a39fd3f0e32a7181b24341748f9c06bc5bb454a9581a439ec98",
+    "atomic:prop:8787024ee88ccb59f75622a8f133a95d298d3699c469324d53a6c5b92249f060",
+    "atomic:prop:a98caa4e030e7c0b126e0c371c97fb27a328d4d907f01fe2a33725bd0cea4af6",
+    "atomic:prop:b5f75cd203975899d5e64ae4aee120c9da06b88b68adfbe5652ade6bdf84bd5c",
+    "atomic:prop:c701dfd3c79e9b5ddc21a24a2dc4beca6a3acae9d0fec02ce8fa1dc226e7c0c4",
+    "atomic:prop:ce317ffbcec722db5368bb19dd473775cfd3c60e2c59456be8c6d0bf64762477",
+    "atomic:prop:ed3faa8be8d2825e64c80348193649d651e5a050da44adf07f424e0ade87a00a"
+  ]
+}

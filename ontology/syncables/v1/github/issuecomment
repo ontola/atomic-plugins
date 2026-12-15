@@ -1,0 +1,86 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/github/issuecomment",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "github-issuecomment",
+    "https://atomicdata.dev/properties/name": "github / issueComment",
+    "https://atomicdata.dev/properties/description": "The `issueComment` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/github/classes/issuecomment"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:1f8e97297d9e954ff77d8dd456c95659e32c1ce756055de06e0b99b9f8a87c0e",
+      "atomic:prop:985706ac2090d331f0a189b7de20aaa530f7f3369bfcdcab4b3cfa2ca61caf01",
+      "atomic:prop:f0b5c11e2cf94bede6f33533c99b7e7df71bc813a32530880a91148334999926",
+      "atomic:prop:f4daffbe01c7723ee735d042e3f5b59455f562865ac515f0c80f5e81ba767a4a"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/github/classes/issuecomment",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/issuecomment",
+    "https://atomicdata.dev/properties/shortname": "issuecomment",
+    "https://atomicdata.dev/properties/name": "issueComment",
+    "https://atomicdata.dev/properties/description": "The `issueComment` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:1f8e97297d9e954ff77d8dd456c95659e32c1ce756055de06e0b99b9f8a87c0e",
+      "atomic:prop:985706ac2090d331f0a189b7de20aaa530f7f3369bfcdcab4b3cfa2ca61caf01",
+      "atomic:prop:f0b5c11e2cf94bede6f33533c99b7e7df71bc813a32530880a91148334999926",
+      "atomic:prop:f4daffbe01c7723ee735d042e3f5b59455f562865ac515f0c80f5e81ba767a4a"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:1f8e97297d9e954ff77d8dd456c95659e32c1ce756055de06e0b99b9f8a87c0e": {
+        "class": "https://atomicdata.dev/syncables/v1/github/classes/githubuser"
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:985706ac2090d331f0a189b7de20aaa530f7f3369bfcdcab4b3cfa2ca61caf01",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/issuecomment",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "Globally-unique comment id; the URL identity.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:f0b5c11e2cf94bede6f33533c99b7e7df71bc813a32530880a91148334999926",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/issuecomment",
+    "https://atomicdata.dev/properties/shortname": "body",
+    "https://atomicdata.dev/properties/name": "body",
+    "https://atomicdata.dev/properties/description": "`body` of `issueComment`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:f4daffbe01c7723ee735d042e3f5b59455f562865ac515f0c80f5e81ba767a4a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/issuecomment",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `issueComment`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:1f8e97297d9e954ff77d8dd456c95659e32c1ce756055de06e0b99b9f8a87c0e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/github/issuecomment",
+    "https://atomicdata.dev/properties/shortname": "user",
+    "https://atomicdata.dev/properties/name": "user",
+    "https://atomicdata.dev/properties/description": "The GitHub user that authored an issue or comment.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL"
+  }
+]

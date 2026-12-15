@@ -1,0 +1,224 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "google-tasks-task",
+    "https://atomicdata.dev/properties/name": "google-tasks / task",
+    "https://atomicdata.dev/properties/description": "The `task` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/google-tasks/classes/task"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:015b96f0c1d796d21e8dfe3c24ed505257b4a597eb83be413d793615c2fb00c0",
+      "atomic:prop:05df56ad4893f651b483340fb94c5efb59b71101555a409597793f19ca9a6a27",
+      "atomic:prop:2599c4f4007428a141fda6d3e770e30e5998ee0f457ce527f057efbec5525767",
+      "atomic:prop:2eefb99ebf9a8c3369eedba503bafd34a489f836b5eacfd0bdf1634f6daf0abf",
+      "atomic:prop:4b5d796e56baa92ef2fd9a44175ea34419e34a911af97c8cb8ab325b0981ba0d",
+      "atomic:prop:6da9a794273dd77e22463acb77939b5481ba0f256a08833a1ad3c8ec100d8820",
+      "atomic:prop:83d80e9ada93f99021de14e907337ccddf45ea9cb9362500b4371cf7e3e19b33",
+      "atomic:prop:9c4822788a5b92cc1ea02d0b97871a59f8b4c4bf1cb18a7620ed7520f20674ed",
+      "atomic:prop:af1ccbde8c91aa316211e3851efc47b720b4fbc62253ca2c7461a5161a3b569d",
+      "atomic:prop:b3ef82d62bcde9bb28e77e29f5656bcdf0e12bce9249e92096035abefc885c9d",
+      "atomic:prop:bb8f7d62f2405d745a99f0d30a3cb6054dadf16bc5c193c3d0087b60eb3b869c",
+      "atomic:prop:c6d122cd6e82b2171d86e50b0e37b7ecd83f4b8824a709d18769bf430c03297b",
+      "atomic:prop:d8e927038cd34a1ef0486b715e698e1676fac7e95560300e64dc19a5ec1bed13",
+      "atomic:prop:da96ba991a129b47e68854e97e8f5228f84d82420520152238d3136cb9998eb7",
+      "atomic:prop:fbc70b2eb930bbb403af9eec73f869102ffb6b9ad7904884c0dc457c3b117059"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/google-tasks/classes/task",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "task",
+    "https://atomicdata.dev/properties/name": "task",
+    "https://atomicdata.dev/properties/description": "The `task` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:015b96f0c1d796d21e8dfe3c24ed505257b4a597eb83be413d793615c2fb00c0",
+      "atomic:prop:05df56ad4893f651b483340fb94c5efb59b71101555a409597793f19ca9a6a27",
+      "atomic:prop:2599c4f4007428a141fda6d3e770e30e5998ee0f457ce527f057efbec5525767",
+      "atomic:prop:2eefb99ebf9a8c3369eedba503bafd34a489f836b5eacfd0bdf1634f6daf0abf",
+      "atomic:prop:4b5d796e56baa92ef2fd9a44175ea34419e34a911af97c8cb8ab325b0981ba0d",
+      "atomic:prop:6da9a794273dd77e22463acb77939b5481ba0f256a08833a1ad3c8ec100d8820",
+      "atomic:prop:83d80e9ada93f99021de14e907337ccddf45ea9cb9362500b4371cf7e3e19b33",
+      "atomic:prop:9c4822788a5b92cc1ea02d0b97871a59f8b4c4bf1cb18a7620ed7520f20674ed",
+      "atomic:prop:af1ccbde8c91aa316211e3851efc47b720b4fbc62253ca2c7461a5161a3b569d",
+      "atomic:prop:b3ef82d62bcde9bb28e77e29f5656bcdf0e12bce9249e92096035abefc885c9d",
+      "atomic:prop:bb8f7d62f2405d745a99f0d30a3cb6054dadf16bc5c193c3d0087b60eb3b869c",
+      "atomic:prop:c6d122cd6e82b2171d86e50b0e37b7ecd83f4b8824a709d18769bf430c03297b",
+      "atomic:prop:d8e927038cd34a1ef0486b715e698e1676fac7e95560300e64dc19a5ec1bed13",
+      "atomic:prop:da96ba991a129b47e68854e97e8f5228f84d82420520152238d3136cb9998eb7",
+      "atomic:prop:fbc70b2eb930bbb403af9eec73f869102ffb6b9ad7904884c0dc457c3b117059"
+    ]
+  },
+  {
+    "@id": "atomic:prop:015b96f0c1d796d21e8dfe3c24ed505257b4a597eb83be413d793615c2fb00c0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "completed",
+    "https://atomicdata.dev/properties/name": "completed",
+    "https://atomicdata.dev/properties/description": "Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been completed.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:bb8f7d62f2405d745a99f0d30a3cb6054dadf16bc5c193c3d0087b60eb3b869c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "deleted",
+    "https://atomicdata.dev/properties/name": "deleted",
+    "https://atomicdata.dev/properties/description": "Flag indicating whether the task has been deleted. The default is False.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:fbc70b2eb930bbb403af9eec73f869102ffb6b9ad7904884c0dc457c3b117059",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "due",
+    "https://atomicdata.dev/properties/name": "due",
+    "https://atomicdata.dev/properties/description": "Due date of the task (as a RFC 3339 timestamp). Optional. The due date only records date information; the time portion of the timestamp is discarded when setting the due date. It isn't possible to read or write the time that a task is due via the API.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:83d80e9ada93f99021de14e907337ccddf45ea9cb9362500b4371cf7e3e19b33",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "etag",
+    "https://atomicdata.dev/properties/name": "etag",
+    "https://atomicdata.dev/properties/description": "ETag of the resource.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d8e927038cd34a1ef0486b715e698e1676fac7e95560300e64dc19a5ec1bed13",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "hidden",
+    "https://atomicdata.dev/properties/name": "hidden",
+    "https://atomicdata.dev/properties/description": "Flag indicating whether the task is hidden. This is the case if the task had been marked completed when the task list was last cleared. The default is False. This field is read-only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:c6d122cd6e82b2171d86e50b0e37b7ecd83f4b8824a709d18769bf430c03297b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "Task identifier.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9c4822788a5b92cc1ea02d0b97871a59f8b4c4bf1cb18a7620ed7520f20674ed",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "kind",
+    "https://atomicdata.dev/properties/name": "kind",
+    "https://atomicdata.dev/properties/description": "Type of the resource. This is always \"tasks#task\".",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:af1ccbde8c91aa316211e3851efc47b720b4fbc62253ca2c7461a5161a3b569d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "links",
+    "https://atomicdata.dev/properties/name": "links",
+    "https://atomicdata.dev/properties/description": "Collection of links. This collection is read-only.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:4b5d796e56baa92ef2fd9a44175ea34419e34a911af97c8cb8ab325b0981ba0d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "notes",
+    "https://atomicdata.dev/properties/name": "notes",
+    "https://atomicdata.dev/properties/description": "Notes describing the task. Optional.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2599c4f4007428a141fda6d3e770e30e5998ee0f457ce527f057efbec5525767",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "parent",
+    "https://atomicdata.dev/properties/name": "parent",
+    "https://atomicdata.dev/properties/description": "Parent task identifier. This field is omitted if it is a top-level task. This field is read-only. Use the \"move\" method to move the task under a different parent or to the top level.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:05df56ad4893f651b483340fb94c5efb59b71101555a409597793f19ca9a6a27",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "position",
+    "https://atomicdata.dev/properties/name": "position",
+    "https://atomicdata.dev/properties/description": "String indicating the position of the task among its sibling tasks under the same parent task or at the top level. If this string is greater than another task's corresponding position string according to lexicographical ordering, the task is positioned after the other task under the same parent task (or at the top level). This field is read-only. Use the \"move\" method to move the task to another position.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b3ef82d62bcde9bb28e77e29f5656bcdf0e12bce9249e92096035abefc885c9d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "selflink",
+    "https://atomicdata.dev/properties/name": "selfLink",
+    "https://atomicdata.dev/properties/description": "URL pointing to this task. Used to retrieve, update, or delete this task.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2eefb99ebf9a8c3369eedba503bafd34a489f836b5eacfd0bdf1634f6daf0abf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "status",
+    "https://atomicdata.dev/properties/name": "status",
+    "https://atomicdata.dev/properties/description": "Status of the task. This is either \"needsAction\" or \"completed\".",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:6da9a794273dd77e22463acb77939b5481ba0f256a08833a1ad3c8ec100d8820",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "title",
+    "https://atomicdata.dev/properties/name": "title",
+    "https://atomicdata.dev/properties/description": "Title of the task.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:da96ba991a129b47e68854e97e8f5228f84d82420520152238d3136cb9998eb7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+    "https://atomicdata.dev/properties/shortname": "updated",
+    "https://atomicdata.dev/properties/name": "updated",
+    "https://atomicdata.dev/properties/description": "Last modification time of the task (as a RFC 3339 timestamp).",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-download",
+    "https://atomicdata.dev/properties/name": "moneybird / download",
+    "https://atomicdata.dev/properties/description": "The `download` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/download"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:00e00fac246eef225366a4255ae5052c0cee619a85b2652ad98e7c8dcaa172d8",
+      "atomic:prop:33191e6eb386c433eddcbe46d423c1cbf4c952887c2388471181c61f812bcddd",
+      "atomic:prop:3ea71078ce37a243766fc0b9281800b15304e52ca242cd74d87f8bea51350bfa",
+      "atomic:prop:4aa5992b37366a6837355983bd6ecc47efdffde47e578a0c942866738654d2ab",
+      "atomic:prop:764c8309e60ac7009f6ec673c0780fdd26bd73e6f6a80a111d560ab3b222fa0e",
+      "atomic:prop:7bf2b07d05b74526f215e3bab828ca4eb979721dd4c82d6a733c3c363452268c",
+      "atomic:prop:c72ae5832609d6690b2ff9403815f72e931f265e29a8d8d39390ece8cc414e88",
+      "atomic:prop:ca2cde8c1451d0dfda5864b09cbf8c1009d9767ad0b5ab1b9e6e14b454c66bb7",
+      "atomic:prop:eb1b14213ca2b3d48f4008120aa5bb398a90966cea11d432c7a708572f64b617"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/download",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "download",
+    "https://atomicdata.dev/properties/name": "download",
+    "https://atomicdata.dev/properties/description": "The `download` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:00e00fac246eef225366a4255ae5052c0cee619a85b2652ad98e7c8dcaa172d8",
+      "atomic:prop:33191e6eb386c433eddcbe46d423c1cbf4c952887c2388471181c61f812bcddd",
+      "atomic:prop:3ea71078ce37a243766fc0b9281800b15304e52ca242cd74d87f8bea51350bfa",
+      "atomic:prop:4aa5992b37366a6837355983bd6ecc47efdffde47e578a0c942866738654d2ab",
+      "atomic:prop:764c8309e60ac7009f6ec673c0780fdd26bd73e6f6a80a111d560ab3b222fa0e",
+      "atomic:prop:7bf2b07d05b74526f215e3bab828ca4eb979721dd4c82d6a733c3c363452268c",
+      "atomic:prop:c72ae5832609d6690b2ff9403815f72e931f265e29a8d8d39390ece8cc414e88",
+      "atomic:prop:ca2cde8c1451d0dfda5864b09cbf8c1009d9767ad0b5ab1b9e6e14b454c66bb7",
+      "atomic:prop:eb1b14213ca2b3d48f4008120aa5bb398a90966cea11d432c7a708572f64b617"
+    ]
+  },
+  {
+    "@id": "atomic:prop:3ea71078ce37a243766fc0b9281800b15304e52ca242cd74d87f8bea51350bfa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:4aa5992b37366a6837355983bd6ecc47efdffde47e578a0c942866738654d2ab",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "user-id",
+    "https://atomicdata.dev/properties/name": "user_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:00e00fac246eef225366a4255ae5052c0cee619a85b2652ad98e7c8dcaa172d8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "download-type",
+    "https://atomicdata.dev/properties/name": "download_type",
+    "https://atomicdata.dev/properties/description": "The type of download (e.g., export_contacts, export_sales_invoices, auditfile)",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:eb1b14213ca2b3d48f4008120aa5bb398a90966cea11d432c7a708572f64b617",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "filename",
+    "https://atomicdata.dev/properties/name": "filename",
+    "https://atomicdata.dev/properties/description": "`filename` of `download`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:764c8309e60ac7009f6ec673c0780fdd26bd73e6f6a80a111d560ab3b222fa0e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "content-type",
+    "https://atomicdata.dev/properties/name": "content_type",
+    "https://atomicdata.dev/properties/description": "`content_type` of `download`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:7bf2b07d05b74526f215e3bab828ca4eb979721dd4c82d6a733c3c363452268c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "failed",
+    "https://atomicdata.dev/properties/name": "failed",
+    "https://atomicdata.dev/properties/description": "`failed` of `download`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:33191e6eb386c433eddcbe46d423c1cbf4c952887c2388471181c61f812bcddd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "downloaded",
+    "https://atomicdata.dev/properties/name": "downloaded",
+    "https://atomicdata.dev/properties/description": "`downloaded` of `download`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:c72ae5832609d6690b2ff9403815f72e931f265e29a8d8d39390ece8cc414e88",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `download`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:ca2cde8c1451d0dfda5864b09cbf8c1009d9767ad0b5ab1b9e6e14b454c66bb7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/download",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `download`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/asana/classes/project",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/project",
+  "https://atomicdata.dev/properties/shortname": "project",
+  "https://atomicdata.dev/properties/name": "project",
+  "https://atomicdata.dev/properties/description": "An Asana project in an accessible workspace.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:7cf3dbeb27a4c9978c1dd17f8d8004c801e66702d1b77844a146fe1b40527c63",
+    "atomic:prop:a977e4d9984e100f3faa9473e15fafb8068d82880ad1ca4050b06942e162fe15",
+    "atomic:prop:d3d1335620070964017b27a1e47108b1f41798778b931d60f21d20ba60f36609",
+    "atomic:prop:dbe333a26bbc4fe460cb5639781b45560636c8d0fc669c7fb96b05e45cd9ac3e"
+  ],
+  "https://atomicdata.dev/properties/constraints": {
+    "atomic:prop:7cf3dbeb27a4c9978c1dd17f8d8004c801e66702d1b77844a146fe1b40527c63": {
+      "enum": [
+        "default_project",
+        "custom"
+      ]
+    }
+  }
+}

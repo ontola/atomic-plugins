@@ -1,0 +1,22 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/task-list-template",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/task-list-template",
+  "https://atomicdata.dev/properties/shortname": "task-list-template",
+  "https://atomicdata.dev/properties/name": "task_list_template",
+  "https://atomicdata.dev/properties/description": "The `task_list_template` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:089fc0011cbc8e81e943ba9ed8ebfa1474252202f714eb17f20bfb25d22a55a3",
+    "atomic:prop:4008fcf906c94116e113be6e43ab5da6346fa8f5ad1723b8d052c8809714a40d",
+    "atomic:prop:65758b95eae854cca125e97fa973d3e4f53a8f99c6f247af6d5da4c5eb5d5729",
+    "atomic:prop:69b8dbb914af71192783d94f7485a6e7aef62f61e2f145831a62ef4485b8104c",
+    "atomic:prop:74d8fda9816837f17a4c43a091c8933ec1c4c47f74301ec9ff6536b521348c6b",
+    "atomic:prop:a0028394458b4056e984c50f381ca7ac2c506f7052685390a7c4f096a7babbe8",
+    "atomic:prop:a5cef8a9f1ee1c4b26b191fb01ed540ba9641996f59653b9d708ade7a82bb041",
+    "atomic:prop:bacd5667b6c38777b9e04528421fbf685e9a824ac9aa6bfb620f1d9bf6f8b18f",
+    "atomic:prop:f7784198efba9bf17286f1039faa324e35b3e549220eee737de0cf54cc43c5dd"
+  ]
+}

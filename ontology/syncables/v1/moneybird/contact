@@ -1,0 +1,732 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-contact",
+    "https://atomicdata.dev/properties/name": "moneybird / contact",
+    "https://atomicdata.dev/properties/description": "The `contact` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/contact"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:11dbe176fd20f9558801431e87e260ba3e6944f8900b4f425ea47c4b561d2929",
+      "atomic:prop:1819aead29ac737142c31321d9ac1a86f7cc990633beab4de051c3c724a812f9",
+      "atomic:prop:2395ad2c2d189f0d36151eac2142c7f0892d50271d60e92c61352a42f1d59342",
+      "atomic:prop:247028d3acc10e00c4983c80efa5f16cb9520a0ec9f1d558be9790f628c2b177",
+      "atomic:prop:29c56cd68ebdafaa93524feddfd5ffaf82a7008aaab4f3fab3bf5394863df4dc",
+      "atomic:prop:2f7ae566a297ac718cdf8863ed333fa94bf77d631c8f12fb7540c7e836252ddf",
+      "atomic:prop:3fa2ecc8a834b7032dc13fc83bda6fc9533b0076f727e86815a57b206928fa99",
+      "atomic:prop:42c6fed70e3ad2c7f8b50ee724ec5fadaad322507d8b57139a4ba7d574464170",
+      "atomic:prop:44170a208fe289bd6dc192e440a0ad3fc7a2464ded49bfd3e6c48d9dad6aac39",
+      "atomic:prop:48e890305fc63a8e5d3e9fe20e363eb78bf7001f5a94669db1985830fb9853ff",
+      "atomic:prop:4c1fedeb8bca494ca466abdbc61e08039e99b60502da388fbf0ffc82f9afbb0c",
+      "atomic:prop:54ea14be3f973b5d55338cb080d66a4c75acba006530c4852588d8ddeeb76799",
+      "atomic:prop:54f13716a5db590ac8e4833ed9475957f458bc606fb4ec855cdbae0b59b4b2c4",
+      "atomic:prop:58d6d10de6262334be902dc47ba5d68b612fb09a2a184b2765c9f332c60de6a8",
+      "atomic:prop:5c243cfa9b8c0ecf8cfcd88e2a62c09bb6d4a196b9f2c40571aea039af3ced00",
+      "atomic:prop:61afea6cebc53bfa97c8103e7cfe4dbc849ee8556b975882724053bf08ad7384",
+      "atomic:prop:6557ea134c4679908f7aa353a9877799fdc42da6dee9b5075945ed050b0ec369",
+      "atomic:prop:65e10d6ebe274f405ccf47fd9c6a71d61e7e2ad1c6a3ff18431bc3cf6c181ff4",
+      "atomic:prop:668551b3c4074b7561f214c6ff60c66870e81574b104a1cac70be542a756d425",
+      "atomic:prop:676529c03b0e91aa8c6c8733eea627e3adf9f10cd269ce815c4b1fed5e397d91",
+      "atomic:prop:696270a700c29dfd10f1175f2e5833860df072a047c2f9144e3014592eebd925",
+      "atomic:prop:6c8422c75a365b24937e50770846b5751fbac672b9ee4d752db46eca99b74f0b",
+      "atomic:prop:87483587cd3def315eff2c56f81db2527fe3dda1a45e13e1c0eb504d52f003f7",
+      "atomic:prop:8904ff8ad3c13389e5c8746d22a738d26ce18c86eb87f5fa21090a9529e160fc",
+      "atomic:prop:928301a3cc0a1822dbbad29843b898ed6742cbb4dd1ddc50447ea9d74ddaf919",
+      "atomic:prop:92d4cad85dd8a52b8dc3e3a6335662adba62c3f80a7b3e324ea52ccb9f5f230b",
+      "atomic:prop:94306b0f017ef69f56b71189e8410bd5d7cd2c85eaba15800b47944a6f25f65e",
+      "atomic:prop:956b21efe29d111f85114f6fea036d61c0cd2bbe698096ddf00d8ffe8945e5fb",
+      "atomic:prop:9600691807eabeb9aead8dd5d82213f936422437b9ec4df7b3a45433127f8f11",
+      "atomic:prop:a4682a72114b284ba7b3b46e81ca4ea18d65f62244930afd0484cdf8889f2203",
+      "atomic:prop:a48c2ecd4c39be4f933c73fc4647ba62a7c05cb7a395cd98c59adf74664b20bd",
+      "atomic:prop:ab71e49dcb131390ba133169e157a298843fe5b9eac7697b48b7b545d1a90a19",
+      "atomic:prop:ae525233092d730ced0fa621f188336b24f992e0a7b0fe7a8beb7ae5751ccc4e",
+      "atomic:prop:b1e6020b2e24fd241bc393006d740f751146a86949cd93526097e2c07e094b43",
+      "atomic:prop:b2776c06c9462621bc595080a7ba26e0b921f283bd84a0c66c610f68d9f367b3",
+      "atomic:prop:b65a0f927e888f60b60de4a983f8d72f67ada67b2f969add50c258c3715288aa",
+      "atomic:prop:b9997708d3c8f7b7f09bc8c78681de4a0146cc9088078e1e3c1560208a124654",
+      "atomic:prop:c7fff8d38e4f9cff84f5890377ed785edc6c40e72a08fff09309264055b0ba8d",
+      "atomic:prop:cdeeb4d0484274cf996f62f4f2ca507f4790691d2514d5775faf990341d667da",
+      "atomic:prop:d0b5a6d1dd1788216439d902483dec0ff59326dfd7d898b2c88a6e6b7f3980bd",
+      "atomic:prop:d32fad2b2a54d93068daaf4ebc8808213fc65c3d40e51b44995c63377238c587",
+      "atomic:prop:d60999591f9c3a7fab3b4e8d3fc86efe21d46e96f7555fbca99e557fa4366f22",
+      "atomic:prop:d7d8f451aa355ff41057520f9c5436d546023cd8a8b189f9c297f98fafb1f483",
+      "atomic:prop:d8c8f340af3fde4a4d678ee05730625f59b8c4eeca214a37da1d90acfd2a212a",
+      "atomic:prop:dcf46fa3ea570762e769f6480b5d37a4b1e8f9a28594f3c187a54258777c4d63",
+      "atomic:prop:dddbafdd9b0f4a13bb12cc5c2ea1f5370a2c76784c0541edcff8ce4a9211df37",
+      "atomic:prop:e4e40192198a1501f5d8478d1d728e16e668557551462a6dd9e86353610d6a66",
+      "atomic:prop:e540bc930bd527df120ccc946738b5b24db82e0e41690a2f243a96433117cfaf",
+      "atomic:prop:e8a0c8e93b9a634cf6aebdc70b6b968116dd0433a4bd886e4a97b9c136958fed",
+      "atomic:prop:f1d78f6c313baadfd01202908c4a1e5bfe867b7cde51c634b632970d5c83d3a3",
+      "atomic:prop:fc632a87b7d9be034c1ec1a02dea58b7ec27342e0dd54491ec0d4ee570788912",
+      "atomic:prop:fd946591ae38df50c26096661e626cf146d6735d2ad8e8860f3b85309bc4f118"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/contact",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "The `contact` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:11dbe176fd20f9558801431e87e260ba3e6944f8900b4f425ea47c4b561d2929",
+      "atomic:prop:1819aead29ac737142c31321d9ac1a86f7cc990633beab4de051c3c724a812f9",
+      "atomic:prop:2395ad2c2d189f0d36151eac2142c7f0892d50271d60e92c61352a42f1d59342",
+      "atomic:prop:247028d3acc10e00c4983c80efa5f16cb9520a0ec9f1d558be9790f628c2b177",
+      "atomic:prop:29c56cd68ebdafaa93524feddfd5ffaf82a7008aaab4f3fab3bf5394863df4dc",
+      "atomic:prop:2f7ae566a297ac718cdf8863ed333fa94bf77d631c8f12fb7540c7e836252ddf",
+      "atomic:prop:3fa2ecc8a834b7032dc13fc83bda6fc9533b0076f727e86815a57b206928fa99",
+      "atomic:prop:42c6fed70e3ad2c7f8b50ee724ec5fadaad322507d8b57139a4ba7d574464170",
+      "atomic:prop:44170a208fe289bd6dc192e440a0ad3fc7a2464ded49bfd3e6c48d9dad6aac39",
+      "atomic:prop:48e890305fc63a8e5d3e9fe20e363eb78bf7001f5a94669db1985830fb9853ff",
+      "atomic:prop:4c1fedeb8bca494ca466abdbc61e08039e99b60502da388fbf0ffc82f9afbb0c",
+      "atomic:prop:54ea14be3f973b5d55338cb080d66a4c75acba006530c4852588d8ddeeb76799",
+      "atomic:prop:54f13716a5db590ac8e4833ed9475957f458bc606fb4ec855cdbae0b59b4b2c4",
+      "atomic:prop:58d6d10de6262334be902dc47ba5d68b612fb09a2a184b2765c9f332c60de6a8",
+      "atomic:prop:5c243cfa9b8c0ecf8cfcd88e2a62c09bb6d4a196b9f2c40571aea039af3ced00",
+      "atomic:prop:61afea6cebc53bfa97c8103e7cfe4dbc849ee8556b975882724053bf08ad7384",
+      "atomic:prop:6557ea134c4679908f7aa353a9877799fdc42da6dee9b5075945ed050b0ec369",
+      "atomic:prop:65e10d6ebe274f405ccf47fd9c6a71d61e7e2ad1c6a3ff18431bc3cf6c181ff4",
+      "atomic:prop:668551b3c4074b7561f214c6ff60c66870e81574b104a1cac70be542a756d425",
+      "atomic:prop:676529c03b0e91aa8c6c8733eea627e3adf9f10cd269ce815c4b1fed5e397d91",
+      "atomic:prop:696270a700c29dfd10f1175f2e5833860df072a047c2f9144e3014592eebd925",
+      "atomic:prop:6c8422c75a365b24937e50770846b5751fbac672b9ee4d752db46eca99b74f0b",
+      "atomic:prop:87483587cd3def315eff2c56f81db2527fe3dda1a45e13e1c0eb504d52f003f7",
+      "atomic:prop:8904ff8ad3c13389e5c8746d22a738d26ce18c86eb87f5fa21090a9529e160fc",
+      "atomic:prop:928301a3cc0a1822dbbad29843b898ed6742cbb4dd1ddc50447ea9d74ddaf919",
+      "atomic:prop:92d4cad85dd8a52b8dc3e3a6335662adba62c3f80a7b3e324ea52ccb9f5f230b",
+      "atomic:prop:94306b0f017ef69f56b71189e8410bd5d7cd2c85eaba15800b47944a6f25f65e",
+      "atomic:prop:956b21efe29d111f85114f6fea036d61c0cd2bbe698096ddf00d8ffe8945e5fb",
+      "atomic:prop:9600691807eabeb9aead8dd5d82213f936422437b9ec4df7b3a45433127f8f11",
+      "atomic:prop:a4682a72114b284ba7b3b46e81ca4ea18d65f62244930afd0484cdf8889f2203",
+      "atomic:prop:a48c2ecd4c39be4f933c73fc4647ba62a7c05cb7a395cd98c59adf74664b20bd",
+      "atomic:prop:ab71e49dcb131390ba133169e157a298843fe5b9eac7697b48b7b545d1a90a19",
+      "atomic:prop:ae525233092d730ced0fa621f188336b24f992e0a7b0fe7a8beb7ae5751ccc4e",
+      "atomic:prop:b1e6020b2e24fd241bc393006d740f751146a86949cd93526097e2c07e094b43",
+      "atomic:prop:b2776c06c9462621bc595080a7ba26e0b921f283bd84a0c66c610f68d9f367b3",
+      "atomic:prop:b65a0f927e888f60b60de4a983f8d72f67ada67b2f969add50c258c3715288aa",
+      "atomic:prop:b9997708d3c8f7b7f09bc8c78681de4a0146cc9088078e1e3c1560208a124654",
+      "atomic:prop:c7fff8d38e4f9cff84f5890377ed785edc6c40e72a08fff09309264055b0ba8d",
+      "atomic:prop:cdeeb4d0484274cf996f62f4f2ca507f4790691d2514d5775faf990341d667da",
+      "atomic:prop:d0b5a6d1dd1788216439d902483dec0ff59326dfd7d898b2c88a6e6b7f3980bd",
+      "atomic:prop:d32fad2b2a54d93068daaf4ebc8808213fc65c3d40e51b44995c63377238c587",
+      "atomic:prop:d60999591f9c3a7fab3b4e8d3fc86efe21d46e96f7555fbca99e557fa4366f22",
+      "atomic:prop:d7d8f451aa355ff41057520f9c5436d546023cd8a8b189f9c297f98fafb1f483",
+      "atomic:prop:d8c8f340af3fde4a4d678ee05730625f59b8c4eeca214a37da1d90acfd2a212a",
+      "atomic:prop:dcf46fa3ea570762e769f6480b5d37a4b1e8f9a28594f3c187a54258777c4d63",
+      "atomic:prop:dddbafdd9b0f4a13bb12cc5c2ea1f5370a2c76784c0541edcff8ce4a9211df37",
+      "atomic:prop:e4e40192198a1501f5d8478d1d728e16e668557551462a6dd9e86353610d6a66",
+      "atomic:prop:e540bc930bd527df120ccc946738b5b24db82e0e41690a2f243a96433117cfaf",
+      "atomic:prop:e8a0c8e93b9a634cf6aebdc70b6b968116dd0433a4bd886e4a97b9c136958fed",
+      "atomic:prop:f1d78f6c313baadfd01202908c4a1e5bfe867b7cde51c634b632970d5c83d3a3",
+      "atomic:prop:fc632a87b7d9be034c1ec1a02dea58b7ec27342e0dd54491ec0d4ee570788912",
+      "atomic:prop:fd946591ae38df50c26096661e626cf146d6735d2ad8e8860f3b85309bc4f118"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:9600691807eabeb9aead8dd5d82213f936422437b9ec4df7b3a45433127f8f11": {
+        "enum": [
+          "mastercard",
+          "visa",
+          null
+        ]
+      },
+      "atomic:prop:6c8422c75a365b24937e50770846b5751fbac672b9ee4d752db46eca99b74f0b": {
+        "enum": [
+          "Email",
+          "Post",
+          "Manual",
+          "Simplerinvoicing",
+          "Peppol",
+          null
+        ]
+      },
+      "atomic:prop:94306b0f017ef69f56b71189e8410bd5d7cd2c85eaba15800b47944a6f25f65e": {
+        "enum": [
+          "RCUR",
+          "FRST",
+          "OOFF",
+          "FNAL"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:e540bc930bd527df120ccc946738b5b24db82e0e41690a2f243a96433117cfaf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "address1",
+    "https://atomicdata.dev/properties/name": "address1",
+    "https://atomicdata.dev/properties/description": "`address1` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:87483587cd3def315eff2c56f81db2527fe3dda1a45e13e1c0eb504d52f003f7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "address2",
+    "https://atomicdata.dev/properties/name": "address2",
+    "https://atomicdata.dev/properties/description": "`address2` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:1819aead29ac737142c31321d9ac1a86f7cc990633beab4de051c3c724a812f9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d7d8f451aa355ff41057520f9c5436d546023cd8a8b189f9c297f98fafb1f483",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "archived",
+    "https://atomicdata.dev/properties/name": "archived",
+    "https://atomicdata.dev/properties/description": "`archived` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:d60999591f9c3a7fab3b4e8d3fc86efe21d46e96f7555fbca99e557fa4366f22",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "attention",
+    "https://atomicdata.dev/properties/name": "attention",
+    "https://atomicdata.dev/properties/description": "`attention` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:dddbafdd9b0f4a13bb12cc5c2ea1f5370a2c76784c0541edcff8ce4a9211df37",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "bank-account",
+    "https://atomicdata.dev/properties/name": "bank_account",
+    "https://atomicdata.dev/properties/description": "The SEPA IBAN of the contact, can be empty if no SEPA IBAN is set",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:696270a700c29dfd10f1175f2e5833860df072a047c2f9144e3014592eebd925",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "chamber-of-commerce",
+    "https://atomicdata.dev/properties/name": "chamber_of_commerce",
+    "https://atomicdata.dev/properties/description": "`chamber_of_commerce` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:6557ea134c4679908f7aa353a9877799fdc42da6dee9b5075945ed050b0ec369",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "city",
+    "https://atomicdata.dev/properties/name": "city",
+    "https://atomicdata.dev/properties/description": "`city` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d8c8f340af3fde4a4d678ee05730625f59b8c4eeca214a37da1d90acfd2a212a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "company-name",
+    "https://atomicdata.dev/properties/name": "company_name",
+    "https://atomicdata.dev/properties/description": "`company_name` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:29c56cd68ebdafaa93524feddfd5ffaf82a7008aaab4f3fab3bf5394863df4dc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "contact-people",
+    "https://atomicdata.dev/properties/name": "contact_people",
+    "https://atomicdata.dev/properties/description": "`contact_people` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:61afea6cebc53bfa97c8103e7cfe4dbc849ee8556b975882724053bf08ad7384",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "country",
+    "https://atomicdata.dev/properties/name": "country",
+    "https://atomicdata.dev/properties/description": "`country` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:956b21efe29d111f85114f6fea036d61c0cd2bbe698096ddf00d8ffe8945e5fb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:ae525233092d730ced0fa621f188336b24f992e0a7b0fe7a8beb7ae5751ccc4e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "credit-card-number",
+    "https://atomicdata.dev/properties/name": "credit_card_number",
+    "https://atomicdata.dev/properties/description": "`credit_card_number` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:48e890305fc63a8e5d3e9fe20e363eb78bf7001f5a94669db1985830fb9853ff",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "credit-card-reference",
+    "https://atomicdata.dev/properties/name": "credit_card_reference",
+    "https://atomicdata.dev/properties/description": "`credit_card_reference` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:9600691807eabeb9aead8dd5d82213f936422437b9ec4df7b3a45433127f8f11",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "credit-card-type",
+    "https://atomicdata.dev/properties/name": "credit_card_type",
+    "https://atomicdata.dev/properties/description": "`credit_card_type` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:c7fff8d38e4f9cff84f5890377ed785edc6c40e72a08fff09309264055b0ba8d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "custom-fields",
+    "https://atomicdata.dev/properties/name": "custom_fields",
+    "https://atomicdata.dev/properties/description": "`custom_fields` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:ab71e49dcb131390ba133169e157a298843fe5b9eac7697b48b7b545d1a90a19",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "customer-id",
+    "https://atomicdata.dev/properties/name": "customer_id",
+    "https://atomicdata.dev/properties/description": "Will be assigned automatically if empty",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:6c8422c75a365b24937e50770846b5751fbac672b9ee4d752db46eca99b74f0b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "delivery-method",
+    "https://atomicdata.dev/properties/name": "delivery_method",
+    "https://atomicdata.dev/properties/description": "`delivery_method` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b9997708d3c8f7b7f09bc8c78681de4a0146cc9088078e1e3c1560208a124654",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "direct-debit",
+    "https://atomicdata.dev/properties/name": "direct_debit",
+    "https://atomicdata.dev/properties/description": "`direct_debit` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:b2776c06c9462621bc595080a7ba26e0b921f283bd84a0c66c610f68d9f367b3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "email",
+    "https://atomicdata.dev/properties/name": "email",
+    "https://atomicdata.dev/properties/description": "`email` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:fc632a87b7d9be034c1ec1a02dea58b7ec27342e0dd54491ec0d4ee570788912",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "email-ubl",
+    "https://atomicdata.dev/properties/name": "email_ubl",
+    "https://atomicdata.dev/properties/description": "`email_ubl` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:a4682a72114b284ba7b3b46e81ca4ea18d65f62244930afd0484cdf8889f2203",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "estimate-workflow-id",
+    "https://atomicdata.dev/properties/name": "estimate_workflow_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b65a0f927e888f60b60de4a983f8d72f67ada67b2f969add50c258c3715288aa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "events",
+    "https://atomicdata.dev/properties/name": "events",
+    "https://atomicdata.dev/properties/description": "`events` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:3fa2ecc8a834b7032dc13fc83bda6fc9533b0076f727e86815a57b206928fa99",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "firstname",
+    "https://atomicdata.dev/properties/name": "firstname",
+    "https://atomicdata.dev/properties/description": "`firstname` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4c1fedeb8bca494ca466abdbc61e08039e99b60502da388fbf0ffc82f9afbb0c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:f1d78f6c313baadfd01202908c4a1e5bfe867b7cde51c634b632970d5c83d3a3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "invoice-workflow-id",
+    "https://atomicdata.dev/properties/name": "invoice_workflow_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:cdeeb4d0484274cf996f62f4f2ca507f4790691d2514d5775faf990341d667da",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "is-trusted",
+    "https://atomicdata.dev/properties/name": "is_trusted",
+    "https://atomicdata.dev/properties/description": "`is_trusted` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:fd946591ae38df50c26096661e626cf146d6735d2ad8e8860f3b85309bc4f118",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "lastname",
+    "https://atomicdata.dev/properties/name": "lastname",
+    "https://atomicdata.dev/properties/description": "`lastname` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a48c2ecd4c39be4f933c73fc4647ba62a7c05cb7a395cd98c59adf74664b20bd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "max-transfer-amount",
+    "https://atomicdata.dev/properties/name": "max_transfer_amount",
+    "https://atomicdata.dev/properties/description": "`max_transfer_amount` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/float"
+  },
+  {
+    "@id": "atomic:prop:b1e6020b2e24fd241bc393006d740f751146a86949cd93526097e2c07e094b43",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "moneybird-payments-mandate",
+    "https://atomicdata.dev/properties/name": "moneybird_payments_mandate",
+    "https://atomicdata.dev/properties/description": "Whether the contact has a valid Moneybird Payments mandate",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:42c6fed70e3ad2c7f8b50ee724ec5fadaad322507d8b57139a4ba7d574464170",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "notes",
+    "https://atomicdata.dev/properties/name": "notes",
+    "https://atomicdata.dev/properties/description": "`notes` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:11dbe176fd20f9558801431e87e260ba3e6944f8900b4f425ea47c4b561d2929",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "phone",
+    "https://atomicdata.dev/properties/name": "phone",
+    "https://atomicdata.dev/properties/description": "`phone` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:676529c03b0e91aa8c6c8733eea627e3adf9f10cd269ce815c4b1fed5e397d91",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sales-invoices-url",
+    "https://atomicdata.dev/properties/name": "sales_invoices_url",
+    "https://atomicdata.dev/properties/description": "`sales_invoices_url` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:8904ff8ad3c13389e5c8746d22a738d26ce18c86eb87f5fa21090a9529e160fc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "send-estimates-to-attention",
+    "https://atomicdata.dev/properties/name": "send_estimates_to_attention",
+    "https://atomicdata.dev/properties/description": "`send_estimates_to_attention` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:92d4cad85dd8a52b8dc3e3a6335662adba62c3f80a7b3e324ea52ccb9f5f230b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "send-estimates-to-email",
+    "https://atomicdata.dev/properties/name": "send_estimates_to_email",
+    "https://atomicdata.dev/properties/description": "`send_estimates_to_email` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:58d6d10de6262334be902dc47ba5d68b612fb09a2a184b2765c9f332c60de6a8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "send-invoices-to-attention",
+    "https://atomicdata.dev/properties/name": "send_invoices_to_attention",
+    "https://atomicdata.dev/properties/description": "`send_invoices_to_attention` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:54f13716a5db590ac8e4833ed9475957f458bc606fb4ec855cdbae0b59b4b2c4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "send-invoices-to-email",
+    "https://atomicdata.dev/properties/name": "send_invoices_to_email",
+    "https://atomicdata.dev/properties/description": "`send_invoices_to_email` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d0b5a6d1dd1788216439d902483dec0ff59326dfd7d898b2c88a6e6b7f3980bd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sepa-active",
+    "https://atomicdata.dev/properties/name": "sepa_active",
+    "https://atomicdata.dev/properties/description": "`sepa_active` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:d32fad2b2a54d93068daaf4ebc8808213fc65c3d40e51b44995c63377238c587",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sepa-bic",
+    "https://atomicdata.dev/properties/name": "sepa_bic",
+    "https://atomicdata.dev/properties/description": "`sepa_bic` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:54ea14be3f973b5d55338cb080d66a4c75acba006530c4852588d8ddeeb76799",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sepa-iban",
+    "https://atomicdata.dev/properties/name": "sepa_iban",
+    "https://atomicdata.dev/properties/description": "`sepa_iban` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2f7ae566a297ac718cdf8863ed333fa94bf77d631c8f12fb7540c7e836252ddf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sepa-iban-account-name",
+    "https://atomicdata.dev/properties/name": "sepa_iban_account_name",
+    "https://atomicdata.dev/properties/description": "`sepa_iban_account_name` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:dcf46fa3ea570762e769f6480b5d37a4b1e8f9a28594f3c187a54258777c4d63",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sepa-mandate-date",
+    "https://atomicdata.dev/properties/name": "sepa_mandate_date",
+    "https://atomicdata.dev/properties/description": "`sepa_mandate_date` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:2395ad2c2d189f0d36151eac2142c7f0892d50271d60e92c61352a42f1d59342",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sepa-mandate-id",
+    "https://atomicdata.dev/properties/name": "sepa_mandate_id",
+    "https://atomicdata.dev/properties/description": "`sepa_mandate_id` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:94306b0f017ef69f56b71189e8410bd5d7cd2c85eaba15800b47944a6f25f65e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "sepa-sequence-type",
+    "https://atomicdata.dev/properties/name": "sepa_sequence_type",
+    "https://atomicdata.dev/properties/description": "`sepa_sequence_type` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:668551b3c4074b7561f214c6ff60c66870e81574b104a1cac70be542a756d425",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "si-identifier",
+    "https://atomicdata.dev/properties/name": "si_identifier",
+    "https://atomicdata.dev/properties/description": "`si_identifier` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:247028d3acc10e00c4983c80efa5f16cb9520a0ec9f1d558be9790f628c2b177",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "si-identifier-type",
+    "https://atomicdata.dev/properties/name": "si_identifier_type",
+    "https://atomicdata.dev/properties/description": "`si_identifier_type` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:e4e40192198a1501f5d8478d1d728e16e668557551462a6dd9e86353610d6a66",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "tax-number",
+    "https://atomicdata.dev/properties/name": "tax_number",
+    "https://atomicdata.dev/properties/description": "`tax_number` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:65e10d6ebe274f405ccf47fd9c6a71d61e7e2ad1c6a3ff18431bc3cf6c181ff4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "tax-number-valid",
+    "https://atomicdata.dev/properties/name": "tax_number_valid",
+    "https://atomicdata.dev/properties/description": "`tax_number_valid` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:e8a0c8e93b9a634cf6aebdc70b6b968116dd0433a4bd886e4a97b9c136958fed",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "tax-number-validated-at",
+    "https://atomicdata.dev/properties/name": "tax_number_validated_at",
+    "https://atomicdata.dev/properties/description": "`tax_number_validated_at` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:928301a3cc0a1822dbbad29843b898ed6742cbb4dd1ddc50447ea9d74ddaf919",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:5c243cfa9b8c0ecf8cfcd88e2a62c09bb6d4a196b9f2c40571aea039af3ced00",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "version",
+    "https://atomicdata.dev/properties/name": "version",
+    "https://atomicdata.dev/properties/description": "`version` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:44170a208fe289bd6dc192e440a0ad3fc7a2464ded49bfd3e6c48d9dad6aac39",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/contact",
+    "https://atomicdata.dev/properties/shortname": "zipcode",
+    "https://atomicdata.dev/properties/name": "zipcode",
+    "https://atomicdata.dev/properties/description": "`zipcode` of `contact`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

@@ -1,0 +1,160 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "notion-data-source",
+    "https://atomicdata.dev/properties/name": "notion / data_source",
+    "https://atomicdata.dev/properties/description": "A Notion data source (the table behind a database) shared with the connection.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/notion/classes/data-source"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:1721f32d589a60d5330f43e6536a5270d73d96734ff3fe3d5f7fcf029cd7dc03",
+      "atomic:prop:174b20aa09a7413be9e4733af676e51dd908cc220b59654245fe649e18505929",
+      "atomic:prop:19b58b3a15c5ea186e4d34051f0664cb83f2898b831e42cb260bbd00ee91c461",
+      "atomic:prop:3cb2ca7d3086aa74b34e3f6f637c9057bf37e8d0c622ea3fdc9105e0a2492adc",
+      "atomic:prop:5a5af638a520f0c3a486cad24c0d5f9984299f20e303da8e97dafa4a0b029fae",
+      "atomic:prop:605d4dcd755b383264d3022b8bd1482fd10ec3a76aca4c056bdb9d459d3360a8",
+      "atomic:prop:6a506a324aa5ea39cef2665eedb6dfe9a5f582a75dbfc3a151ddef639c584e31",
+      "atomic:prop:ccbabcf5f731bd603a2e719041283867fbb4e0700c229bc3e2d9a32f5723be53",
+      "atomic:prop:e7cf2a37897407e94045c1a386e728392f95ec7bb3318cbf556d1511326b113e",
+      "atomic:prop:eda75d25c3f660aae75a11f8490eaa6b0c1d888d3c131d109a67838b51dd1ab5"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/notion/classes/data-source",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "data-source",
+    "https://atomicdata.dev/properties/name": "data_source",
+    "https://atomicdata.dev/properties/description": "A Notion data source (the table behind a database) shared with the connection.",
+    "https://atomicdata.dev/properties/requires": [
+      "atomic:prop:3cb2ca7d3086aa74b34e3f6f637c9057bf37e8d0c622ea3fdc9105e0a2492adc",
+      "atomic:prop:ccbabcf5f731bd603a2e719041283867fbb4e0700c229bc3e2d9a32f5723be53"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:1721f32d589a60d5330f43e6536a5270d73d96734ff3fe3d5f7fcf029cd7dc03",
+      "atomic:prop:174b20aa09a7413be9e4733af676e51dd908cc220b59654245fe649e18505929",
+      "atomic:prop:19b58b3a15c5ea186e4d34051f0664cb83f2898b831e42cb260bbd00ee91c461",
+      "atomic:prop:5a5af638a520f0c3a486cad24c0d5f9984299f20e303da8e97dafa4a0b029fae",
+      "atomic:prop:605d4dcd755b383264d3022b8bd1482fd10ec3a76aca4c056bdb9d459d3360a8",
+      "atomic:prop:6a506a324aa5ea39cef2665eedb6dfe9a5f582a75dbfc3a151ddef639c584e31",
+      "atomic:prop:e7cf2a37897407e94045c1a386e728392f95ec7bb3318cbf556d1511326b113e",
+      "atomic:prop:eda75d25c3f660aae75a11f8490eaa6b0c1d888d3c131d109a67838b51dd1ab5"
+    ]
+  },
+  {
+    "@id": "atomic:prop:ccbabcf5f731bd603a2e719041283867fbb4e0700c229bc3e2d9a32f5723be53",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "object",
+    "https://atomicdata.dev/properties/name": "object",
+    "https://atomicdata.dev/properties/description": "`object` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3cb2ca7d3086aa74b34e3f6f637c9057bf37e8d0c622ea3fdc9105e0a2492adc",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:eda75d25c3f660aae75a11f8490eaa6b0c1d888d3c131d109a67838b51dd1ab5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "created-time",
+    "https://atomicdata.dev/properties/name": "created_time",
+    "https://atomicdata.dev/properties/description": "`created_time` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:6a506a324aa5ea39cef2665eedb6dfe9a5f582a75dbfc3a151ddef639c584e31",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "last-edited-time",
+    "https://atomicdata.dev/properties/name": "last_edited_time",
+    "https://atomicdata.dev/properties/description": "`last_edited_time` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:605d4dcd755b383264d3022b8bd1482fd10ec3a76aca4c056bdb9d459d3360a8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "title",
+    "https://atomicdata.dev/properties/name": "title",
+    "https://atomicdata.dev/properties/description": "Rich text title of the data source.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:5a5af638a520f0c3a486cad24c0d5f9984299f20e303da8e97dafa4a0b029fae",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "properties",
+    "https://atomicdata.dev/properties/name": "properties",
+    "https://atomicdata.dev/properties/description": "The data source's property schema, keyed by property name.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:19b58b3a15c5ea186e4d34051f0664cb83f2898b831e42cb260bbd00ee91c461",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "parent",
+    "https://atomicdata.dev/properties/name": "parent",
+    "https://atomicdata.dev/properties/description": "`parent` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:174b20aa09a7413be9e4733af676e51dd908cc220b59654245fe649e18505929",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "url",
+    "https://atomicdata.dev/properties/name": "url",
+    "https://atomicdata.dev/properties/description": "`url` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:e7cf2a37897407e94045c1a386e728392f95ec7bb3318cbf556d1511326b113e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "archived",
+    "https://atomicdata.dev/properties/name": "archived",
+    "https://atomicdata.dev/properties/description": "`archived` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "atomic:prop:1721f32d589a60d5330f43e6536a5270d73d96734ff3fe3d5f7fcf029cd7dc03",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/notion/data-source",
+    "https://atomicdata.dev/properties/shortname": "in-trash",
+    "https://atomicdata.dev/properties/name": "in_trash",
+    "https://atomicdata.dev/properties/description": "`in_trash` of `data_source`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-financial-mutation",
+    "https://atomicdata.dev/properties/name": "moneybird / financial_mutation",
+    "https://atomicdata.dev/properties/description": "The `financial_mutation` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/financial-mutation"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0b58b769c6c244ac4057f47be013d225fef8c9875d0cefc73a7990001842aef9",
+      "atomic:prop:0c3a33795a16e93c650af10ca11f54ac7db9bb16f8458c4a353f12aa6ce3b655",
+      "atomic:prop:0ceab3502d5b4b70d744551c3f8dff3a104bcf06e14ddfb01a9e5db78af0934f",
+      "atomic:prop:0f778a647d73d5b551f767f27272589ab2c9e04c9a065b697579004879459ff5",
+      "atomic:prop:178b284b83a4676c09b439c1bb7ee260a8d1451ef8c5679bf812259b89249493",
+      "atomic:prop:18c17045114e3151238f60a71c3da131264026cbba61abcfee2d7618f360b47d",
+      "atomic:prop:2466e6ba4c85aaa6ff2668d794aeca7934ca249b3a9685aa4bb968bc5eb93330",
+      "atomic:prop:2dbe5c153e1884d0a659ce199c2d3c13761c5819d3b27e95c5ea6ff9fedebce9",
+      "atomic:prop:3b97e62acc728df64de0a8d9f00bf364697688768c486b06be35f3b301cfa4ec",
+      "atomic:prop:3dcf29c6184d5f1533901219eeec2db8bb9ec037762a07271456fc7a518e72c2",
+      "atomic:prop:4275133db2b6ba148a4535f4c87facf72964216c38b6900a8a6d8d5a515792d9",
+      "atomic:prop:4337e97693bc74278e6f3e3730eb6649d7e2efa4c923f7a9fd553296fa233d3a",
+      "atomic:prop:4492d2dd94308ee1811bcd2e5f3b642567b35c0b4d3ab474bde7bfc4e28cc8a9",
+      "atomic:prop:48139b480d376436d29382998f30c697a1fd2f749876b9a9350222181fcc05ff",
+      "atomic:prop:5feddb74a266e834c4c85cc75a2627aa7ccdcdc6804a0a6a095d79449206649c",
+      "atomic:prop:7885cba0ded35b0e46dcb903483c49032d576a7952fb6c2f90752e3184f763f9",
+      "atomic:prop:b00e8ed21f8c32d8d518369e56e24812f3977cb0c4e3bfe72ed78e897229ba8a",
+      "atomic:prop:b027b18996f163215acd5995577dd6bf64d36e42c7c83868f1a08de627d9933f",
+      "atomic:prop:c2e88bb53d9dc186eb85d0a4559d801244767e30e1b853f776501e76636379e5",
+      "atomic:prop:c98fca5113f3892e9fb2138c873ecb192d9f6cc75cf411682ea303dd6c7aa068",
+      "atomic:prop:d80e2ee803bee083812aa4fee5c236aad41bf3f78406a844a8e9d9de4c201a0a",
+      "atomic:prop:dcfcf80cf82bb57e7297e8c9b575156688cf87a0bca6bd82e3672b62c80774a2",
+      "atomic:prop:e824d6a641a48b21835a0211b7bb37d5fac4068e892bca9079d0ba8215a82914",
+      "atomic:prop:fcbc7e402ec68afb20f641288d9f17b4781d62fc0c02b6a46e942b1d3f393beb"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/financial-mutation",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "financial-mutation",
+    "https://atomicdata.dev/properties/name": "financial_mutation",
+    "https://atomicdata.dev/properties/description": "The `financial_mutation` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0b58b769c6c244ac4057f47be013d225fef8c9875d0cefc73a7990001842aef9",
+      "atomic:prop:0c3a33795a16e93c650af10ca11f54ac7db9bb16f8458c4a353f12aa6ce3b655",
+      "atomic:prop:0ceab3502d5b4b70d744551c3f8dff3a104bcf06e14ddfb01a9e5db78af0934f",
+      "atomic:prop:0f778a647d73d5b551f767f27272589ab2c9e04c9a065b697579004879459ff5",
+      "atomic:prop:178b284b83a4676c09b439c1bb7ee260a8d1451ef8c5679bf812259b89249493",
+      "atomic:prop:18c17045114e3151238f60a71c3da131264026cbba61abcfee2d7618f360b47d",
+      "atomic:prop:2466e6ba4c85aaa6ff2668d794aeca7934ca249b3a9685aa4bb968bc5eb93330",
+      "atomic:prop:2dbe5c153e1884d0a659ce199c2d3c13761c5819d3b27e95c5ea6ff9fedebce9",
+      "atomic:prop:3b97e62acc728df64de0a8d9f00bf364697688768c486b06be35f3b301cfa4ec",
+      "atomic:prop:3dcf29c6184d5f1533901219eeec2db8bb9ec037762a07271456fc7a518e72c2",
+      "atomic:prop:4275133db2b6ba148a4535f4c87facf72964216c38b6900a8a6d8d5a515792d9",
+      "atomic:prop:4337e97693bc74278e6f3e3730eb6649d7e2efa4c923f7a9fd553296fa233d3a",
+      "atomic:prop:4492d2dd94308ee1811bcd2e5f3b642567b35c0b4d3ab474bde7bfc4e28cc8a9",
+      "atomic:prop:48139b480d376436d29382998f30c697a1fd2f749876b9a9350222181fcc05ff",
+      "atomic:prop:5feddb74a266e834c4c85cc75a2627aa7ccdcdc6804a0a6a095d79449206649c",
+      "atomic:prop:7885cba0ded35b0e46dcb903483c49032d576a7952fb6c2f90752e3184f763f9",
+      "atomic:prop:b00e8ed21f8c32d8d518369e56e24812f3977cb0c4e3bfe72ed78e897229ba8a",
+      "atomic:prop:b027b18996f163215acd5995577dd6bf64d36e42c7c83868f1a08de627d9933f",
+      "atomic:prop:c2e88bb53d9dc186eb85d0a4559d801244767e30e1b853f776501e76636379e5",
+      "atomic:prop:c98fca5113f3892e9fb2138c873ecb192d9f6cc75cf411682ea303dd6c7aa068",
+      "atomic:prop:d80e2ee803bee083812aa4fee5c236aad41bf3f78406a844a8e9d9de4c201a0a",
+      "atomic:prop:dcfcf80cf82bb57e7297e8c9b575156688cf87a0bca6bd82e3672b62c80774a2",
+      "atomic:prop:e824d6a641a48b21835a0211b7bb37d5fac4068e892bca9079d0ba8215a82914",
+      "atomic:prop:fcbc7e402ec68afb20f641288d9f17b4781d62fc0c02b6a46e942b1d3f393beb"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:4492d2dd94308ee1811bcd2e5f3b642567b35c0b4d3ab474bde7bfc4e28cc8a9": {
+        "enum": [
+          "unprocessed",
+          "processed"
+        ]
+      },
+      "atomic:prop:2dbe5c153e1884d0a659ce199c2d3c13761c5819d3b27e95c5ea6ff9fedebce9": {
+        "enum": [
+          "authorised",
+          "cancelled",
+          "expired",
+          "settled",
+          "pending",
+          "refused",
+          "error",
+          "captured",
+          "failed",
+          "returned"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:e824d6a641a48b21835a0211b7bb37d5fac4068e892bca9079d0ba8215a82914",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:0ceab3502d5b4b70d744551c3f8dff3a104bcf06e14ddfb01a9e5db78af0934f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:d80e2ee803bee083812aa4fee5c236aad41bf3f78406a844a8e9d9de4c201a0a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "amount",
+    "https://atomicdata.dev/properties/name": "amount",
+    "https://atomicdata.dev/properties/description": "`amount` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:48139b480d376436d29382998f30c697a1fd2f749876b9a9350222181fcc05ff",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "code",
+    "https://atomicdata.dev/properties/name": "code",
+    "https://atomicdata.dev/properties/description": "`code` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4275133db2b6ba148a4535f4c87facf72964216c38b6900a8a6d8d5a515792d9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "date",
+    "https://atomicdata.dev/properties/name": "date",
+    "https://atomicdata.dev/properties/description": "`date` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:0c3a33795a16e93c650af10ca11f54ac7db9bb16f8458c4a353f12aa6ce3b655",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "message",
+    "https://atomicdata.dev/properties/name": "message",
+    "https://atomicdata.dev/properties/description": "`message` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4337e97693bc74278e6f3e3730eb6649d7e2efa4c923f7a9fd553296fa233d3a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "contra-account-name",
+    "https://atomicdata.dev/properties/name": "contra_account_name",
+    "https://atomicdata.dev/properties/description": "`contra_account_name` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:0f778a647d73d5b551f767f27272589ab2c9e04c9a065b697579004879459ff5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "contra-account-number",
+    "https://atomicdata.dev/properties/name": "contra_account_number",
+    "https://atomicdata.dev/properties/description": "`contra_account_number` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:4492d2dd94308ee1811bcd2e5f3b642567b35c0b4d3ab474bde7bfc4e28cc8a9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2dbe5c153e1884d0a659ce199c2d3c13761c5819d3b27e95c5ea6ff9fedebce9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "settlement-state",
+    "https://atomicdata.dev/properties/name": "settlement_state",
+    "https://atomicdata.dev/properties/description": "`settlement_state` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:3b97e62acc728df64de0a8d9f00bf364697688768c486b06be35f3b301cfa4ec",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "amount-open",
+    "https://atomicdata.dev/properties/name": "amount_open",
+    "https://atomicdata.dev/properties/description": "`amount_open` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:dcfcf80cf82bb57e7297e8c9b575156688cf87a0bca6bd82e3672b62c80774a2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "sepa-fields",
+    "https://atomicdata.dev/properties/name": "sepa_fields",
+    "https://atomicdata.dev/properties/description": "`sepa_fields` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:178b284b83a4676c09b439c1bb7ee260a8d1451ef8c5679bf812259b89249493",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "batch-reference",
+    "https://atomicdata.dev/properties/name": "batch_reference",
+    "https://atomicdata.dev/properties/description": "`batch_reference` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:fcbc7e402ec68afb20f641288d9f17b4781d62fc0c02b6a46e942b1d3f393beb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "financial-account-id",
+    "https://atomicdata.dev/properties/name": "financial_account_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:c2e88bb53d9dc186eb85d0a4559d801244767e30e1b853f776501e76636379e5",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "currency",
+    "https://atomicdata.dev/properties/name": "currency",
+    "https://atomicdata.dev/properties/description": "ISO 4217 currency code",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:5feddb74a266e834c4c85cc75a2627aa7ccdcdc6804a0a6a095d79449206649c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "original-amount",
+    "https://atomicdata.dev/properties/name": "original_amount",
+    "https://atomicdata.dev/properties/description": "`original_amount` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:b00e8ed21f8c32d8d518369e56e24812f3977cb0c4e3bfe72ed78e897229ba8a",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:7885cba0ded35b0e46dcb903483c49032d576a7952fb6c2f90752e3184f763f9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:18c17045114e3151238f60a71c3da131264026cbba61abcfee2d7618f360b47d",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "version",
+    "https://atomicdata.dev/properties/name": "version",
+    "https://atomicdata.dev/properties/description": "`version` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:0b58b769c6c244ac4057f47be013d225fef8c9875d0cefc73a7990001842aef9",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "financial-statement-id",
+    "https://atomicdata.dev/properties/name": "financial_statement_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b027b18996f163215acd5995577dd6bf64d36e42c7c83868f1a08de627d9933f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "processed-at",
+    "https://atomicdata.dev/properties/name": "processed_at",
+    "https://atomicdata.dev/properties/description": "`processed_at` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:3dcf29c6184d5f1533901219eeec2db8bb9ec037762a07271456fc7a518e72c2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "account-servicer-transaction-id",
+    "https://atomicdata.dev/properties/name": "account_servicer_transaction_id",
+    "https://atomicdata.dev/properties/description": "`account_servicer_transaction_id` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:c98fca5113f3892e9fb2138c873ecb192d9f6cc75cf411682ea303dd6c7aa068",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "payments",
+    "https://atomicdata.dev/properties/name": "payments",
+    "https://atomicdata.dev/properties/description": "`payments` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:2466e6ba4c85aaa6ff2668d794aeca7934ca249b3a9685aa4bb968bc5eb93330",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/financial-mutation",
+    "https://atomicdata.dev/properties/shortname": "ledger-account-bookings",
+    "https://atomicdata.dev/properties/name": "ledger_account_bookings",
+    "https://atomicdata.dev/properties/description": "`ledger_account_bookings` of `financial_mutation`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

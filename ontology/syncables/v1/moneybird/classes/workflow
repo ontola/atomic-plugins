@@ -1,0 +1,29 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/workflow",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/workflow",
+  "https://atomicdata.dev/properties/shortname": "workflow",
+  "https://atomicdata.dev/properties/name": "workflow",
+  "https://atomicdata.dev/properties/description": "The `workflow` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:05967eb249485993d75dfa3219e76d5ecfbaed5921032faf3f34f14e227d28a3",
+    "atomic:prop:1f3097e65f7c730089fe3ac8bb81977bcad29bfcf0d776d7b5df4885c1480c10",
+    "atomic:prop:27ac1b29d044f985911cb490e7fce8b44a09bd3d4e1a4b4635f1a302f774183a",
+    "atomic:prop:4359ce1aadd9a8079c1d9d9c2963017e9590185dac0a897eeaee5c3f8bbe04a4",
+    "atomic:prop:4f2f78cfea530c83ef1bd221acf779b2ed8b7ab87f93d130694b68a212f044b3",
+    "atomic:prop:5118496f2d02025e5887951dc853ce5389ffaa1c074cc0720c9147b8f1be0e13",
+    "atomic:prop:77278a9e316363ac4703dacc855bfa0283e774020fcb655af13a9dded1f24f08",
+    "atomic:prop:89bf9ca0e09e00fd389c8f42c291df0f253d354189b271ea469556d90c0d5f36",
+    "atomic:prop:8df0c9f10f0464ecdb152c252fb8cb109728c77bb2479ccbfe7681db110274d0",
+    "atomic:prop:9543bae72f541000772737415b78c0ce7f0976f7dbc714a755702a0bab34cc14",
+    "atomic:prop:a7a00321fd65687719a395fe75cece306a402e383ab18d8a1f846f4fe3066fca",
+    "atomic:prop:a9b25c1743071f49b817870e98e4561ba72b7d247fa7849a4da3130b76834244",
+    "atomic:prop:af3e1f88e700a5d51e6f4e354f758b678f8e87bd580de58bf08bc4ae772cc8a4",
+    "atomic:prop:c78c7c900f89b1ee7f88cb0e7798a2df452c1f0f47bf127a0f0dbc6d18b3eaf0",
+    "atomic:prop:cc8750f93a8c54b9ce2a82249ac72c2d14051d354a39c4a0457cf72d50d5e70d",
+    "atomic:prop:e2011ce540960c8886400685342679ae0e32fed942cf0d6f213f6a0adae3bb64"
+  ]
+}

@@ -297,6 +297,19 @@ test('a fresh repository checks clean against its own main', () =>
     assert.deepEqual(check({ base: dir, published: 'main' }), []);
   }));
 
+test('the shared build preserves independently generated Syncables files and checks published bytes', () =>
+  using({}, dir => {
+    const path = 'ontology/syncables/v1/example/task';
+    put(dir, path, '[]\n');
+    git(dir, 'add', path);
+    git(dir, 'commit', '-q', '-m', 'publish Syncables schema');
+    build({ base: dir });
+    assert.equal(readFileSync(join(dir, path), 'utf8'), '[]\n');
+    assert.deepEqual(check({ base: dir, published: 'main' }), []);
+    put(dir, path, '{}\n');
+    assert.match(publishedProblems('main', dir).join('\n'), /was changed/);
+  }));
+
 test('freshness: an edited generated file or a stray term file is reported', () =>
   using({}, dir => {
     put(dir, 'ontology/properties/colour', '{}\n');

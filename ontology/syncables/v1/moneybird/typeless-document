@@ -1,0 +1,224 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-typeless-document",
+    "https://atomicdata.dev/properties/name": "moneybird / typeless_document",
+    "https://atomicdata.dev/properties/description": "The `typeless_document` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/typeless-document"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:0277640ec07a3365e711e0390e50973ff47b56c69085dd875f73e9092d36520c",
+      "atomic:prop:12af1d414f44ddc5e21624b32dbdcd93dac26fcb42f76832de8fb1f1826408a8",
+      "atomic:prop:2320f538117fcc194ff32dd7867e08d45dc095efe5930789b80445f28f76b7f1",
+      "atomic:prop:5941d49315f5f1003c8416375d578b6a6d263b54f8247d1d0ee705c2dfcb620c",
+      "atomic:prop:5981d2328ae95dfc5f28057df08eb0b9572dd5848cbd83c87818e1bc62dac9e7",
+      "atomic:prop:647e8aa9e77a084bf14cdda4e7e5e2da11fff22476eefc4b071a003fb18d5964",
+      "atomic:prop:67ac0c71c391b72b1d3450f4d59e6f3e2ac3266620e3902de396688ef4c537dd",
+      "atomic:prop:8590940da958c2189d543fe7ac6ebfdbb0930fa6d5cbfa7164953d4e9c070e86",
+      "atomic:prop:9d6c9c9be5c0892a90a429b99c227992c1c3b92efe49023d178664906329bd93",
+      "atomic:prop:b406d5a24a647fa4a6fecbe54cf703462c7ceea062a22cd77df8741ef172a028",
+      "atomic:prop:d01ba356a5065607a3d01faf3fea23760fe9e9d61e021b27c30c2af64498d557",
+      "atomic:prop:f74db79ba672eaf9d871587d6a05ab5faec2fd1eca8be18be1756cde14a72997",
+      "atomic:prop:f89ed4d133810ffc2129f56eb12443912142974a22b053823ebb32d0162b35a3"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/typeless-document",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "typeless-document",
+    "https://atomicdata.dev/properties/name": "typeless_document",
+    "https://atomicdata.dev/properties/description": "The `typeless_document` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:0277640ec07a3365e711e0390e50973ff47b56c69085dd875f73e9092d36520c",
+      "atomic:prop:12af1d414f44ddc5e21624b32dbdcd93dac26fcb42f76832de8fb1f1826408a8",
+      "atomic:prop:2320f538117fcc194ff32dd7867e08d45dc095efe5930789b80445f28f76b7f1",
+      "atomic:prop:5941d49315f5f1003c8416375d578b6a6d263b54f8247d1d0ee705c2dfcb620c",
+      "atomic:prop:5981d2328ae95dfc5f28057df08eb0b9572dd5848cbd83c87818e1bc62dac9e7",
+      "atomic:prop:647e8aa9e77a084bf14cdda4e7e5e2da11fff22476eefc4b071a003fb18d5964",
+      "atomic:prop:67ac0c71c391b72b1d3450f4d59e6f3e2ac3266620e3902de396688ef4c537dd",
+      "atomic:prop:8590940da958c2189d543fe7ac6ebfdbb0930fa6d5cbfa7164953d4e9c070e86",
+      "atomic:prop:9d6c9c9be5c0892a90a429b99c227992c1c3b92efe49023d178664906329bd93",
+      "atomic:prop:b406d5a24a647fa4a6fecbe54cf703462c7ceea062a22cd77df8741ef172a028",
+      "atomic:prop:d01ba356a5065607a3d01faf3fea23760fe9e9d61e021b27c30c2af64498d557",
+      "atomic:prop:f74db79ba672eaf9d871587d6a05ab5faec2fd1eca8be18be1756cde14a72997",
+      "atomic:prop:f89ed4d133810ffc2129f56eb12443912142974a22b053823ebb32d0162b35a3"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:f89ed4d133810ffc2129f56eb12443912142974a22b053823ebb32d0162b35a3": {
+        "enum": [
+          "new",
+          "open",
+          "late",
+          "paid",
+          "saved",
+          "pending_payment"
+        ]
+      },
+      "atomic:prop:f74db79ba672eaf9d871587d6a05ab5faec2fd1eca8be18be1756cde14a72997": {
+        "enum": [
+          "upload",
+          "endpoint",
+          "si",
+          "email",
+          "si_local",
+          "si_peppol",
+          "api",
+          "moneybird_bv",
+          "mollie",
+          null
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:9d6c9c9be5c0892a90a429b99c227992c1c3b92efe49023d178664906329bd93",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:647e8aa9e77a084bf14cdda4e7e5e2da11fff22476eefc4b071a003fb18d5964",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "administration-id",
+    "https://atomicdata.dev/properties/name": "administration_id",
+    "https://atomicdata.dev/properties/description": "`administration_id` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:b406d5a24a647fa4a6fecbe54cf703462c7ceea062a22cd77df8741ef172a028",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "contact-id",
+    "https://atomicdata.dev/properties/name": "contact_id",
+    "https://atomicdata.dev/properties/description": "A unique record identifier",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:0277640ec07a3365e711e0390e50973ff47b56c69085dd875f73e9092d36520c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "contact",
+    "https://atomicdata.dev/properties/description": "`contact` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:12af1d414f44ddc5e21624b32dbdcd93dac26fcb42f76832de8fb1f1826408a8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "reference",
+    "https://atomicdata.dev/properties/name": "reference",
+    "https://atomicdata.dev/properties/description": "`reference` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d01ba356a5065607a3d01faf3fea23760fe9e9d61e021b27c30c2af64498d557",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "date",
+    "https://atomicdata.dev/properties/name": "date",
+    "https://atomicdata.dev/properties/description": "`date` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "atomic:prop:f89ed4d133810ffc2129f56eb12443912142974a22b053823ebb32d0162b35a3",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "state",
+    "https://atomicdata.dev/properties/name": "state",
+    "https://atomicdata.dev/properties/description": "`state` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:f74db79ba672eaf9d871587d6a05ab5faec2fd1eca8be18be1756cde14a72997",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "origin",
+    "https://atomicdata.dev/properties/name": "origin",
+    "https://atomicdata.dev/properties/description": "`origin` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:2320f538117fcc194ff32dd7867e08d45dc095efe5930789b80445f28f76b7f1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "created-at",
+    "https://atomicdata.dev/properties/name": "created_at",
+    "https://atomicdata.dev/properties/description": "`created_at` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:5981d2328ae95dfc5f28057df08eb0b9572dd5848cbd83c87818e1bc62dac9e7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "updated-at",
+    "https://atomicdata.dev/properties/name": "updated_at",
+    "https://atomicdata.dev/properties/description": "`updated_at` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:5941d49315f5f1003c8416375d578b6a6d263b54f8247d1d0ee705c2dfcb620c",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "version",
+    "https://atomicdata.dev/properties/name": "version",
+    "https://atomicdata.dev/properties/description": "`version` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:67ac0c71c391b72b1d3450f4d59e6f3e2ac3266620e3902de396688ef4c537dd",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "attachments",
+    "https://atomicdata.dev/properties/name": "attachments",
+    "https://atomicdata.dev/properties/description": "`attachments` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:8590940da958c2189d543fe7ac6ebfdbb0930fa6d5cbfa7164953d4e9c070e86",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/typeless-document",
+    "https://atomicdata.dev/properties/shortname": "events",
+    "https://atomicdata.dev/properties/name": "events",
+    "https://atomicdata.dev/properties/description": "`events` of `typeless_document`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

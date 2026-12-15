@@ -1,0 +1,81 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "moneybird-verification",
+    "https://atomicdata.dev/properties/name": "moneybird / verification",
+    "https://atomicdata.dev/properties/description": "The `verification` resource.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/moneybird/classes/verification"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:06c4dcc435cd4e0c0a43709530bdf25598b0650463bd57bbf400b29340c7bf47",
+      "atomic:prop:31a77524ffb7318862a32692ccd22b2b00f815f4ce484556ef7cb581fb00c880",
+      "atomic:prop:3abe032175614a86100a7201eb749942b2fbacdc6722f33f4061bbd98eaa9fd6",
+      "atomic:prop:788ecf74f46a66f3405d72669fec65fc2f19d5b5ef0ccc00c6f45346fdb2f1fb"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/moneybird/classes/verification",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "verification",
+    "https://atomicdata.dev/properties/name": "verification",
+    "https://atomicdata.dev/properties/description": "The `verification` resource.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:06c4dcc435cd4e0c0a43709530bdf25598b0650463bd57bbf400b29340c7bf47",
+      "atomic:prop:31a77524ffb7318862a32692ccd22b2b00f815f4ce484556ef7cb581fb00c880",
+      "atomic:prop:3abe032175614a86100a7201eb749942b2fbacdc6722f33f4061bbd98eaa9fd6",
+      "atomic:prop:788ecf74f46a66f3405d72669fec65fc2f19d5b5ef0ccc00c6f45346fdb2f1fb"
+    ]
+  },
+  {
+    "@id": "atomic:prop:3abe032175614a86100a7201eb749942b2fbacdc6722f33f4061bbd98eaa9fd6",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "emails",
+    "https://atomicdata.dev/properties/name": "emails",
+    "https://atomicdata.dev/properties/description": "`emails` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:788ecf74f46a66f3405d72669fec65fc2f19d5b5ef0ccc00c6f45346fdb2f1fb",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "bank-account-numbers",
+    "https://atomicdata.dev/properties/name": "bank_account_numbers",
+    "https://atomicdata.dev/properties/description": "`bank_account_numbers` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "atomic:prop:06c4dcc435cd4e0c0a43709530bdf25598b0650463bd57bbf400b29340c7bf47",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "chamber-of-commerce-number",
+    "https://atomicdata.dev/properties/name": "chamber_of_commerce_number",
+    "https://atomicdata.dev/properties/description": "`chamber_of_commerce_number` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:31a77524ffb7318862a32692ccd22b2b00f815f4ce484556ef7cb581fb00c880",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/moneybird/verification",
+    "https://atomicdata.dev/properties/shortname": "tax-number",
+    "https://atomicdata.dev/properties/name": "tax_number",
+    "https://atomicdata.dev/properties/description": "`tax_number` of `verification`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

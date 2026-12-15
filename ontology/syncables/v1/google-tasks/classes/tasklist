@@ -1,0 +1,19 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/google-tasks/classes/tasklist",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/tasklist",
+  "https://atomicdata.dev/properties/shortname": "tasklist",
+  "https://atomicdata.dev/properties/name": "taskList",
+  "https://atomicdata.dev/properties/description": "The `taskList` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:028b9d3a7da25a2811035d58e8c2b4c2c83cdee12a8e7bc1c370a9baac544075",
+    "atomic:prop:14b17aafc4823a542a1be8523ec87f8e843a5b0f792eb0a9789b044d3917201b",
+    "atomic:prop:5e3e5a66ad6a3eedfc2001a82a44b8afc8c8bd1544fc822dfd4108ed90525d17",
+    "atomic:prop:b450fb20acace0bc5ce84b59afcc6c5ff73a7a57cc9492a7ad29965b2826c0e1",
+    "atomic:prop:cc60adf3c0538626d874c7951d342ccdea8088edba5fcbd99e0bcac07401cd47",
+    "atomic:prop:e488cb0f49c1e625330812aa2899c45bf0c4572819d3d1f29e71b21d92df4a6e"
+  ]
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/asana/task",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "asana-task",
+    "https://atomicdata.dev/properties/name": "asana / task",
+    "https://atomicdata.dev/properties/description": "A task in an accessible project.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/asana/classes/task"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:46fa4a2e384787ae2e71f47654a522ab2478873bd8f4ddade70407edfc381ebf",
+      "atomic:prop:616dd721608cbd591c53556aa4af0f6c8a12989d44d36a1237c1d340b86b0c90",
+      "atomic:prop:a8ce7bd8fc70bde7649c6eddf4fa9c312a81ca5dcc08f86747117d76bba78de7",
+      "atomic:prop:adcf6c320159de54e64d14e925dbb1f38789ff023ee7f2ea638c172c8fa831df",
+      "atomic:prop:aef976721cede5445d1b5cdd396bc678c8844e5b3b7cddf34103627db979a2e4"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/asana/classes/task",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/task",
+    "https://atomicdata.dev/properties/shortname": "task",
+    "https://atomicdata.dev/properties/name": "task",
+    "https://atomicdata.dev/properties/description": "A task in an accessible project.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:46fa4a2e384787ae2e71f47654a522ab2478873bd8f4ddade70407edfc381ebf",
+      "atomic:prop:616dd721608cbd591c53556aa4af0f6c8a12989d44d36a1237c1d340b86b0c90",
+      "atomic:prop:a8ce7bd8fc70bde7649c6eddf4fa9c312a81ca5dcc08f86747117d76bba78de7",
+      "atomic:prop:adcf6c320159de54e64d14e925dbb1f38789ff023ee7f2ea638c172c8fa831df",
+      "atomic:prop:aef976721cede5445d1b5cdd396bc678c8844e5b3b7cddf34103627db979a2e4"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:aef976721cede5445d1b5cdd396bc678c8844e5b3b7cddf34103627db979a2e4": {
+        "enum": [
+          "default_task",
+          "milestone",
+          "approval",
+          "custom"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:a8ce7bd8fc70bde7649c6eddf4fa9c312a81ca5dcc08f86747117d76bba78de7",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/task",
+    "https://atomicdata.dev/properties/shortname": "gid",
+    "https://atomicdata.dev/properties/name": "gid",
+    "https://atomicdata.dev/properties/description": "Globally unique identifier of the resource, as a string.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:46fa4a2e384787ae2e71f47654a522ab2478873bd8f4ddade70407edfc381ebf",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/task",
+    "https://atomicdata.dev/properties/shortname": "resource-type",
+    "https://atomicdata.dev/properties/name": "resource_type",
+    "https://atomicdata.dev/properties/description": "The base type of this resource.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:616dd721608cbd591c53556aa4af0f6c8a12989d44d36a1237c1d340b86b0c90",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/task",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "The name of the task.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:aef976721cede5445d1b5cdd396bc678c8844e5b3b7cddf34103627db979a2e4",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/task",
+    "https://atomicdata.dev/properties/shortname": "resource-subtype",
+    "https://atomicdata.dev/properties/name": "resource_subtype",
+    "https://atomicdata.dev/properties/description": "The subtype of this resource. Different subtypes retain many of the same fields and behavior, but may render differently in Asana or represent resources with different semantic meaning.\nThe resource_subtype `milestone` represent a single moment in time. This means tasks with this subtype cannot have a start_date.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:adcf6c320159de54e64d14e925dbb1f38789ff023ee7f2ea638c172c8fa831df",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/asana/task",
+    "https://atomicdata.dev/properties/shortname": "created-by",
+    "https://atomicdata.dev/properties/name": "created_by",
+    "https://atomicdata.dev/properties/description": "[Opt In](/docs/inputoutput-options). A *user* object represents an account in Asana that can be given access to various workspaces, projects, and tasks.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  }
+]

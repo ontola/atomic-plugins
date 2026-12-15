@@ -1,0 +1,28 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/google-tasks/classes/task",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-tasks/task",
+  "https://atomicdata.dev/properties/shortname": "task",
+  "https://atomicdata.dev/properties/name": "task",
+  "https://atomicdata.dev/properties/description": "The `task` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:015b96f0c1d796d21e8dfe3c24ed505257b4a597eb83be413d793615c2fb00c0",
+    "atomic:prop:05df56ad4893f651b483340fb94c5efb59b71101555a409597793f19ca9a6a27",
+    "atomic:prop:2599c4f4007428a141fda6d3e770e30e5998ee0f457ce527f057efbec5525767",
+    "atomic:prop:2eefb99ebf9a8c3369eedba503bafd34a489f836b5eacfd0bdf1634f6daf0abf",
+    "atomic:prop:4b5d796e56baa92ef2fd9a44175ea34419e34a911af97c8cb8ab325b0981ba0d",
+    "atomic:prop:6da9a794273dd77e22463acb77939b5481ba0f256a08833a1ad3c8ec100d8820",
+    "atomic:prop:83d80e9ada93f99021de14e907337ccddf45ea9cb9362500b4371cf7e3e19b33",
+    "atomic:prop:9c4822788a5b92cc1ea02d0b97871a59f8b4c4bf1cb18a7620ed7520f20674ed",
+    "atomic:prop:af1ccbde8c91aa316211e3851efc47b720b4fbc62253ca2c7461a5161a3b569d",
+    "atomic:prop:b3ef82d62bcde9bb28e77e29f5656bcdf0e12bce9249e92096035abefc885c9d",
+    "atomic:prop:bb8f7d62f2405d745a99f0d30a3cb6054dadf16bc5c193c3d0087b60eb3b869c",
+    "atomic:prop:c6d122cd6e82b2171d86e50b0e37b7ecd83f4b8824a709d18769bf430c03297b",
+    "atomic:prop:d8e927038cd34a1ef0486b715e698e1676fac7e95560300e64dc19a5ec1bed13",
+    "atomic:prop:da96ba991a129b47e68854e97e8f5228f84d82420520152238d3136cb9998eb7",
+    "atomic:prop:fbc70b2eb930bbb403af9eec73f869102ffb6b9ad7904884c0dc457c3b117059"
+  ]
+}

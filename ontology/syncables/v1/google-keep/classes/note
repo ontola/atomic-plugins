@@ -1,0 +1,22 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/google-keep/classes/note",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/google-keep/note",
+  "https://atomicdata.dev/properties/shortname": "note",
+  "https://atomicdata.dev/properties/name": "note",
+  "https://atomicdata.dev/properties/description": "The `note` resource.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "atomic:prop:1f9da27ddf1262285ad4886fdd285c691a0111a1946ba355fd811154cffa8ad8",
+    "atomic:prop:22b79be05addd08a921e5a1c2adc49b51782af08467a48858067d96e2600c087",
+    "atomic:prop:77abf8edcb2a074cba22fac9ae5793fba9bfa88a99795794fd409475914bf76e",
+    "atomic:prop:c9410a9b3c14c1437d22b67a003ce59be734b7fcc991a71532da7ee7e9d2811f",
+    "atomic:prop:cffcf975948958f61aa1aa9ad9b17a828002e9680ae061e3663120648102d5d7",
+    "atomic:prop:d37f559d3e8910b4a78df452bd50275e6558a70f38fb8bb958a042beacfc0602",
+    "atomic:prop:e8e4bbdd4dfe1899421c4ac888ccb20d38acbe826d918df239bd9e41b3e0ebac",
+    "atomic:prop:f02eda33e6e77e9e16a463b437f65b252e250de188b6bc076a93203d2a69c90b",
+    "atomic:prop:f174d5185ae1c704de40d1ef37d8d888edff68a17a6532adcd316f4c4bfc8b05"
+  ]
+}

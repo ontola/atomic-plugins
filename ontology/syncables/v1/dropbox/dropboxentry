@@ -1,0 +1,169 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "dropbox-dropboxentry",
+    "https://atomicdata.dev/properties/name": "dropbox / dropboxEntry",
+    "https://atomicdata.dev/properties/description": "File and folder metadata visible in the connected Dropbox namespace.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/dropbox/classes/dropboxentry"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "atomic:prop:20cd86d597f539125ba6b627c6f2e33871a18e1932358633ee33284ddccfa594",
+      "atomic:prop:4041dee46722500ff26fefed6460eb69886526c483926b5fdbcc94931c789f2f",
+      "atomic:prop:5d3b2ea0b554fc09391a985a40319071cdb1738db90c3cfa1ead8dbeeaa83cf8",
+      "atomic:prop:70f2c595dff78eda303f73642568280d23df58969cf3c4da5d12c334d10df601",
+      "atomic:prop:71268836a4d93d7a4b0983c29d30752aefc91e99e9f2b6e4841a20d75c4ed9b0",
+      "atomic:prop:7ffeb5a6a710f8d9e98f32f392d9141e2ab3e2b549ef295857098c65425efcaa",
+      "atomic:prop:a569eace030417f30bf1912fe7ae8f4a2541042cf12b21f2d18261a2a679038e",
+      "atomic:prop:d7d83cc48001c31834a210c55504151b8bdcc0982692a2395beb79b48081616f",
+      "atomic:prop:e564779d63a45534c2b77dfe516bb367a61fe7940f22970cd7f88cb694214f7b",
+      "atomic:prop:e5f66fcd2b82968fc14dca7325554a1f5456414f39021347930d9d7756414091"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/dropbox/classes/dropboxentry",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "dropboxentry",
+    "https://atomicdata.dev/properties/name": "dropboxEntry",
+    "https://atomicdata.dev/properties/description": "File and folder metadata visible in the connected Dropbox namespace.",
+    "https://atomicdata.dev/properties/requires": [
+      "atomic:prop:70f2c595dff78eda303f73642568280d23df58969cf3c4da5d12c334d10df601",
+      "atomic:prop:7ffeb5a6a710f8d9e98f32f392d9141e2ab3e2b549ef295857098c65425efcaa"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "atomic:prop:20cd86d597f539125ba6b627c6f2e33871a18e1932358633ee33284ddccfa594",
+      "atomic:prop:4041dee46722500ff26fefed6460eb69886526c483926b5fdbcc94931c789f2f",
+      "atomic:prop:5d3b2ea0b554fc09391a985a40319071cdb1738db90c3cfa1ead8dbeeaa83cf8",
+      "atomic:prop:71268836a4d93d7a4b0983c29d30752aefc91e99e9f2b6e4841a20d75c4ed9b0",
+      "atomic:prop:a569eace030417f30bf1912fe7ae8f4a2541042cf12b21f2d18261a2a679038e",
+      "atomic:prop:d7d83cc48001c31834a210c55504151b8bdcc0982692a2395beb79b48081616f",
+      "atomic:prop:e564779d63a45534c2b77dfe516bb367a61fe7940f22970cd7f88cb694214f7b",
+      "atomic:prop:e5f66fcd2b82968fc14dca7325554a1f5456414f39021347930d9d7756414091"
+    ],
+    "https://atomicdata.dev/properties/constraints": {
+      "atomic:prop:70f2c595dff78eda303f73642568280d23df58969cf3c4da5d12c334d10df601": {
+        "enum": [
+          "file",
+          "folder",
+          "deleted"
+        ]
+      }
+    }
+  },
+  {
+    "@id": "atomic:prop:70f2c595dff78eda303f73642568280d23df58969cf3c4da5d12c334d10df601",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "tag",
+    "https://atomicdata.dev/properties/name": ".tag",
+    "https://atomicdata.dev/properties/description": "`.tag` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:7ffeb5a6a710f8d9e98f32f392d9141e2ab3e2b549ef295857098c65425efcaa",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "name",
+    "https://atomicdata.dev/properties/name": "name",
+    "https://atomicdata.dev/properties/description": "`name` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:5d3b2ea0b554fc09391a985a40319071cdb1738db90c3cfa1ead8dbeeaa83cf8",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "id",
+    "https://atomicdata.dev/properties/name": "id",
+    "https://atomicdata.dev/properties/description": "`id` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:71268836a4d93d7a4b0983c29d30752aefc91e99e9f2b6e4841a20d75c4ed9b0",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "path-lower",
+    "https://atomicdata.dev/properties/name": "path_lower",
+    "https://atomicdata.dev/properties/description": "`path_lower` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:a569eace030417f30bf1912fe7ae8f4a2541042cf12b21f2d18261a2a679038e",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "path-display",
+    "https://atomicdata.dev/properties/name": "path_display",
+    "https://atomicdata.dev/properties/description": "`path_display` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:d7d83cc48001c31834a210c55504151b8bdcc0982692a2395beb79b48081616f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "rev",
+    "https://atomicdata.dev/properties/name": "rev",
+    "https://atomicdata.dev/properties/description": "`rev` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "atomic:prop:e564779d63a45534c2b77dfe516bb367a61fe7940f22970cd7f88cb694214f7b",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "size",
+    "https://atomicdata.dev/properties/name": "size",
+    "https://atomicdata.dev/properties/description": "`size` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "atomic:prop:20cd86d597f539125ba6b627c6f2e33871a18e1932358633ee33284ddccfa594",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "client-modified",
+    "https://atomicdata.dev/properties/name": "client_modified",
+    "https://atomicdata.dev/properties/description": "`client_modified` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:4041dee46722500ff26fefed6460eb69886526c483926b5fdbcc94931c789f2f",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "server-modified",
+    "https://atomicdata.dev/properties/name": "server_modified",
+    "https://atomicdata.dev/properties/description": "`server_modified` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "atomic:prop:e5f66fcd2b82968fc14dca7325554a1f5456414f39021347930d9d7756414091",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/dropbox/dropboxentry",
+    "https://atomicdata.dev/properties/shortname": "content-hash",
+    "https://atomicdata.dev/properties/name": "content_hash",
+    "https://atomicdata.dev/properties/description": "`content_hash` of `dropboxEntry`.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

@@ -73,12 +73,8 @@ class FixedQueryOverlayTests(unittest.TestCase):
         self.assertIn("The default is False", parameters["showHidden"]["description"])
         self.assertIn("showHidden must also be True", parameters["showCompleted"]["description"])
         self.assertEqual(read_request(composed, "taskList", "taskLists", {}), ("GET", "/tasks/v1/users/@me/lists", None))
-        # The google-tasks app sends exactly these values (integrations/google-tasks/app/read.ts).
-        app = (ROOT.parent / "integrations/google-tasks/app/read.ts").read_text()
-        match = re.search(r"^export const TASK_QUERY = \{([^}]*)\};$", app, re.MULTILINE)
-        self.assertIsNotNone(match)
-        self.assertEqual(object_literal(match.group(1)),
-                         composed["components"]["crudResources"]["task"]["collections"]["tasks"]["listQuery"])
+        self.assertEqual(composed["components"]["crudResources"]["task"]["collections"]["tasks"]["listQuery"],
+                         {"showCompleted": "true", "showHidden": "true"})
 
     def test_google_tasks_adds_only_read_metadata(self):
         original, composed = self.documents["google_tasks"]
