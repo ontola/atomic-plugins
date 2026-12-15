@@ -1,9 +1,6 @@
 // @wc-ignore-file
 import { describe, expect, it } from 'vitest';
-import {
-  SYNCABLES_TERMS,
-  syncablesSchema,
-} from './syncablesTerms.js';
+import { SYNCABLES_TERMS, syncablesSchema } from './syncablesTerms.js';
 
 describe('Syncables metadata terms', () => {
   it('defines every term the schema names, under atomicdata.dev', () => {

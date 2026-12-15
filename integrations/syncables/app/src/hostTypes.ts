@@ -7,6 +7,7 @@
 import type {
   BoundCollection,
   CollectionNavigation,
+  OriginRecord,
   QuerySelection,
   ReadSelection,
 } from 'syncables/browser';
@@ -66,6 +67,8 @@ export interface SyncableRuleContext {
   resource: string;
   definition: ReadSelection;
   run?: SyncableRuleRun;
+  /** The saved source rows a `related` definition starts from. */
+  origins?: readonly OriginRecord[];
 }
 
 export interface SyncableApiSchema {

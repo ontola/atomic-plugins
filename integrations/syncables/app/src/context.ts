@@ -12,14 +12,16 @@
  * and the row vocabulary is derived from the document (`publishedSchema.ts`).
  * A table bound with drive-local terms has no binding here.
  *
- * Covered: a collection table (`kind: 'collection'`). Not yet: platform setup,
- * principal apps, saved filters (rules) and flat adoption; they need the
+ * Covered: a collection table (`kind: 'collection'`) and its saved filters
+ * (`rules.ts`): the one named by `options.rule`, or the only one there is.
+ * Not yet: platform setup, principal apps and flat adoption; they need the
  * table UI that is still to move (README, "State of the move").
  */
 import yaml from 'js-yaml';
 import type { OpenApiDocument, QuerySelection } from 'syncables/browser';
 import type { SyncAppViewContext } from './builtinSyncApp.js';
 import { publishedPlatform } from './publishedSchema.js';
+import { resolveRule, savedFilters, type RuleStore } from './rules.js';
 import {
   parseSyncableSourceConfig,
   parseSyncableSourceKey,
@@ -29,7 +31,7 @@ import { syncablesSchema } from './syncablesTerms.js';
 import { isPlainObject } from './util.js';
 
 /** The part of a drive app's `store` the context is read from. */
-export interface ContextStore {
+export interface ContextStore extends Pick<RuleStore, 'query'> {
   getData(): Promise<{ table: string; rowClass?: string } | undefined>;
   getResource(subject: string): Promise<{
     subject: string;
@@ -83,7 +85,8 @@ function validDocument(value: unknown): OpenApiDocument {
 
 export async function prepareSyncContext(
   store: ContextStore,
-): Promise<SyncAppViewContext> {
+  options: { rule?: string } = {},
+): Promise<SyncAppViewContext & { savedFilters?: SavedFilter[] }> {
   const data = await store.getData();
   if (!data?.table) throw new Error('This app is not pointed at a table');
 
@@ -100,9 +103,13 @@ export async function prepareSyncContext(
     throw new Error(
       'This table uses an old Syncables binding. Set the collection up again.',
     );
-  const config = parseSyncableSourceConfig(table.get(p['syncable-source-config']));
+  const config = parseSyncableSourceConfig(
+    table.get(p['syncable-source-config']),
+  );
   if (typeof raw !== 'string' || !sourceConfigMatchesKey(config, key, raw))
-    throw new Error('The Sync configuration does not match its source identity');
+    throw new Error(
+      'The Sync configuration does not match its source identity',
+    );
   if (key.kind === 'record')
     throw new Error('Open a collection to sync its records');
   if (
@@ -124,6 +131,28 @@ export async function prepareSyncContext(
   const querySelection = isPlainObject(selection)
     ? (selection as unknown as QuerySelection)
     : undefined;
+
+  let rule: Awaited<ReturnType<typeof resolveRule>> | undefined;
+  let filters: SavedFilter[] | undefined;
+
+  if (key.version === 3 && key.kind === 'collection' && config.version === 3) {
+    const scope = {
+      table: data.table,
+      tableKey: raw,
+      proxyOrigin: key.proxyOrigin,
+      platform: key.platform,
+      principal: config.principal,
+      resource: config.resource,
+    };
+    filters = await savedFilters(store, scope);
+    const chosen =
+      options.rule && filters.some(filter => filter.subject === options.rule)
+        ? options.rule
+        : filters.length === 1
+          ? filters[0].subject
+          : undefined;
+    if (chosen) rule = await resolveRule(store, scope, chosen);
+  }
 
   return {
     subject: data.table,
@@ -155,5 +184,12 @@ export async function prepareSyncContext(
       document as unknown as Record<string, unknown>,
     ).schema,
     collectionsNeedPreparation: false,
+    ...(rule ? { rule } : {}),
+    ...(filters ? { savedFilters: filters } : {}),
   };
+}
+
+export interface SavedFilter {
+  subject: string;
+  name: string;
 }

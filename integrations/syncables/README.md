@@ -13,27 +13,30 @@ It moves here so that atomic-server keeps only generic plugin machinery.
 
 Moved, unchanged apart from imports:
 
-| File | Was |
-| --- | --- |
-| `app/src/builtinSyncApp.ts` | `PluginRuns/builtinSyncApp.ts`, the frame module |
-| `app/src/builtinSyncIdentity.ts`, `builtinSyncFlatState.ts`, `builtinSyncReferenceIdentity.ts`, `syncablePageProgress.ts` | the same names in `PluginRuns/` |
-| `app/src/syncableSource.ts` | `PluginRuns/syncableSource.ts` |
-| `app/src/sourceKey.ts`, `parseSourceKey.ts` | `helpers/syncableMetadata/` |
-| `app/src/hostTypes.ts` | type declarations the module imported from the data browser |
-| `app/src/util.ts` | `isPlainObject` (`@tomic/lib`) and `isHttpsOrLoopback` |
+| File                                                                                                                      | Was                                                         |
+| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `app/src/builtinSyncApp.ts`                                                                                               | `PluginRuns/builtinSyncApp.ts`, the frame module            |
+| `app/src/builtinSyncIdentity.ts`, `builtinSyncFlatState.ts`, `builtinSyncReferenceIdentity.ts`, `syncablePageProgress.ts` | the same names in `PluginRuns/`                             |
+| `app/src/syncableSource.ts`                                                                                               | `PluginRuns/syncableSource.ts`                              |
+| `app/src/sourceKey.ts`, `parseSourceKey.ts`                                                                               | `helpers/syncableMetadata/`                                 |
+| `app/src/hostTypes.ts`                                                                                                    | type declarations the module imported from the data browser |
+| `app/src/util.ts`                                                                                                         | `isPlainObject` (`@tomic/lib`) and `isHttpsOrLoopback`      |
 
 Their tests came along and pass here.
 
 Still to move, in this order:
 
-1. **Context.** The module calls `store.getContext()` and expects a
-   `SyncAppContext` that the data browser prepared
-   (`builtinSyncablesProfile.ts`). `app/src/context.ts` now prepares it in
-   the frame: the table's source binding from `store.getData()` and
-   `store.getResource()`, the API document from `store.proxy.document()`
-   (ontola/atomic-server#2955, parsed here as YAML) and the schema from the
-   published terms. `app/src/main.ts` is the entry point: it hands that
-   context to the module. Still missing: saved filters and principal apps.
+1. **Context.** Done for a collection table. `app/src/context.ts` prepares
+   the module's `SyncAppContext` in the frame: the table's source binding
+   from `store.getData()` and `store.getResource()`, the API document from
+   `store.proxy.document()` (ontola/atomic-server#2955, parsed here as
+   YAML), the schema from the published terms, and the saved filter
+   (`app/src/rules.ts`). `app/src/main.ts` is the entry point. In #2865 each
+   saved filter opened as its own table tab; here one view serves the table,
+   remembers the chosen filter as a browser-local preference, and offers a
+   choice when there are several. Still missing: platform setup, principal
+   apps and flat adoption, and live invalidation of a resolved filter (the
+   module re-reads the filter before each write instead).
 2. **Execution.** `store.execution('start' | 'state' | 'cancel')` runs a
    sync in a background frame that outlives the page. That is generic (any
    app may want it), so it becomes an atomic-server PR without Syncables
@@ -57,5 +60,5 @@ node integrations/tooling/link-atomic-server.mjs   # once per pin, see AGENTS.md
 cd integrations/syncables && pnpm install --frozen-lockfile
 node integrations/tooling/run-lane.mjs syncables --tier typecheck
 node integrations/tooling/run-lane.mjs syncables --tier unit
-node integrations/syncables/app/build.mjs           # dist/ui.js, 248,285 bytes minified (2026-12-15)
+node integrations/syncables/app/build.mjs           # dist/ui.js, 254,445 bytes minified (2026-12-15)
 ```

@@ -3,13 +3,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
 import { prepareSyncContext, type ContextStore } from './context.js';
-import { entityTableKey } from './builtinSyncIdentity.js';
+import { readSelectionKey, type ReadSelection } from 'syncables/browser';
+import { entityTableKey, ruleSourceKey } from './builtinSyncIdentity.js';
 import { publishedPlatform } from './publishedSchema.js';
 import { syncablesSchema } from './syncablesTerms.js';
 
 const document = JSON.parse(
   readFileSync(
-    new URL('../../../../overlays/pets-demo/1.0.0/openapi.json', import.meta.url),
+    new URL(
+      '../../../../overlays/pets-demo/1.0.0/openapi.json',
+      import.meta.url,
+    ),
     'utf8',
   ),
 ) as Record<string, unknown>;
@@ -70,6 +74,79 @@ describe('prepareSyncContext', () => {
     expect(context.apiSchema).toEqual(
       publishedPlatform('pets', document).schema,
     );
+  });
+
+  it('picks the only saved filter, or the one asked for', async () => {
+    const tableKey = bound[P['syncable-source-key']] as string;
+    const definition = {
+      version: 1,
+      resource: 'pet',
+      source: {
+        kind: 'bound',
+        bound: {
+          collection: 'pets',
+          resource: 'pet',
+          path: '/pets',
+          method: 'GET',
+          pathParams: {},
+          query: {},
+          body: {},
+        },
+      },
+    } as ReadSelection;
+    const ruleKey = readSelectionKey(definition);
+    const viewKey = ruleSourceKey(tableKey, ruleKey);
+    const rule = (name: string) => ({
+      'https://atomicdata.dev/properties/parent': TABLE,
+      'https://atomicdata.dev/properties/isA': [
+        'https://atomicdata.dev/classes/View',
+      ],
+      'https://atomicdata.dev/properties/name': name,
+      'https://atomicdata.dev/properties/localId':
+        'syncables:node:' + encodeURIComponent(viewKey),
+      [P['syncable-source-config']]: {
+        version: 3,
+        kind: 'rule',
+        resource: 'pet',
+        definition,
+        ruleKey,
+      },
+      [P['syncable-source-key']]: viewKey,
+    });
+    const records: Record<string, Record<string, unknown>> = {
+      [TABLE]: {
+        ...bound,
+        'https://atomicdata.dev/properties/table-views': ['did:ad:r1'],
+      },
+      'did:ad:r1': rule('First'),
+      'did:ad:r2': rule('Second'),
+    };
+    const store: ContextStore = {
+      getData: async () => ({ table: TABLE }),
+      getResource: async subject => ({
+        subject,
+        get: (property: string) => records[subject]?.[property],
+      }),
+      query: async () => [],
+      proxy: { document: async () => ({ text: JSON.stringify(document) }) },
+    };
+
+    const one = await prepareSyncContext(store);
+    expect(one.rule).toMatchObject({ subject: 'did:ad:r1', key: ruleKey });
+    expect(one.savedFilters).toEqual([{ subject: 'did:ad:r1', name: 'First' }]);
+
+    records[TABLE]['https://atomicdata.dev/properties/table-views'] = [
+      'did:ad:r1',
+      'did:ad:r2',
+    ];
+    expect((await prepareSyncContext(store)).rule).toBeUndefined();
+    expect(
+      (await prepareSyncContext(store, { rule: 'did:ad:r2' })).rule?.subject,
+    ).toBe('did:ad:r2');
+    // A preference for a filter that is gone is ignored.
+    expect(
+      (await prepareSyncContext(store, { rule: 'did:ad:gone' })).rule,
+    ).toBeUndefined();
   });
 
   it('refuses a table without a binding on the published terms', async () => {

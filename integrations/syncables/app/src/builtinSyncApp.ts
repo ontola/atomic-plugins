@@ -1739,6 +1739,8 @@ export function createSyncApp(
       const result = await readSelection(readDocument(), rule.definition, {
         transport,
         querySelection: context.querySelection,
+        ...(rule.origins ? { origins: rule.origins } : {}),
+        publicOnly: context.principal?.kind === 'public',
         maxPartitions: 32,
         limits: {
           maxRequests: 128,

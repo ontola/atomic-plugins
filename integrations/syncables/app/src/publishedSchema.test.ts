@@ -26,9 +26,10 @@ function publishedFiles(platform: string): Map<string, unknown> {
 
 describe('publishedPlatform', () => {
   it('derives exactly the terms #776 published for Pets', () => {
-    const document = json(
-      'overlays/pets-demo/1.0.0/openapi.json',
-    ) as Record<string, unknown>;
+    const document = json('overlays/pets-demo/1.0.0/openapi.json') as Record<
+      string,
+      unknown
+    >;
     const { resources, index } = publishedPlatform('pets', document);
     const files = publishedFiles('pets');
     const byId = new Map(
@@ -54,9 +55,10 @@ describe('publishedPlatform', () => {
   });
 
   it('names the class and the property ids of each resource', () => {
-    const document = json(
-      'overlays/pets-demo/1.0.0/openapi.json',
-    ) as Record<string, unknown>;
+    const document = json('overlays/pets-demo/1.0.0/openapi.json') as Record<
+      string,
+      unknown
+    >;
     const { schema, index } = publishedPlatform('pets', document);
     const [resource] = Object.keys(index);
 

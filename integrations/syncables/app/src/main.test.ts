@@ -85,3 +85,75 @@ describe('syncStore', () => {
     expect(execution).toHaveBeenCalledWith('start');
   });
 });
+
+describe('saved filters in the adapter', () => {
+  const TABLE = 'did:ad:table';
+  const config =
+    'https://atomicdata.dev/syncables/v1/properties/syncable-source-config';
+  const status =
+    'https://atomicdata.dev/syncables/v1/properties/syncable-mirror-status';
+  const parent = 'https://atomicdata.dev/properties/parent';
+
+  it('selects a filter of this table instead of leaving the view', async () => {
+    const records: Record<string, Record<string, unknown>> = {
+      'did:ad:rule': { [parent]: TABLE, [config]: { kind: 'rule' } },
+      'did:ad:other': {
+        [parent]: 'did:ad:elsewhere',
+        [config]: { kind: 'rule' },
+      },
+    };
+    const openResource = vi.fn(async () => undefined);
+    const select = vi.fn(async () => undefined);
+    const host = {
+      getData: async () => ({ table: TABLE }),
+      getResource: async (subject: string) => ({
+        subject,
+        get: (property: string) => records[subject]?.[property],
+      }),
+      ui: { openResource },
+    } as unknown as HostStore;
+    const sync = syncStore(host, { select });
+
+    await sync.ui.openResource('did:ad:rule');
+    expect(select).toHaveBeenCalledWith('did:ad:rule');
+    expect(openResource).not.toHaveBeenCalled();
+
+    await sync.ui.openResource('did:ad:other');
+    expect(openResource).toHaveBeenCalledWith('did:ad:other');
+  });
+
+  it('stamps the filter with a new run before a foreground run', async () => {
+    const saved: Record<string, unknown> = { [status]: { rows: 2 } };
+    const rule = {
+      subject: 'did:ad:rule',
+      get: (property: string) => saved[property],
+      set: vi.fn((property: string, value: unknown) => {
+        saved[property] = value;
+      }),
+      save: vi.fn(async () => undefined),
+    };
+    const context = {
+      kind: 'collection',
+      rule: { subject: 'did:ad:rule' },
+    } as unknown as SyncAppViewContext;
+    const store = {
+      getResource: async () => rule,
+      query: async () => [],
+    } as unknown as SyncAppStore;
+    const execution = foregroundExecution(
+      () => store,
+      async () => context,
+    );
+
+    await execution('start');
+    await settle();
+    await settle();
+    await settle();
+
+    expect(rule.save).toHaveBeenCalled();
+    const run = (saved[status] as { run: { startOrder: number } }).run;
+    expect(saved[status]).toMatchObject({ rows: 2, run });
+    expect(run.startOrder).toBeGreaterThan(0);
+    expect(context.rule?.run).toEqual(run);
+  });
+});
