@@ -12,28 +12,30 @@
  * The zip is written byte-for-byte deterministic (stored entries, fixed
  * timestamps), so the same source gives the same Release id.
  */
-import { crc32 } from "node:zlib";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { build } from "./build.mjs";
+import { crc32 } from 'node:zlib';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from './build.mjs';
 
-const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
+const path = relative => fileURLToPath(new URL(relative, import.meta.url));
 
 /** The `plugin.json` of the package, from this app's `package.json`. */
 export function pluginJson() {
-  const pkg = JSON.parse(readFileSync(path("package.json"), "utf8"));
+  const pkg = JSON.parse(readFileSync(path('package.json'), 'utf8'));
 
   return {
-    namespace: "ontola",
-    name: "syncables",
+    namespace: 'ontola',
+    name: 'syncables',
     version: pkg.version,
-    description: "Sync a collection from an integration service into an Atomic table.",
-    author: "Ontola",
+    description:
+      'Sync a collection from an integration service into an Atomic table.',
+    author: 'Ontola',
     permissions: [
       {
-        permission: "custom-view",
-        reason: "Its Sync tab on a table shows the source, its saved filters and sync runs.",
+        permission: 'custom-view',
+        reason:
+          'Its Sync tab on a table shows the source, its saved filters and sync runs.',
       },
     ],
   };
@@ -49,7 +51,7 @@ export function storedZip(files) {
   const date = (0 << 9) | (1 << 5) | 1;
 
   for (const [name, content] of files) {
-    const nameBytes = Buffer.from(name, "utf8");
+    const nameBytes = Buffer.from(name, 'utf8');
     const data = Buffer.from(content);
     const crc = crc32(data);
     const local = Buffer.alloc(30);
@@ -98,8 +100,8 @@ export function storedZip(files) {
 export async function packagePlugin({ outfile } = {}) {
   const { text } = await build();
   const zip = storedZip([
-    ["plugin.json", `${JSON.stringify(pluginJson(), null, 2)}\n`],
-    ["ui.js", text],
+    ['plugin.json', `${JSON.stringify(pluginJson(), null, 2)}\n`],
+    ['ui.js', text],
   ]);
 
   if (outfile) {
@@ -111,8 +113,8 @@ export async function packagePlugin({ outfile } = {}) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const at = process.argv.indexOf("--outfile");
-  const outfile = at > 0 ? process.argv[at + 1] : path("dist/syncables.zip");
+  const at = process.argv.indexOf('--outfile');
+  const outfile = at > 0 ? process.argv[at + 1] : path('dist/syncables.zip');
   const zip = await packagePlugin({ outfile });
   console.info(`${outfile}: ${zip.length} bytes`);
 }
