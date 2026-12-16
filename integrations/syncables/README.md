@@ -1,9 +1,26 @@
-# Syncables drive app
+# Syncables plugin
 
 Syncs a provider collection from the integration catalog into an Atomic
-table. It runs as a drive app: one ES module in a null-origin AppFrame, with
-`view({ root, store })` as its entry point, and every provider call goes
-through the host's `store.proxy`.
+table. It is a packaged, view-only plugin (ontola/atomic-server#2982): a zip
+with `plugin.json` and one ES module, `ui.js`, and no `plugin.wasm`. One
+Release serves every Installation; the host runs `ui.js` in a null-origin
+AppFrame with `view({ root, store })` as its entry point, and every provider
+call goes through the host's `store.proxy`, as the Installation's own agent.
+
+Decided by Michiel (16 Dec 2026): a packaged plugin rather than a drive app,
+because every drive app install stores its own full copy of the code.
+
+## Install
+
+```sh
+node integrations/syncables/app/package.mjs   # dist/syncables.zip
+```
+
+Upload `dist/syncables.zip` as a plugin package (Settings, Plugins) and
+install it. The package asks for one permission, `custom-view`; the
+Installation must grant it, and its `writeScope` must cover the Installation
+itself, where the plugin keeps the tables it sets up. There is no catalog
+entry for packaged plugins yet.
 
 This code used to be the built-in Syncables app in atomic-server
 (ontola/atomic-server#2865, `browser/data-browser/src/chunks/PluginRuns`).
@@ -51,10 +68,11 @@ Still to move, in this order:
 3. **Table UI.** The collection view, filter bar and record actions, which
    were React components inside TablePage.
 4. **Sync tab and catalog entry.** Decided by Michiel (15 Dec 2026): the
-   table's own properties decide whether a sync tab shows. The app creates
-   each table it sets up with a `Sync` View in `table-views` whose
-   `view-kind` is the app's subject, which a develop host renders as this
-   app; owning a provider row class never adds a sync tab by itself.
+   table's own properties decide whether a sync tab shows. The plugin
+   creates each table it sets up with a `Sync` View in `table-views` whose
+   `view-kind` is the Installation's subject, which a develop host renders
+   in an AppFrame (ontola/atomic-server#2974); owning a provider row class
+   never adds a sync tab by itself.
    `store.getData()` also names that View with ontola/atomic-server#2963.
    Still to do: the catalog entry.
 5. **Terms.** Done in this package: it reads only the
@@ -71,5 +89,6 @@ node integrations/tooling/link-atomic-server.mjs   # once per pin, see AGENTS.md
 cd integrations/syncables/app && pnpm install --frozen-lockfile
 node integrations/tooling/run-lane.mjs syncables --tier typecheck
 node integrations/tooling/run-lane.mjs syncables --tier unit
-node integrations/syncables/app/build.mjs           # dist/ui.js, 254,445 bytes minified (2026-12-15)
+node integrations/syncables/app/build.mjs           # dist/ui.js, 256,400 bytes minified (2026-12-16)
+node integrations/syncables/app/package.mjs         # dist/syncables.zip, plugin.json + ui.js
 ```
