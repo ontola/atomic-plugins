@@ -282,6 +282,17 @@ silent headroom: when a change needs a higher limit, re-measure and raise the
 limit and its comment in the same commit. See
 [Bundle size](integrations/README.md#bundle-size).
 
+## packages/
+
+`packages/<id>/<version>/<id>.zip` holds the built plugin packages that
+`integrations/catalog.json` entries install from (`plugin-package`), served at
+`https://ontola.github.io/atomic-plugins/packages/<id>/<version>/<id>.zip`.
+Never edit them by hand: `node integrations/tooling/packages.mjs write <id>`
+writes them from `integrations/<id>/app/package.mjs`. A file that is already
+on `main` is never changed or deleted; CI's `packages.mjs check --published
+origin/main` enforces that. See
+[Publishing a packaged plugin](integrations/README.md#publishing-a-packaged-plugin).
+
 ## ontology/ and ontology-kit/
 
 The shared row classes of [#177](https://github.com/ontola/atomic-plugins/issues/177)
