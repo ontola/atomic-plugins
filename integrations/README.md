@@ -401,6 +401,10 @@ node integrations/tooling/packages.mjs check        # what CI runs (with --publi
 As for drive apps, a version file on `main` is never changed or deleted: a
 changed build needs a new version.
 
+`listed: false` keeps an entry off the Apps page while it stays installable
+by id. Use it for a plugin that something else installs, such as Syncables,
+which a service's Connect button installs and a person never adds by hand.
+
 ## Syncing a table the app didn't make
 
 [#177](https://github.com/ontola/atomic-plugins/issues/177) §6.2 item 14:

@@ -25,7 +25,10 @@
       "https://atomicdata.dev/integrations/properties/app-module-integrity",
       "https://atomicdata.dev/integrations/properties/app-row-name",
       "https://atomicdata.dev/integrations/properties/app-row-name-plural",
-      "https://atomicdata.dev/integrations/properties/requires"
+      "https://atomicdata.dev/integrations/properties/requires",
+      "https://atomicdata.dev/integrations/properties/plugin-package",
+      "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
+      "https://atomicdata.dev/integrations/properties/listed"
     ]
   },
   {
@@ -57,7 +60,10 @@
       "https://atomicdata.dev/integrations/properties/app-module-integrity",
       "https://atomicdata.dev/integrations/properties/app-row-name",
       "https://atomicdata.dev/integrations/properties/app-row-name-plural",
-      "https://atomicdata.dev/integrations/properties/requires"
+      "https://atomicdata.dev/integrations/properties/requires",
+      "https://atomicdata.dev/integrations/properties/plugin-package",
+      "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
+      "https://atomicdata.dev/integrations/properties/listed"
     ]
   },
   {
@@ -79,6 +85,16 @@
     "https://atomicdata.dev/properties/shortname": "enabled",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean",
     "https://atomicdata.dev/properties/description": "Whether this integration can be offered at all. False, same as omitting the entry entirely, means the Integrations page never offers it, even with 'Show experimental plugins' on."
+  },
+  {
+    "@id": "https://atomicdata.dev/integrations/properties/listed",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/integrations/ontology/catalog",
+    "https://atomicdata.dev/properties/shortname": "listed",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean",
+    "https://atomicdata.dev/properties/description": "Whether the Apps page shows this entry as a card. Defaults to true. False is for a plugin that something else installs by its id, such as the plugin behind a service's Connect button, which a person should never install by hand. Such an entry still needs `enabled` to be installable at all."
   },
   {
     "@id": "https://atomicdata.dev/integrations/properties/capabilities",
