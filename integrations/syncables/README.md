@@ -19,8 +19,13 @@ node integrations/syncables/app/package.mjs   # dist/syncables.zip
 Upload `dist/syncables.zip` as a plugin package (Settings, Plugins) and
 install it. The package asks for one permission, `custom-view`; the
 Installation must grant it, and its `writeScope` must cover the Installation
-itself, where the plugin keeps the tables it sets up. There is no catalog
-entry for packaged plugins yet.
+itself, where the plugin keeps the tables it sets up.
+
+The catalog entry `syncables` pins the same zip, built by
+`node integrations/tooling/packages.mjs write syncables` into
+`packages/syncables/<version>/syncables.zip` (ontola/atomic-server#3014
+installs it from Apps). It stays `enabled: false` until the
+`https://atomicdata.dev/syncables/v1` terms resolve.
 
 This code used to be the built-in Syncables app in atomic-server
 (ontola/atomic-server#2865, `browser/data-browser/src/chunks/PluginRuns`).

@@ -601,5 +601,21 @@
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-vraMYo0MbHYwilf15iQuFBdk4j970ygy8f2LKEkJJAat74mTLUUoQJFVcZzvez9+",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Card",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Cards"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "syncables",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "syncables",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": false,
+    "https://atomicdata.dev/properties/name": "Syncables",
+    "https://atomicdata.dev/properties/emoji": "🔄",
+    "https://atomicdata.dev/properties/description": "A packaged plugin that syncs a collection from an integration service into an Atomic table, shown as a Sync tab on that table.",
+    "https://atomicdata.dev/integrations/properties/limitation": "Disabled until its terms resolve: the ids under https://atomicdata.dev/syncables/v1 (#776) are not served yet. A sync runs in the open view and stops when it closes. Installed from its own page for now; creating a synced table will install it instead (table-first, decided 15 Dec 2026).",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/plugin-package": "https://ontola.github.io/atomic-plugins/packages/syncables/0.1.0/syncables.zip",
+    "https://atomicdata.dev/integrations/properties/plugin-package-integrity": "sha384-kVHvkcFHIMg0kfUQO0Pxsbjb2JSZOOzuETFMRjKljw/eZruW1ZDkcgTJmeky2/9a"
   }
 ]
