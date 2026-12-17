@@ -626,6 +626,7 @@
     "https://atomicdata.dev/properties/shortname": "syncables",
     "https://atomicdata.dev/integrations/properties/experimental": true,
     "https://atomicdata.dev/integrations/properties/enabled": false,
+    "https://atomicdata.dev/integrations/properties/listed": false,
     "https://atomicdata.dev/properties/name": "Syncables",
     "https://atomicdata.dev/properties/emoji": "🔄",
     "https://atomicdata.dev/properties/description": "A packaged plugin that syncs a collection from an integration service into an Atomic table, shown as a Sync tab on that table.",
