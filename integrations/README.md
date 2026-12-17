@@ -375,6 +375,32 @@ committed `apps/<id>/<version>/ui.js` files at `/apps/...` and points the
 served catalog's `app-module` there, leaving the integrity as committed. The
 host's check therefore still applies.
 
+## Publishing a packaged plugin
+
+A catalog entry can also offer a packaged plugin: a zip with `plugin.json`,
+`ui.js` and, for code that runs on the server, `plugin.wasm`. The entry
+carries `plugin-package` (the zip's URL for exactly `version`) and
+`plugin-package-integrity` (the `sha384-` SRI hash of its bytes) instead of
+`app-module`. The host downloads the zip, refuses it unless the hash matches,
+publishes it to the node as a Release and installs it after the person
+reviews the permissions it asks for (atomic-server
+`browser/lib/src/catalog-package.ts`). One Release on a node serves every
+Installation of that version; a drive app, by contrast, copies its whole
+module into every install.
+
+The zip is the output of `integrations/<id>/app/package.mjs`, which exports
+`packagePlugin()` and must be deterministic (same source, same bytes). It is
+committed at `packages/<id>/<version>/<id>.zip` and served by Pages at
+`https://ontola.github.io/atomic-plugins/packages/<id>/<version>/<id>.zip`:
+
+```sh
+node integrations/tooling/packages.mjs write <id>   # build, write the zip, set url + integrity
+node integrations/tooling/packages.mjs check        # what CI runs (with --published origin/main on PRs)
+```
+
+As for drive apps, a version file on `main` is never changed or deleted: a
+changed build needs a new version.
+
 ## Syncing a table the app didn't make
 
 [#177](https://github.com/ontola/atomic-plugins/issues/177) §6.2 item 14:
