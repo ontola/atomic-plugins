@@ -186,13 +186,12 @@ pub fn seal_for_tests(
     if let Some(exp) = exp {
         grant["exp"] = exp.into();
     }
-    let (enc, ciphertext) = hpke::single_shot_seal::<AesGcm256, HkdfSha256, Kem, _>(
+    let (enc, ciphertext) = hpke::single_shot_seal::<AesGcm256, HkdfSha256, Kem>(
         &OpModeS::Base,
         &public,
         GRANT_INFO,
         &serde_json::to_vec(&grant).unwrap(),
         &[],
-        &mut rand_core::UnwrapErr(rand_core::OsRng),
     )
     .unwrap();
     let mut sealed = enc.to_bytes().to_vec();
