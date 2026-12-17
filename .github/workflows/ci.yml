@@ -448,6 +448,7 @@ jobs:
             integrations/tooling/lanes.test.mjs \
             integrations/tooling/link-atomic-server.test.mjs \
             integrations/tooling/manifest-http.test.mjs \
+            integrations/tooling/packages.test.mjs \
             integrations/tooling/serve.test.mjs \
             integrations/tooling/server-contract.test.mjs \
             integrations/tooling/server-build.test.mjs \
@@ -499,6 +500,15 @@ jobs:
         env:
           PUBLISHED: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && 'origin/main' || '' }}
         run: node integrations/tooling/apps.mjs check ${PUBLISHED:+--published "$PUBLISHED"}
+
+      # Packaged plugins (plugin-package entries): the committed zip under
+      # packages/ matches its pin and a fresh build, and no published version
+      # file changed. See integrations/README.md, "Publishing a packaged plugin".
+      - name: Packaged plugin catalog entries match their committed zips and builds
+        working-directory: atomic-plugins
+        env:
+          PUBLISHED: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && 'origin/main' || '' }}
+        run: node integrations/tooling/packages.mjs check ${PUBLISHED:+--published "$PUBLISHED"}
 
       # The shared ontology (#177): ontology/ must be exactly what
       # `ontology-kit/ontology.mjs build` writes from ontology-kit/source.json

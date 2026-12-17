@@ -275,6 +275,26 @@
     "https://atomicdata.dev/properties/description": "Subresource Integrity hash (`sha384-` plus base64) of the `app-module` bytes. A host refuses to install or update from a module that does not match. `integrations/tooling/apps.mjs check` keeps it equal to the committed module and to a fresh build."
   },
   {
+    "@id": "https://atomicdata.dev/integrations/properties/plugin-package",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/integrations/ontology/catalog",
+    "https://atomicdata.dev/properties/shortname": "plugin-package",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string",
+    "https://atomicdata.dev/properties/description": "URL of the plugin package (a zip with `plugin.json`, `ui.js` and optionally `plugin.wasm`) for exactly this entry's `version`, which a host publishes to its node as one Release and installs after the person reviews what it asks for. Every Installation of that version on a node shares the Release, unlike `app-module`, whose source each install copies. For a plugin built in this repo it is `https://ontola.github.io/atomic-plugins/packages/<shortname>/<version>/<shortname>.zip`: `integrations/<shortname>/app/package.mjs`'s output, committed at that path and served by GitHub Pages from `main`. A version file on `main` is never changed or deleted. A relative URL resolves against this catalog's own URL. See integrations/README.md, 'Publishing a packaged plugin'."
+  },
+  {
+    "@id": "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/integrations/ontology/catalog",
+    "https://atomicdata.dev/properties/shortname": "plugin-package-integrity",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string",
+    "https://atomicdata.dev/properties/description": "Subresource Integrity hash (`sha384-` plus base64) of the `plugin-package` bytes. A host refuses to install or update from a package that does not match. `integrations/tooling/packages.mjs check` keeps it equal to the committed zip and to a fresh build."
+  },
+  {
     "@id": "https://atomicdata.dev/integrations/properties/app-row-name",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
