@@ -1,0 +1,9 @@
+{
+  "name": "syncables-publish",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@tomic/lib": "0.41.6"
+  }
+}
