@@ -5,6 +5,16 @@ described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
 
 ## Unreleased
 
+- Proxied request paths are forwarded only as written: a path with a
+  backslash, a control character, or a `.`/`..` segment in any
+  percent-encoding answers `400`.
+
+- `CONNECT_RETURN_ORIGINS` optionally limits where `/connect` may return to.
+  Unset keeps the current behaviour.
+
+- Retained device grants are capped per client network (100) instead of only
+  in total.
+
 - OAuth connections and pending authorizations bind the client ID that issued
   them. Operators can retain previous registrations and an explicit legacy
   fallback while rotating the active client, without sending old refresh tokens

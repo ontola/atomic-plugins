@@ -292,7 +292,7 @@ network bucket. Failed attempts count, too.
 | Challenge requests per client network | 30/minute |
 | Challenges/decisions per authenticated owner | 20/minute |
 | Simultaneous unexpired challenges on a grant | 20; a fresh challenge replaces that owner's previous one |
-| Retained device grants | 10,000 total, including expiry tombstones |
+| Retained device grants | 100 per client network and 100,000 total, including expiry tombstones |
 | Retained sessions | 100,000 total; at most 20 unrevoked sessions per owner |
 | Refresh hashes per session | 5,000 maximum |
 | Connection selections | 1–20 |

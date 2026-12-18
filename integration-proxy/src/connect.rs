@@ -245,13 +245,23 @@ pub fn pkce_challenge(verifier: &str) -> Option<String> {
 const DEEP_LINK_SCHEME: &str = "atomic";
 
 impl Request {
-    fn validate(&self) -> Result<Url, &'static str> {
+    /// `return_origins` is the operator's `CONNECT_RETURN_ORIGINS`, when
+    /// set: the return address must then also match one of its entries.
+    fn validate(&self, return_origins: Option<&[String]>) -> Result<Url, &'static str> {
         let url = Url::parse(&self.redirect_uri).map_err(|_| "Invalid return address")?;
         let loopback = matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));
-        let scheme_ok = url.scheme() == "https"
-            || (url.scheme() == "http" && loopback)
-            || url.scheme() == DEEP_LINK_SCHEME;
+        let deep_link = url.scheme() == DEEP_LINK_SCHEME;
+        let scheme_ok =
+            url.scheme() == "https" || (url.scheme() == "http" && loopback) || deep_link;
+        let listed = return_origins.is_none_or(|entries| {
+            entries.iter().any(|entry| match entry.as_str() {
+                crate::config::RETURN_ORIGIN_LOOPBACK => url.scheme() == "http" && loopback,
+                crate::config::RETURN_ORIGIN_DEEP_LINK => deep_link,
+                origin => !deep_link && url.origin().ascii_serialization() == origin,
+            })
+        });
         if self.redirect_uri.len() > 1500
+            || !listed
             || url.host_str().is_none_or(str::is_empty)
             || !scheme_ok
             || !url.username().is_empty()
@@ -335,7 +345,7 @@ pub async fn page(
         Ok(Query(request)) => request,
         Err(_) => return error("Invalid connection request; start again from your hub"),
     };
-    let target = match request.validate() {
+    let target = match request.validate(state.return_origins.as_deref()) {
         Ok(target) => target,
         Err(message) => return error(message),
     };
@@ -702,7 +712,10 @@ pub async fn authorize(
     };
     if consent.expires <= crate::now_secs()
         || consent.csrf != approval.csrf
-        || consent.request.validate().is_err()
+        || consent
+            .request
+            .validate(state.return_origins.as_deref())
+            .is_err()
     {
         return error("Connection request expired or invalid; start again from your hub");
     }
@@ -750,7 +763,7 @@ pub async fn authorize(
                 return too_many_key_checks(security, jar, &consent.csrf).await
             }
             KeyCheck::Rejected => {
-                let Ok(target) = consent.request.validate() else {
+                let Ok(target) = consent.request.validate(state.return_origins.as_deref()) else {
                     return error("Connection request expired or invalid; start again from your hub");
                 };
                 let problem = format!(
@@ -802,7 +815,7 @@ pub async fn authorize(
                 return too_many_key_checks(security, jar, &consent.csrf).await
             }
             KeyCheck::Rejected => {
-                let Ok(target) = consent.request.validate() else {
+                let Ok(target) = consent.request.validate(state.return_origins.as_deref()) else {
                     return error("Connection request expired or invalid; start again from your hub");
                 };
                 let problem = format!(
@@ -1139,7 +1152,7 @@ mod tests {
         ] {
             let mut request = request();
             request.redirect_uri = value.into();
-            assert!(request.validate().is_err(), "{value}");
+            assert!(request.validate(None).is_err(), "{value}");
         }
         for value in [
             "http://localhost:6747/app/integrations",
@@ -1149,8 +1162,86 @@ mod tests {
         ] {
             let mut request = request();
             request.redirect_uri = value.into();
-            assert!(request.validate().is_ok(), "{value}");
+            assert!(request.validate(None).is_ok(), "{value}");
         }
+    }
+
+    #[test]
+    fn a_return_origin_allowlist_admits_only_its_entries() {
+        let check = |value: &str, allowed: Option<&[String]>| {
+            let mut request = request();
+            request.redirect_uri = value.into();
+            request.validate(allowed).is_ok()
+        };
+        let cases = [
+            "https://hub.example/cb",
+            "https://hub.example:8443/cb",
+            "https://other.example/cb",
+            "http://localhost:6747/app/integrations",
+            "http://127.0.0.1:9883/app/integrations",
+            "atomic://integrations/return",
+        ];
+        // Unset: every address the base rules accept.
+        for value in cases {
+            assert!(check(value, None), "{value}");
+        }
+        let admitted = |entries: &str| {
+            let allowed = crate::config::return_origins(Some(entries))
+                .unwrap()
+                .unwrap();
+            cases.map(|value| check(value, Some(&allowed)))
+        };
+        assert_eq!(
+            admitted("https://hub.example"),
+            [true, false, false, false, false, false]
+        );
+        assert_eq!(
+            admitted("https://hub.example:8443,loopback"),
+            [false, true, false, true, true, false]
+        );
+        assert_eq!(
+            admitted("http://localhost:6747, atomic://"),
+            [false, false, false, true, false, true]
+        );
+        // An entry never widens the base rules.
+        let allowed = ["http://hub.example".to_owned()];
+        assert!(!check("http://hub.example/cb", Some(&allowed)));
+    }
+
+    #[tokio::test]
+    async fn the_consent_page_refuses_a_return_address_outside_the_allowlist() {
+        let mut s = state(None);
+        s.catalog = crate::catalog::Catalog::for_test("github-issues");
+        s.return_origins = Some(std::sync::Arc::from(["https://hub.example".to_owned()]));
+        let page = |s: crate::AppState, redirect: &str| {
+            let mut request = request();
+            request.redirect_uri = redirect.into();
+            let uri = connect_uri(&request);
+            async move {
+                let response = crate::router(s)
+                    .oneshot(
+                        axum::http::Request::builder()
+                            .uri(uri)
+                            .body(axum::body::Body::empty())
+                            .unwrap(),
+                    )
+                    .await
+                    .unwrap();
+                let status = response.status();
+                let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+                    .await
+                    .unwrap();
+                (status, String::from_utf8(body.to_vec()).unwrap())
+            }
+        };
+        let (_, listed) = page(s.clone(), "https://hub.example/cb").await;
+        let (_, other) = page(s.clone(), "https://other.example/cb").await;
+        assert!(!listed.contains("Invalid return address"));
+        assert!(other.contains("Invalid return address"));
+        // Without the allowlist the same address is accepted as before.
+        s.return_origins = None;
+        let (_, open) = page(s, "https://other.example/cb").await;
+        assert!(!open.contains("Invalid return address"));
     }
 
     #[test]
@@ -1163,7 +1254,7 @@ mod tests {
         assert!(pkce_challenge(&"!".repeat(43)).is_none());
         let mut request = request();
         request.code_challenge_method = "plain".into();
-        assert!(request.validate().is_err());
+        assert!(request.validate(None).is_err());
     }
 
     #[tokio::test]

@@ -47,6 +47,10 @@ pub struct Config {
     /// `TRUST_FORWARDED_FOR`: where the client address of that limit comes
     /// from. Defaults to [`TrustForwardedFor::None`].
     pub trust_forwarded_for: TrustForwardedFor,
+    /// `CONNECT_RETURN_ORIGINS`: when set, the only places `/connect` may
+    /// return to (see [`return_origins`]). Unset: any `https` address,
+    /// loopback `http` and the app's deep link.
+    pub connect_return_origins: Option<Vec<String>>,
     /// `WEBHOOKS_ENABLED` and the webhook inbox's limits. Off by default.
     pub webhooks: WebhookConfig,
     /// Registered public device clients and the owner approval bridge. Disabled by default.
@@ -228,6 +232,49 @@ impl std::str::FromStr for TrustForwardedFor {
     }
 }
 
+/// The `CONNECT_RETURN_ORIGINS` entry that admits loopback `http` addresses
+/// (`localhost`, `127.0.0.1`, `[::1]`, any port).
+pub(crate) const RETURN_ORIGIN_LOOPBACK: &str = "loopback";
+/// The `CONNECT_RETURN_ORIGINS` entry that admits the app's deep link.
+pub(crate) const RETURN_ORIGIN_DEEP_LINK: &str = "atomic://";
+
+/// `CONNECT_RETURN_ORIGINS`: unset or blank means no allowlist. Otherwise a
+/// comma-separated list of `http(s)` origins (scheme, host and optional
+/// port, nothing else), `loopback` and `atomic://`; anything else is refused
+/// at startup. Origins are stored in their canonical form.
+pub(crate) fn return_origins(value: Option<&str>) -> Result<Option<Vec<String>>, String> {
+    let entries = list(value.unwrap_or_default());
+    if entries.is_empty() {
+        return Ok(None);
+    }
+    entries
+        .into_iter()
+        .map(|entry| {
+            if entry == RETURN_ORIGIN_LOOPBACK || entry == RETURN_ORIGIN_DEEP_LINK {
+                return Ok(entry);
+            }
+            let invalid = || {
+                format!(
+                    "CONNECT_RETURN_ORIGINS entry {entry:?} must be an http(s) origin such as https://hub.example, {RETURN_ORIGIN_LOOPBACK:?} or {RETURN_ORIGIN_DEEP_LINK:?}"
+                )
+            };
+            let url = url::Url::parse(&entry).map_err(|_| invalid())?;
+            if !matches!(url.scheme(), "http" | "https")
+                || url.host_str().is_none_or(str::is_empty)
+                || url.path() != "/"
+                || url.query().is_some()
+                || url.fragment().is_some()
+                || !url.username().is_empty()
+                || url.password().is_some()
+            {
+                return Err(invalid());
+            }
+            Ok(url.origin().ascii_serialization())
+        })
+        .collect::<Result<Vec<_>, _>>()
+        .map(Some)
+}
+
 /// The highest `KEY_CHECK_LIMIT_PER_HOUR` accepted. Each check may scan the
 /// network's slots, so a huge limit makes every key check slow (2,000,000
 /// took 640 ms per insert); `0` is the way to turn the limit off.
@@ -387,6 +434,8 @@ impl Config {
         let trust_forwarded_for = env::var("TRUST_FORWARDED_FOR")
             .unwrap_or_default()
             .parse()?;
+        let connect_return_origins =
+            return_origins(env::var("CONNECT_RETURN_ORIGINS").ok().as_deref())?;
         let webhooks = webhook_config_with(
             env::var("WEBHOOKS_ENABLED").ok().as_deref(),
             env::var("WEBHOOK_INBOX_MAX_BYTES").ok().as_deref(),
@@ -406,6 +455,7 @@ impl Config {
             operator_url,
             key_check_limit_per_hour,
             trust_forwarded_for,
+            connect_return_origins,
             webhooks,
             device: crate::device::DeviceConfig::from_env()?,
         })
@@ -502,6 +552,7 @@ mod tests {
             operator_url: None,
             key_check_limit_per_hour: 0,
             trust_forwarded_for: TrustForwardedFor::None,
+            connect_return_origins: None,
             webhooks: WebhookConfig::default(),
             device: Default::default(),
         };
@@ -610,6 +661,36 @@ mod tests {
             "https://u:p@atomic.place",
         ] {
             assert!(validate_operator_url(Some(invalid)).is_err(), "{invalid}");
+        }
+    }
+
+    #[test]
+    fn return_origins_are_optional_canonical_and_checked_at_startup() {
+        assert_eq!(return_origins(None).unwrap(), None);
+        assert_eq!(return_origins(Some(" , ")).unwrap(), None);
+        assert_eq!(
+            return_origins(Some(
+                "https://Hub.Example:443, http://localhost:6747,loopback, atomic://"
+            ))
+            .unwrap()
+            .unwrap(),
+            [
+                "https://hub.example",
+                "http://localhost:6747",
+                "loopback",
+                "atomic://"
+            ]
+        );
+        for refused in [
+            "hub.example",
+            "https://hub.example/path",
+            "https://hub.example?x=1",
+            "https://user@hub.example",
+            "ftp://hub.example",
+            "atomic://integrations",
+            "*",
+        ] {
+            assert!(return_origins(Some(refused)).is_err(), "{refused}");
         }
     }
 

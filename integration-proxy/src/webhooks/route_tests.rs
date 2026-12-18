@@ -1881,6 +1881,7 @@ async fn device_notifications_require_selected_connection_and_notification_only_
         .await;
     let (device, code) = crate::device::store::create(
         &env.security,
+        &crate::device::secret("test_network_"),
         "notification-client",
         &env.state.base_url,
         "notifications:consume",

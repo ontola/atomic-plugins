@@ -123,7 +123,12 @@ lifetime. The v1 capability of draft PR #72 (a bearer token) is not accepted.
 destination; approval requires a cookie-bound random CSRF token, is single
 use, and checks `Origin` when present. Return addresses must be `https`,
 loopback `http`, or the Atomic app's `atomic://` deep link, with no embedded
-credentials, fragment, or pre-set `connection_code`/`error` parameters. The
+credentials, fragment, or pre-set `connection_code`/`error` parameters. An
+operator who knows which hubs use the proxy can narrow this with
+`CONNECT_RETURN_ORIGINS` (README, "Configuration"): then only the listed
+origins are accepted, with loopback and the deep link only when listed too.
+Unset, any `https` address is accepted and the consent page's naming of the
+destination origin is the only check on it. The
 provider callback is bound to the approving browser by a separate
 `Secure`/`HttpOnly`/`SameSite=Lax` cookie and returns only a five-minute,
 single-use handoff code bound to the hub's PKCE challenge, never a token.
@@ -405,9 +410,14 @@ item in place (the allowlist, fixed headers, request validation, pacing, and
 the scope and profile walk) sees the same operations, and a `$ref` cannot
 add operations to the allowlist unnoticed.
 
-Implemented today: the requested path is rejected if it contains a `.` or
-`..` segment before catalog validation, so it cannot normalize to a
-different path than the one authorized (see `proxy::contains_traversal_segment`).
+Implemented today: the requested path is rejected before catalog validation
+if it contains a backslash, an ASCII control character, or a segment that is
+`.` or `..` after percent-decoding (repeated until it no longer changes, so
+`%2e` and `%252e` count), and again if the upstream URL built from it does
+not hold the same segments, so the provider receives the path that was
+authorized (see `catalog::path_is_literal` and `catalog::set_literal_path`).
+Percent-encoded characters inside a longer segment (`a%2Fb`, `v1.2`) pass
+through unchanged.
 Upstream requests use a bounded connect/read timeout and disable automatic
 redirects, so a redirect cannot send a request, or the connection's
 credential, to a destination the catalog never validated; the redirect's

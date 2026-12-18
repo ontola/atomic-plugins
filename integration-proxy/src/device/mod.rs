@@ -304,7 +304,9 @@ async fn authorize(
         let fields=form(&headers,&body)?;
         let id=field(&fields,"client_id")?;client(&state,id)?;
         let scope=scopes(fields.get("scope").map(String::as_str))?;
-        let (device,code)=store::create(security,id,&state.base_url,&scope).await?;
+        let network=crate::client_addr::client_network(state.trust_forwarded_for,&headers,peer.map(|p|p.0));
+        let network=security.key_check_bucket("device:grants",&network);
+        let (device,code)=store::create(security,&network,id,&state.base_url,&scope).await?;
         let verification=format!("{}/device",state.base_url);
         let mut complete=url::Url::parse(&verification).map_err(|_|Error::oauth("invalid_request"))?;
         complete.query_pairs_mut().append_pair("user_code",&code);

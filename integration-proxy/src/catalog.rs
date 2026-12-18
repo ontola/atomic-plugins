@@ -826,7 +826,69 @@ fn local_reference<'a>(document: &'a Value, value: &'a Value) -> Option<&'a Valu
     }
 }
 
+/// Percent-decodes `segment` until it no longer changes, so `%252e` and
+/// `%2e` both read as `.`.
+fn fully_decoded(segment: &str) -> Vec<u8> {
+    let mut current = segment.as_bytes().to_vec();
+    loop {
+        let next = percent_decoded(&current);
+        if next == current {
+            return current;
+        }
+        current = next;
+    }
+}
+
+pub(crate) fn percent_decoded(input: &[u8]) -> Vec<u8> {
+    let hex = |byte: u8| (byte as char).to_digit(16).map(|digit| digit as u8);
+    let mut output = Vec::with_capacity(input.len());
+    let mut index = 0;
+    while index < input.len() {
+        if input[index] == b'%' && index + 2 < input.len() {
+            if let (Some(high), Some(low)) = (hex(input[index + 1]), hex(input[index + 2])) {
+                output.push(high << 4 | low);
+                index += 3;
+                continue;
+            }
+        }
+        output.push(input[index]);
+        index += 1;
+    }
+    output
+}
+
+/// Whether `path` can be sent upstream exactly as written: no backslash and
+/// no ASCII control character (a URL parser treats the first as a separator
+/// and drops some of the second), and no segment that is `.` or `..` after
+/// percent-decoding, however many times it was encoded.
+pub(crate) fn path_is_literal(path: &str) -> bool {
+    !path.contains('\\')
+        && !path.chars().any(|character| character.is_ascii_control())
+        && !path.split('/').any(|segment| {
+            let decoded = fully_decoded(segment);
+            decoded == b"." || decoded == b".."
+        })
+}
+
+/// Sets `path` on `target` and reports whether the URL then holds that path
+/// segment for segment, so the provider receives what the catalog matched.
+pub(crate) fn set_literal_path(target: &mut url::Url, path: &str) -> bool {
+    if !path_is_literal(path) {
+        return false;
+    }
+    target.set_path(path);
+    let sent: Vec<_> = target.path().split('/').collect();
+    let matched: Vec<_> = path.split('/').collect();
+    sent.len() == matched.len()
+        && sent.iter().zip(matched).all(|(sent, matched)| {
+            percent_decoded(sent.as_bytes()) == percent_decoded(matched.as_bytes())
+        })
+}
+
 fn path_matches(template: &str, path: &str) -> bool {
+    if !path_is_literal(path) {
+        return false;
+    }
     let left: Vec<_> = template.trim_matches('/').split('/').collect();
     let right: Vec<_> = path.trim_matches('/').split('/').collect();
     left.len() == right.len()

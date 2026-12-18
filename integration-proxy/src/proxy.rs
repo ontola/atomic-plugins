@@ -490,9 +490,9 @@ async fn forward_inner(
 ) -> Result<Response, ApiError> {
     let started_at = crate::now_secs();
     let request_path = format!("/{path}");
-    if contains_traversal_segment(&request_path) {
+    if !crate::catalog::path_is_literal(&request_path) {
         return Err(ApiError::BadRequest(
-            "path must not contain traversal segments",
+            "path must not contain traversal segments, backslashes or control characters",
         ));
     }
     if body.len() > 1_048_576 {
@@ -596,7 +596,11 @@ async fn forward_inner(
     ) {
         return Ok((StatusCode::BAD_REQUEST, message).into_response());
     }
-    target.set_path(&request_path);
+    if !crate::catalog::set_literal_path(&mut target, &request_path) {
+        return Err(ApiError::BadRequest(
+            "path cannot be sent to the provider as written",
+        ));
+    }
     target.set_query(query.as_deref());
     let injection = match resolve_injection(state, platform, &credential, &mut target) {
         Ok(injection) => injection,
@@ -906,7 +910,7 @@ pub(crate) async fn receiver_call(
         return ReceiverReply::Refused("not-in-catalog");
     };
     let request_path = format!("{base}{relative_path}");
-    if contains_traversal_segment(&request_path) {
+    if !crate::catalog::path_is_literal(&request_path) {
         return ReceiverReply::Refused("traversal");
     }
     let (Some(required_headers), Some(mut target)) = (
@@ -926,7 +930,9 @@ pub(crate) async fn receiver_call(
     {
         return ReceiverReply::Refused("not-in-catalog");
     }
-    target.set_path(&request_path);
+    if !crate::catalog::set_literal_path(&mut target, &request_path) {
+        return ReceiverReply::Refused("traversal");
+    }
     target.set_query(None);
     match refresh_connection(state, security, connection_id, key, &mut credential).await {
         Ok(()) => {}
@@ -1138,14 +1144,6 @@ async fn read_bounded_body(mut upstream: reqwest::Response, limit: usize) -> Res
         buffer.extend_from_slice(&chunk);
     }
     Ok(Bytes::from(buffer))
-}
-
-/// Rejects any `.` or `..` path segment so a client cannot request a path
-/// that, once assigned to the upstream URL, normalizes to a different path
-/// than the one validated against the catalog allowlist.
-fn contains_traversal_segment(path: &str) -> bool {
-    path.split('/')
-        .any(|segment| segment == "." || segment == "..")
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -2121,12 +2119,157 @@ mod tests {
     }
 
     #[test]
-    fn traversal_segments_are_rejected_including_encoded_forms() {
-        assert!(contains_traversal_segment("/repositories/../issues"));
-        assert!(contains_traversal_segment("/repositories/./issues"));
-        assert!(contains_traversal_segment("/../etc/passwd"));
-        assert!(!contains_traversal_segment("/repositories/123/issues"));
-        assert!(!contains_traversal_segment("/repositories/..foo/issues"));
+    fn only_paths_a_url_keeps_as_written_are_literal() {
+        use crate::catalog::{path_is_literal, set_literal_path};
+        for refused in [
+            "/repositories/../issues",
+            "/repositories/./issues",
+            "/../etc/passwd",
+            "/repos/%2e%2e/issues",
+            "/repos/%252E%252e/issues",
+            "/repos/%25252e/issues",
+            "/repos/.%2e/issues",
+            "/users/x\\..\\orgs",
+            "/users/a\tb",
+            "/users/a\rb",
+            "/users/a\nb",
+            "/users/a\u{7f}b",
+        ] {
+            assert!(!path_is_literal(refused), "{refused:?}");
+        }
+        for kept in [
+            "/repositories/123/issues",
+            "/repositories/..foo/issues",
+            "/api/v1.2/files/file.txt",
+            "/files/a%2Fb",
+            "/files/%2e%2e%2Fb",
+            "/files/100%",
+            "/files/a b",
+        ] {
+            assert!(path_is_literal(kept), "{kept:?}");
+            let mut target = Url::parse("https://api.example/").unwrap();
+            assert!(set_literal_path(&mut target, kept), "{kept:?}");
+        }
+        let mut target = Url::parse("https://api.example/").unwrap();
+        assert!(set_literal_path(&mut target, "/files/a%2Fb"));
+        assert_eq!(target.path(), "/files/a%2Fb");
+    }
+
+    /// The wire forms: the router percent-decodes once, so `%252e` arrives
+    /// as `%2e` and `%5C` as a backslash.
+    #[tokio::test]
+    async fn forward_rejects_paths_a_url_would_rewrite_before_touching_credentials() {
+        let mut state = test_state();
+        state.catalog = crate::catalog::Catalog::from_test_document(
+            "github-issues",
+            json!({
+                "servers": [{"url": "https://api.example"}],
+                "paths": {
+                    "/repos/{owner}/{repo}/issues": {"get": {}},
+                    "/users/{username}": {"get": {}}
+                }
+            }),
+            json!({}),
+        );
+        for path in [
+            "repos/%252e%252e/%252e%252e/issues",
+            "users/x%5C..%5C..%5C..%5Corgs%5Cother",
+            "users/%252e%252e%5C%252e%252e%5C%252e%252e%5Cgraphql",
+            "users/%09..%09/x",
+            "users/x%0D%0A",
+        ] {
+            let response = crate::router(state.clone())
+                .oneshot(
+                    axum::http::Request::builder()
+                        .uri(format!(
+                            "/proxy/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/github-issues/{path}"
+                        ))
+                        .body(axum::body::Body::empty())
+                        .unwrap(),
+                )
+                .await
+                .unwrap();
+            assert_eq!(response.status(), StatusCode::BAD_REQUEST, "{path}");
+        }
+    }
+
+    /// Through the whole route with a signed owner: the refused forms never
+    /// reach the provider, and ordinary paths with dots or an encoded slash
+    /// inside a segment arrive there unchanged.
+    #[tokio::test]
+    #[ignore = "requires TEST_DATABASE_URL; CI runs with --include-ignored"]
+    async fn postgres_a_path_reaches_the_provider_only_as_it_was_matched() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        let record = seen.clone();
+        let app = axum::Router::new().fallback(move |uri: axum::http::Uri| {
+            let record = record.clone();
+            async move {
+                record.lock().unwrap().push(uri.path().to_owned());
+                "[]"
+            }
+        });
+        let _server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        let security = security().await;
+        let mut s = state(Some(security.clone()));
+        s.catalog = crate::catalog::Catalog::from_test_document(
+            "pets",
+            json!({
+                "servers": [{"url": format!("http://{address}/api")}],
+                "security": [],
+                "paths": {
+                    "/repos/{owner}/{repo}/issues": {"get": {}},
+                    "/users/{username}": {"get": {}},
+                    "/v1.2/files/{name}": {"get": {}}
+                }
+            }),
+            json!({}),
+        );
+        let owner = Agent::new(61);
+        let id = security
+            .create_connection(
+                "pets",
+                &owner.id(),
+                &serde_json::to_vec(&StoredCredential::NoCredential {
+                    provider: "pets".into(),
+                })
+                .unwrap(),
+            )
+            .await
+            .unwrap();
+        let send = |path: &str| {
+            let request = signed_request(
+                &s,
+                &owner,
+                "GET",
+                &format!("/proxy/{id}/pets/api/{path}"),
+                vec![],
+            );
+            let s = s.clone();
+            async move { crate::router(s).oneshot(request).await.unwrap().status() }
+        };
+        for path in [
+            "repos/%252e%252e/%252e%252e/issues",
+            "users/x%5C..%5C..%5C..%5Corgs%5Cother",
+            "users/%252e%252e%5C%252e%252e%5C%252e%252e%5Cgraphql",
+            "users/%09..%09/x",
+            "users/x%09y",
+        ] {
+            assert_eq!(send(path).await, StatusCode::BAD_REQUEST, "{path}");
+        }
+        assert!(seen.lock().unwrap().is_empty());
+
+        for (path, upstream) in [
+            ("repos/acme/site/issues", "/api/repos/acme/site/issues"),
+            ("users/jane.doe", "/api/users/jane.doe"),
+            ("v1.2/files/file.txt", "/api/v1.2/files/file.txt"),
+            ("v1.2/files/a%252Fb", "/api/v1.2/files/a%2Fb"),
+            ("v1.2/files/..notes", "/api/v1.2/files/..notes"),
+        ] {
+            assert_eq!(send(path).await, StatusCode::OK, "{path}");
+            assert_eq!(seen.lock().unwrap().pop().as_deref(), Some(upstream));
+        }
     }
 
     #[tokio::test]
