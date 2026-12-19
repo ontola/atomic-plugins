@@ -8,8 +8,8 @@ system assigns its own identifiers and accepts writes through its own API.
 
 This guide describes the source in this repository. The `devonian/lenses` value
 algebra, added in [PR #271](https://github.com/ontola/atomic-plugins/pull/271),
-is published from 0.9.0; its GitHub and Clockify prototypes live in plugin
-folders and are not part of the package. The native Atomic Data API was
+is published from 0.9.0; its GitHub prototype lives in a plugin folder and is
+not part of the package. The native Atomic Data API was
 already available in 0.8.0. Devonian remains a work in progress.
 
 ## Start with the concepts you already know
@@ -258,9 +258,8 @@ that bridge behaves under concurrent edits, retries and failures.
   ownership and supported-edit contracts.
 - [Native Atomic Data API](atomic-data.md): resource schemas, scoped IDs,
   connector contracts, deletion and persistence.
-- [GitHub prototype](../../integrations/issue-tracker/devonian/github-issues/lens/algebra.ts)
-  and [Clockify prototype](../../integrations/timesheets/devonian/clockify/lens/algebra.ts):
-  concrete provider mappings with preservation and law tests next to them. They
-  are repository examples, not package exports or current production app paths.
+- [GitHub prototype](../../integrations/issue-tracker/devonian/github-issues/lens/algebra.ts):
+  concrete provider mapping with preservation and law tests next to it. It is a
+  repository example, not a package export or a current production app path.
 - [Package README](../README.md): entry points, the reflection engine,
   background scheduling and the legacy row API.
