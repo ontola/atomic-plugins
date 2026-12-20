@@ -211,6 +211,7 @@ export function coreFiles(base = SYNCABLES) {
   for (const [owner, property] of Object.entries(CORE_PROPERTIES))
     if (!CORE_CLASSES[property.owner])
       throw new Error('Unknown owner of ' + owner);
+
   for (const [shortname, definition] of Object.entries(CORE_CLASSES)) {
     const ontology = base + '/core/' + shortname;
     const properties = Object.entries(CORE_PROPERTIES)
@@ -257,6 +258,8 @@ export function coreFiles(base = SYNCABLES) {
       class: klass['@id'],
     };
   }
+
   files.set('core/index.json', index);
+
   return { files, index };
 }

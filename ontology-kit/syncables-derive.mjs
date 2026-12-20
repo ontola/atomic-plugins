@@ -42,6 +42,7 @@ export const DATATYPES = [
 ].map(d => A + 'datatypes/' + d);
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 /** Top-level folders of the namespace that are not platforms. */
 export const RESERVED_PLATFORMS = ['classes', 'core', 'properties'];
 
@@ -54,6 +55,7 @@ function collectFields(ontologyShortname, schema, fields = new Map()) {
     fields.set(ontologyShortname(name), { name, schema: field });
   for (const branch of schema?.allOf ?? [])
     collectFields(ontologyShortname, branch, fields);
+
   return fields;
 }
 
@@ -67,6 +69,7 @@ function withItemSchema(doc, declaration) {
     doc.paths?.[path]?.get?.responses?.['200']?.content?.['application/json']
       ?.schema;
   if (!schema) throw new Error('Missing item schema for ' + path);
+
   return { ...declaration, schema };
 }
 
@@ -88,6 +91,7 @@ export function createDerivation({ blake3, syncables }) {
     if (!slug.test(shortname) || !DATATYPES.includes(datatype))
       throw new Error('Invalid Property: ' + shortname + ' ' + datatype);
     const bytes = utf8(JSON.stringify({ datatype, ontology, shortname }));
+
     return (
       'atomic:prop:' +
       hex(blake3(bytes, { context: utf8('atomic property identity v1') }))
@@ -119,6 +123,7 @@ export function createDerivation({ blake3, syncables }) {
     const namespace = base + '/' + platform;
     const classId = resource =>
       namespace + '/classes/' + ontologyShortname(resource);
+
     for (const resource of Object.keys(doc.components.crudResources).sort()) {
       const declaration = withItemSchema(
         doc,
@@ -148,6 +153,7 @@ export function createDerivation({ blake3, syncables }) {
         required = [];
       const bindings = {};
       const constraints = {};
+
       for (const term of terms.filter(t => t.kind === 'property')) {
         const link = links.get(term.shortname);
         const datatype = link
@@ -182,6 +188,7 @@ export function createDerivation({ blake3, syncables }) {
         )
           constraints[id] = { enum: field.schema.enum };
       }
+
       const klass = {
         '@id': classId(resource),
         [atomic.isA]: [atomic.Class],
@@ -217,6 +224,7 @@ export function createDerivation({ blake3, syncables }) {
       schema.requiredFields[resource] = required;
       schema.requiredProperties[resource] = requires.slice();
     }
+
     return { files, index, schema };
   }
 

@@ -124,11 +124,13 @@ export function zipPluginJson(bytes) {
     const extra = bytes.readUInt16LE(at + 28);
     const name = bytes.toString('utf8', at + 30, at + 30 + nameLength);
     const start = at + 30 + nameLength + extra;
+
     if (name === 'plugin.json') {
       if (method !== 0) throw new Error('plugin.json is not stored');
 
       return JSON.parse(bytes.toString('utf8', start, start + size));
     }
+
     at = start + size;
   }
 
