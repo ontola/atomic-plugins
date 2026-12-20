@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-mirror-status",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+  "https://atomicdata.dev/properties/shortname": "syncable-mirror-status",
+  "https://atomicdata.dev/properties/name": "Mirror status",
+  "https://atomicdata.dev/properties/description": "Last acknowledged synchronization and pause state.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+}

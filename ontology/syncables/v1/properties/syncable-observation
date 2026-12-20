@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-observation",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-observation",
+  "https://atomicdata.dev/properties/shortname": "syncable-observation",
+  "https://atomicdata.dev/properties/name": "Syncable observation",
+  "https://atomicdata.dev/properties/description": "Typed field evidence and provenance retained for one rule run and entity.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+}

@@ -1,0 +1,37 @@
+{
+  "Platform": {
+    "collections": [],
+    "ontology": "https://atomicdata.dev/syncables/v1/core/platform",
+    "class": "https://atomicdata.dev/syncables/v1/classes/platform"
+  },
+  "Principal": {
+    "collections": [],
+    "ontology": "https://atomicdata.dev/syncables/v1/core/principal",
+    "class": "https://atomicdata.dev/syncables/v1/classes/principal"
+  },
+  "Collection": {
+    "collections": [],
+    "ontology": "https://atomicdata.dev/syncables/v1/core/collection",
+    "class": "https://atomicdata.dev/syncables/v1/classes/collection"
+  },
+  "Syncable record": {
+    "collections": [],
+    "ontology": "https://atomicdata.dev/syncables/v1/core/syncable-record",
+    "class": "https://atomicdata.dev/syncables/v1/classes/syncable-record"
+  },
+  "Linked record summary": {
+    "collections": [],
+    "ontology": "https://atomicdata.dev/syncables/v1/core/syncable-reference",
+    "class": "https://atomicdata.dev/syncables/v1/classes/syncable-reference"
+  },
+  "Syncable observation": {
+    "collections": [],
+    "ontology": "https://atomicdata.dev/syncables/v1/core/syncable-observation",
+    "class": "https://atomicdata.dev/syncables/v1/classes/syncable-observation"
+  },
+  "Sync rule run": {
+    "collections": [],
+    "ontology": "https://atomicdata.dev/syncables/v1/core/syncable-sync-run",
+    "class": "https://atomicdata.dev/syncables/v1/classes/syncable-sync-run"
+  }
+}

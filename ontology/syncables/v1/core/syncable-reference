@@ -1,0 +1,30 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/core/syncable-reference",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "core-syncable-reference",
+    "https://atomicdata.dev/properties/name": "Syncables / Linked record summary",
+    "https://atomicdata.dev/properties/description": "A catalog-declared linked record whose supplied data may be incomplete.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/classes/syncable-reference"
+    ],
+    "https://atomicdata.dev/properties/properties": []
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/classes/syncable-reference",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-reference",
+    "https://atomicdata.dev/properties/shortname": "syncable-reference",
+    "https://atomicdata.dev/properties/name": "Linked record summary",
+    "https://atomicdata.dev/properties/description": "A catalog-declared linked record whose supplied data may be incomplete.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/properties/name",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-source-config"
+    ]
+  }
+]

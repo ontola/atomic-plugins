@@ -10,151 +10,30 @@ import {
   ontologyShortname,
   prepareDocument,
 } from 'syncables/browser';
-import {
-  atomic as a,
-  DATATYPES,
-  root,
-} from '../../../ontology-kit/ontology.mjs';
+import { root } from '../../../ontology-kit/ontology.mjs';
+import { coreFiles } from '../../../ontology-kit/syncables-core.mjs';
+import { createDerivation, SYNCABLES } from '../../../ontology-kit/syncables-derive.mjs';
 
 const version = 'v1';
 // Syncables terms have one source, served at atomicdata.dev. The files under
 // ontology/syncables/v1/ are the published definitions, not the subjects.
-export const SYNCABLES = 'https://atomicdata.dev/syncables/' + version;
+// The derivation itself is ontology-kit/syncables-derive.mjs, which the
+// Syncables plugin's frame bundles too; the hand-defined core terms are in
+// ontology-kit/syncables-core.mjs.
+export { SYNCABLES };
 const catalog = 'catalog/2026-11-20-reference-links.json';
 const overlays = new URL('../../', import.meta.url);
 const pages = 'https://ontola.github.io/atomic-plugins/overlays/';
-const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-// Same three strings in JCS key order as @tomic/lib's propertyId.
-export function propertyId(ontology, shortname, datatype) {
-  if (!slug.test(shortname) || !DATATYPES.includes(datatype))
-    throw new Error('Invalid Property: ' + shortname + ' ' + datatype);
-  const bytes = Buffer.from(JSON.stringify({ datatype, ontology, shortname }));
-  const hash = blake3(bytes, {
-    context: Buffer.from('atomic property identity v1'),
-  });
-  return 'atomic:prop:' + Buffer.from(hash).toString('hex');
-}
-
-function collectFields(schema, fields = new Map()) {
-  for (const [name, field] of Object.entries(schema?.properties ?? {}))
-    fields.set(ontologyShortname(name), { name, schema: field });
-  for (const branch of schema?.allOf ?? []) collectFields(branch, fields);
-  return fields;
-}
-
-// Some enumerable resources declare the shape only on the item GET.
-// Address-only resources without collections are not item representations.
-function withItemSchema(doc, declaration) {
-  if (declaration.schema || !Object.keys(declaration.collections ?? {}).length)
-    return declaration;
-  const path = declaration.identity?.urlTemplate;
-  const schema =
-    doc.paths?.[path]?.get?.responses?.['200']?.content?.['application/json']
-      ?.schema;
-  if (!schema) throw new Error('Missing item schema for ' + path);
-  return { ...declaration, schema };
-}
-
-export function platformFiles(platform, document, base = SYNCABLES) {
-  if (!slug.test(platform)) throw new Error('Invalid platform ' + platform);
-  const files = new Map();
-  const index = Object.create(null);
-  if (!Object.keys(document.components?.crudResources ?? {}).length)
-    return { files, index };
-  const doc = prepareDocument(document);
-  const namespace = base + '/' + platform;
-  const classId = resource =>
-    namespace + '/classes/' + ontologyShortname(resource);
-  for (const resource of Object.keys(doc.components.crudResources).sort()) {
-    const declaration = withItemSchema(
-      doc,
-      doc.components.crudResources[resource],
-    );
-    const shortname = ontologyShortname(resource);
-    const path = platform + '/' + shortname;
-    if (files.has(path) || shortname === 'classes')
-      throw new Error('Duplicate or reserved resource ' + path);
-    const ontology = namespace + '/' + shortname;
-    // Equal field names can have different types in sibling resources.
-    const { terms } = deriveOntology({
-      ...doc,
-      components: {
-        ...doc.components,
-        crudResources: { [resource]: declaration },
-      },
-    });
-    const row = terms.find(t => t.kind === 'class');
-    const fields = collectFields(declaration.schema);
-    const links = new Map(
-      describeResourceFields(doc, resource).map(l => [l.property, l]),
-    );
-    const requires = [],
-      recommends = [],
-      properties = [];
-    const constraints = {};
-    for (const term of terms.filter(t => t.kind === 'property')) {
-      const link = links.get(term.shortname);
-      const datatype = link
-        ? 'https://atomicdata.dev/datatypes/' +
-          (link.cardinality === 'many' ? 'resourceArray' : 'atomicURL')
-        : term.datatype;
-      const id = propertyId(ontology, term.shortname, datatype);
-      const field = fields.get(term.shortname);
-      properties.push({
-        '@id': id,
-        [a.isA]: [a.Property],
-        [a.parent]: ontology,
-        [a.shortname]: term.shortname,
-        [a.name]: link?.field ?? field?.name ?? term.shortname,
-        [a.description]: term.description,
-        [a.datatype]: datatype,
-      });
-      // Derived links can be absent while the target row is still being synced.
-      (row.requires.includes(term.path) && !link ? requires : recommends).push(
-        id,
-      );
-      if (link?.targets.length === 1)
-        constraints[id] = { class: classId(link.targets[0].resource) };
-      if (
-        !link &&
-        Array.isArray(field?.schema?.enum) &&
-        field.schema.enum.length
-      )
-        constraints[id] = { enum: field.schema.enum };
-    }
-    const klass = {
-      '@id': classId(resource),
-      [a.isA]: [a.Class],
-      [a.parent]: ontology,
-      [a.shortname]: shortname,
-      [a.name]: resource,
-      [a.description]: row.description,
-      [a.requires]: requires.sort(),
-      [a.recommends]: recommends.sort(),
-    };
-    if (Object.keys(constraints).length) klass[a.constraints] = constraints;
-    const definition = {
-      '@id': ontology,
-      [a.isA]: [a.Ontology],
-      [a.shortname]: platform + '-' + shortname,
-      [a.name]: platform + ' / ' + resource,
-      [a.description]: row.description,
-      [a.classes]: [klass['@id']],
-      [a.properties]: properties.map(p => p['@id']).sort(),
-    };
-    // A hash is not an HTTP address. Include all named resources in the
-    // JSON-AD response at the Ontology URL, with a direct URL for the Class.
-    files.set(path, [definition, klass, ...properties]);
-    files.set(platform + '/classes/' + shortname, klass);
-    index[resource] = {
-      collections: Object.keys(declaration.collections ?? {}).sort(),
-      ontology,
-      class: klass['@id'],
-    };
-  }
-  return { files, index };
-}
+export const { propertyId, platformFiles } = createDerivation({
+  blake3,
+  syncables: {
+    prepareDocument,
+    deriveOntology,
+    describeResourceFields,
+    ontologyShortname,
+  },
+});
 
 async function source(url) {
   if (url.startsWith(pages))
@@ -182,6 +61,7 @@ export async function generate() {
     for (const [path, value] of platform.files) files.set(path, value);
   }
   files.set('index.json', index);
+  for (const [path, value] of coreFiles().files) files.set(path, value);
   return files;
 }
 

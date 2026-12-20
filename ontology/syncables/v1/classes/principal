@@ -1,0 +1,17 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/classes/principal",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/principal",
+  "https://atomicdata.dev/properties/shortname": "principal",
+  "https://atomicdata.dev/properties/name": "Principal",
+  "https://atomicdata.dev/properties/description": "An account of a Platform, or its anonymous public reader. Its Collections are tables under it.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "https://atomicdata.dev/properties/name",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-node-kind",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-source-config",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-source-key"
+  ]
+}

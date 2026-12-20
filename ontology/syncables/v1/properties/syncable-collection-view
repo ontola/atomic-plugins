@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-collection-view",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+  "https://atomicdata.dev/properties/shortname": "syncable-collection-view",
+  "https://atomicdata.dev/properties/name": "Syncable collection view",
+  "https://atomicdata.dev/properties/description": "Declarative columns and navigation for saved collection rows.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+}

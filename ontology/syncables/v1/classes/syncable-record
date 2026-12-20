@@ -1,0 +1,21 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/classes/syncable-record",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-record",
+  "https://atomicdata.dev/properties/shortname": "syncable-record",
+  "https://atomicdata.dev/properties/name": "Syncable record",
+  "https://atomicdata.dev/properties/description": "A record mirrored from a selected remote collection.",
+  "https://atomicdata.dev/properties/requires": [],
+  "https://atomicdata.dev/properties/recommends": [
+    "https://atomicdata.dev/properties/name",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-entity-table",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-node-kind",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-reference-diagnostics",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-reference-evidence",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-rule-memberships",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-source-config",
+    "https://atomicdata.dev/syncables/v1/properties/syncable-source-key"
+  ]
+}

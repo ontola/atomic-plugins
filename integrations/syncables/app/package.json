@@ -1,0 +1,28 @@
+{
+  "name": "@atomic-integrations/syncables",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Syncables: sync a provider collection from the integration catalog into an Atomic table, as a view-only plugin package",
+  "dependencies": {
+    "@noble/hashes": "^2.2.0",
+    "js-yaml": "~4.3.2",
+    "syncables": "0.32.0"
+  },
+  "atomicCertification": {
+    "owner": "Ontola",
+    "support": "experimental",
+    "apiVersion": "syncables-v1",
+    "capabilities": [
+      "syncables:read-collection"
+    ]
+  },
+  "pnpm": {
+    "overrides": {
+      "js-yaml": "~4.3.2"
+    }
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9"
+  }
+}

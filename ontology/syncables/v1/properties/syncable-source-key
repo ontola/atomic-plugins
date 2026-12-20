@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-source-key",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/principal",
+  "https://atomicdata.dev/properties/shortname": "syncable-source-key",
+  "https://atomicdata.dev/properties/name": "Syncable source identity",
+  "https://atomicdata.dev/properties/description": "Canonical proxy/platform/kind/remote binding, independent of Atomic parent.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+}

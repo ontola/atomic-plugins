@@ -115,3 +115,71 @@ test('build never replaces published files and check rejects stray files', async
   await writeFile(join(dir, 'extra'), '');
   await assert.rejects(publish(files, dir, true), /Unexpected file/);
 });
+
+test('core terms: one Ontology per Class, listed in core/index.json under plain URL ids', async () => {
+  const index = await json('core/index.json');
+  const prefix = SYNCABLES + '/';
+  const seen = new Set();
+  const named = new Set();
+  assert.deepEqual(Object.keys(index).sort(), [
+    'Collection',
+    'Linked record summary',
+    'Platform',
+    'Principal',
+    'Sync rule run',
+    'Syncable observation',
+    'Syncable record',
+  ]);
+  for (const [name, item] of Object.entries(index)) {
+    assert.match(
+      item.ontology,
+      /^https:\/\/atomicdata\.dev\/syncables\/v1\/core\/[a-z0-9-]+$/,
+    );
+    assert.match(
+      item.class,
+      /^https:\/\/atomicdata\.dev\/syncables\/v1\/classes\/[a-z0-9-]+$/,
+    );
+    const [ontology, row, ...fields] = await json(
+      item.ontology.slice(prefix.length),
+    );
+    assert.equal(ontology['@id'], item.ontology);
+    assert.deepEqual(ontology[a.classes], [item.class]);
+    assert.equal(row[a.name], name);
+    assert.deepEqual(row, await json(item.class.slice(prefix.length)));
+    assert.deepEqual(
+      ontology[a.properties],
+      fields.map(f => f['@id']),
+    );
+    for (const field of fields) {
+      assert.equal(field['@id'], prefix + 'properties/' + field[a.shortname]);
+      assert.equal(field[a.parent], item.ontology);
+      assert.deepEqual(field, await json('properties/' + field[a.shortname]));
+    }
+    for (const term of [ontology, row, ...fields]) {
+      assert.ok(!seen.has(term['@id']), term['@id']);
+      seen.add(term['@id']);
+    }
+    for (const id of [...row[a.requires], ...row[a.recommends]]) named.add(id);
+  }
+  for (const id of named)
+    assert.ok(
+      seen.has(id) ||
+        [
+          'https://atomicdata.dev/properties/name',
+          'https://atomicdata.dev/properties/shortname',
+          'https://atomicdata.dev/properties/description',
+        ].includes(id),
+      id,
+    );
+  // The ids atomic-server's Connect button writes (ontola/atomic-server#3074):
+  // a Platform, named by its `shortname`.
+  for (const id of [
+    'classes/platform',
+    'classes/principal',
+    'classes/collection',
+  ])
+    assert.ok(seen.has(prefix + id), id);
+  assert.ok(!seen.has(prefix + 'properties/platform-id'));
+  // index.json is published and immutable: core is not a platform there.
+  assert.equal((await json('index.json')).core, undefined);
+});

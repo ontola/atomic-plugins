@@ -1,0 +1,14 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/classes/syncable-observation",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-observation",
+  "https://atomicdata.dev/properties/shortname": "syncable-observation",
+  "https://atomicdata.dev/properties/name": "Syncable observation",
+  "https://atomicdata.dev/properties/description": "Retained provider evidence from one saved filter and run.",
+  "https://atomicdata.dev/properties/requires": [
+    "https://atomicdata.dev/syncables/v1/properties/syncable-observation"
+  ],
+  "https://atomicdata.dev/properties/recommends": []
+}

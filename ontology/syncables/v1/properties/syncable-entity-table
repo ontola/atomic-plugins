@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-entity-table",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-record",
+  "https://atomicdata.dev/properties/shortname": "syncable-entity-table",
+  "https://atomicdata.dev/properties/name": "Canonical entity collection",
+  "https://atomicdata.dev/properties/description": "Logical collection ownership, retained when a row is moved.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL"
+}

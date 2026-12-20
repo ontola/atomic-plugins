@@ -1,0 +1,85 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/core/collection",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "core-collection",
+    "https://atomicdata.dev/properties/name": "Syncables / Collection",
+    "https://atomicdata.dev/properties/description": "A table that syncs one resource type of a Principal from its Platform.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/classes/collection"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/syncables/v1/properties/syncable-collection-view",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-mirror-status",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-navigation-intents",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-open-target"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/classes/collection",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+    "https://atomicdata.dev/properties/shortname": "collection",
+    "https://atomicdata.dev/properties/name": "Collection",
+    "https://atomicdata.dev/properties/description": "A table that syncs one resource type of a Principal from its Platform.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/properties/name",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-collection-view",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-mirror-status",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-navigation-intents",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-node-kind",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-open-target",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-source-config",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-source-key"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-collection-view",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+    "https://atomicdata.dev/properties/shortname": "syncable-collection-view",
+    "https://atomicdata.dev/properties/name": "Syncable collection view",
+    "https://atomicdata.dev/properties/description": "Declarative columns and navigation for saved collection rows.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-mirror-status",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+    "https://atomicdata.dev/properties/shortname": "syncable-mirror-status",
+    "https://atomicdata.dev/properties/name": "Mirror status",
+    "https://atomicdata.dev/properties/description": "Last acknowledged synchronization and pause state.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-navigation-intents",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+    "https://atomicdata.dev/properties/shortname": "syncable-navigation-intents",
+    "https://atomicdata.dev/properties/name": "Syncable relationship navigation",
+    "https://atomicdata.dev/properties/description": "Declared relationship selections for native filtered navigation.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-open-target",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+    "https://atomicdata.dev/properties/shortname": "syncable-open-target",
+    "https://atomicdata.dev/properties/name": "Syncable open target",
+    "https://atomicdata.dev/properties/description": "A saved child table to open from a collection row.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL"
+  }
+]
