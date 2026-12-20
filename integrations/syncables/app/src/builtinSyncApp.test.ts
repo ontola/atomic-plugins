@@ -367,11 +367,11 @@ function setup(
   const request = vi.fn(async ({ path }: Request) => ({
     status: 200,
     headers: {} as Record<string, string>,
-    body: (path === 'v2/session'
+    body: (path === '/v2/session'
       ? { id: 7, label: 'Ada' }
-      : path === 'v2/me/teams'
+      : path === '/v2/me/teams'
         ? [team]
-        : path === 'v2/names/old-handle'
+        : path === '/v2/names/old-handle'
           ? { id: 100, handle: 'new-handle' }
           : path.endsWith('/workspaces')
             ? [workspace]
@@ -669,7 +669,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
       set.saves.some(save => save.subject === 'atomic:host-prepared-person'),
     ).toBe(false);
     expect(set.request.mock.calls.map(([call]) => call.path)).toEqual([
-      'v2/me/teams',
+      '/v2/me/teams',
     ]);
 
     for (const unresolved of [{ id: 18, type: 'Robot' }, { id: 18 }]) {
@@ -789,7 +789,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
     const element = document.createElement('div');
     await view({ root: element, store: set.store });
     expect(set.request.mock.calls.map(([call]) => call.path)).toEqual([
-      'v2/session',
+      '/v2/session',
     ]);
     expect(nodes(set.data, 'principal')).toHaveLength(1);
     expect(
@@ -856,7 +856,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
 
     expect(set.request.mock.calls.map(([request]) => request)).toEqual([
       expect.objectContaining({
-        path: 'v2/session',
+        path: '/v2/session',
         connectionId: 'new-oauth-slot',
       }),
     ]);
@@ -911,7 +911,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
     expect(element.textContent).toContain('Add account');
     expect(element.textContent).toContain('Public');
     expect(set.request.mock.calls.map(([request]) => request.path)).toEqual([
-      'v2/session',
+      '/v2/session',
     ]);
   });
 
@@ -1125,8 +1125,8 @@ describe('shared entity tables and independent saved filters', () => {
       await worker(set, workspaceTable, related.subject).refresh(),
     ).toMatchObject({ added: 0, rows: 1, incomplete: false });
     expect(set.request.mock.calls.map(([request]) => request.path)).toEqual([
-      'v2/names/old-handle',
-      'v2/names/new-handle/workspaces',
+      '/v2/names/old-handle',
+      '/v2/names/new-handle/workspaces',
     ]);
     const workspaces = nodes(set.data, 'record').filter(
       ([, props]) => config(props).resource === 'workspace',
@@ -1170,7 +1170,7 @@ describe('shared entity tables and independent saved filters', () => {
     );
     let fail = false;
     set.request.mockImplementation(async request => {
-      if (request.path === 'v2/me/workspaces')
+      if (request.path === '/v2/me/workspaces')
         return {
           status: 200,
           headers: {},
@@ -1880,7 +1880,7 @@ describe('shared entity tables and independent saved filters', () => {
       'Public tasks',
     );
     expect(set.request.mock.calls.map(([request]) => request.path)).toEqual([
-      'v2/public/one/two',
+      '/v2/public/one/two',
     ]);
     expect(set.request.mock.calls[0][0].connectionId).toBeUndefined();
     const saved = set.data.get(rule.subject)!;
@@ -2049,7 +2049,7 @@ describe('shared entity tables and independent saved filters', () => {
       incomplete: false,
     });
     expect(set.request.mock.calls.map(([request]) => request.path)).toEqual([
-      'v2/workspaces/200/tasks',
+      '/v2/workspaces/200/tasks',
     ]);
   });
 
@@ -2126,7 +2126,7 @@ describe('shared entity tables and independent saved filters', () => {
       },
     });
     expect(set.request.mock.calls.map(([request]) => request.path)).toEqual([
-      'v2/public/one/two',
+      '/v2/public/one/two',
     ]);
     expect(set.request.mock.calls[0][0].connectionId).toBeUndefined();
   });

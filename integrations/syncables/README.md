@@ -109,4 +109,4 @@ node integrations/syncables/app/package.mjs         # dist/syncables.zip, plugin
 node integrations/tooling/packages.mjs write syncables  # packages/syncables/<version>/syncables.zip + catalog pin
 ```
 
-`packages/syncables/0.1.0/syncables.zip` was 262,911 bytes on 20 Dec 2026.
+`packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.

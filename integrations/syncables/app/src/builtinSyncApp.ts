@@ -706,7 +706,8 @@ export function createSyncApp(
     const response = await store.proxy.request({
       platform: context.platform,
       ...(connectionId ? { connectionId } : {}),
-      path: url.pathname.slice(1),
+      // The host wants the provider path with its leading slash.
+      path: url.pathname,
       method,
       query,
       ...(body !== undefined ? { body } : {}),
