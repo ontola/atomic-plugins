@@ -12,7 +12,7 @@ import { readSelectionKey, type ReadSelection } from 'syncables/browser';
 import { entityTableKey, ruleSourceKey } from './builtinSyncIdentity.js';
 import { sourceKey } from './sourceKey.js';
 import { publishedPlatform } from './publishedSchema.js';
-import { syncablesSchema } from './syncablesTerms.js';
+import { SHORTNAME, syncablesSchema } from './syncablesTerms.js';
 
 const document = JSON.parse(
   readFileSync(
@@ -259,10 +259,10 @@ describe('preparePlatformContext', () => {
     },
   });
 
-  it('roots a Platform page at the Platform core created, by its platform id', async () => {
+  it('roots a Platform page at the Platform core created, by its shortname', async () => {
     expect(
       await preparePlatformContext(
-        platformStore({ [P['platform-id']]: 'pets' }),
+        platformStore({ [SHORTNAME]: 'pets' }),
         PLATFORM,
       ),
     ).toMatchObject({
@@ -275,13 +275,13 @@ describe('preparePlatformContext', () => {
     });
   });
 
-  it('refuses a Platform without a platform id, or one the proxy does not offer', async () => {
+  it('refuses a Platform without a shortname, or one the proxy does not offer', async () => {
     await expect(
       preparePlatformContext(platformStore({}), PLATFORM),
-    ).rejects.toThrow('names no platform id');
+    ).rejects.toThrow('names no service id');
     await expect(
       preparePlatformContext(
-        platformStore({ [P['platform-id']]: 'github' }),
+        platformStore({ [SHORTNAME]: 'github' }),
         PLATFORM,
       ),
     ).rejects.toThrow('does not offer github');

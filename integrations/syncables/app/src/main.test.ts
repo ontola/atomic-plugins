@@ -171,7 +171,7 @@ describe('the pages of a Platform and a Principal', () => {
   const props: Record<string, Record<string, unknown>> = {
     'did:ad:platform': {
       [IS_A]: [SYNC + 'classes/platform'],
-      [SYNC + 'properties/platform-id']: 'github',
+      'https://atomicdata.dev/properties/shortname': 'github',
     },
     'did:ad:principal': { [IS_A]: [SYNC + 'classes/principal'] },
     'did:ad:table': {

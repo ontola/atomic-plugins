@@ -6,11 +6,12 @@
   "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/platform",
   "https://atomicdata.dev/properties/shortname": "platform",
   "https://atomicdata.dev/properties/name": "Platform",
-  "https://atomicdata.dev/properties/description": "A service of the integration proxy, set up in a drive. Its accounts are Principals under it.",
+  "https://atomicdata.dev/properties/description": "A service of the integration proxy, set up in a drive. Its `shortname` is the id the proxy gives the service in its /catalog/apps list, for example `github`. Its accounts are Principals under it.",
   "https://atomicdata.dev/properties/requires": [
-    "https://atomicdata.dev/syncables/v1/properties/platform-id"
+    "https://atomicdata.dev/properties/shortname"
   ],
   "https://atomicdata.dev/properties/recommends": [
+    "https://atomicdata.dev/properties/description",
     "https://atomicdata.dev/properties/name"
   ]
 }

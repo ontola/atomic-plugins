@@ -31,8 +31,9 @@ describe('Syncables core terms', () => {
     expect(syncablesSchema.classes.platform).toBe(
       'https://atomicdata.dev/syncables/v1/classes/platform',
     );
-    expect(syncablesSchema.properties['platform-id']).toBe(
-      'https://atomicdata.dev/syncables/v1/properties/platform-id',
-    );
+    // atomic-server#3074's Connect names a Platform by its `shortname`.
+    expect(
+      (syncablesSchema.properties as Record<string, string>)['platform-id'],
+    ).toBeUndefined();
   });
 });

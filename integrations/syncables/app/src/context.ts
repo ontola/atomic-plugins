@@ -14,7 +14,7 @@
  *
  * Three pages (Michiel, 17 Dec 2026, atomic-server#2972):
  * - a Platform (`preparePlatformContext`), the resource core's Connect button
- *   creates in the drive root, named by its `platform-id`;
+ *   creates in the drive root, named by its `shortname`;
  * - a Principal under it (`preparePrincipalContext`), one connected account;
  * - a collection table under that (`prepareSyncContext`, `kind:
  *   'collection'`) and its saved filters (`rules.ts`): the one named by
@@ -31,7 +31,7 @@ import {
   parseSyncableSourceKey,
   sourceConfigMatchesKey,
 } from './syncableSource.js';
-import { syncablesSchema } from './syncablesTerms.js';
+import { SHORTNAME, syncablesSchema } from './syncablesTerms.js';
 import { isPlainObject } from './util.js';
 
 /** The part of a drive app's `store` the context is read from. */
@@ -249,9 +249,9 @@ export async function preparePlatformContext(
   const resource = await store.getResource(subject);
   if (resource.error)
     throw new Error(`The service cannot be read: ${resource.error}`);
-  const id = resource.get(syncablesSchema.properties['platform-id']);
+  const id = resource.get(SHORTNAME);
   if (typeof id !== 'string' || !id)
-    throw new Error('This service names no platform id');
+    throw new Error('This service names no service id (shortname)');
   const list = store.proxy?.platforms;
   if (!list)
     throw new Error('This Atomic Server cannot list integration services yet');

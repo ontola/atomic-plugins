@@ -17,12 +17,12 @@ Michiel's design of 17 Dec 2026 (ontola/atomic-server#2972, comment
 7807767083), and the shared contract of 20 Dec 2026:
 
 1. Apps, Services lists the proxy's services (`/catalog/apps`). Its Connect
-   button finds the catalog entry with `service-connector` (this one, which
+   button finds the catalog entry with `service-class` (this one, which
    is `listed: false`: nobody installs it by hand), installs it or reuses the
    drive's Installation, creates a **Platform** in the drive root
    (`isA` `https://atomicdata.dev/syncables/v1/classes/platform`, `name` the
-   service's name, `.../properties/platform-id` the proxy's service id) and
-   adds the Installation's agent to its `write`. Core never names Syncables.
+   service's name, `shortname` the proxy's service id) and adds the
+   Installation's agent to its `write` (ontola/atomic-server#3074). Core never names Syncables.
 2. `plugin.json`'s `viewClasses` (ontola/atomic-server#3019) make this
    plugin the default page of a Platform and a **Principal**
    (`store.getData()` is then `{ resource }`). There is no other entry point:
@@ -51,7 +51,7 @@ generator in `overlays/scripts/syncables-schema/`:
   the catalog document. The frame derives them with the generator's own
   `ontology-kit/syncables-derive.mjs`, so its ids cannot drift from `ontology/syncables/v1/<platform>/`;
 - the core terms (`classes/platform`, `classes/principal`,
-  `classes/collection`, `properties/platform-id` and the `syncable-*`
+  `classes/collection` and the `syncable-*`
   metadata the frame keeps), defined once in `ontology-kit/syncables-core.mjs` and published under
   `ontology/syncables/v1/core/`, `classes/` and `properties/`, indexed by
   `core/index.json`. `index.json` is published and immutable, so they are not

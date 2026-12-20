@@ -293,7 +293,7 @@ on `main` is never changed or deleted; CI's `packages.mjs check --published
 origin/main` enforces that. The zip's `plugin.json` must carry the entry's
 shortname and version. The one entry today is `syncables`: `enabled: true`
 but `listed: false`, installed only by a service's Connect button through its
-`service-connector` field. See
+`service-class` field. See
 [Publishing a packaged plugin](integrations/README.md#publishing-a-packaged-plugin).
 
 ## ontology/ and ontology-kit/

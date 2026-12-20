@@ -411,13 +411,13 @@ every pinned zip is served with its integrity.
 by id. Use it for a plugin that something else installs, such as Syncables,
 which a service's Connect button installs and a person never adds by hand.
 
-`service-connector` (a JSON object with `platform-class` and
-`platform-id-property`, both URLs) marks the package that connects the
+`service-class` (an https class URL) marks the package that connects the
 integration proxy's services. A host's Connect button on a service uses the
 first entry that has it, whatever `listed` says: it installs or reuses that
-Installation, creates a resource of `platform-class` in the drive root whose
-`platform-id-property` is the service's id, gives the Installation's agent
-`write` on it and opens it. `packages.mjs check` checks the field's shape.
+Installation, creates a resource of that class in the drive root with the
+service's id as `shortname`, its name and description, and the
+Installation's agent in `write`, and opens it. `packages.mjs check` checks
+that the field is an https URL.
 
 ## Syncing a table the app didn't make
 

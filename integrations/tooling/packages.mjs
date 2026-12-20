@@ -48,7 +48,7 @@ export const terms = {
   package: `${P}plugin-package`,
   integrity: `${P}plugin-package-integrity`,
   module: `${P}app-module`,
-  connector: `${P}service-connector`,
+  serviceClass: `${P}service-class`,
 };
 
 /** The committed zip of one plugin version, relative to the repository root. */
@@ -153,23 +153,12 @@ export function staticProblems(entry, base = root) {
     );
   if (!/^sha384-[A-Za-z0-9+/]+={0,2}$/.test(entry[terms.integrity] ?? ''))
     problems.push(`${id}: plugin-package-integrity must be a sha384 SRI hash`);
-  const connector = entry[terms.connector];
+  const serviceClass = entry[terms.serviceClass];
   if (
-    connector !== undefined &&
-    !(
-      connector &&
-      typeof connector === 'object' &&
-      ['platform-class', 'platform-id-property'].every(
-        key =>
-          typeof connector[key] === 'string' &&
-          /^https:\/\/\S+$/.test(connector[key]),
-      ) &&
-      Object.keys(connector).length === 2
-    )
+    serviceClass !== undefined &&
+    !(typeof serviceClass === 'string' && /^https:\/\/\S+$/.test(serviceClass))
   )
-    problems.push(
-      `${id}: service-connector needs exactly platform-class and platform-id-property, both https URLs`,
-    );
+    problems.push(`${id}: service-class must be an https class URL`);
   if (entry[terms.package] !== packageUrl(id, version))
     problems.push(
       `${id}: plugin-package is ${entry[terms.package]}, expected ${packageUrl(id, version)}`,

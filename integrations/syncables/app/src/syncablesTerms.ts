@@ -1,8 +1,9 @@
 // @wc-ignore-file
 /**
  * The Syncables core terms this app reads and writes: the Platform,
- * Principal and Collection classes, the platform id, and the metadata kept on
- * a collection table and its rows. They are defined once, in
+ * Principal and Collection classes, and the metadata kept on a collection
+ * table and its rows. A Platform's service id is its `shortname`
+ * (`SHORTNAME`), an Atomic term. They are defined once, in
  * `ontology-kit/syncables-core.mjs`, which the #776 generator
  * publishes under `ontology/syncables/v1/core/`, `classes/` and
  * `properties/`. Their ids are fixed URLs under
@@ -16,8 +17,10 @@ import {
   corePropertyId,
 } from '../../../../ontology-kit/syncables-core.mjs';
 
+/** Where a Platform keeps the proxy's service id (atomic-server#3074). */
+export const SHORTNAME = 'https://atomicdata.dev/properties/shortname';
+
 export const SYNCABLES_PROPERTIES = [
-  'platform-id',
   'syncable-collection-view',
   'syncable-entity-table',
   'syncable-mirror-status',

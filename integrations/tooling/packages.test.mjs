@@ -129,10 +129,10 @@ test("the zip's plugin.json must carry the entry's name and version", async () =
   );
 });
 
-test('an entry is a drive app or a package, with a sha384 pin and a well-formed connector', async () => {
+test('an entry is a drive app or a package, with a sha384 pin and an https service-class', async () => {
   const base = fixture(ZIP, '0.1.0', {
     [terms.module]: 'https://example.com/ui.js',
-    [terms.connector]: { 'platform-class': 'not a url' },
+    [terms.serviceClass]: 'not a url',
   });
   await write({ base, install: false });
   const [entry] = JSON.parse(
@@ -148,5 +148,5 @@ test('an entry is a drive app or a package, with a sha384 pin and a well-formed 
 
   assert.match(problems, /not both/);
   assert.match(problems, /must be a sha384 SRI hash/);
-  assert.match(problems, /service-connector needs exactly/);
+  assert.match(problems, /service-class must be an https class URL/);
 });

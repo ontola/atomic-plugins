@@ -29,7 +29,7 @@
       "https://atomicdata.dev/integrations/properties/plugin-package",
       "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
       "https://atomicdata.dev/integrations/properties/listed",
-      "https://atomicdata.dev/integrations/properties/service-connector"
+      "https://atomicdata.dev/integrations/properties/service-class"
     ]
   },
   {
@@ -65,7 +65,7 @@
       "https://atomicdata.dev/integrations/properties/plugin-package",
       "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
       "https://atomicdata.dev/integrations/properties/listed",
-      "https://atomicdata.dev/integrations/properties/service-connector"
+      "https://atomicdata.dev/integrations/properties/service-class"
     ]
   },
   {
@@ -99,14 +99,14 @@
     "https://atomicdata.dev/properties/description": "Whether the Apps page shows this entry as a card. Defaults to true. False is for a plugin that something else installs by its id, such as the plugin behind a service's Connect button, which a person should never install by hand. Such an entry still needs `enabled` to be installable at all."
   },
   {
-    "@id": "https://atomicdata.dev/integrations/properties/service-connector",
+    "@id": "https://atomicdata.dev/integrations/properties/service-class",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/classes/Property"
     ],
     "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/integrations/ontology/catalog",
-    "https://atomicdata.dev/properties/shortname": "service-connector",
-    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json",
-    "https://atomicdata.dev/properties/description": "Marks the plugin package that connects the services the integration proxy offers (its `/catalog/apps` ids), so a host's Connect button on a service can install it without naming it. A JSON object with two class and property URLs: `platform-class`, the class of the resource the host creates for a connected service, and `platform-id-property`, the property on it that holds the proxy's service id. The host installs or reuses the drive's Installation of this entry, creates that resource in the drive root, gives the Installation's agent write on it and opens it; the package's view takes it from there. Only on an entry with `plugin-package`; a host uses the first such entry, listed or not."
+    "https://atomicdata.dev/properties/shortname": "service-class",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string",
+    "https://atomicdata.dev/properties/description": "Marks the plugin package that connects the services the integration proxy offers (its `/catalog/apps` ids): the https URL of the class of the resource a host's Connect button on a service makes. The host installs or reuses the drive's Installation of this entry and creates one resource of this class in the drive root, with the service's id as `shortname`, its name and description, and the Installation's agent in `write`; the package's view for the class takes it from there. Only on an entry with `plugin-package`; a host uses the first such entry, listed or not."
   },
   {
     "@id": "https://atomicdata.dev/integrations/properties/capabilities",
@@ -644,10 +644,7 @@
     "https://atomicdata.dev/integrations/properties/limitation": "Installed by a service's Connect button on the Apps page, never by hand: core creates the service in the drive root and opens it here. A sync runs in the open view and stops when it closes; there is no background sync yet. Reads only: nothing is written back to the service. The terms under https://atomicdata.dev/syncables/v1 resolve once atomicdata.dev serves the refreshed vocabulary. Unit-tested only: not yet verified against a live account or the real integration proxy.",
     "https://atomicdata.dev/integrations/properties/version": "0.1.0",
     "https://atomicdata.dev/integrations/properties/plugin-package": "https://ontola.github.io/atomic-plugins/packages/syncables/0.1.0/syncables.zip",
-    "https://atomicdata.dev/integrations/properties/plugin-package-integrity": "sha384-Q0vqWrmnYdUBTGAfafFA/bISdJwbqmF9iin1AfpgrXcFmvIC+mRYNP8NUeVucjWs",
-    "https://atomicdata.dev/integrations/properties/service-connector": {
-      "platform-class": "https://atomicdata.dev/syncables/v1/classes/platform",
-      "platform-id-property": "https://atomicdata.dev/syncables/v1/properties/platform-id"
-    }
+    "https://atomicdata.dev/integrations/properties/plugin-package-integrity": "sha384-/W5bmIH5wS3tibIStRbQ2Zl1qMsdc2UMca/ax5BmmPOA29i8uV9STvpLsGpXkPmD",
+    "https://atomicdata.dev/integrations/properties/service-class": "https://atomicdata.dev/syncables/v1/classes/platform"
   }
 ]

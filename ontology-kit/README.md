@@ -63,8 +63,9 @@ The derivation itself is `ontology-kit/syncables-derive.mjs`,
 which imports nothing (the caller passes BLAKE3 and the `syncables/browser`
 functions), so the Syncables plugin's frame bundles the same code. The
 terms no provider document defines are hand-kept in `syncables-core.mjs`: the
-`platform`, `principal` and `collection` Classes, `platform-id`, and the
-`syncable-*` metadata the plugin keeps. Their ids are plain URLs
+`platform`, `principal` and `collection` Classes and the
+`syncable-*` metadata the plugin keeps (a Platform's service id is its
+`shortname`). Their ids are plain URLs
 (`<namespace>/classes/<name>`, `<namespace>/properties/<name>`), because
 atomic-server's Connect button writes them by name. Each core Class has an
 Ontology at `<namespace>/core/<class>` holding it and the Properties it

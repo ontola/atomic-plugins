@@ -163,17 +163,23 @@ test('core terms: one Ontology per Class, listed in core/index.json under plain 
   }
   for (const id of named)
     assert.ok(
-      seen.has(id) || id === 'https://atomicdata.dev/properties/name',
+      seen.has(id) ||
+        [
+          'https://atomicdata.dev/properties/name',
+          'https://atomicdata.dev/properties/shortname',
+          'https://atomicdata.dev/properties/description',
+        ].includes(id),
       id,
     );
-  // The ids atomic-server's Connect button writes (contract of 20 Dec 2026).
+  // The ids atomic-server's Connect button writes (ontola/atomic-server#3074):
+  // a Platform, named by its `shortname`.
   for (const id of [
     'classes/platform',
     'classes/principal',
     'classes/collection',
-    'properties/platform-id',
   ])
     assert.ok(seen.has(prefix + id), id);
+  assert.ok(!seen.has(prefix + 'properties/platform-id'));
   // index.json is published and immutable: core is not a platform there.
   assert.equal((await json('index.json')).core, undefined);
 });
