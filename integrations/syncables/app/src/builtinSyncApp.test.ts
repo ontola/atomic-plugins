@@ -53,7 +53,9 @@ const properties = Object.fromEntries(
   ].map(name => ['syncable-' + name, 'atomic:' + name]),
 );
 const classes = {
-  'syncable-principal': 'atomic:principal',
+  platform: 'atomic:platform',
+  principal: 'atomic:principal',
+  collection: 'atomic:collection',
   'syncable-record': 'atomic:record',
   'syncable-reference': 'atomic:reference',
   'syncable-observation': 'atomic:observation-class',
@@ -880,7 +882,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
     expect(element.querySelector('[role="alert"]')?.textContent).toContain(
       'Could not install the connected account',
     );
-    expect(element.textContent).toContain('Connect account');
+    expect(element.textContent).toContain('Add account');
     expect(element.textContent).toContain('Public');
     const account = [...element.querySelectorAll('button')].find(
       button => button.textContent === 'Ada',
@@ -906,7 +908,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
     expect(element.querySelector('[role="alert"]')?.textContent).toContain(
       '503',
     );
-    expect(element.textContent).toContain('Connect account');
+    expect(element.textContent).toContain('Add account');
     expect(element.textContent).toContain('Public');
     expect(set.request.mock.calls.map(([request]) => request.path)).toEqual([
       'v2/session',
@@ -2263,12 +2265,16 @@ describe('shared entity tables and independent saved filters', () => {
 
     const principals = nodes(set.data, 'principal');
 
+    // A Principal is the plugin's page (viewClasses), not a Table.
     expect(principals).toHaveLength(1);
-    expect(
-      (principals[0][1][P + 'table-views'] as string[]).map(
-        definition => set.data.get(definition)![P + 'view-kind'],
-      ),
-    ).toContain('syncable-collection');
+    expect(principals[0][1][P + 'isA']).toEqual([classes.principal]);
+    expect(principals[0][1][P + 'table-views']).toBeUndefined();
+
+    for (const [, row] of nodes(set.data, 'collection'))
+      expect(row[P + 'isA']).toEqual([
+        'https://atomicdata.dev/classes/Table',
+        classes.collection,
+      ]);
   });
 
   it('makes the Sync tab a View of this drive app when it knows its subject', async () => {
@@ -2289,13 +2295,6 @@ describe('shared entity tables and independent saved filters', () => {
           )
           .map(definition => definition[P + 'view-kind']),
       ).toEqual(['table', 'did:ad:syncables-app']);
-
-    const [[, principalTable]] = nodes(set.data, 'principal');
-    expect(
-      (principalTable[P + 'table-views'] as string[]).map(
-        definition => set.data.get(definition)![P + 'view-kind'],
-      ),
-    ).toEqual(['table', 'did:ad:syncables-app']);
   });
 
   it('opens saved-filter controls without provider reads and pauses only the selected rule', async () => {

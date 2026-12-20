@@ -5,7 +5,9 @@
  * `build.mjs` bundles. No `plugin.wasm`: nothing of Syncables runs on the
  * server. Every Installation of the Release shares this one `ui.js`, and a
  * table shows it as a tab through a View whose `view-kind` is the
- * Installation (ontola/atomic-server#2974).
+ * Installation (ontola/atomic-server#2974). `viewClasses`
+ * (ontola/atomic-server#3019) makes the view the default page of a Platform
+ * and a Principal; a Collection is a Table and keeps the host's table page.
  *
  *   node integrations/syncables/app/package.mjs [--outfile path]
  *
@@ -17,6 +19,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from './build.mjs';
+import { coreClassId } from '../../../ontology-kit/syncables-core.mjs';
 
 const path = relative => fileURLToPath(new URL(relative, import.meta.url));
 
@@ -35,9 +38,12 @@ export function pluginJson() {
       {
         permission: 'custom-view',
         reason:
-          'Its Sync tab on a table shows the source, its saved filters and sync runs.',
+          'It shows a connected service and its accounts, and a Sync tab on each synced table with its saved filters and sync runs.',
       },
     ],
+    viewClasses: ['platform', 'principal', 'collection'].map(name =>
+      coreClassId(name),
+    ),
   };
 }
 

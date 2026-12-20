@@ -12,10 +12,14 @@
  * and the row vocabulary is derived from the document (`publishedSchema.ts`).
  * A table bound with drive-local terms has no binding here.
  *
- * Covered: a collection table (`kind: 'collection'`) and its saved filters
- * (`rules.ts`): the one named by `options.rule`, or the only one there is.
- * Not yet: platform setup, principal apps and flat adoption; they need the
- * table UI that is still to move (README, "State of the move").
+ * Three pages (Michiel, 17 Dec 2026, atomic-server#2972):
+ * - a Platform (`preparePlatformContext`), the resource core's Connect button
+ *   creates in the drive root, named by its `platform-id`;
+ * - a Principal under it (`preparePrincipalContext`), one connected account;
+ * - a collection table under that (`prepareSyncContext`, `kind:
+ *   'collection'`) and its saved filters (`rules.ts`): the one named by
+ *   `options.rule`, or the only one there is.
+ * Not covered: flat adoption.
  */
 import yaml from 'js-yaml';
 import type { OpenApiDocument, QuerySelection } from 'syncables/browser';
@@ -33,7 +37,9 @@ import { isPlainObject } from './util.js';
 /** The part of a drive app's `store` the context is read from. */
 export interface ContextStore extends Pick<RuleStore, 'query'> {
   getData(): Promise<
-    { table: string; rowClass?: string; view?: string } | undefined
+    | { table: string; rowClass?: string; view?: string; resource?: undefined }
+    | { resource: string; table?: undefined }
+    | undefined
   >;
   /** This app's subject (`store.getApp()`). */
   getApp?(): Promise<string>;
@@ -94,9 +100,9 @@ function validDocument(value: unknown): OpenApiDocument {
 
 export async function prepareSyncContext(
   store: ContextStore,
-  options: { rule?: string } = {},
+  options: { rule?: string; table?: string } = {},
 ): Promise<SyncAppViewContext & { savedFilters?: SavedFilter[] }> {
-  const data = await store.getData();
+  const data = options.table ? { table: options.table } : await store.getData();
   if (!data?.table) throw new Error('This app is not pointed at a table');
 
   const table = await store.getResource(data.table);
@@ -215,39 +221,92 @@ async function loadPlatform(store: ContextStore, platform: string) {
   };
 }
 
+const base = (context: {
+  subject: string;
+  platform: string;
+  proxyOrigin: string;
+  kind: 'platform' | 'principal';
+}) => ({
+  ...context,
+  // The frame never names its drive; the host scopes every read and write.
+  drive: '',
+  proxyTransport: 'host' as const,
+  schema: {
+    classes: { ...syncablesSchema.classes },
+    properties: { ...syncablesSchema.properties },
+  },
+  collectionsNeedPreparation: false,
+});
+
 /**
- * The app on its own page, set to one service of the person's integration
- * proxy: connect accounts there and open their collections. Everything it
- * creates lives under the app (its Installation), which its writeScope covers.
+ * A Platform's page: its accounts, and "Add account". Principals are created
+ * under the Platform, which core lets the Installation's agent write.
  */
 export async function preparePlatformContext(
   store: ContextStore,
-  platform: { id: string; origin: string },
+  subject: string,
 ): Promise<SyncAppViewContext> {
+  const resource = await store.getResource(subject);
+  if (resource.error)
+    throw new Error(`The service cannot be read: ${resource.error}`);
+  const id = resource.get(syncablesSchema.properties['platform-id']);
+  if (typeof id !== 'string' || !id)
+    throw new Error('This service names no platform id');
+  const list = store.proxy?.platforms;
+  if (!list)
+    throw new Error('This Atomic Server cannot list integration services yet');
+  const { origin, platforms } = await list();
+  if (!platforms.some(platform => platform.id === id))
+    throw new Error(`The integration proxy at ${origin} does not offer ${id}`);
+  const { document, querySelection, apiSchema } = await loadPlatform(store, id);
   const app = await store.getApp?.();
-  if (typeof app !== 'string' || !app)
-    throw new Error('This host does not name the app');
-  const { document, querySelection, apiSchema } = await loadPlatform(
-    store,
-    platform.id,
-  );
 
   return {
-    subject: app,
-    drive: '',
-    proxyTransport: 'host',
-    schema: {
-      classes: { ...syncablesSchema.classes },
-      properties: { ...syncablesSchema.properties },
-    },
-    platform: platform.id,
-    proxyOrigin: platform.origin,
-    kind: 'platform',
-    appSubject: app,
+    ...base({ subject, platform: id, proxyOrigin: origin, kind: 'platform' }),
+    ...(typeof app === 'string' && app ? { appSubject: app } : {}),
     document,
     ...(querySelection ? { querySelection } : {}),
     apiSchema,
-    collectionsNeedPreparation: false,
+  };
+}
+
+/** A Principal's page: its Collections, and a picker to add one. */
+export async function preparePrincipalContext(
+  store: ContextStore,
+  subject: string,
+): Promise<SyncAppViewContext> {
+  const resource = await store.getResource(subject);
+  if (resource.error)
+    throw new Error(`The account cannot be read: ${resource.error}`);
+  const config = parseSyncableSourceConfig(
+    resource.get(syncablesSchema.properties['syncable-source-config']),
+  );
+  if (config.version !== 2)
+    throw new Error('This account has no Syncables source binding');
+  const { document, querySelection, apiSchema } = await loadPlatform(
+    store,
+    config.platform,
+  );
+  const app = await store.getApp?.();
+
+  return {
+    ...base({
+      subject,
+      platform: config.platform,
+      proxyOrigin: config.proxyOrigin,
+      kind: 'principal',
+    }),
+    principal: config.principal,
+    ...(config.connectionId ? { connectionId: config.connectionId } : {}),
+    ...(config.principal.kind === 'public' ? { mode: 'public' as const } : {}),
+    ...(config.principal.kind === 'authenticated' &&
+    config.principal.clientContext
+      ? { clientContext: config.principal.clientContext }
+      : {}),
+    ...(typeof app === 'string' && app ? { appSubject: app } : {}),
+    document,
+    ...(querySelection ? { querySelection } : {}),
+    apiSchema,
   };
 }
 

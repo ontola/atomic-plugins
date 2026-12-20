@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-reference-diagnostics",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-record",
+  "https://atomicdata.dev/properties/shortname": "syncable-reference-diagnostics",
+  "https://atomicdata.dev/properties/name": "Linked record diagnostics",
+  "https://atomicdata.dev/properties/description": "Unresolved catalog-declared linked fields retained alongside raw provider evidence.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+}

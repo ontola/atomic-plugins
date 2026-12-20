@@ -28,6 +28,8 @@ function publishedFiles(platform: string): Map<string, unknown> {
 
 describe('publishedPlatform', () => {
   it('derives exactly the terms #776 published for Pets', () => {
+    // syncables-derive.mjs is the generator's own code; this checks the bundled copies
+    // of BLAKE3 and syncables/browser give the same bytes.
     const document = json('overlays/pets-demo/1.0.0/openapi.json') as Record<
       string,
       unknown

@@ -11,6 +11,12 @@
  *   proxy's catalog document.
  * - `execution` uses the host's background runner when it has one, and
  *   otherwise runs the sync in this frame while the view stays open.
+ * - Pages: the package's `viewClasses` make it the default view of a
+ *   Platform and a Principal (`store.getData()` is then `{ resource }`), and
+ *   a View whose `view-kind` is the Installation makes it a collection
+ *   table's Sync tab (`{ table }`). A Collection is a Table, which keeps the
+ *   host's own table page. There is no page of the plugin's own: core's
+ *   Connect button creates the Platform (atomic-server#2972, 17 Dec 2026).
  * - Saved filters: the module used to be opened once per filter, as that
  *   filter's table tab. Here one view serves the table, so it remembers the
  *   chosen filter as a browser-local preference, offers a choice when there
@@ -25,6 +31,7 @@ import {
 } from './builtinSyncApp.js';
 import {
   preparePlatformContext,
+  preparePrincipalContext,
   prepareSyncContext,
   type ContextStore,
   type SavedFilter,
@@ -48,7 +55,7 @@ export type HostStore = Omit<SyncAppStore, 'getContext' | 'execution' | 'ui'> &
 type PreparedContext = SyncAppViewContext & { savedFilters?: SavedFilter[] };
 
 const RULE_PREFERENCE = 'syncables:rule:';
-const PLATFORM_PREFERENCE = 'syncables:platform';
+const IS_A = 'https://atomicdata.dev/properties/isA';
 const mirrorStatus = syncablesSchema.properties['syncable-mirror-status'];
 const sourceConfig = syncablesSchema.properties['syncable-source-config'];
 const PARENT = 'https://atomicdata.dev/properties/parent';
@@ -61,8 +68,25 @@ export async function view({
   store: HostStore;
 }): Promise<void> {
   const data = await store.getData();
-  if (!data?.table) return home(root, store);
-  const preference = RULE_PREFERENCE + data.table;
+  let table = data?.table;
+
+  if (!table && data?.resource) {
+    const page = await pageKind(store, data.resource);
+    if (page === 'platform' || page === 'principal')
+      return resourcePage(root, store, { kind: page, subject: data.resource });
+    if (page === 'collection') table = data.resource;
+  }
+
+  if (!table) {
+    const note = root.ownerDocument.createElement('p');
+    note.textContent =
+      'Open a service from Apps, Services to connect it. Syncables has no page of its own.';
+    root.replaceChildren(note);
+
+    return;
+  }
+
+  const preference = RULE_PREFERENCE + table;
 
   const render = async (): Promise<void> => {
     const preferences = (await store.ui.getPreferences?.()) ?? {};
@@ -72,7 +96,11 @@ export async function view({
       await render();
     };
 
-    const sync = syncStore(store, { rule: preferences[preference], select });
+    const sync = syncStore(store, {
+      rule: preferences[preference],
+      table,
+      select,
+    });
     root.replaceChildren();
     await syncView({ root, store: sync });
     const context = (await sync.getContext()) as PreparedContext;
@@ -83,85 +111,37 @@ export async function view({
   await render();
 }
 
-/**
- * The app on its own page: choose a service of the person's integration
- * proxy, then connect accounts and open their collections there. The choice
- * is a browser-local preference.
- */
-async function home(root: HTMLElement, store: HostStore): Promise<void> {
-  const doc = root.ownerDocument;
-  const list = store.proxy.platforms;
+/** Which of the three Syncables classes a page's resource is. */
+export async function pageKind(
+  store: Pick<HostStore, 'getResource'>,
+  subject: string,
+): Promise<'platform' | 'principal' | 'collection' | undefined> {
+  const resource = await store.getResource(subject);
+  const isA = resource.get(IS_A);
+  const classes = Array.isArray(isA) ? isA : [];
 
-  if (!list) {
-    const note = doc.createElement('p');
-    note.textContent =
-      'This Atomic Server cannot list integration services for apps yet.';
-    root.replaceChildren(note);
+  for (const kind of ['collection', 'principal', 'platform'] as const)
+    if (classes.includes(syncablesSchema.classes[kind])) return kind;
 
-    return;
+  return undefined;
+}
+
+/** A Platform's or a Principal's page. */
+async function resourcePage(
+  root: HTMLElement,
+  store: HostStore,
+  page: { kind: 'platform' | 'principal'; subject: string },
+): Promise<void> {
+  try {
+    await syncView({ root, store: syncStore(store, { page }) });
+  } catch (error) {
+    const failure = root.ownerDocument.createElement('p');
+    failure.setAttribute('role', 'alert');
+    failure.textContent = `Could not open this ${
+      page.kind === 'platform' ? 'service' : 'account'
+    }: ${error instanceof Error ? error.message : String(error)}`;
+    root.replaceChildren(failure);
   }
-
-  const { origin, platforms } = await list();
-  const preferences = (await store.ui.getPreferences?.()) ?? {};
-  let chosen: string | undefined = preferences[PLATFORM_PREFERENCE];
-  if (!platforms.some(platform => platform.id === chosen)) chosen = undefined;
-
-  const choose = async (id: string | undefined) => {
-    await store.ui.setPreference?.(PLATFORM_PREFERENCE, id ?? null);
-    chosen = id;
-    await render();
-  };
-
-  const render = async () => {
-    root.replaceChildren();
-
-    if (!chosen) {
-      const heading = doc.createElement('h2');
-      heading.textContent = 'Choose a service';
-      root.append(heading);
-
-      if (!platforms.length) {
-        const none = doc.createElement('p');
-        none.textContent = `The integration proxy at ${origin} offers no services.`;
-        root.append(none);
-      }
-
-      for (const platform of platforms) {
-        const button = doc.createElement('button');
-        button.type = 'button';
-        button.textContent = platform.name;
-        if (platform.description) button.title = platform.description;
-        button.addEventListener('click', () => void choose(platform.id));
-        root.append(button);
-      }
-
-      return;
-    }
-
-    const id = chosen;
-    const sync = syncStore(store, {
-      platform: { id, origin },
-    });
-
-    try {
-      await syncView({ root, store: sync });
-    } catch (error) {
-      const failure = doc.createElement('p');
-      failure.setAttribute('role', 'alert');
-      failure.textContent = `Could not open ${id}: ${
-        error instanceof Error ? error.message : String(error)
-      }`;
-      root.replaceChildren(failure);
-    }
-
-    const change = doc.createElement('button');
-    change.type = 'button';
-    change.textContent = 'Choose another service';
-    change.addEventListener('click', () => void choose(undefined));
-    root.prepend(change);
-  };
-
-  await render();
 }
 
 /** A choice of saved filter, when the table has more than one. */
@@ -206,16 +186,22 @@ export function syncStore(
   host: HostStore,
   options: {
     rule?: string;
+    table?: string;
     select?: (rule: string) => Promise<void>;
-    platform?: { id: string; origin: string };
+    page?: { kind: 'platform' | 'principal'; subject: string };
   } = {},
 ): SyncAppStore {
   let prepared: Promise<PreparedContext> | undefined;
   const getContext = () =>
     (prepared ??= (
-      options.platform
-        ? preparePlatformContext(host, options.platform)
-        : prepareSyncContext(host, { rule: options.rule })
+      options.page?.kind === 'platform'
+        ? preparePlatformContext(host, options.page.subject)
+        : options.page?.kind === 'principal'
+          ? preparePrincipalContext(host, options.page.subject)
+          : prepareSyncContext(host, {
+              rule: options.rule,
+              table: options.table,
+            })
     ).catch(error => {
       prepared = undefined;
       throw error;
@@ -229,11 +215,12 @@ export function syncStore(
         host.getResource(subject).catch(() => undefined),
       ]);
       const config = target?.get(sourceConfig);
+      const table = options.table ?? data?.table;
       if (
-        data?.table &&
+        table &&
         target &&
         !target.error &&
-        sameSubject(target.get(PARENT), data.table) &&
+        sameSubject(target.get(PARENT), table) &&
         config &&
         typeof config === 'object' &&
         (config as { kind?: unknown }).kind === 'rule'

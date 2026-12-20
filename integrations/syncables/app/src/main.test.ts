@@ -3,6 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   foregroundExecution,
+  pageKind,
   syncStore,
   view,
   type HostStore,
@@ -164,69 +165,68 @@ describe('saved filters in the adapter', () => {
   });
 });
 
-describe('the app on its own page', () => {
-  const platforms = {
-    origin: 'https://proxy.example',
-    platforms: [
-      { id: 'pets', name: 'Pets', description: 'Demo' },
-      { id: 'github', name: 'GitHub' },
-    ],
+describe('the pages of a Platform and a Principal', () => {
+  const SYNC = 'https://atomicdata.dev/syncables/v1/';
+  const IS_A = 'https://atomicdata.dev/properties/isA';
+  const props: Record<string, Record<string, unknown>> = {
+    'did:ad:platform': {
+      [IS_A]: [SYNC + 'classes/platform'],
+      [SYNC + 'properties/platform-id']: 'github',
+    },
+    'did:ad:principal': { [IS_A]: [SYNC + 'classes/principal'] },
+    'did:ad:table': {
+      [IS_A]: [
+        'https://atomicdata.dev/classes/Table',
+        SYNC + 'classes/collection',
+      ],
+    },
+    'did:ad:other': { [IS_A]: ['https://atomicdata.dev/classes/Article'] },
   };
-  const host = (prefs: Record<string, string> = {}) =>
+  const host = (resource?: string) =>
     ({
-      getData: async () => undefined,
-      getApp: async () => 'did:ad:app',
-      getResource: vi.fn(),
+      getData: async () => (resource ? { resource } : undefined),
+      getApp: async () => 'did:ad:installation',
+      getResource: vi.fn(async (subject: string) => ({
+        subject,
+        get: (property: string) => props[subject]?.[property],
+      })),
       proxy: {
-        platforms: vi.fn(async () => platforms),
+        platforms: vi.fn(async () => ({
+          origin: 'https://proxy.example',
+          platforms: [{ id: 'github', name: 'GitHub' }],
+        })),
         document: vi.fn(async () => {
           throw new Error('catalog offline');
         }),
       },
-      ui: {
-        openResource: vi.fn(),
-        getPreferences: vi.fn(async () => prefs),
-        setPreference: vi.fn(async (key: string, value: string | null) => {
-          if (value === null) delete prefs[key];
-          else prefs[key] = value;
-        }),
-      },
+      ui: { openResource: vi.fn() },
     }) as unknown as HostStore;
 
-  it("offers the proxy's services and remembers the choice", async () => {
+  it('tells a resource page which Syncables class it shows', async () => {
+    const store = host();
+    expect(await pageKind(store, 'did:ad:platform')).toBe('platform');
+    expect(await pageKind(store, 'did:ad:principal')).toBe('principal');
+    expect(await pageKind(store, 'did:ad:table')).toBe('collection');
+    expect(await pageKind(store, 'did:ad:other')).toBeUndefined();
+  });
+
+  it('opens a Platform by its platform id and says so when it fails', async () => {
+    const store = host('did:ad:platform');
+    const root = document.createElement('div');
+    await view({ root, store });
+
+    expect(store.proxy.document).toHaveBeenCalledWith({ platform: 'github' });
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain(
+      'Could not open this service: catalog offline',
+    );
+  });
+
+  it('has no page of its own', async () => {
     const store = host();
     const root = document.createElement('div');
     await view({ root, store });
 
-    const buttons = [...root.querySelectorAll('button')];
-    expect(buttons.map(button => button.textContent)).toEqual([
-      'Pets',
-      'GitHub',
-    ]);
-    expect(buttons[0].title).toBe('Demo');
-
-    buttons[1].click();
-    await settle();
-    await settle();
-    expect(store.ui.setPreference).toHaveBeenCalledWith(
-      'syncables:platform',
-      'github',
-    );
-    // The chosen service's document is read for its context.
-    expect(store.proxy.document).toHaveBeenCalledWith({ platform: 'github' });
-    // A service that fails to load says so, and the person can choose again.
-    expect(root.querySelector('[role="alert"]')?.textContent).toContain(
-      'catalog offline',
-    );
-    expect(root.textContent).toContain('Choose another service');
-  });
-
-  it('forgets a remembered service the proxy no longer offers', async () => {
-    const store = host({ 'syncables:platform': 'gone' });
-    const root = document.createElement('div');
-    await view({ root, store });
-
-    expect(root.textContent).toContain('Choose a service');
-    expect(store.proxy.document).not.toHaveBeenCalled();
+    expect(root.textContent).toContain('no page of its own');
+    expect(store.proxy.platforms).not.toHaveBeenCalled();
   });
 });

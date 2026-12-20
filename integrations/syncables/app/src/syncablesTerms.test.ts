@@ -1,22 +1,38 @@
 // @wc-ignore-file
 import { describe, expect, it } from 'vitest';
-import { SYNCABLES_TERMS, syncablesSchema } from './syncablesTerms.js';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { syncablesSchema } from './syncablesTerms.js';
 
-describe('Syncables metadata terms', () => {
-  it('defines every term the schema names, under atomicdata.dev', () => {
-    const ids = SYNCABLES_TERMS.map(term => term['@id']);
+const published = (path: string) =>
+  JSON.parse(
+    readFileSync(
+      fileURLToPath(
+        new URL(`../../../../ontology/syncables/v1/${path}`, import.meta.url),
+      ),
+      'utf8',
+    ),
+  ) as { '@id': string };
+
+describe('Syncables core terms', () => {
+  it('names only terms the generator published, under atomicdata.dev', () => {
+    const base = 'https://atomicdata.dev/syncables/v1/';
 
     for (const id of [
       ...Object.values(syncablesSchema.properties),
       ...Object.values(syncablesSchema.classes),
     ]) {
-      expect(id).toMatch(/^https:\/\/atomicdata\.dev\/syncables\/v1\//);
-      expect(ids).toContain(id);
+      expect(id.startsWith(base)).toBe(true);
+      expect(published(id.slice(base.length))['@id']).toBe(id);
     }
+  });
 
-    expect(ids).toHaveLength(
-      Object.keys(syncablesSchema.properties).length +
-        Object.keys(syncablesSchema.classes).length,
+  it('uses the ids of the shared contract', () => {
+    expect(syncablesSchema.classes.platform).toBe(
+      'https://atomicdata.dev/syncables/v1/classes/platform',
+    );
+    expect(syncablesSchema.properties['platform-id']).toBe(
+      'https://atomicdata.dev/syncables/v1/properties/platform-id',
     );
   });
 });

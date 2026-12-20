@@ -41,6 +41,12 @@ describe('the Syncables package', () => {
     expect(
       json.permissions.map((p: { permission: string }) => p.permission),
     ).toEqual(['custom-view']);
+    // The default view of these classes (ontola/atomic-server#3019).
+    expect(json.viewClasses).toEqual([
+      'https://atomicdata.dev/syncables/v1/classes/platform',
+      'https://atomicdata.dev/syncables/v1/classes/principal',
+      'https://atomicdata.dev/syncables/v1/classes/collection',
+    ]);
   });
 
   it('zips plugin.json and ui.js, with no plugin.wasm', () => {

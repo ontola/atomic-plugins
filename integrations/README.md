@@ -399,11 +399,25 @@ node integrations/tooling/packages.mjs check        # what CI runs (with --publi
 ```
 
 As for drive apps, a version file on `main` is never changed or deleted: a
-changed build needs a new version.
+changed build needs a new version. The zip's `plugin.json` must name the
+entry's `shortname` and `version` (`check` and `write` read it out of the
+zip), so bump `integrations/<id>/app/package.json` together with the entry.
+An entry has `app-module` or `plugin-package`, never both. `write` installs
+the package's missing npm dependencies first, as `apps.mjs` does.
+`.github/workflows/apps-published.yml` checks after each Pages build that
+every pinned zip is served with its integrity.
 
 `listed: false` keeps an entry off the Apps page while it stays installable
 by id. Use it for a plugin that something else installs, such as Syncables,
 which a service's Connect button installs and a person never adds by hand.
+
+`service-connector` (a JSON object with `platform-class` and
+`platform-id-property`, both URLs) marks the package that connects the
+integration proxy's services. A host's Connect button on a service uses the
+first entry that has it, whatever `listed` says: it installs or reuses that
+Installation, creates a resource of `platform-class` in the drive root whose
+`platform-id-property` is the service's id, gives the Installation's agent
+`write` on it and opens it. `packages.mjs check` checks the field's shape.
 
 ## Syncing a table the app didn't make
 

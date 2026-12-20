@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
 import {
   preparePlatformContext,
+  preparePrincipalContext,
   prepareSyncContext,
   type ContextStore,
 } from './context.js';
@@ -239,33 +240,88 @@ describe('prepareSyncContext', () => {
 });
 
 describe('preparePlatformContext', () => {
-  it("sets the app's own page to one service, rooted at the app", async () => {
-    const store: ContextStore = {
-      getData: async () => undefined,
-      getApp: async () => 'did:ad:app',
-      getResource: async subject => ({ subject, get: () => undefined }),
-      query: async () => [],
-      proxy: { document: async () => ({ text: JSON.stringify(document) }) },
-    };
+  const PLATFORM = 'did:ad:platform';
+  const platformStore = (props: Record<string, unknown>): ContextStore => ({
+    getData: async () => ({ resource: PLATFORM }),
+    getApp: async () => 'did:ad:installation',
+    getResource: async subject => ({
+      subject,
+      get: (property: string) =>
+        subject === PLATFORM ? props[property] : undefined,
+    }),
+    query: async () => [],
+    proxy: {
+      document: async () => ({ text: JSON.stringify(document) }),
+      platforms: async () => ({
+        origin,
+        platforms: [{ id: 'pets', name: 'Pets' }],
+      }),
+    },
+  });
 
+  it('roots a Platform page at the Platform core created, by its platform id', async () => {
     expect(
-      await preparePlatformContext(store, { id: 'pets', origin }),
+      await preparePlatformContext(
+        platformStore({ [P['platform-id']]: 'pets' }),
+        PLATFORM,
+      ),
     ).toMatchObject({
-      subject: 'did:ad:app',
-      appSubject: 'did:ad:app',
+      subject: PLATFORM,
+      appSubject: 'did:ad:installation',
       kind: 'platform',
       platform: 'pets',
       proxyOrigin: origin,
       apiSchema: publishedPlatform('pets', document).schema,
     });
+  });
+
+  it('refuses a Platform without a platform id, or one the proxy does not offer', async () => {
+    await expect(
+      preparePlatformContext(platformStore({}), PLATFORM),
+    ).rejects.toThrow('names no platform id');
     await expect(
       preparePlatformContext(
-        { ...store, getApp: undefined },
-        {
-          id: 'pets',
-          origin,
-        },
+        platformStore({ [P['platform-id']]: 'github' }),
+        PLATFORM,
       ),
-    ).rejects.toThrow('does not name the app');
+    ).rejects.toThrow('does not offer github');
+  });
+});
+
+describe('preparePrincipalContext', () => {
+  it('roots a Principal page at the account, with its saved principal and connection', async () => {
+    const PRINCIPAL = 'did:ad:principal';
+    const principal = {
+      kind: 'authenticated' as const,
+      subject: '42',
+      namespace: 'https://pets.example/',
+    };
+    const config = {
+      version: 2,
+      proxyOrigin: origin,
+      platform: 'pets',
+      principal,
+      connectionId: 'c'.repeat(43),
+    };
+    const store: ContextStore = {
+      getData: async () => ({ resource: PRINCIPAL }),
+      getResource: async subject => ({
+        subject,
+        get: (property: string) =>
+          property === P['syncable-source-config'] ? config : undefined,
+      }),
+      query: async () => [],
+      proxy: { document: async () => ({ text: JSON.stringify(document) }) },
+    };
+    const context = await preparePrincipalContext(store, PRINCIPAL);
+
+    expect(context).toMatchObject({
+      subject: PRINCIPAL,
+      kind: 'principal',
+      platform: 'pets',
+      proxyOrigin: origin,
+      connectionId: 'c'.repeat(43),
+    });
+    expect(context.principal?.kind).toBe('authenticated');
   });
 });

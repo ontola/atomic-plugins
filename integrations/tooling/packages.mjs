@@ -23,7 +23,6 @@
  *   node integrations/tooling/packages.mjs check [--published <ref>]  # CI
  *   node integrations/tooling/packages.mjs write [<id>]  # build into packages/, set url + integrity
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -31,11 +30,15 @@ import {
   PAGES_BASE,
   blobId,
   catalogPath,
-  hasRef,
+  git,
   integrityOf,
+  publishedFileProblems,
+  publishedFiles,
+  publishedRef,
   readCatalog,
   root,
 } from './apps.mjs';
+import { installMissing } from './deps.mjs';
 
 const P = 'https://atomicdata.dev/integrations/properties/';
 
@@ -44,6 +47,8 @@ export const terms = {
   version: `${P}version`,
   package: `${P}plugin-package`,
   integrity: `${P}plugin-package-integrity`,
+  module: `${P}app-module`,
+  connector: `${P}service-connector`,
 };
 
 /** The committed zip of one plugin version, relative to the repository root. */
@@ -70,11 +75,21 @@ export function packageEntries(catalog) {
 export const packageScript = (id, base = root) =>
   resolve(base, 'integrations', id, 'app', 'package.mjs');
 
-/** Builds plugin `id` in memory: its zip bytes and their integrity. */
-export async function buildPackage(id, base = root) {
+/**
+ * Builds plugin `id` in memory: its zip bytes and their integrity. Installs
+ * the package's missing npm dependencies first (`install`: true, false, or
+ * a stand-in for pnpm in tests), as apps.mjs does for drive apps.
+ */
+export async function buildPackage(id, base = root, { install = true } = {}) {
   const script = packageScript(id, base);
   if (!existsSync(script))
     throw new Error(`${id}: no ${script} to build its package`);
+  if (install !== false)
+    installMissing([`integrations/${id}`, `integrations/${id}/app`], {
+      base,
+      ...(typeof install === 'function' ? { install } : {}),
+      log: message => console.info(`packages: ${message}`),
+    });
   // Keyed by the script's content, so a changed script is imported afresh in
   // the same process (the tests rewrite it).
   const url = pathToFileURL(script);
@@ -85,9 +100,6 @@ export async function buildPackage(id, base = root) {
   return { bytes, integrity: integrityOf(bytes) };
 }
 
-const git = (base, args) =>
-  execFileSync('git', args, { cwd: base, encoding: 'utf8' });
-
 /** The files under packages/ in the working tree. */
 export function committedPackages(base = root) {
   return git(base, ['ls-files', '-z', '--', 'packages/'])
@@ -96,17 +108,31 @@ export function committedPackages(base = root) {
 }
 
 /** The files under packages/ at `ref`, as a map from path to git blob id. */
-export function publishedPackages(ref, base = root) {
-  const published = new Map();
+export const publishedPackages = (ref, base = root) =>
+  publishedFiles(ref, base, 'packages/');
 
-  for (const line of git(base, ['ls-tree', '-r', '-z', ref, '--', 'packages/'])
-    .split('\0')
-    .filter(Boolean)) {
-    const [meta, path] = line.split('\t');
-    published.set(path, meta.split(' ')[2]);
+/**
+ * `name` and `version` of the `plugin.json` in a stored zip: the package's
+ * own identity, which must agree with its catalog entry.
+ */
+export function zipPluginJson(bytes) {
+  for (let at = 0; at + 30 <= bytes.length; ) {
+    if (bytes.readUInt32LE(at) !== 0x04034b50) break;
+    const method = bytes.readUInt16LE(at + 8);
+    const size = bytes.readUInt32LE(at + 18);
+    const nameLength = bytes.readUInt16LE(at + 26);
+    const extra = bytes.readUInt16LE(at + 28);
+    const name = bytes.toString('utf8', at + 30, at + 30 + nameLength);
+    const start = at + 30 + nameLength + extra;
+    if (name === 'plugin.json') {
+      if (method !== 0) throw new Error('plugin.json is not stored');
+
+      return JSON.parse(bytes.toString('utf8', start, start + size));
+    }
+    at = start + size;
   }
 
-  return published;
+  throw new Error('the package has no plugin.json');
 }
 
 /** What is wrong with one package entry without building it. */
@@ -119,6 +145,29 @@ export function staticProblems(entry, base = root) {
   if (!PACKAGE_PATH.test(path))
     return [`${id}: version ${version} cannot be a URL path segment`];
   const problems = [];
+  if (entry[terms.module] !== undefined)
+    problems.push(
+      `${id}: an entry is a drive app (app-module) or a packaged plugin (plugin-package), not both`,
+    );
+  if (!/^sha384-[A-Za-z0-9+/]+={0,2}$/.test(entry[terms.integrity] ?? ''))
+    problems.push(`${id}: plugin-package-integrity must be a sha384 SRI hash`);
+  const connector = entry[terms.connector];
+  if (
+    connector !== undefined &&
+    !(
+      connector &&
+      typeof connector === 'object' &&
+      ['platform-class', 'platform-id-property'].every(
+        key =>
+          typeof connector[key] === 'string' &&
+          /^https:\/\/\S+$/.test(connector[key]),
+      ) &&
+      Object.keys(connector).length === 2
+    )
+  )
+    problems.push(
+      `${id}: service-connector needs exactly platform-class and platform-id-property, both https URLs`,
+    );
   if (entry[terms.package] !== packageUrl(id, version))
     problems.push(
       `${id}: plugin-package is ${entry[terms.package]}, expected ${packageUrl(id, version)}`,
@@ -132,30 +181,39 @@ export function staticProblems(entry, base = root) {
     problems.push(
       `${id}: ${path} is ${integrityOf(readFileSync(file))}, the catalog pins ${entry[terms.integrity]}`,
     );
+  else problems.push(...identityProblems(entry, readFileSync(file), path));
 
   return problems;
+}
+
+/** The zip's plugin.json must name the entry's shortname and version. */
+function identityProblems(entry, bytes, what) {
+  const id = entry[terms.shortname];
+  let json;
+
+  try {
+    json = zipPluginJson(bytes);
+  } catch (error) {
+    return [`${id}: ${what}: ${error.message}`];
+  }
+
+  return [
+    ...(json.name !== id
+      ? [`${id}: ${what}'s plugin.json names ${json.name}`]
+      : []),
+    ...(json.version !== entry[terms.version]
+      ? [
+          `${id}: ${what}'s plugin.json is version ${json.version}, the catalog entry ${entry[terms.version]}. Bump both together (integrations/${id}/app/package.json).`,
+        ]
+      : []),
+  ];
 }
 
 /** Published package files that the working tree changed or deleted. */
-export function publishedProblems(ref, base = root) {
-  const problems = [];
+export const publishedProblems = (ref, base = root) =>
+  publishedFileProblems(ref, base, { prefix: 'packages/' });
 
-  for (const [path, blob] of publishedPackages(ref, base)) {
-    const file = resolve(base, path);
-    if (!existsSync(file))
-      problems.push(
-        `${path} is published at ${ref} and was deleted. Published versions stay available: restore it (or merge ${ref} if this branch is behind).`,
-      );
-    else if (blobId(readFileSync(file)) !== blob)
-      problems.push(
-        `${path} is published at ${ref} and was changed. Published versions are immutable: restore it and release a new version.`,
-      );
-  }
-
-  return problems;
-}
-
-export async function check({ base = root, published } = {}) {
+export async function check({ base = root, published, install } = {}) {
   const problems = [];
 
   for (const entry of packageEntries(readCatalog(base))) {
@@ -163,7 +221,7 @@ export async function check({ base = root, published } = {}) {
     problems.push(...found);
     if (found.length) continue;
     const id = entry[terms.shortname];
-    const { integrity } = await buildPackage(id, base);
+    const { integrity } = await buildPackage(id, base, { install });
     if (integrity !== entry[terms.integrity])
       problems.push(
         `${id}: a fresh build is ${integrity}, the catalog pins ${entry[terms.integrity]}. ` +
@@ -188,7 +246,7 @@ export async function check({ base = root, published } = {}) {
  * its URL and integrity. Refuses to change a version file that is already
  * published at `published`, before writing anything.
  */
-export async function write({ only, base = root, published } = {}) {
+export async function write({ only, base = root, published, install } = {}) {
   const catalog = readCatalog(base);
   const onMain = published ? publishedPackages(published, base) : new Map();
   const builds = [];
@@ -200,7 +258,9 @@ export async function write({ only, base = root, published } = {}) {
     const path = packagePath(id, version);
     if (!PACKAGE_PATH.test(path))
       throw new Error(`${id}: version ${version} cannot be a URL path segment`);
-    const built = await buildPackage(id, base);
+    const built = await buildPackage(id, base, { install });
+    const problems = identityProblems(entry, built.bytes, 'the build');
+    if (problems.length) throw new Error(problems.join('\n'));
     const blob = onMain.get(path);
     if (blob && blob !== blobId(built.bytes))
       throw new Error(
@@ -228,21 +288,6 @@ export async function write({ only, base = root, published } = {}) {
   }));
 }
 
-function publishedRef(args) {
-  const at = args.indexOf('--published');
-
-  if (at >= 0) {
-    const ref = args[at + 1];
-    if (!ref || !hasRef(ref))
-      throw new Error(`--published ${ref ?? ''}: not a commit here`);
-    args.splice(at, 2);
-
-    return ref;
-  }
-
-  return hasRef('origin/main') ? 'origin/main' : undefined;
-}
-
 if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
@@ -250,7 +295,7 @@ if (
   const [command, ...args] = process.argv.slice(2);
 
   if (command === 'check') {
-    const published = publishedRef(args);
+    const published = publishedRef(args, 'packages');
     const problems = await check({ published });
     for (const p of problems) console.error(p);
     if (problems.length) process.exit(1);
@@ -259,7 +304,7 @@ if (
         (published ? `; no version published at ${published} changed` : ''),
     );
   } else if (command === 'write') {
-    const published = publishedRef(args);
+    const published = publishedRef(args, 'packages');
     for (const written of await write({ only: args[0], published }))
       console.info(JSON.stringify(written));
   } else {

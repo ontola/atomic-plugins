@@ -28,7 +28,8 @@
       "https://atomicdata.dev/integrations/properties/requires",
       "https://atomicdata.dev/integrations/properties/plugin-package",
       "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
-      "https://atomicdata.dev/integrations/properties/listed"
+      "https://atomicdata.dev/integrations/properties/listed",
+      "https://atomicdata.dev/integrations/properties/service-connector"
     ]
   },
   {
@@ -63,7 +64,8 @@
       "https://atomicdata.dev/integrations/properties/requires",
       "https://atomicdata.dev/integrations/properties/plugin-package",
       "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
-      "https://atomicdata.dev/integrations/properties/listed"
+      "https://atomicdata.dev/integrations/properties/listed",
+      "https://atomicdata.dev/integrations/properties/service-connector"
     ]
   },
   {
@@ -95,6 +97,16 @@
     "https://atomicdata.dev/properties/shortname": "listed",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean",
     "https://atomicdata.dev/properties/description": "Whether the Apps page shows this entry as a card. Defaults to true. False is for a plugin that something else installs by its id, such as the plugin behind a service's Connect button, which a person should never install by hand. Such an entry still needs `enabled` to be installable at all."
+  },
+  {
+    "@id": "https://atomicdata.dev/integrations/properties/service-connector",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/integrations/ontology/catalog",
+    "https://atomicdata.dev/properties/shortname": "service-connector",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json",
+    "https://atomicdata.dev/properties/description": "Marks the plugin package that connects the services the integration proxy offers (its `/catalog/apps` ids), so a host's Connect button on a service can install it without naming it. A JSON object with two class and property URLs: `platform-class`, the class of the resource the host creates for a connected service, and `platform-id-property`, the property on it that holds the proxy's service id. The host installs or reuses the drive's Installation of this entry, creates that resource in the drive root, gives the Installation's agent write on it and opens it; the package's view takes it from there. Only on an entry with `plugin-package`; a host uses the first such entry, listed or not."
   },
   {
     "@id": "https://atomicdata.dev/integrations/properties/capabilities",
@@ -624,15 +636,18 @@
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
     ],
     "https://atomicdata.dev/properties/shortname": "syncables",
-    "https://atomicdata.dev/integrations/properties/experimental": true,
-    "https://atomicdata.dev/integrations/properties/enabled": false,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
     "https://atomicdata.dev/integrations/properties/listed": false,
     "https://atomicdata.dev/properties/name": "Syncables",
     "https://atomicdata.dev/properties/emoji": "🔄",
-    "https://atomicdata.dev/properties/description": "A packaged plugin that syncs a collection from an integration service into an Atomic table, shown as a Sync tab on that table.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Disabled until its terms resolve: the ids under https://atomicdata.dev/syncables/v1 (#776) are not served yet. A sync runs in the open view and stops when it closes. Installed from its own page for now; creating a synced table will install it instead (table-first, decided 15 Dec 2026).",
+    "https://atomicdata.dev/properties/description": "Connects a service of the integration proxy: add its accounts, and sync their collections into Atomic tables, each with a Sync tab.",
+    "https://atomicdata.dev/integrations/properties/limitation": "Installed by a service's Connect button on the Apps page, never by hand: core creates the service in the drive root and opens it here. A sync runs in the open view and stops when it closes; there is no background sync yet. Reads only: nothing is written back to the service. The terms under https://atomicdata.dev/syncables/v1 resolve once atomicdata.dev serves the refreshed vocabulary. Unit-tested only: not yet verified against a live account or the real integration proxy.",
     "https://atomicdata.dev/integrations/properties/version": "0.1.0",
     "https://atomicdata.dev/integrations/properties/plugin-package": "https://ontola.github.io/atomic-plugins/packages/syncables/0.1.0/syncables.zip",
-    "https://atomicdata.dev/integrations/properties/plugin-package-integrity": "sha384-kVHvkcFHIMg0kfUQO0Pxsbjb2JSZOOzuETFMRjKljw/eZruW1ZDkcgTJmeky2/9a"
+    "https://atomicdata.dev/integrations/properties/plugin-package-integrity": "sha384-AYY5jEkZQpFrPo+6Z36GnoFW5q58T9lZiYdft3wot9W6TGVdo98ak5Ca2zoDOC0t",
+    "https://atomicdata.dev/integrations/properties/service-connector": {
+      "platform-class": "https://atomicdata.dev/syncables/v1/classes/platform",
+      "platform-id-property": "https://atomicdata.dev/syncables/v1/properties/platform-id"
+    }
   }
 ]

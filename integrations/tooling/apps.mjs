@@ -311,7 +311,7 @@ export function committedModules(base = root) {
   return found.sort();
 }
 
-const git = (base, args) =>
+export const git = (base, args) =>
   execFileSync('git', ['-C', base, ...args], {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
@@ -329,11 +329,11 @@ export function hasRef(ref, base = root) {
   }
 }
 
-/** The files under apps/ at `ref`, as a map from path to git blob id. */
-export function publishedModules(ref, base = root) {
+/** The files under `prefix` (apps/, packages/) at `ref`: path -> git blob id. */
+export function publishedFiles(ref, base = root, prefix = 'apps/') {
   const published = new Map();
 
-  for (const line of git(base, ['ls-tree', '-r', '-z', ref, '--', 'apps/'])
+  for (const line of git(base, ['ls-tree', '-r', '-z', ref, '--', prefix])
     .split('\0')
     .filter(Boolean)) {
     const [meta, path] = line.split('\t');
@@ -342,6 +342,10 @@ export function publishedModules(ref, base = root) {
 
   return published;
 }
+
+/** The files under apps/ at `ref`, as a map from path to git blob id. */
+export const publishedModules = (ref, base = root) =>
+  publishedFiles(ref, base, 'apps/');
 
 /** A file's git blob id, as `git hash-object` computes it (no filters). */
 export const blobId = bytes =>
@@ -413,6 +417,31 @@ const RETIRED_APPS = new Set([
 ]);
 
 export function publishedProblems(ref, base = root) {
+  return publishedFileProblems(ref, base, {
+    prefix: 'apps/',
+    retired: path => {
+      const id = path.split('/')[1];
+
+      return (
+        RETIRED_APPS.has(id) &&
+        !existsSync(resolve(base, 'apps', id)) &&
+        !appEntries(readCatalog(base)).some(
+          entry => entry[terms.shortname] === id,
+        )
+      );
+    },
+  });
+}
+
+/**
+ * `publishedProblems` for any folder of version files (apps/, packages/):
+ * `retired(path)` says a deleted file was retired on purpose.
+ */
+export function publishedFileProblems(
+  ref,
+  base = root,
+  { prefix, retired = () => false },
+) {
   const problems = [];
   const mergeBase = mergeBaseWith(ref, base);
   // Behind only when the branch point is not `ref` itself.
@@ -432,18 +461,10 @@ export function publishedProblems(ref, base = root) {
       ? ` (This ${shallow ? 'shallow clone' : 'checkout'} cannot tell whether the branch is behind ${ref}: if it is, merge ${ref} first instead.)`
       : '';
 
-  for (const [path, blob] of publishedModules(ref, base)) {
+  for (const [path, blob] of publishedFiles(ref, base, prefix)) {
     const file = resolve(base, path);
     if (!existsSync(file)) {
-      const id = path.split('/')[1];
-      if (
-        RETIRED_APPS.has(id) &&
-        !existsSync(resolve(base, 'apps', id)) &&
-        !appEntries(readCatalog(base)).some(
-          entry => entry[terms.shortname] === id,
-        )
-      )
-        continue;
+      if (retired(path)) continue;
 
       if (behindRef && !inTree(mergeBase, path, base)) behind.push(path);
       else
@@ -587,7 +608,8 @@ export async function write({
 }
 
 /** `--published <ref>`, else origin/main when it exists, else nothing. */
-function publishedRef(args) {
+/** `--published <ref>` from `args` (removed from them), else origin/main. */
+export function publishedRef(args, label = 'apps') {
   const at = args.indexOf('--published');
 
   if (at >= 0) {
@@ -601,7 +623,7 @@ function publishedRef(args) {
 
   if (hasRef('origin/main')) return 'origin/main';
   console.warn(
-    'apps: no origin/main here, so published versions are not compared',
+    `${label}: no origin/main here, so published versions are not compared`,
   );
 
   return undefined;

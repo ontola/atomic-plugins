@@ -958,7 +958,12 @@ export function entryReferences(entry, files, base = root) {
 
   for (const path of files) {
     if (!path.startsWith(folder) || !CODE.test(path)) continue;
-    const text = readText(resolve(base, path));
+    // ontology-kit/syncables-*.mjs carry only atomicdata.dev Syncables ids,
+    // never this base, so importing them does not tie an entry to it.
+    const text = readText(resolve(base, path)).replaceAll(
+      `${KIT_DIR}/syncables-`,
+      '',
+    );
     if (text.includes(literal) || text.includes(`${KIT_DIR}/`))
       found.push(path);
   }

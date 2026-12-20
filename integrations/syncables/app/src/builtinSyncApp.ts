@@ -839,7 +839,7 @@ export function createSyncApp(
       kind: 'collection',
       parent,
       name: type.presentation.title,
-      isA: [tableClass],
+      isA: [tableClass, klass('collection')],
       values: {
         [core.classtype]: rowClass(type),
         [property('syncable-source-config')]: {
@@ -1062,7 +1062,7 @@ export function createSyncApp(
     );
     if (
       row.error ||
-      !row.hasClasses(tableClass, klass('syncable-principal')) ||
+      !row.hasClasses(klass('principal')) ||
       row.get(property('syncable-source-key')) !==
         identity({ kind: 'principal', principal }) ||
       config?.version !== 2 ||
@@ -1121,21 +1121,16 @@ export function createSyncApp(
         kind: 'principal',
         parent: root,
         name: principal.claims.name ?? String(principal.subject),
-        isA: [tableClass, klass('syncable-principal')],
+        // A Principal is not a Table: its page is this plugin's Principal
+        // view (plugin.json viewClasses), which lists its Collections.
+        isA: [klass('principal')],
         values: {
-          [core.classtype]: tableClass,
           [property('syncable-source-config')]: {
             version: 2,
             proxyOrigin: context.proxyOrigin,
             platform: context.platform,
             principal: durable,
             connectionId,
-          },
-          [property('syncable-collection-view')]: {
-            version: 1,
-            rowClass: tableClass,
-            title: 'Collections',
-            columns: [{ property: core.name, label: 'Name' }],
           },
         },
       });
@@ -1163,20 +1158,13 @@ export function createSyncApp(
       kind: 'principal',
       parent: root,
       name: 'Public',
-      isA: [tableClass, klass('syncable-principal')],
+      isA: [klass('principal')],
       values: {
-        [core.classtype]: tableClass,
         [property('syncable-source-config')]: {
           version: 2,
           proxyOrigin: context.proxyOrigin,
           platform: context.platform,
           principal,
-        },
-        [property('syncable-collection-view')]: {
-          version: 1,
-          rowClass: tableClass,
-          title: 'Collections',
-          columns: [{ property: core.name, label: 'Name' }],
         },
       },
     });
@@ -1843,7 +1831,7 @@ export function createSyncApp(
   async function storedPrincipals() {
     const saved = (
       await resources({ property: core.parent, value: root })
-    ).filter(row => row.hasClasses(klass('syncable-principal')));
+    ).filter(row => row.hasClasses(klass('principal')));
 
     for (const ref of context.principalApps ?? []) {
       const row = await installedPrincipal(ref.principal);
@@ -1899,7 +1887,7 @@ export function createSyncApp(
           principal: currentPrincipal,
         });
         await withPrincipalDraft(key, async () => {
-          await findNode(key, tableClass, 'principal');
+          await findNode(key, klass('principal'), 'principal');
           if (await withinRoot(row.subject))
             await discoverCollections(
               row,
@@ -1948,6 +1936,10 @@ export function createSyncApp(
     savedRules,
     storedPrincipals,
     discoverPrincipals,
+    collections: async () =>
+      (await resources({ property: core.parent, value: root })).filter(row =>
+        row.hasClasses(tableClass, klass('collection')),
+      ),
   };
 }
 
@@ -2260,7 +2252,7 @@ export async function view({
     };
 
     root.append(el('h3', 'Connected principals'));
-    controls.append(button('Connect account', () => connect()));
+    controls.append(button('Add account', () => connect()));
     if (!registered.some(ref => ref.principal.kind === 'public'))
       controls.append(
         button('Public', () =>
@@ -2375,6 +2367,18 @@ export async function view({
       root.append(...warnings());
 
       return;
+    }
+
+    if (context.kind === 'principal') {
+      root.append(el('h3', 'Collections'));
+      const tables = await app.collections();
+      if (!tables.length) root.append(el('p', 'No collections yet.', 'muted'));
+      for (const table of tables)
+        root.append(
+          button(table.get(core.name), () =>
+            store.ui.openResource(table.subject),
+          ),
+        );
     }
 
     const collectionView = context.kind === 'collection';

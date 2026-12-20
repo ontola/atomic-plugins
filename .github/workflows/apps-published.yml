@@ -10,7 +10,8 @@ name: Drive apps published
 # `apps.mjs check` has already made the committed file match the pin; this
 # catches a Pages publish that failed or lags. Pages' CDN caches for up to 10
 # minutes, so a mismatch is retried for up to 15 minutes before failing. See
-# integrations/README.md, "Publishing a drive app".
+# integrations/README.md, "Publishing a drive app". Plugin packages
+# (`plugin-package`, packages/<id>/<version>/<id>.zip) are checked the same way.
 
 on:
   page_build:
@@ -18,7 +19,7 @@ on:
 
 jobs:
   verify:
-    name: Verify GitHub Pages serves apps/
+    name: Verify GitHub Pages serves apps/ and packages/
     if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
     runs-on: ubuntu-latest
     steps:
@@ -32,24 +33,29 @@ jobs:
         run: |
           node --input-type=module - <<'JS'
           import { appEntries, integrityOf, readCatalog, terms } from './integrations/tooling/apps.mjs';
-          const apps = appEntries(readCatalog());
+          import { packageEntries, terms as packageTerms } from './integrations/tooling/packages.mjs';
+          // Drive app modules (app-module) and plugin packages (plugin-package).
+          const apps = [
+            ...appEntries(readCatalog()).map(entry => ({ url: entry[terms.module], pin: entry[terms.integrity] })),
+            ...packageEntries(readCatalog()).map(entry => ({ url: entry[packageTerms.package], pin: entry[packageTerms.integrity] })),
+          ];
           const deadline = Date.now() + 15 * 60_000;
           for (;;) {
             const stale = [];
             for (const entry of apps) {
-              const url = entry[terms.module];
+              const { url, pin } = entry;
               try {
                 const res = await fetch(`${url}?v=${Date.now()}`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const served = integrityOf(Buffer.from(await res.arrayBuffer()));
-                if (served !== entry[terms.integrity])
-                  stale.push(`${url}: serves ${served}, the catalog pins ${entry[terms.integrity]}`);
+                if (served !== pin)
+                  stale.push(`${url}: serves ${served}, the catalog pins ${pin}`);
               } catch (error) {
                 stale.push(`${url}: ${error.message}`);
               }
             }
             if (!stale.length) {
-              console.log(`${apps.length} drive app module(s) served by Pages match the catalog`);
+              console.log(`${apps.length} drive app module(s) and plugin package(s) served by Pages match the catalog`);
               break;
             }
             if (Date.now() > deadline) {

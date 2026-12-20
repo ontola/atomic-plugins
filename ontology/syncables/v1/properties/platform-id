@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/platform-id",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/platform",
+  "https://atomicdata.dev/properties/shortname": "platform-id",
+  "https://atomicdata.dev/properties/name": "Platform id",
+  "https://atomicdata.dev/properties/description": "The id the integration proxy gives this service in its /catalog/apps list, for example `github`.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+}
