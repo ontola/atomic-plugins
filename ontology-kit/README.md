@@ -78,6 +78,55 @@ fresh version and dated catalog, keep earlier files and their checks, and extend
 the paths owned by this generator. Publishing these terms does not switch
 existing app bindings or enable any integration.
 
+### Publishing on atomicdata.dev
+
+The Syncables terms are served at their own addresses by atomicdata.dev, not
+by GitHub Pages. [`publish-syncables-terms.yml`](../.github/workflows/publish-syncables-terms.yml)
+runs [`publish-syncables.mjs`](publish-syncables.mjs) after every push to
+`main` that touches `ontology/syncables/`, and on manual dispatch (with an
+optional dry run). It is add-only:
+
+1. It reads every Ontology document listed in `core/index.json` and
+   `index.json` (1,176 terms in 73 documents on 21 Dec 2026).
+2. It GETs each term from atomicdata.dev (`/<path>` for an https id,
+   `/atomic:prop:<hash>` for a Property hash). A 404 is missing; any other
+   failure stops the run.
+3. It POSTs the missing terms of each document to atomicdata.dev's
+   `/import?parent=https://atomicdata.dev/syncables/v1`, with a version 2
+   request signature of the agent in the `ATOMICDATA_PUBLISH_AGENT_SECRET`
+   secret: Ontologies and Classes first, then Properties (the import moves
+   Properties to the front of the array, before their Ontology). The import
+   gives each Ontology the folder as its `parent`; Classes and Properties keep
+   theirs. A published term whose values differ from the file is reported as
+   a warning and left alone.
+4. It GETs every term it created and fails if one is not served, then prints
+   a summary (also to the job summary).
+
+The agent holds only `append` on the folder `https://atomicdata.dev/syncables/v1`,
+so the server itself refuses any change to a term below it (checked on a
+local server: "No write right has been found"). The folder grants `read` to
+the public agent, which every term below it inherits.
+
+```sh
+node ontology-kit/publish-syncables.mjs --dry-run           # what would be created
+node ontology-kit/publish-syncables.mjs                     # needs ATOMICDATA_PUBLISH_AGENT_SECRET
+node ontology-kit/publish-syncables.mjs keygen              # a new agent: subject and secret
+node ontology-kit/publish-syncables.mjs setup --publisher <agent> [--adopt]   # one-time, ATOMICDATA_OWNER_SECRET
+node --test ontology-kit/publish-syncables.test.mjs
+```
+
+`--server <url>` and `--origin <url>` point it at a local atomic-server that
+runs as atomicdata.dev (`ATOMIC_SERVER_URL=https://atomicdata.dev`): requests
+go to `--server`, and are signed for `--origin`, the origin that server
+reports for itself (`https://localhost:<port>` there).
+
+The one-time setup creates the folder under the root drive with `read` for
+the public agent and `append` for the publisher. The owner secret must be an
+agent that may append to atomicdata.dev's root drive (the server's own agent
+does). `--adopt` moves the Ontologies that atomic-server's former startup
+import stored without a parent into the folder (only `parent` changes), so the
+publisher may also add a later term under one of them.
+
 ## What is in v1
 
 Four shared classes, plus two companion classes, as the #177 draft (§2.2–2.5)
