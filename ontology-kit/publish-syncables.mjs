@@ -304,20 +304,31 @@ export function agentFromSecret(secret) {
     format: 'der',
     type: 'pkcs8',
   });
-  const publicKey = createPublicKey(privateKey)
+  const ownKey = createPublicKey(privateKey)
     .export({ format: 'jwk' })
     .x.replace(/=+$/, '');
-  const subject = `atomic:agent:${publicKey}`;
-  const claimed = String(parsed.subject ?? '').replace(
-    /^did:ad:agent:/,
-    'atomic:agent:',
+  // The key as the secret's subject spells it: grants name an agent by that
+  // exact string (an old `https://host/agents/<key>` agent keeps its
+  // standard base64), so the request must too.
+  const claimed = String(parsed.subject ?? '').match(
+    /^(?:atomic:agent:|did:ad:agent:|https?:\/\/[^/]+\/agents\/)(.+)$/,
   );
 
-  if (claimed && claimed !== subject) {
+  if (parsed.subject && !claimed) {
+    throw new Error(`Invalid agent secret: ${parsed.subject} is not an agent`);
+  }
+
+  const publicKey = claimed ? claimed[1] : ownKey;
+
+  if (
+    !Buffer.from(publicKey, 'base64').equals(Buffer.from(ownKey, 'base64url'))
+  ) {
     throw new Error(
-      `Invalid agent secret: subject ${parsed.subject} is not this key's (${subject})`,
+      `Invalid agent secret: subject ${parsed.subject} is not this key's (atomic:agent:${ownKey})`,
     );
   }
+
+  const subject = `atomic:agent:${publicKey}`;
 
   return { privateKey, publicKey, subject };
 }

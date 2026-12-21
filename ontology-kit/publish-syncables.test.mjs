@@ -312,3 +312,22 @@ test('importParts sends Ontologies and Classes before Properties', () => {
     [2],
   );
 });
+
+test('an old https agent secret keeps its key spelling', () => {
+  const { secret } = newAgent();
+  const { privateKey } = JSON.parse(Buffer.from(secret, 'base64').toString());
+  const agent = agentFromSecret(secret);
+  const standard = Buffer.from(agent.publicKey, 'base64url').toString('base64');
+  const old = agentFromSecret(
+    JSON.stringify({
+      privateKey,
+      subject: `https://atomicdata.dev/agents/${standard}`,
+    }),
+  );
+  assert.equal(old.subject, `atomic:agent:${standard}`);
+  assert.equal(old.publicKey, standard);
+  assert.throws(
+    () => agentFromSecret(JSON.stringify({ privateKey, subject: 'nobody' })),
+    /is not an agent/,
+  );
+});
