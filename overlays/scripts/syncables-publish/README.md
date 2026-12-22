@@ -26,4 +26,14 @@ node --test
   atomicdata.dev itself (or a local one started with
   `--domain atomicdata.dev`).
 
+## Taking over from the startup import
+
+Until this runs, atomicdata.dev imports the same files at startup
+(atomic-server `server/src/published_vocabularies.rs`). Terms that import
+created compare equal here, so the first run only adds what the import lacks
+and the import can then be removed. Checked on 22 Dec against a local server
+started with `--domain atomicdata.dev` from an atomic-server build that
+imports the 1,149 pre-core terms: the first run created the 27 core terms and
+found the 1,149 equal; a second run found all 1,176 equal.
+
 Not verified yet: a run against the real atomicdata.dev.
