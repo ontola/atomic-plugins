@@ -243,6 +243,9 @@ export function syncStore(
         }
       : {}),
     proxy: host.proxy,
+    // Passed through as the host has them: a workspace sync feature-detects.
+    ...(host.documents ? { documents: host.documents } : {}),
+    ...(host.files ? { files: host.files } : {}),
     ui: { ...host.ui, openResource },
     getContext,
     execution: host.execution

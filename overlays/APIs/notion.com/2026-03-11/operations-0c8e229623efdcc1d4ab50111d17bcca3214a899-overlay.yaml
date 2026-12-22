@@ -1,0 +1,162 @@
+# Reviewed 2026-12-22 against the pinned OAD and official provider documentation; no live calls.
+# The pinned OAD is an authored subset (data sources, pages, views, search). This overlay
+# adds the operations a complete two-way sync needs and the subset lacks; it changes none
+# that the OAD already has. The integration proxy only relays operations the composed
+# document has, so without these a page's content and the workspace's users cannot be read.
+# Source: https://developers.notion.com/reference/retrieve-page-markdown
+#   GET /v1/pages/{page_id}/markdown answers { object: page_markdown, id, markdown, truncated,
+#   unknown_block_ids }. "File URIs in the content are automatically converted to pre-signed
+#   URLs"; they "expire after a short period". `markdown_version` is a query parameter here.
+# Source: https://developers.notion.com/guides/data-apis/working-with-markdown-content
+#   "On 2026-03-11 and older, leaving it out or setting it to v1 uses enhanced markdown";
+#   "Enhanced markdown (v1) is deprecated". So this document, pinned to Notion-Version
+#   2026-03-11, requires markdown_version=v2 on the read: the proxy refuses any other value
+#   (a single-value enum), and a client cannot fall back to the deprecated syntax by leaving
+#   it out. On the update it is a body field, which the proxy does not check; a client sends
+#   "markdown_version": "v2" there.
+#   An unknown block's id "passed back to the same endpoint" answers its subtree, or
+#   object_not_found when the block is not shared with the connection.
+# Source: https://developers.notion.com/reference/update-page-markdown
+#   PATCH /v1/pages/{page_id}/markdown, a discriminated union (update_content,
+#   insert_content, replace_content, and replace_content_range on this version). "By
+#   default, this endpoint refuses to delete child pages or databases"; a synced page
+#   "cannot be updated".
+# Source: https://developers.notion.com/reference/get-users
+#   GET /v1/users lists every user of the workspace, paged by start_cursor and page_size
+#   (the queryCursorPages scheme of pagination-v3-0c8e2296...). It needs the connection's
+#   user information capability; without it Notion answers 403.
+# Source: https://developers.notion.com/reference/get-user (GET /v1/users/{user_id}).
+# Compose after pagination-v3-0c8e2296... (for queryCursorPages) and before
+# crud-causality-v2-0c8e2296..., which declares the `user` resource over these paths.
+overlay: 1.0.0
+info:
+  title: Notion API page markdown and user operations
+  version: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml
+actions:
+  - target: $.components.parameters
+    update:
+      UserId:
+        in: path
+        name: user_id
+        required: true
+        schema: {type: string, format: uuid}
+      MarkdownVersion:
+        in: query
+        name: markdown_version
+        required: true
+        description: >-
+          The Markdown syntax of the response. Only Notion-flavored Markdown
+          (v2): enhanced markdown (v1), this Notion-Version's default, is
+          deprecated.
+        schema: {type: string, enum: [v2]}
+  - target: $.components.schemas
+    update:
+      NotionPageMarkdown:
+        type: object
+        required: [object, id, markdown, truncated, unknown_block_ids]
+        properties:
+          object: {type: string, enum: [page_markdown]}
+          id: {type: string, format: uuid}
+          markdown: {type: string}
+          truncated: {type: boolean}
+          unknown_block_ids:
+            type: array
+            items: {type: string, format: uuid}
+          warnings:
+            type: array
+            items: {$ref: '#/components/schemas/JsonObject'}
+        additionalProperties: true
+      NotionUser:
+        type: object
+        required: [object, id]
+        properties:
+          object: {type: string}
+          id: {type: string, format: uuid}
+          type: {type: string, description: person or bot.}
+          name: {type: string, nullable: true}
+          avatar_url: {type: string, nullable: true}
+          person: {type: object, additionalProperties: true}
+          bot: {type: object, additionalProperties: true}
+        additionalProperties: true
+      NotionUserList:
+        type: object
+        required: [object, results, has_more]
+        properties:
+          object: {type: string, enum: [list]}
+          results: {type: array, items: {$ref: '#/components/schemas/NotionUser'}}
+          next_cursor: {type: string, nullable: true}
+          has_more: {type: boolean}
+        additionalProperties: true
+  - target: $.components.responses
+    update:
+      PageMarkdown:
+        description: A page's content as Notion-flavored Markdown.
+        content: {application/json: {schema: {$ref: '#/components/schemas/NotionPageMarkdown'}}}
+      User:
+        description: A user of the workspace.
+        content: {application/json: {schema: {$ref: '#/components/schemas/NotionUser'}}}
+      UserList:
+        description: Paginated users of the workspace.
+        content: {application/json: {schema: {$ref: '#/components/schemas/NotionUserList'}}}
+  - target: $.paths
+    update:
+      /pages/{page_id}/markdown:
+        parameters:
+          - $ref: '#/components/parameters/PageId'
+          - $ref: '#/components/parameters/NotionVersion'
+        get:
+          operationId: retrievePageMarkdown
+          summary: Retrieve a page's content as markdown
+          parameters:
+            - $ref: '#/components/parameters/MarkdownVersion'
+          responses:
+            '200': {$ref: '#/components/responses/PageMarkdown'}
+            '400': {$ref: '#/components/responses/Error'}
+            '401': {$ref: '#/components/responses/Error'}
+            '403': {$ref: '#/components/responses/Error'}
+            '404': {$ref: '#/components/responses/Error'}
+            '429': {$ref: '#/components/responses/Error'}
+        patch:
+          operationId: updatePageMarkdown
+          summary: Update a page's content with markdown
+          requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+          responses:
+            '200': {$ref: '#/components/responses/PageMarkdown'}
+            '400': {$ref: '#/components/responses/Error'}
+            '401': {$ref: '#/components/responses/Error'}
+            '403': {$ref: '#/components/responses/Error'}
+            '404': {$ref: '#/components/responses/Error'}
+            '409': {$ref: '#/components/responses/Error'}
+            '429': {$ref: '#/components/responses/Error'}
+      /users:
+        parameters:
+          - $ref: '#/components/parameters/NotionVersion'
+        get:
+          operationId: listUsers
+          summary: List all users
+          parameters:
+            - $ref: '#/components/parameters/PageSize'
+            - $ref: '#/components/parameters/StartCursor'
+          responses:
+            '200': {$ref: '#/components/responses/UserList'}
+            '400': {$ref: '#/components/responses/Error'}
+            '401': {$ref: '#/components/responses/Error'}
+            '403': {$ref: '#/components/responses/Error'}
+            '429': {$ref: '#/components/responses/Error'}
+          x-pagination:
+            - scheme: queryCursorPages
+      /users/{user_id}:
+        parameters:
+          - $ref: '#/components/parameters/UserId'
+          - $ref: '#/components/parameters/NotionVersion'
+        get:
+          operationId: retrieveUser
+          summary: Retrieve a user
+          responses:
+            '200': {$ref: '#/components/responses/User'}
+            '400': {$ref: '#/components/responses/Error'}
+            '401': {$ref: '#/components/responses/Error'}
+            '403': {$ref: '#/components/responses/Error'}
+            '404': {$ref: '#/components/responses/Error'}
+            '429': {$ref: '#/components/responses/Error'}

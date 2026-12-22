@@ -42,6 +42,79 @@ Michiel's design of 17 Dec 2026 (ontola/atomic-server#2972, comment
 Everything under the Platform is written by the Installation's agent, which
 step 1 gave `write` on the Platform.
 
+## Notion
+
+For Notion the account's page syncs the whole workspace, both ways, instead
+of one saved filter per collection (`app/src/notion/`, `workspaceSync.ts`).
+It applies when the proxy's catalog document describes page properties
+against their data source: `overlays/catalog/2026-12-22-notion-complete.json`
+(or `2026-12-22-storage-metadata-notion-complete.json`). On an older catalog
+the account keeps the generic collection tables.
+
+What a run does (`syncNotionWorkspace`, which takes a store and a context and
+renders nothing, so a background runner can call it later):
+
+1. **People**: `GET /users` into a People table. Someone a page names who is
+   not listed (a bot, or a connection without the user capability) still gets
+   a row.
+2. **Each data source is its own table**, with a Class and one Property per
+   column. A Property is keyed by the column's stable id, so a rename in
+   Notion renames the column and keeps its cells. Select, status and
+   multi-select are the host's select columns, one Tag per option. The
+   Syncables reader (`readSelection`, Runtime Schemas) gives every value by
+   column id; `notion/lens.ts` turns Notion's shapes into Atomic values:
+
+   | Notion                                          | Atomic                                                                 |
+   | ----------------------------------------------- | ---------------------------------------------------------------------- |
+   | title                                           | the row's `name`                                                       |
+   | rich text                                       | Markdown                                                               |
+   | number, checkbox, url, email, phone             | float, boolean, string                                                 |
+   | date                                            | timestamp, and a second "(end)" column once a range occurs             |
+   | created time, last edited time                  | timestamp (read-only)                                                  |
+   | select, status, multi-select                    | Tags of a select column                                                |
+   | people, created by, last edited by              | rows of the People table                                               |
+   | relation                                        | rows of the related data source's table, linked after every row exists |
+   | files                                           | Files copied into Atomic under the row                                 |
+   | formula, rollup, unique id, verification, place | the text Notion shows (read-only)                                      |
+   | button                                          | no column                                                              |
+
+3. **Edits made in Atomic go to Notion first.** A changed cell is sent as
+   `PATCH /pages/{id}` (keyed by column id), a row added to a table as
+   `POST /pages`, a changed body as `PATCH /pages/{id}/markdown`
+   (`replace_content`, never `allow_deleting_content`). Each write follows a
+   fresh read of the page (the catalog's `readVerify` write precondition). A
+   cell Notion changed since the last sync is not overwritten. A body is
+   replaced only when the page's `last_edited_time` still equals the last
+   synced value, and never when its Markdown held blocks that could not be
+   read (`<unknown>`), files Notion hosts, or content Atomic gave back
+   differently. Notion wins every conflict, and the page lists them.
+4. **Pages outside data sources** become documents in a Pages folder, each
+   under its parent page (or under the row it sits in).
+5. **Content**: a page's Markdown (`GET /pages/{id}/markdown`, v2) is the
+   row's document body. Blocks Notion left out of a long page are fetched,
+   one that cannot be read becomes a link to Notion, and Notion-hosted images
+   and files are copied into Atomic (their links expire after about an hour).
+   Content is fetched again only when `last_edited_time` changed.
+
+After the first run a sync asks each data source for the pages edited since
+the last one; once a day, or with **Full sync**, it reads everything and
+removes the rows whose pages are in Notion's trash. A page that is merely no
+longer shared stays. Requests are 350 ms apart, and a 429 waits for its
+`Retry-After`.
+
+It needs three host capabilities, each feature-detected:
+`store.documents.getMarkdown` / `setMarkdown` (content),
+`store.files.importFromUrl` (files and images) and `resource.destroy()`
+(removals). Without one, the rest syncs and the page says what was left out.
+
+Not done: deletes in Notion, new pages outside a data source, comments,
+views, changes to a data source's columns from Atomic, a relation with more
+than 25 pages (read, never written back), and rich text Markdown cannot hold
+(colours, mentions, equations: read as text, never written back). Notion
+rounds `last_edited_time` to the minute, so an edit in Notion in the same
+minute as the last sync can be missed by the content check until the page
+changes again.
+
 ## Terms
 
 All under `https://atomicdata.dev/syncables/v1`, and generated by the #776
@@ -67,7 +140,15 @@ atomic-server serves them from atomicdata.dev once its
 - **Background sync.** `store.execution('start' | 'state' | 'cancel')` would
   run a sync in a background frame that outlives the page; no host has it.
   `main.ts` runs the sync in the view's own frame, one run at a time;
-  closing the view stops it.
+  closing the view stops it. The Notion workspace sync also runs only while the
+  account's page is open, when it is opened for the first time and on Sync
+  now.
+- **Notion, live.** The workspace sync is tested against a fake Notion and a
+  fake host store only. Not verified: a real workspace, a deployed proxy,
+  and the host's `store.documents` and `store.files`, which are being added
+  to atomic-server. The proxy must be newer than 0.4.3: up to that release it
+  refused every Notion request with a body (its catalog document declares
+  request bodies by reference), so no Notion read passed it at all.
 - **Host write scope.** At atomic-server develop `43029e1`, `hostStore.ts`
   refuses a frame's `create` and `save` outside the Installation's own
   subtree (`isWithinApp`), before `/app-write` sees the grant on the
@@ -110,3 +191,5 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 ```
 
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
+`packages/syncables/0.2.0/syncables.zip` (with the Notion workspace sync, and
+syncables bundled from source) was 304,741 bytes on 22 Dec 2026.

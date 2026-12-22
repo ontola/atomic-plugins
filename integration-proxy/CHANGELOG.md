@@ -5,6 +5,13 @@ described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
 
 ## Unreleased
 
+- A request body declared by reference (`requestBody: { $ref:
+  '#/components/requestBodies/...' }`) is resolved before a request is checked
+  against it. Before, every request with a body to such an operation was
+  refused with `invalid catalog document`, and a required referenced body was
+  not required. Notion's catalog document declares all its bodies this way,
+  so its search, data source query and page writes could not pass the proxy.
+
 - OAuth connections and pending authorizations bind the client ID that issued
   them. Operators can retain previous registrations and an explicit legacy
   fallback while rotating the active client, without sending old refresh tokens

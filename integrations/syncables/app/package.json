@@ -1,7 +1,7 @@
 {
   "name": "@atomic-integrations/syncables",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Syncables: sync a provider collection from the integration catalog into an Atomic table, as a view-only plugin package",
   "dependencies": {

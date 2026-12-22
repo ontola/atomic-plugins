@@ -45,9 +45,15 @@ import {
 } from './builtinSyncFlatState.js';
 import { validateSyncableReferenceEvidence } from './builtinSyncReferenceIdentity.js';
 
+import {
+  workspaceSyncFor,
+  type WorkspaceSyncOptions,
+} from './workspaceSync.js';
 import type {
   ConnectionReference,
   FlatMigrationBlock,
+  HostDocuments,
+  HostFiles,
   HostRequest,
   SyncAppContext,
   SyncableFlatAdoptionRule,
@@ -90,6 +96,8 @@ interface AppResource {
   remove(property: string): unknown;
   hasClasses(...classes: string[]): boolean;
   save(): Promise<unknown>;
+  /** Feature-detected: a host that lets a frame delete what it may write. */
+  destroy?(): Promise<unknown>;
 }
 
 interface AppResourceFailure {
@@ -129,6 +137,10 @@ export interface SyncAppStore {
     >;
   };
   ui: { openResource(subject: string): Promise<unknown> };
+  /** Document bodies as Markdown. Feature-detected (a newer atomic-server). */
+  documents?: HostDocuments;
+  /** Copies a file into Atomic. Feature-detected (a newer atomic-server). */
+  files?: HostFiles;
 }
 
 export interface SyncAppViewContext extends SyncAppContext {
@@ -989,6 +1001,10 @@ export function createSyncApp(
     principal: SyncablePrincipal,
     connectionId?: string,
   ) {
+    // A workspace sync makes this account's tables itself, one per
+    // describing object, so the generic one-table-per-resource is left out.
+    if (principal.kind !== 'public' && workspaceSyncFor(context.document))
+      return [];
     await prepareCollections();
     const created = [];
 
@@ -1916,8 +1932,25 @@ export function createSyncApp(
     return { connections, authorizationRequired, errors };
   }
 
+  /** The whole account, both ways, when a lens covers this service. */
+  const workspace = () =>
+    context.kind === 'principal' && context.principal?.kind !== 'public'
+      ? workspaceSyncFor(context.document)
+      : undefined;
+
+  async function syncWorkspace(options?: WorkspaceSyncOptions) {
+    const sync = workspace();
+    if (!sync) throw new Error('This account has no workspace sync');
+
+    return sync.run(store, context, options);
+  }
+
   return {
     refresh,
+    workspace,
+    syncWorkspace,
+    /** Everything directly under this resource. */
+    children: () => resources({ property: core.parent, value: root }),
     status,
     saveStatus,
     openPrincipal,
@@ -1954,6 +1987,115 @@ function el<Tag extends keyof HTMLElementTagNameMap>(
   if (className) node.className = className;
 
   return node;
+}
+
+const FOLDER_CLASS = 'https://atomicdata.dev/classes/Folder';
+let workspaceRun: Promise<unknown> | undefined;
+
+/** An account's page when one run syncs its whole workspace. */
+async function mountWorkspace({
+  root,
+  app,
+  store,
+  title,
+  button,
+}: {
+  root: HTMLElement;
+  app: ReturnType<typeof createSyncApp>;
+  store: SyncAppStore;
+  title: string;
+  button: (label: unknown, action: () => unknown) => HTMLButtonElement;
+}) {
+  root.append(el('h3', `${title} workspace`));
+  root.append(
+    el(
+      'p',
+      'Every database becomes a table, every page a document. Edits made here go back on the next sync. Syncing runs while this page is open.',
+      'muted',
+    ),
+  );
+  const progress = el('p', '', 'muted');
+  progress.setAttribute('role', 'status');
+  progress.setAttribute('data-workspace-progress', '');
+  const report = el('div');
+  report.setAttribute('data-workspace-report', '');
+  const tables = el('div');
+
+  const list = (heading: string, items: unknown) => {
+    const lines = (Array.isArray(items) ? items : []).filter(
+      (item): item is string => typeof item === 'string',
+    );
+    if (!lines.length) return [];
+    const node = el('ul');
+    for (const line of lines.slice(0, 50)) node.append(el('li', line));
+
+    return [el('h4', heading), node];
+  };
+
+  const render = async () => {
+    const status = (await app.status()) as Record<string, unknown>;
+    report.replaceChildren();
+    if (typeof status.lastSuccess === 'string')
+      report.append(
+        el(
+          'p',
+          `Last synced ${new Date(status.lastSuccess).toLocaleString()}: ${Number(status.added ?? 0)} added, ${Number(status.changed ?? 0)} changed, ${Number(status.removed ?? 0)} removed, ${Number(status.pushed ?? 0)} sent to ${title}.`,
+        ),
+      );
+    else if (!workspaceRun) report.append(el('p', 'Not synced yet.', 'muted'));
+    if (status.incomplete === true)
+      report.append(el('p', 'The last sync did not finish.', 'error'));
+    if (typeof status.error === 'string' && status.error)
+      report.append(el('p', status.error, 'error'));
+    report.append(
+      ...list('Conflicts', status.conflicts),
+      ...list('Notes', status.warnings),
+    );
+    tables.replaceChildren();
+    const children = (await app.children()).filter(
+      row => row.hasClasses(tableClass) || row.hasClasses(FOLDER_CLASS),
+    );
+    if (children.length) tables.append(el('h3', 'Tables'));
+    for (const row of children)
+      tables.append(
+        button(row.get(core.name), () => store.ui.openResource(row.subject)),
+      );
+  };
+
+  const run = (full: boolean) => {
+    // One run at a time, also when the page is rendered again meanwhile.
+    workspaceRun ??= app
+      .syncWorkspace({
+        full,
+        onProgress: message => {
+          progress.textContent = message;
+        },
+      })
+      .finally(() => {
+        workspaceRun = undefined;
+      });
+
+    return workspaceRun.finally(() => {
+      progress.textContent = '';
+
+      return render();
+    });
+  };
+
+  const controls = el('div', undefined, 'controls');
+  controls.append(
+    button('Sync now', () => run(false)),
+    button('Full sync', () => run(true)),
+  );
+  root.append(controls, progress, report, tables);
+  await render();
+  const status = (await app.status()) as Record<string, unknown>;
+
+  // A new account syncs at once; afterwards a person starts each run.
+  if (typeof status.lastStart !== 'string' && !workspaceRun)
+    void run(true).catch(error => {
+      report.prepend(el('p', messageOf(error), 'error'));
+    });
 }
 
 function mountStoredSourcePicker({
@@ -2161,7 +2303,8 @@ export async function view({
 
   if (context.worker) {
     await store.execution('state');
-    await app.refresh();
+    if (app.workspace()) await app.syncWorkspace();
+    else await app.refresh();
 
     return;
   }
@@ -2365,6 +2508,21 @@ export async function view({
           ),
         ),
       );
+      root.append(...warnings());
+
+      return;
+    }
+
+    const workspace = app.workspace();
+
+    if (workspace) {
+      await mountWorkspace({
+        root,
+        app,
+        store,
+        title: workspace.title,
+        button,
+      });
       root.append(...warnings());
 
       return;

@@ -145,3 +145,73 @@ export interface SyncAppContext {
     properties: Record<string, string>;
   };
 }
+
+/**
+ * Host capabilities a newer atomic-server adds for document bodies and
+ * files. All of them are feature-detected: on a host without one, the part
+ * of a sync that needs it is skipped and reported, never guessed.
+ */
+export interface HostDocuments {
+  /** A resource's document body as Markdown; `''` when it has none. */
+  getMarkdown(subject: string): Promise<string>;
+  /** Replaces a resource's document body with this Markdown. */
+  setMarkdown(subject: string, markdown: string): Promise<void>;
+}
+
+export interface HostFiles {
+  /** The host downloads an https URL into an Atomic File under `parent`. */
+  importFromUrl(args: {
+    url: string;
+    parent: string;
+    filename?: string;
+    mimeType?: string;
+  }): Promise<{ subject: string }>;
+}
+
+/** A resource as a view frame's `store` hands it out. */
+export interface HostResource {
+  subject: string;
+  error?: undefined;
+  get(property: string): unknown;
+  set(property: string, value: unknown): unknown;
+  remove(property: string): unknown;
+  hasClasses(...classes: string[]): boolean;
+  save(): Promise<unknown>;
+  /** Feature-detected: a host that lets a frame delete what it may write. */
+  destroy?(): Promise<unknown>;
+}
+
+/** What a workspace sync (`workspaceSync.ts`) needs of the host's `store`. */
+export interface WorkspaceStore {
+  query(args: {
+    property: string;
+    value: string;
+    page?: number;
+    pageSize?: number;
+  }): Promise<string[]>;
+  getResource(subject: string): Promise<HostResource>;
+  getMany(
+    subjects: string[],
+  ): Promise<(HostResource | { subject: string; error: string })[]>;
+  newResource(args: {
+    parent: string;
+    isA: string[];
+    propVals: Record<string, unknown>;
+  }): Promise<HostResource>;
+  proxy: {
+    request(args: {
+      platform: string;
+      connectionId?: string;
+      path: string;
+      method: string;
+      query: Record<string, string>;
+      body?: string;
+    }): Promise<{
+      status: number;
+      headers: Record<string, string>;
+      body: unknown;
+    }>;
+  };
+  documents?: HostDocuments;
+  files?: HostFiles;
+}

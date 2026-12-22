@@ -393,6 +393,8 @@ cd openapi-extensions/spec/runtime-schemas
   a page's `properties` is keyed by property name; each value has `id`,
   `type` and a key named after the type; relations, people and mentions are
   truncated after 25.
-- The Notion app's lens, `integrations/notion/devonian/notion/lens/`, which
-  derives columns by stable property id today (`columns.ts`,
-  `projection.ts`).
+- The Syncables plugin's Notion module, `integrations/syncables/app/src/notion/`,
+  which reads this extension from the catalog document (`x-runtime-schema` on
+  `page`, `overlays/catalog/2026-12-22-notion-complete.json`) and makes one
+  table per data source, columns by stable property id. (The earlier Notion
+  drive app's lens, which derived columns by hand, was removed.)

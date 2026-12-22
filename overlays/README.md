@@ -1013,8 +1013,9 @@ stops asking for 200 guilds. No provider was called.
 
 Three overlays declare [Throttling 0.5.0-draft](../openapi-extensions/spec/throttling/README.md#plan-tiers)
 `tiers`: limits whose amount (or window) depends on the account's plan. A
-consumer that is not told the plan keeps within every tier at once. No
-dated catalog selects them. `tests/test_plan_tier_overlays.py` composes each
+consumer that is not told the plan keeps within every tier at once. Only
+the 2026-12-22 Notion catalogs select one, Notion's, without a plan (so 180
+a minute). `tests/test_plan_tier_overlays.py` composes each
 with its pinned OAD, checks the documented numbers and the limits without a plan, and
 checks that each revision keeps its earlier one. No provider was called.
 
@@ -1916,3 +1917,66 @@ The Notion reader regression demonstrates that capped pages retain their
 records but cannot be marked complete. Existing dated catalogs and the proxy
 source default remain unchanged. Runtime rollout still requires selecting the
 candidate explicitly and using a reader supporting the incomplete marker.
+
+## Notion, the whole workspace (2026-12-22)
+
+`catalog/2026-12-22-notion-complete.json` is
+`2026-11-20-reference-links.json` with only the Notion entry changed, and
+`catalog/2026-12-22-storage-metadata-notion-complete.json` the same change on
+`2026-11-16-storage-metadata.json`, for a proxy that is still on that line.
+Both compose the same Notion document. Its overlays, all on the OAD at
+`0c8e2296…`, in order: `auth`, `pagination-v3`, and
+
+- [`operations`](APIs/notion.com/2026-03-11/operations-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml):
+  operations the OAD slice lacks. `GET` and `PATCH /pages/{page_id}/markdown`
+  ([retrieve](https://developers.notion.com/reference/retrieve-page-markdown),
+  [update](https://developers.notion.com/reference/update-page-markdown);
+  `markdown_version` is a required query parameter with the one value `v2`),
+  `GET /users` and `GET /users/{user_id}`
+  ([list users](https://developers.notion.com/reference/get-users), cursor
+  pages in the query).
+- [`crud-causality-v2`](APIs/notion.com/2026-03-11/crud-causality-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml):
+  resources `data_source`, `user` and `page`. A page has two collections:
+  `pages`, a data source's query, and `workspace_pages`, search filtered to
+  pages (which also lists rows of data sources; a consumer tells them apart by
+  `parent`). `references.data_source` binds `parent.data_source_id` and is
+  not required, since a page outside a data source has none.
+  `x-runtime-schema` (Runtime Schemas) describes `properties` against the
+  data source for every type of the
+  [page property values](https://developers.notion.com/reference/page-property-values)
+  reference, matched by the property's stable `id`, with option ids for
+  select, status and multi-select. `PATCH /pages/{page_id}` is an update
+  (`patchFormat: custom`: properties are replaced one by one, keyed by name
+  or id) and `POST /pages` a create. v1 had `data_source` and `page`, reads
+  only.
+- [`completeness-v2`](APIs/notion.com/2026-03-11/completeness-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml):
+  v1's declaration on `pages`, requiring `crud-causality-v2`.
+  `workspace_pages` declares nothing: search "is not guaranteed to return
+  everything", so absence from it means nothing.
+- [`write-preconditions-v2`](APIs/notion.com/2026-03-11/write-preconditions-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml):
+  v1's `readVerify` with the trash refusal. Only the prose changed; v1 names a
+  file of the removed Notion drive app.
+- `throttling-v3`, which no dated catalog selected before.
+
+Values stay Notion's shapes (rich text arrays, `{ start, end }` dates,
+formula and rollup objects): the spec gives a member's type and where its
+value is, and a consumer converts. The Syncables plugin's Notion module does
+(`integrations/syncables/app/src/notion/`).
+
+`tests/test_notion_complete.py` composes both catalogs, checks that each
+differs from its base in the Notion overlays only, validates the runtime
+schema, and compares the composition with the fixture the plugin's tests
+read. Evidence is Notion's reference; no provider was called.
+
+The proxy needs a release after 0.4.3 for any of this: Notion's OAD declares
+every request body by reference, and up to 0.4.3 the proxy refused each
+request with a body to such an operation (`invalid catalog document`), the
+search and the data source query included. `integration-proxy`'s
+`notion_complete_catalog_allows_content_users_and_page_writes` loads both
+catalogs and checks the operations a workspace sync calls, the required
+`markdown_version=v2`, and the bodies.
+
+The generator pin in `scripts/syncables-schema/generate.mjs` stays on
+`2026-11-20-reference-links.json`: the published Notion terms are immutable,
+and the per-data-source Classes and Properties are data of a drive, not
+published terms.

@@ -39,6 +39,9 @@ export async function build({ outfile } = {}) {
     // CSS of its own, so there is no stylesheet to minify separately.
     minify: true,
     write: false,
+    // `readSelection` with runtime schemas is not in a published syncables
+    // release yet: bundle this repository's source, as tests run it.
+    alias: { 'syncables/browser': path('../../../syncables/src/browser.ts') },
     outfile: outfile ?? path('dist/ui.js'),
     logLevel: 'silent',
   });

@@ -31,6 +31,7 @@ import {
   type Datatype,
 } from './ontology.js';
 import { segmentProblem } from './segment.js';
+import { matchesDescriberPath, runtimeSchemasOf } from './runtime-schemas.js';
 import {
   readCollections,
   type CollectionReadOptions,
@@ -1012,6 +1013,49 @@ export function validateCollectionRead(
     return false;
   }
 }
+/**
+ * Whether `request` is a Runtime Schemas describer read of `resource`: a
+ * bodiless GET, marked `purpose: 'describer'`, without query, of a path that
+ * fits the describer's identity template under `servers[0].url`. A read of a
+ * bound collection whose resource declares `x-runtime-schema` sends these
+ * after its pages (Runtime Schemas §5.2).
+ */
+export function validateDescriberRead(
+  document: OpenApiDocument,
+  resource: string,
+  request: TransportRequest,
+): boolean {
+  try {
+    if (
+      request.purpose !== 'describer' ||
+      request.method !== 'GET' ||
+      request.body !== undefined ||
+      request.url.search ||
+      request.url.username ||
+      request.url.password ||
+      request.url.hash
+    )
+      return false;
+    const doc = resolveRefs(document);
+    const runtime = runtimeSchemasOf(doc).get(resource);
+    if (!runtime) return false;
+    const upstream = upstreamOf(doc);
+    const base = upstream.pathname.replace(/\/$/, '');
+    if (
+      request.url.origin !== upstream.origin ||
+      !request.url.pathname.startsWith(base + '/')
+    )
+      return false;
+    // The reader binds the path with encoded values (`bindPath`); compare
+    // segment counts on the encoded form, so a value's `%2F` stays one.
+    return matchesDescriberPath(
+      runtime,
+      request.url.pathname.slice(base.length),
+    );
+  } catch {
+    return false;
+  }
+}
 export type BoundCollectionReadOptions = Omit<
   CollectionReadOptions,
   'constants' | 'collectionNames' | 'selection' | 'legacy' | 'budget'
@@ -1034,7 +1078,10 @@ export async function readBoundCollection(
   )
     throw new Error('Invalid bound collection');
   const transport: Transport = async (request) => {
-    if (!validateCollectionRead(document, bound, request))
+    if (
+      !validateCollectionRead(document, bound, request) &&
+      !validateDescriberRead(document, bound.resource, request)
+    )
       throw new Error('Request outside bound collection');
     return options.transport(request);
   };

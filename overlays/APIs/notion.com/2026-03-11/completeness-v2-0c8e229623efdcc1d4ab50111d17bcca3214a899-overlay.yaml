@@ -1,0 +1,57 @@
+# Reviewed 2026-12-22 against the pinned OAD and official provider documentation; no live calls.
+# v2 of completeness-0c8e2296...: the same declaration on the `pages` collection (a data
+# source's query), now stated for crud-causality-v2-0c8e2296..., which keeps that collection's
+# read as v1 defines it (POST /data_sources/{data_source_id}/query, page_size 100). The
+# evidence is v1's, unchanged:
+# Source: https://developers.notion.com/reference/status-codes: 404 object_not_found, "Given
+#   the bearer token used, the resource does not exist. This error can also indicate that the
+#   resource has not been shared with owner of the bearer token." No 410 is documented.
+# Source: https://developers.notion.com/reference/query-a-data-source ("By default, this
+#   endpoint returns non-archived pages"; results capped at 10,000, with request_status
+#   marking the result incomplete).
+# Source: https://developers.notion.com/reference/retrieve-a-page ("A missing page or missing
+#   access returns `404`").
+# Inferred, not quoted: that an archived or trashed page is still answered 2xx by its own
+#   read, and that a trashed page leaves the query. Neither changes an outcome: absence is
+#   removed whatever the reason, and a 2xx read is present.
+# Needs Collection Completeness 0.2.0-draft (notFound) and pagination-v3-0c8e2296..., which
+# marks a read capped at 10,000 results incomplete (info.x-requires).
+# Not declared, as in v1: `gone` (no 410 documented) and anything on `data_sources`. Nor on
+# the two collections crud-causality-v2 adds: `workspace_pages` is read through POST /search,
+# which "is not guaranteed to return everything"
+# (https://developers.notion.com/reference/search-optimizations-and-limitations), so a page
+# absent from it may only be unindexed; and `users`, whose reference
+# (https://developers.notion.com/reference/get-users) does not say what a removed member's
+# absence or own read means. A query with a filter (an incremental read by last_edited_time)
+# is not a read of the collection, and this declaration does not apply to it.
+overlay: 1.0.0
+info:
+  title: Notion data source pages collection completeness (revision 2)
+  version: 2.0.0
+  x-requires:
+  - anyOf:
+    - crud-causality-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml
+  - anyOf:
+    - pagination-v3-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml
+actions:
+  - target: $.components
+    update:
+      crudResources:
+        page:
+          collections:
+            pages:
+              x-completeness:
+                absent: removed
+                notFound: unavailable
+                description: >-
+                  A data source's pages, every page of the query. A page
+                  leaves the query when archived (the query "returns
+                  non-archived pages" by default), when no longer shared with
+                  the connection, or when deleted, and possibly when trashed
+                  (not documented), so absence is removed. Notion answers 404
+                  both when a page does not exist and when it "has not been
+                  shared with owner of the bearer token", so a 404 from its
+                  own read is unavailable. A read capped at 10,000 results is
+                  not complete; select this with pagination-v3, which marks
+                  such a read incomplete.

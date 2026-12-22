@@ -544,6 +544,10 @@ impl Catalog {
                 }
             }
             Some(request_body) => {
+                // Shared bodies are local references
+                // (`#/components/requestBodies/...`), as Notion's OAD has them.
+                let request_body =
+                    local_reference(&document, request_body).ok_or("invalid catalog document")?;
                 if !has_body {
                     if request_body.get("required").and_then(Value::as_bool) == Some(true) {
                         return Err("operation requires a request body");
@@ -2699,6 +2703,139 @@ mod tests {
         }
         assert!(catalog.is_read_post("dropbox", "/2/files/list_folder"));
         assert!(catalog.is_read_post("dropbox", "/2/files/list_folder/continue"));
+    }
+
+    /// The 2026-12-22 Notion entry adds what a whole-workspace sync calls:
+    /// page content as Markdown (whose version is a required query
+    /// parameter with one value), the users list, and page writes.
+    #[tokio::test]
+    #[ignore = "downloads the pinned Notion OAD"]
+    async fn notion_complete_catalog_allows_content_users_and_page_writes() {
+        for file in [
+            "catalog/2026-12-22-notion-complete.json",
+            "catalog/2026-12-22-storage-metadata-notion-complete.json",
+        ] {
+            let catalog = checked_in_platform(file, "notion").await;
+            for (method, path) in [
+                ("POST", "/v1/search"),
+                ("GET", "/v1/users"),
+                ("GET", "/v1/data_sources/invented"),
+                ("POST", "/v1/data_sources/invented/query"),
+                ("GET", "/v1/pages/invented"),
+                ("PATCH", "/v1/pages/invented"),
+                ("POST", "/v1/pages"),
+                ("GET", "/v1/pages/invented/markdown"),
+                ("PATCH", "/v1/pages/invented/markdown"),
+            ] {
+                assert!(
+                    catalog.allows("notion", method, path).is_some(),
+                    "{file}: {method} {path}"
+                );
+            }
+            for (method, path) in [
+                ("DELETE", "/v1/pages/invented"),
+                ("GET", "/v1/blocks/invented/children"),
+                ("POST", "/v1/comments"),
+            ] {
+                assert!(
+                    catalog.allows("notion", method, path).is_none(),
+                    "{file}: {method} {path}"
+                );
+            }
+            let markdown = "/v1/pages/invented/markdown";
+            assert_eq!(
+                catalog.validate_request("notion", "GET", markdown, None, None, false),
+                Err("missing required query parameter")
+            );
+            assert_eq!(
+                catalog.validate_request(
+                    "notion",
+                    "GET",
+                    markdown,
+                    Some("markdown_version=v1"),
+                    None,
+                    false
+                ),
+                Err("query parameter value is not permitted")
+            );
+            assert!(catalog
+                .validate_request(
+                    "notion",
+                    "GET",
+                    markdown,
+                    Some("markdown_version=v2"),
+                    None,
+                    false
+                )
+                .is_ok());
+            assert!(catalog
+                .validate_request(
+                    "notion",
+                    "PATCH",
+                    markdown,
+                    None,
+                    Some("application/json"),
+                    true
+                )
+                .is_ok());
+            assert!(catalog
+                .validate_request(
+                    "notion",
+                    "PATCH",
+                    "/v1/pages/invented",
+                    None,
+                    Some("application/json"),
+                    true
+                )
+                .is_ok());
+            // The request bodies are local references in Notion's OAD.
+            for (method, path, has_body, expected) in [
+                ("POST", "/v1/search", true, Ok(())),
+                ("POST", "/v1/search", false, Ok(())),
+                ("POST", "/v1/data_sources/invented/query", true, Ok(())),
+                ("POST", "/v1/pages", true, Ok(())),
+                (
+                    "POST",
+                    "/v1/pages",
+                    false,
+                    Err("operation requires a request body"),
+                ),
+                (
+                    "PATCH",
+                    markdown,
+                    false,
+                    Err("operation requires a request body"),
+                ),
+            ] {
+                assert_eq!(
+                    catalog.validate_request(
+                        "notion",
+                        method,
+                        path,
+                        None,
+                        has_body.then_some("application/json"),
+                        has_body
+                    ),
+                    expected,
+                    "{file}: {method} {path} body {has_body}"
+                );
+            }
+            assert_eq!(
+                catalog.validate_request(
+                    "notion",
+                    "POST",
+                    "/v1/pages",
+                    None,
+                    Some("text/plain"),
+                    true
+                ),
+                Err("unsupported content type")
+            );
+            assert_eq!(
+                catalog.required_headers("notion", "GET", markdown).unwrap(),
+                vec![("Notion-Version".into(), "2026-03-11".into())]
+            );
+        }
     }
 
     /// The default Keep profile composes the full refreshed OAD, but exposes

@@ -1,0 +1,313 @@
+# Reviewed 2026-12-22 against the pinned OAD and official provider documentation; no live calls.
+# v2 of crud-causality-0c8e2296...: the same `data_source` and `page` resources and their two
+# collections, and in addition what a complete two-way sync needs:
+#   - `page.references.data_source` and `x-runtime-schema` (Runtime Schemas 0.1.0-draft,
+#     openapi-extensions/spec/runtime-schemas): a page's `properties` are user-defined, and the
+#     data source it belongs to describes them. Every property type of
+#     https://developers.notion.com/reference/property-object has a Type Object here. A page
+#     that is not a row of a data source (its parent is a page or the workspace) binds no
+#     describer, so its members stay uninterpreted (§5.5); such a page has only `title`.
+#   - `page.collections.workspace_pages`: every page shared with the connection, through
+#     POST /search filtered to pages. It returns rows of data sources too; a consumer tells
+#     them apart by `parent.type`. Search "is not guaranteed to return everything"
+#     (https://developers.notion.com/reference/search-optimizations-and-limitations), so no
+#     completeness is declared on it and absence from it settles nothing.
+#   - the writes: POST /pages creates a page (its id is in the response body), PATCH
+#     /pages/{page_id} updates the properties it is sent (and `in_trash`). Notion's patch
+#     is its own partial format, keyed by property name or id, not JSON Patch or JSON Merge
+#     Patch, so `patchFormat` is `custom`, described on the operation. Notion documents no page delete: a page is
+#     trashed by PATCH `in_trash: true`.
+#   - the `user` resource and its `users` collection (GET /users), which
+#     operations-0c8e2296... adds; people, created_by and last_edited_by values carry a user id.
+# The `page_size: 100` in each fixed body is the pagination scheme's pageSize field (rule:
+# a pageSize field named there is the read's default page size).
+# Source: https://developers.notion.com/reference/page-property-values (member shapes: each
+#   member has `id`, `type` and its value under a key named after the type).
+# Source: https://developers.notion.com/reference/property-object (definition shapes: `id`,
+#   `name`, `type`, `description`; select, status and multi_select list `options` with `id`
+#   and `name`).
+# Source: https://developers.notion.com/reference/post-page,
+#   https://developers.notion.com/reference/patch-page.
+# Compose after operations-0c8e2296... (the `user` paths) and pagination-v3-0c8e2296...
+# (the schemes); completeness-v2-0c8e2296... deep-merges into `page.collections.pages`.
+# Do not compose together with crud-causality-0c8e2296... (v1): this replaces it.
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml
+info:
+  title: Notion API CRUD Causality (data sources, pages with runtime schemas, users, page writes)
+  version: '2026-03-11'
+actions:
+  - target: $.components.schemas
+    update:
+      NotionDataSource:
+        type: object
+        required: [object, id]
+        properties:
+          object: {type: string}
+          id: {type: string, format: uuid}
+          created_time: {type: string, format: date-time}
+          last_edited_time: {type: string, format: date-time}
+          title:
+            type: array
+            description: Rich text title of the data source.
+            items: {$ref: '#/components/schemas/JsonObject'}
+          properties:
+            type: object
+            description: The data source's property schema, keyed by property name.
+            additionalProperties: true
+          parent: {type: object, additionalProperties: true}
+          url: {type: string}
+          archived: {type: boolean}
+          in_trash: {type: boolean}
+      NotionPage:
+        type: object
+        required: [object, id]
+        properties:
+          object: {type: string}
+          id: {type: string, format: uuid}
+          created_time: {type: string, format: date-time}
+          last_edited_time: {type: string, format: date-time}
+          properties:
+            type: object
+            description: Property values keyed by property name; each value carries its stable property id.
+            additionalProperties: true
+          parent: {type: object, additionalProperties: true}
+          url: {type: string}
+          archived: {type: boolean}
+          in_trash: {type: boolean}
+      NotionOption:
+        type: object
+        required: [id, name]
+        properties:
+          id: {type: string}
+          name: {type: string}
+          color: {type: string}
+      NotionRichText:
+        type: array
+        description: Rich text objects; each has plain_text, annotations and an optional href.
+        items: {$ref: '#/components/schemas/JsonObject'}
+      NotionUserReference:
+        type: object
+        required: [object, id]
+        properties:
+          object: {type: string}
+          id: {type: string, format: uuid}
+        additionalProperties: true
+  - target: $.components
+    update:
+      crudResources:
+        data_source:
+          description: A Notion data source (the table behind a database) shared with the connection.
+          schema: {$ref: '#/components/schemas/NotionDataSource'}
+          identity:
+            urlTemplate: /data_sources/{data_source_id}
+            bindings:
+              data_source_id: {field: id}
+          collections:
+            data_sources:
+              urlTemplate: /search
+              x-list-method: POST
+              x-list-body:
+                filter: {property: object, value: data_source}
+                page_size: 100
+        user:
+          description: A user of the workspace, a person or a bot.
+          schema: {$ref: '#/components/schemas/NotionUser'}
+          identity:
+            urlTemplate: /users/{user_id}
+            bindings:
+              user_id: {field: id}
+          collections:
+            users:
+              urlTemplate: /users
+        page:
+          description: A Notion page, a row of a data source or a page of the workspace.
+          schema: {$ref: '#/components/schemas/NotionPage'}
+          identity:
+            urlTemplate: /pages/{page_id}
+            bindings:
+              page_id: {field: id}
+          collections:
+            pages:
+              urlTemplate: /data_sources/{data_source_id}/query
+              x-list-method: POST
+              x-list-body:
+                page_size: 100
+            workspace_pages:
+              urlTemplate: /search
+              x-list-method: POST
+              x-list-body:
+                filter: {property: object, value: page}
+                page_size: 100
+          references:
+            data_source:
+              resource: data_source
+              required: false
+              bindings:
+                data_source_id: {field: parent.data_source_id}
+          x-runtime-schema:
+            field: properties
+            keyedBy: name
+            match: id
+            memberId: id
+            memberType: type
+            describedBy:
+              reference: data_source
+              definitions: properties
+              shape: map
+            definition:
+              id: id
+              name: name
+              type: type
+              description: description
+            types:
+              title:
+                value: title
+                schema: {$ref: '#/components/schemas/NotionRichText'}
+              rich_text:
+                value: rich_text
+                schema: {$ref: '#/components/schemas/NotionRichText'}
+              number:
+                value: number
+                schema: {type: number, nullable: true}
+              checkbox:
+                value: checkbox
+                schema: {type: boolean}
+              url:
+                value: url
+                schema: {type: string, nullable: true}
+              email:
+                value: email
+                schema: {type: string, nullable: true}
+              phone_number:
+                value: phone_number
+                schema: {type: string, nullable: true}
+              select:
+                value: select
+                schema:
+                  type: object
+                  nullable: true
+                  allOf: [{$ref: '#/components/schemas/NotionOption'}]
+                options: {field: select.options, id: id, name: name, valueId: id}
+              status:
+                value: status
+                schema:
+                  type: object
+                  nullable: true
+                  allOf: [{$ref: '#/components/schemas/NotionOption'}]
+                options: {field: status.options, id: id, name: name, valueId: id}
+              multi_select:
+                value: multi_select
+                schema:
+                  type: array
+                  items: {$ref: '#/components/schemas/NotionOption'}
+                options: {field: multi_select.options, id: id, name: name, valueId: id}
+                multiple: true
+              date:
+                value: date
+                schema:
+                  type: object
+                  nullable: true
+                  description: start, and for a range end; a date or a date-time, with an optional time_zone.
+                  properties:
+                    start: {type: string}
+                    end: {type: string, nullable: true}
+                    time_zone: {type: string, nullable: true}
+              people:
+                value: people
+                schema:
+                  type: array
+                  items: {$ref: '#/components/schemas/NotionUserReference'}
+              files:
+                value: files
+                schema:
+                  type: array
+                  description: >-
+                    File objects: name, type (file, file_upload or external) and
+                    the URL under that key. A Notion-hosted URL is pre-signed
+                    and expires (expiry_time).
+                  items: {$ref: '#/components/schemas/JsonObject'}
+              relation:
+                value: relation
+                schema:
+                  type: array
+                  description: Page references ({id}) into the related data source; has_more marks a list cut at 25.
+                  items: {$ref: '#/components/schemas/JsonObject'}
+              formula:
+                value: formula
+                schema:
+                  type: object
+                  description: Computed, read-only. type (string, number, boolean or date) names the key that holds the result.
+                  additionalProperties: true
+              rollup:
+                value: rollup
+                schema:
+                  type: object
+                  description: Computed, read-only. type (number, date, array, unsupported or incomplete) names the key that holds the result.
+                  additionalProperties: true
+              unique_id:
+                value: unique_id
+                schema:
+                  type: object
+                  description: Generated, read-only.
+                  properties:
+                    number: {type: integer, nullable: true}
+                    prefix: {type: string, nullable: true}
+              created_time:
+                value: created_time
+                schema: {type: string, format: date-time}
+              last_edited_time:
+                value: last_edited_time
+                schema: {type: string, format: date-time}
+              created_by:
+                value: created_by
+                schema: {$ref: '#/components/schemas/NotionUserReference'}
+              last_edited_by:
+                value: last_edited_by
+                schema: {$ref: '#/components/schemas/NotionUserReference'}
+              verification:
+                value: verification
+                schema: {type: object, nullable: true, additionalProperties: true}
+              place:
+                value: place
+                schema: {type: object, nullable: true, additionalProperties: true}
+              button:
+                value: button
+                schema: {type: object, description: No value; a button holds none., additionalProperties: true}
+  - target: $.paths['/data_sources/{data_source_id}/query'].post
+    update:
+      x-crud: {action: list, resource: page, collection: pages}
+  - target: $.paths['/pages/{page_id}'].get
+    update:
+      x-crud: {action: read, resource: page}
+  - target: $.paths['/pages/{page_id}'].patch
+    update:
+      description: >-
+        A partial update in Notion's own format (CRUD Causality patchFormat
+        custom): `properties` holds only the properties to change, each keyed
+        by its name or its id and shaped as its type's page property value;
+        properties left out keep their value. `in_trash: true` moves the page
+        to the trash.
+      x-crud: {action: update, mode: patch, patchFormat: custom, resource: page}
+  - target: $.paths['/pages'].post
+    update:
+      x-crud:
+        action: create
+        resource: page
+        url: {source: bodyField, name: id}
+        addedFields:
+          id: {source: generated}
+          created_time: {source: generated}
+          last_edited_time: {source: generated}
+          url: {source: generated}
+          archived: {source: generated}
+          in_trash: {source: generated}
+  - target: $.paths['/data_sources/{data_source_id}'].get
+    update:
+      x-crud: {action: read, resource: data_source}
+  - target: $.paths['/users'].get
+    update:
+      x-crud: {action: list, resource: user, collection: users}
+  - target: $.paths['/users/{user_id}'].get
+    update:
+      x-crud: {action: read, resource: user}
