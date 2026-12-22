@@ -534,6 +534,7 @@ test('gate: while the base is on github.io, an entry using the ontology must be 
         entry('uses', { [ENABLED]: true }),
         entry('uses-off', { [ENABLED]: false }),
         entry('unrelated', { [ENABLED]: true }),
+        entry('syncables-only', { [ENABLED]: true }),
         entry('devonian-google-calendar', { [ENABLED]: true }),
         entry('in-entry', { [ENABLED]: true, x: `${PAGES}/classes/thing-v1` }),
         entry('omitted'),
@@ -546,6 +547,12 @@ test('gate: while the base is on github.io, an entry using the ontology must be 
       put(dir, 'integrations/uses-off/app/view.ts', kit);
       put(dir, 'integrations/unrelated/app/view.ts', 'export {};\n');
       put(dir, 'integrations/unrelated/README.md', 'See ontology-kit/.\n');
+      // The Syncables core terms are on atomicdata.dev, not this base.
+      put(
+        dir,
+        'integrations/syncables-only/app/terms.ts',
+        "import { coreClassId } from '../../../ontology-kit/syncables-core.mjs';\n",
+      );
       put(dir, 'integrations/calendar/app/view.ts', kit);
       put(dir, 'integrations/omitted/app/view.ts', kit);
       const problems = gateProblems(dir);

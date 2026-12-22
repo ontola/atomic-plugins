@@ -154,6 +154,20 @@
         "syncables/examples/daemon/google-keep.json"
       ],
       "note": "Retired Drive app source with unit coverage."
+    },
+    {
+      "id": "syncables",
+      "index": 24,
+      "platforms": [],
+      "tiers": ["typecheck", "unit"],
+      "paths": [
+        "ontology-kit/syncables-derive.mjs",
+        "ontology-kit/syncables-derive.d.mts",
+        "ontology-kit/syncables-core.mjs",
+        "ontology-kit/syncables-core.d.mts",
+        "ontology/syncables/v1/**"
+      ],
+      "note": "The Syncables view-only plugin package (app/package.mjs): the default view of a Platform and a Principal, and a collection table's Sync tab. It bundles ontology-kit's syncables-derive.mjs and syncables-core.mjs, which the #776 generator uses too. Typecheck and unit only: no e2e against a develop host yet (integrations/syncables/README.md)."
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/classes/syncable-sync-run",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Class"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-sync-run",
+  "https://atomicdata.dev/properties/shortname": "syncable-sync-run",
+  "https://atomicdata.dev/properties/name": "Sync rule run",
+  "https://atomicdata.dev/properties/description": "A retained synchronization attempt for one saved filter.",
+  "https://atomicdata.dev/properties/requires": [
+    "https://atomicdata.dev/syncables/v1/properties/syncable-sync-run"
+  ],
+  "https://atomicdata.dev/properties/recommends": []
+}

@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-open-target",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/collection",
+  "https://atomicdata.dev/properties/shortname": "syncable-open-target",
+  "https://atomicdata.dev/properties/name": "Syncable open target",
+  "https://atomicdata.dev/properties/description": "A saved child table to open from a collection row.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL"
+}

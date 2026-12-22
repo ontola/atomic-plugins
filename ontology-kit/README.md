@@ -59,6 +59,19 @@ partial rows and go in `recommends`. Enum values and single-target Class hints
 are Class constraints. Polymorphic links keep their link datatype and the
 OpenAPI document supplies the alternatives.
 
+The derivation itself is `ontology-kit/syncables-derive.mjs`,
+which imports nothing (the caller passes BLAKE3 and the `syncables/browser`
+functions), so the Syncables plugin's frame bundles the same code. The
+terms no provider document defines are hand-kept in `syncables-core.mjs`: the
+`platform`, `principal` and `collection` Classes and the
+`syncable-*` metadata the plugin keeps (a Platform's service id is its
+`shortname`). Their ids are plain URLs
+(`<namespace>/classes/<name>`, `<namespace>/properties/<name>`), because
+atomic-server's Connect button writes them by name. Each core Class has an
+Ontology at `<namespace>/core/<class>` holding it and the Properties it
+owns, listed in `core/index.json` in the shape of one platform's
+`index.json` entry; `index.json` itself is published and cannot change.
+
 Commit generated files under `ontology/syncables/v1/`. The builder only adds
 missing files and refuses to replace existing ones. For a new release, select a
 fresh version and dated catalog, keep earlier files and their checks, and extend
@@ -216,7 +229,9 @@ While the base's host ends in `.github.io`, `check` requires `"enabled": false`
 on every `integrations/catalog.json` entry that uses the ontology: its entry
 contains the base, its committed drive app module (`apps/<id>/<version>/ui.js`)
 does, or code in its plugin folder (`integrations/<shortname>/`, `.js`/`.ts`/
-`.json` files) contains the base or imports `ontology-kit/`. The folder is the
+`.json` files) contains the base or imports `ontology-kit/`. Imports of
+`ontology-kit/syncables-*.mjs` don't count: those modules hold only the
+`https://atomicdata.dev/syncables/v1` ids, never the base. The folder is the
 entry's shortname, as for `certify.mjs` and `catalog-requires.mjs`, except
 where `ENTRY_FOLDERS` in `ontology.mjs` maps it (`devonian-google-calendar` →
 `calendar`). An entry whose code lives anywhere else is not seen: add it to

@@ -60,6 +60,7 @@ jobs:
               - 'ontology/syncables/**'
               - 'ontology-kit/base.json'
               - 'ontology-kit/ontology.mjs'
+              - 'ontology-kit/syncables-*.mjs'
               - 'overlays/**'
               - 'openapi-extensions/spec/pagination-schemes/**'
               - 'openapi-extensions/spec/crud-causality/**'

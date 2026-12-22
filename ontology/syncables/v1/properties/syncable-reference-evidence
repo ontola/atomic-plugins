@@ -1,0 +1,11 @@
+{
+  "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-reference-evidence",
+  "https://atomicdata.dev/properties/isA": [
+    "https://atomicdata.dev/classes/Property"
+  ],
+  "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/syncable-record",
+  "https://atomicdata.dev/properties/shortname": "syncable-reference-evidence",
+  "https://atomicdata.dev/properties/name": "Linked record evidence",
+  "https://atomicdata.dev/properties/description": "Declared source field and supplied record that establish an identity-only reference.",
+  "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+}

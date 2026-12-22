@@ -1,0 +1,69 @@
+[
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/core/principal",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "core-principal",
+    "https://atomicdata.dev/properties/name": "Syncables / Principal",
+    "https://atomicdata.dev/properties/description": "An account of a Platform, or its anonymous public reader. Its Collections are tables under it.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/syncables/v1/classes/principal"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/syncables/v1/properties/syncable-node-kind",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-source-config",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-source-key"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/classes/principal",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/principal",
+    "https://atomicdata.dev/properties/shortname": "principal",
+    "https://atomicdata.dev/properties/name": "Principal",
+    "https://atomicdata.dev/properties/description": "An account of a Platform, or its anonymous public reader. Its Collections are tables under it.",
+    "https://atomicdata.dev/properties/requires": [],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/properties/name",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-node-kind",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-source-config",
+      "https://atomicdata.dev/syncables/v1/properties/syncable-source-key"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-node-kind",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/principal",
+    "https://atomicdata.dev/properties/shortname": "syncable-node-kind",
+    "https://atomicdata.dev/properties/name": "Syncable node kind",
+    "https://atomicdata.dev/properties/description": "Role of this resource in the discovery hierarchy.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-source-config",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/principal",
+    "https://atomicdata.dev/properties/shortname": "syncable-source-config",
+    "https://atomicdata.dev/properties/name": "Syncable source configuration",
+    "https://atomicdata.dev/properties/description": "Non-secret source bindings and selected collection parameters.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "https://atomicdata.dev/syncables/v1/properties/syncable-source-key",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/syncables/v1/core/principal",
+    "https://atomicdata.dev/properties/shortname": "syncable-source-key",
+    "https://atomicdata.dev/properties/name": "Syncable source identity",
+    "https://atomicdata.dev/properties/description": "Canonical proxy/platform/kind/remote binding, independent of Atomic parent.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]
