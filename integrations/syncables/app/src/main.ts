@@ -9,8 +9,10 @@
  *
  * - `getContext()` is prepared here (`context.ts`), from the table and the
  *   proxy's catalog document.
- * - `execution` uses the host's background runner when it has one, and
- *   otherwise runs the sync in this frame while the view stays open.
+ * - `execution` runs a collection's sync in this frame while the view stays
+ *   open. A whole workspace can also be kept in sync by the host's
+ *   background runner (`store.execution`, `background.ts`), which a person
+ *   turns on from the account's page.
  * - Pages: the package's `viewClasses` make it the default view of a
  *   Platform and a Principal (`store.getData()` is then `{ resource }`), and
  *   a View whose `view-kind` is the Installation makes it a collection
@@ -26,6 +28,8 @@
 import {
   createSyncApp,
   view as syncView,
+  type BackgroundControl,
+  type BackgroundState,
   type SyncAppStore,
   type SyncAppViewContext,
 } from './builtinSyncApp.js';
@@ -39,13 +43,34 @@ import {
 import { nextRuleRun, readSyncableRuleStatus, sameSubject } from './rules.js';
 import { syncablesSchema } from './syncablesTerms.js';
 
+// The same module runs in the background: see `background.ts`.
+export { run } from './background.js';
+
 type Execution = SyncAppStore['execution'];
 type ExecutionState = Awaited<ReturnType<Execution>>;
+/** A develop host's `store.execution` (atomic-server, "Background runs"). */
+type HostExecution = (
+  action:
+    | 'state'
+    | 'enable'
+    | 'disable'
+    | 'start'
+    | 'cancel'
+    | 'claim'
+    | 'release',
+  args?: {
+    target?: string;
+    platform?: string;
+    connectionId?: string;
+    request?: unknown;
+    ttlMs?: number;
+  },
+) => Promise<BackgroundState & { claimed?: boolean }>;
 
 /** What a develop host's `store` offers: the frame module's needs, minus the two this file fills in. */
 export type HostStore = Omit<SyncAppStore, 'getContext' | 'execution' | 'ui'> &
   ContextStore & {
-    execution?: Execution;
+    execution?: HostExecution;
     ui: SyncAppStore['ui'] & {
       getPreferences?(): Promise<Record<string, string>>;
       setPreference?(key: string, value: string | null): Promise<unknown>;
@@ -248,12 +273,46 @@ export function syncStore(
     ...(host.files ? { files: host.files } : {}),
     ui: { ...host.ui, openResource },
     getContext,
-    execution: host.execution
-      ? action => host.execution!(action)
-      : foregroundExecution(() => store, getContext),
+    // A collection's sync runs in this frame. The host's background runner
+    // is for a whole workspace (`background.ts`), on its account's page.
+    execution: foregroundExecution(() => store, getContext),
+    ...(host.execution && options.page?.kind === 'principal'
+      ? { background: backgroundControl(host.execution, getContext) }
+      : {}),
   };
 
   return store;
+}
+
+/**
+ * The host's background runner for the account this page is of. A host
+ * without it (an older one, a drive no server hosts) answers with an error,
+ * which the page reads as "not there".
+ */
+function backgroundControl(
+  execution: HostExecution,
+  getContext: () => Promise<SyncAppViewContext>,
+): BackgroundControl {
+  return {
+    state: () => execution('state'),
+    enable: async () => {
+      const context = await getContext();
+
+      return execution('enable', {
+        platform: context.platform,
+        ...(context.connectionId ? { connectionId: context.connectionId } : {}),
+      });
+    },
+    disable: () => execution('disable'),
+    start: full => execution('start', { request: { full } }),
+    // A host that cannot say (a drive no server hosts) runs nothing itself.
+    claim: () =>
+      execution('claim', { ttlMs: 600_000 }).then(
+        state => state.claimed !== false,
+        () => true,
+      ),
+    release: () => execution('release'),
+  };
 }
 
 /**

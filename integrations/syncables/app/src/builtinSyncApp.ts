@@ -111,7 +111,34 @@ interface ExecutionState {
   progress?: { page: number; total?: number };
 }
 
+/** A host's background runner for one account, as the page uses it. */
+export interface BackgroundState {
+  /** The package declares background work and this host can run it. */
+  declared?: unknown;
+  enabled: boolean;
+  running?: boolean;
+  queued?: boolean;
+  lastSucceededAt?: number;
+  lastError?: string;
+  nextRunAt?: number;
+  paused?: string;
+  externalWrites?: boolean;
+}
+
+export interface BackgroundControl {
+  state(): Promise<BackgroundState>;
+  /** Asks the person, in the host's own UI. `enabled` says what they chose. */
+  enable(): Promise<BackgroundState>;
+  disable(): Promise<BackgroundState>;
+  start(full: boolean): Promise<BackgroundState>;
+  /** Before a run in this frame: false while the host is running one. */
+  claim(): Promise<boolean>;
+  release(): Promise<unknown>;
+}
+
 export interface SyncAppStore {
+  /** Present on a host with background runs, on an account's page. */
+  background?: BackgroundControl;
   query(
     args: ResourceQuery & Pick<ViewQuery, 'page' | 'pageSize'>,
   ): Promise<string[]>;
@@ -2010,10 +2037,56 @@ async function mountWorkspace({
   root.append(
     el(
       'p',
-      'Every database becomes a table, every page a document. Edits made here go back on the next sync. Syncing runs while this page is open.',
+      store.background
+        ? 'Every database becomes a table, every page a document. Edits made here go back on the next sync.'
+        : 'Every database becomes a table, every page a document. Edits made here go back on the next sync. Syncing runs while this page is open.',
       'muted',
     ),
   );
+  const background = store.background;
+  const keep = el('label');
+  const keepBox = el('input');
+  keepBox.type = 'checkbox';
+  keepBox.setAttribute('data-background-toggle', '');
+  keep.append(keepBox, 'Keep in sync in the background');
+  const keepStatus = el('p', '', 'muted');
+  keepStatus.setAttribute('data-background-status', '');
+  let backgroundState: BackgroundState | undefined;
+  let watching: ReturnType<typeof setTimeout> | undefined;
+
+  const time = (at: unknown) =>
+    typeof at === 'number' ? new Date(at).toLocaleString() : undefined;
+
+  /** The toggle and its line, from the host's state. */
+  const showBackground = (state: BackgroundState | undefined) => {
+    backgroundState = state;
+    keep.hidden = keepStatus.hidden = !state?.declared;
+    if (!state?.declared) return;
+    keepBox.checked = state.enabled;
+    keepBox.disabled = false;
+    keepStatus.className =
+      state.enabled && (state.paused || state.lastError) ? 'error' : 'muted';
+    keepStatus.textContent = !state.enabled
+      ? 'Off: syncing runs while this page is open.'
+      : state.paused
+        ? state.paused
+        : state.lastError
+          ? `The last background sync failed: ${state.lastError}${time(state.nextRunAt) ? ` It tries again at ${time(state.nextRunAt)}.` : ''}`
+          : state.running || state.queued
+            ? 'Syncing in the background…'
+            : [
+                time(state.lastSucceededAt)
+                  ? `Last background sync ${time(state.lastSucceededAt)}.`
+                  : 'On: the first background sync starts soon.',
+                time(state.nextRunAt) ? `Next ${time(state.nextRunAt)}.` : '',
+                state.externalWrites
+                  ? ''
+                  : `Edits made here are sent to ${title} when you sync from this page.`,
+              ]
+                .filter(Boolean)
+                .join(' ');
+  };
+
   const progress = el('p', '', 'muted');
   progress.setAttribute('role', 'status');
   progress.setAttribute('data-workspace-progress', '');
@@ -2062,18 +2135,65 @@ async function mountWorkspace({
       );
   };
 
-  const run = (full: boolean) => {
-    // One run at a time, also when the page is rendered again meanwhile.
-    workspaceRun ??= app
-      .syncWorkspace({
+  /** Follows a background run to its end, then shows what it did. */
+  const watch = () => {
+    if (!background || watching !== undefined) return;
+
+    const look = async () => {
+      watching = undefined;
+      if (!root.isConnected) return;
+      const state = await background.state().catch(() => undefined);
+      showBackground(state ?? backgroundState);
+      if (state?.running || state?.queued) watching = setTimeout(look, 2000);
+      else await render();
+    };
+
+    watching = setTimeout(look, 1000);
+  };
+
+  /** A run in this frame, unless the host is running one or does it itself. */
+  const runHere = async (full: boolean) => {
+    // The host decides who runs: never both at once (its `claim`).
+    const claimed = background ? await background.claim() : true;
+
+    if (!claimed) {
+      progress.textContent =
+        'A background sync is running; its result shows here when it is done.';
+      watch();
+
+      return;
+    }
+
+    // A long run keeps its claim; the host lets go of one that is abandoned.
+    const renew = background
+      ? setInterval(() => void background.claim().catch(() => false), 120_000)
+      : undefined;
+
+    try {
+      await app.syncWorkspace({
         full,
         onProgress: message => {
           progress.textContent = message;
         },
-      })
-      .finally(() => {
-        workspaceRun = undefined;
       });
+    } finally {
+      clearInterval(renew);
+      await background?.release().catch(() => undefined);
+    }
+  };
+
+  const run = (full: boolean) => {
+    // With background sync on, the host runs it: this page only asks.
+    if (background && backgroundState?.enabled && !backgroundState.paused)
+      return background.start(full).then(state => {
+        showBackground(state);
+        watch();
+      });
+
+    // One run at a time, also when the page is rendered again meanwhile.
+    workspaceRun ??= runHere(full).finally(() => {
+      workspaceRun = undefined;
+    });
 
     return workspaceRun.finally(() => {
       progress.textContent = '';
@@ -2087,8 +2207,31 @@ async function mountWorkspace({
     button('Sync now', () => run(false)),
     button('Full sync', () => run(true)),
   );
-  root.append(controls, progress, report, tables);
+  keepBox.addEventListener('change', () => {
+    if (!background) return;
+    const on = keepBox.checked;
+    keepBox.disabled = true;
+    // The host asks the person itself before it turns anything on.
+    (on ? background.enable() : background.disable())
+      .then(state => {
+        showBackground(state);
+        if (state.enabled) watch();
+      })
+      .catch(error => {
+        showBackground(backgroundState);
+        keepStatus.className = 'error';
+        keepStatus.textContent = messageOf(error);
+      });
+  });
+  root.append(controls, keep, keepStatus, progress, report, tables);
+  showBackground(undefined);
   await render();
+
+  if (background) {
+    showBackground(await background.state().catch(() => undefined));
+    if (backgroundState?.running || backgroundState?.queued) watch();
+  }
+
   const status = (await app.status()) as Record<string, unknown>;
 
   // A new account syncs at once; afterwards a person starts each run.

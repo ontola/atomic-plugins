@@ -268,6 +268,51 @@
         "x-pagination": [{ "scheme": "bodyCursorPages" }]
       }
     },
+    "/users/me": {
+      "get": {
+        "operationId": "getNotionAuthenticatedPrincipal",
+        "summary": "Get the bot user of the token",
+        "security": [{ "notionOAuth": [] }],
+        "x-authenticated-principal": {
+          "kind": "bot",
+          "namespace": "https://www.notion.so",
+          "subject": "$response.body#/id",
+          "identifier": {
+            "scope": "provider",
+            "stable": true,
+            "reassigned": false
+          },
+          "claims": {
+            "name": "$response.body#/bot/workspace_name",
+            "picture": "$response.body#/avatar_url"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The bot user of the token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "name": { "type": "string", "nullable": true },
+                    "avatar_url": { "type": "string", "nullable": true },
+                    "bot": {
+                      "type": "object",
+                      "properties": {
+                        "workspace_name": { "type": "string", "nullable": true }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/pages/{page_id}/markdown": {
       "parameters": [
         { "$ref": "#/components/parameters/PageId" },

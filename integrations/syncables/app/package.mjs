@@ -2,8 +2,9 @@
 /**
  * Packages Syncables as a view-only plugin (ontola/atomic-server#2982):
  * `plugin.json` with the `custom-view` permission, and the `ui.js` that
- * `build.mjs` bundles. No `plugin.wasm`: nothing of Syncables runs on the
- * server. Every Installation of the Release shares this one `ui.js`, and a
+ * `build.mjs` bundles. No `plugin.wasm`: what runs on the server is the `run`
+ * export of the same `ui.js` (`background` below), once a person turns it on.
+ * Every Installation of the Release shares this one `ui.js`, and a
  * table shows it as a tab through a View whose `view-kind` is the
  * Installation (ontola/atomic-server#2974). `viewClasses`
  * (ontola/atomic-server#3019) makes the view the default page of a Platform
@@ -44,6 +45,23 @@ export function pluginJson() {
     viewClasses: ['platform', 'principal', 'collection'].map(name =>
       coreClassId(name),
     ),
+    // Background runs (atomic-server, "Background runs"): the host calls the
+    // `run` export of this same `ui.js` for an account a person turned it on
+    // for. A host that does not know the field ignores it.
+    background: {
+      intervalSeconds: 300,
+      reason:
+        'It keeps a connected workspace in sync while nobody has the page open: it reads the service and updates the tables, rows and page content under the account.',
+      proxy: {
+        // Notion asks with POST where it only reads.
+        reads: [
+          { method: 'POST', path: '/v1/search' },
+          { method: 'POST', path: '/v1/data_sources/{data_source_id}/query' },
+        ],
+        writeReason:
+          'It sends edits you make in Atomic (cells, new rows, page content) to the service.',
+      },
+    },
   };
 }
 

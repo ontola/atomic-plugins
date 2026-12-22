@@ -361,6 +361,9 @@ export async function ensureRuntimeTable<Spec extends ColumnSpec>(
     parent: args.parent,
     isA: [atomic.table],
     values: { [atomic.name]: args.name, ...args.values },
+    // A Table requires a `classtype`, and its row Class is made under it:
+    // a stand-in until the Class exists, a few lines down.
+    initial: { [atomic.classtype]: atomic.class },
   });
   const { row: klass } = await nodes.ensure({
     key: nodes.key('class', args.id),

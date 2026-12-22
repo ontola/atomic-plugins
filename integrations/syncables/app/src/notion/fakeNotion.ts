@@ -25,7 +25,7 @@ const plain = (text: string) => [
 export const richText = plain;
 
 /** A Notion API holding users, data sources, pages and their Markdown. */
-export function fakeNotion() {
+export function fakeNotion(options: { now?: () => number } = {}) {
   const users: Json[] = [];
   const dataSources = new Map<string, Json>();
   const pages = new Map<string, Json>();
@@ -39,7 +39,8 @@ export function fakeNotion() {
   let created = 0;
   let usersStatus = 200;
 
-  const stamp = () => new Date(clock).toISOString();
+  // Its own clock, a minute a change, unless it runs beside a real host.
+  const stamp = () => new Date(options.now?.() ?? clock).toISOString();
 
   const tick = (minutes = 1) => {
     clock += minutes * 60_000;
@@ -47,12 +48,19 @@ export function fakeNotion() {
     return stamp();
   };
 
-  const list = (results: Json[]) => ({
-    object: 'list',
-    results,
-    has_more: false,
-    next_cursor: null,
-  });
+  /** One page of `results`, as Notion pages a list: at most 100 at a time. */
+  const list = (results: Json[], asked: Json = {}) => {
+    const size = Math.min(Number(asked?.page_size) || 100, 100);
+    const from = Number(asked?.start_cursor) || 0;
+    const more = from + size < results.length;
+
+    return {
+      object: 'list',
+      results: results.slice(from, from + size),
+      has_more: more,
+      next_cursor: more ? String(from + size) : null,
+    };
+  };
 
   const live = (page: Json) => !page.in_trash && !page.archived;
 
@@ -157,6 +165,20 @@ export function fakeNotion() {
     };
     let match: RegExpExecArray | null;
 
+    // The token's bot user: who a connection is (the catalog's principal).
+    if (method === 'GET' && path === '/v1/users/me')
+      return {
+        status: 200,
+        body: {
+          object: 'user',
+          id: 'bot-1',
+          type: 'bot',
+          name: 'Atomic',
+          avatar_url: null,
+          bot: { workspace_name: 'Example workspace' },
+        },
+      };
+
     if (method === 'GET' && path === '/v1/users')
       return usersStatus === 200
         ? { status: 200, body: list(users) }
@@ -174,6 +196,7 @@ export function fakeNotion() {
           kind === 'data_source'
             ? [...dataSources.values()].filter(live)
             : [...pages.values()].filter(live),
+          body,
         ),
       };
     }
@@ -203,6 +226,7 @@ export function fakeNotion() {
               live(page) &&
               (!since || page.last_edited_time >= since),
           ),
+          body,
         ),
       };
     }

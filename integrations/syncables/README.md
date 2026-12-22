@@ -135,14 +135,51 @@ atomic-server serves them from atomicdata.dev once its
 `scripts/refresh-syncables-vocabulary.mjs` must also read
 `core/index.json`).
 
+## Background sync (Notion)
+
+On a host with background runs (ontola/atomic-server#3113) the account's page
+has **Keep in sync in the background**. Ticking it asks the host, which shows
+its own confirmation: what runs, that it runs on the drive's server as you,
+how often, and a separate, unticked choice for changing things in Notion while
+you are away. After that the server runs the sync with nobody's tab open:
+
+- **The same code.** `ui.js` also exports `run(ctx)` (`app/src/background.ts`):
+  it prepares the context from the account and the proxy's catalog document,
+  without a DOM, and calls the same `syncNotionWorkspace`. `plugin.json`
+  declares it (`background`: every 300 seconds, the two Notion requests that
+  read with `POST`, and why it writes). A host that does not know the field
+  ignores it.
+- **Slices.** The host gives each call a deadline (`ctx.deadline`, about 50
+  seconds). The sync stops between two pages 5 seconds before it and returns
+  `continue: true`; the next call goes on. A table's `since` marker only moves
+  when all its pages were applied, so a slice that is cut off, or killed with
+  the server, is read again. Content still to fetch and relations still to
+  link are kept in each row's state, so they survive too. A full run that is
+  cut stays a full run, without reading finished tables in full again.
+- **Edits made in Atomic** are sent by a background run only when the
+  person ticked the second choice. Without it the run reads; edits go out
+  when someone syncs from the page. When going on after a deadline the run
+  does not look for edits (that reads every row's content); the next run
+  from the start does.
+- **One at a time.** With background sync on, Sync now and Full sync ask the
+  server to run. With it off the page runs the sync itself, after claiming
+  the account at the host, so a page and the server never sync it at once.
+- **State.** The page shows the last background sync, the next one, and an
+  error or the reason it is waiting (for instance a new version of the
+  package, which needs turning on again).
+
+Only for a whole workspace: a generic collection's Sync tab still runs in its
+frame while it is open. Its engine keeps run state in the frame, and moving
+that to the runner was more than a small change.
+
+`e2e/background-sync.e2e.mjs` runs all of this against a real atomic-server
+and the mock proxy with a Notion workspace behind it
+(`fixtures/notion-workspace`): install, connect, turn it on in the browser,
+then with the browser closed a new database, a change in Notion, an edit in
+Atomic, a server kill in the middle of 500 pages, and turning it off.
+
 ## Not yet
 
-- **Background sync.** `store.execution('start' | 'state' | 'cancel')` would
-  run a sync in a background frame that outlives the page; no host has it.
-  `main.ts` runs the sync in the view's own frame, one run at a time;
-  closing the view stops it. The Notion workspace sync also runs only while the
-  account's page is open, when it is opened for the first time and on Sync
-  now.
 - **Notion, live.** The workspace sync is tested against a fake Notion and a
   fake host store only. Not verified: a real workspace, a deployed proxy,
   and the host's `store.documents` and `store.files`, which are being added
@@ -158,8 +195,10 @@ atomic-server serves them from atomicdata.dev once its
 - **Flat adoption** and live invalidation of a resolved filter (the module
   re-reads the filter before each write instead).
 - **Table UI** from #2865 (collection view, filter bar, record actions).
-- **E2E.** No test against a develop host yet; the lane has `typecheck` and
-  `unit` only. Not verified against a live account or the real proxy.
+- **E2E in CI.** `e2e/background-sync.e2e.mjs` needs an atomic-server with
+  background runs, which the pin (`.atomic-server-ref`) does not have yet, so
+  the lane still has `typecheck` and `unit` only. Not verified against a live
+  account or the real proxy.
 
 ## Moved from atomic-server
 
@@ -191,5 +230,5 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 ```
 
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
-`packages/syncables/0.2.0/syncables.zip` (with the Notion workspace sync, and
+`packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
 syncables bundled from source) was 304,741 bytes on 22 Dec 2026.

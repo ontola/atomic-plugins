@@ -1,0 +1,45 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml
+info:
+  title: Notion authenticated principal
+  version: 1.0.0
+# Notion's "Retrieve your token's bot user" (GET /v1/users/me). A connection
+# is a bot user of one workspace: its id stays the same for as long as the
+# integration is installed there, and is never given to another bot. The
+# account's name is the workspace's, which is what a person recognises.
+actions:
+  - target: $.paths
+    update:
+      /users/me:
+        get:
+          operationId: getNotionAuthenticatedPrincipal
+          summary: Get the bot user of the token
+          security:
+            - notionOAuth: []
+          x-authenticated-principal:
+            kind: bot
+            namespace: https://www.notion.so
+            subject: $response.body#/id
+            identifier:
+              scope: provider
+              stable: true
+              reassigned: false
+            claims:
+              name: $response.body#/bot/workspace_name
+              picture: $response.body#/avatar_url
+          responses:
+            '200':
+              description: The bot user of the token.
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    required: [id]
+                    properties:
+                      id: {type: string}
+                      name: {type: string, nullable: true}
+                      avatar_url: {type: string, nullable: true}
+                      bot:
+                        type: object
+                        properties:
+                          workspace_name: {type: string, nullable: true}

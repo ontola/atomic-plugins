@@ -1108,3 +1108,140 @@ describe('the host and the provider', () => {
     expect(drive.named('Review')).toHaveLength(1);
   });
 });
+
+describe('a run with a deadline', () => {
+  /** Two related data sources, 150 and 3 rows, every row with content. */
+  function large(): FakeNotion {
+    const notion = fakeNotion();
+    notion.addDataSource('ds-items', 'Items', {
+      Item: { id: 'title', type: 'title', title: {} },
+      Group: {
+        id: 'i-rel',
+        type: 'relation',
+        relation: { data_source_id: 'ds-groups' },
+      },
+    });
+    notion.addDataSource('ds-groups', 'Groups', {
+      Group: { id: 'title', type: 'title', title: {} },
+    });
+    for (let n = 0; n < 150; n++)
+      notion.addPage(
+        `item-${n}`,
+        { type: 'data_source_id', data_source_id: 'ds-items' },
+        {
+          Item: { id: 'title', type: 'title', title: richText(`Item ${n}`) },
+          Group: {
+            id: 'i-rel',
+            type: 'relation',
+            relation: [{ id: `group-${n % 3}` }],
+            has_more: false,
+          },
+        },
+        `Body of item ${n}.\n`,
+      );
+    for (let n = 0; n < 3; n++)
+      notion.addPage(
+        `group-${n}`,
+        { type: 'data_source_id', data_source_id: 'ds-groups' },
+        {
+          Group: { id: 'title', type: 'title', title: richText(`Group ${n}`) },
+        },
+      );
+
+    return notion;
+  }
+
+  it('stops between pages, and later runs finish without doing anything twice', async () => {
+    const { drive, context, notion } = setup(large());
+    let time = Date.parse('2026-12-02T12:00:00.000Z');
+    const state = () =>
+      drive
+        .get(drive.principal)
+        .get(schema.properties['syncable-mirror-status']!) as Loose;
+    const summaries = [];
+
+    for (let slice = 0; slice < 40; slice++) {
+      // Every look at the clock costs 100 ms; a slice is half a minute.
+      const deadline = time + 30_000;
+      const summary = await syncNotionWorkspace(drive.store, context, {
+        now: () => (time += 100),
+        sleep: async () => undefined,
+        minIntervalMs: 0,
+        deadline,
+      });
+      summaries.push(summary);
+      if (!summary.more) break;
+      expect(summary.lastSuccess).toBeUndefined();
+      expect(state().more).toBe(true);
+      expect(state().lastSuccess).toBeUndefined();
+    }
+
+    expect(summaries.length).toBeGreaterThan(2);
+    expect(summaries.at(-1)).toMatchObject({ incomplete: false, error: null });
+    expect(summaries.at(-1)!.more).toBeUndefined();
+    expect(state().more).toBe(false);
+    expect(state().lastSuccess).toBeDefined();
+    expect(state().lastFull).toBe(state().runStart);
+    // Every row once, with its content and its link.
+    expect(summaries.reduce((sum, s) => sum + s.added, 0)).toBe(153);
+    expect(summaries.reduce((sum, s) => sum + s.bodies, 0)).toBe(153);
+    const group = column(drive, 'Group');
+
+    for (let n = 0; n < 150; n++) {
+      const row = drive.one(`Item ${n}`);
+      expect(drive.bodies.get(row.subject)).toContain(`Body of item ${n}.`);
+      expect(row.get(group.subject)).toEqual([
+        drive.one(`Group ${n % 3}`, C + 'DocumentV2').subject,
+      ]);
+    }
+
+    // Nothing is left to do: the next run reads only what changed.
+    const calls = notion.calls.length;
+    time += 5 * 60_000;
+    const after = await syncNotionWorkspace(drive.store, context, {
+      now: () => time,
+      sleep: async () => undefined,
+      minIntervalMs: 0,
+    });
+    expect(after).toMatchObject({
+      added: 0,
+      changed: 0,
+      bodies: 0,
+      full: false,
+    });
+    expect(notion.calls.length - calls).toBeLessThan(10);
+  });
+
+  it('reads content again that an earlier run could not read', async () => {
+    const { drive, sync, notion } = setup(large());
+    await sync();
+    notion.markdown.set('item-7', {
+      markdown: 'A new body of item 7.\n',
+      truncated: false,
+      unknown_block_ids: [],
+    });
+    // Notion's clock: between the first run and the second.
+    notion.tick(126);
+    notion.edit('item-7', () => undefined);
+    const documents = drive.store.documents!;
+    const setMarkdown = documents.setMarkdown;
+
+    documents.setMarkdown = async (subject, markdown) => {
+      if (markdown.includes('item 7.')) throw new Error('No room');
+
+      return setMarkdown(subject, markdown);
+    };
+
+    const failed = await sync();
+    expect(failed).toMatchObject({ incomplete: true, bodies: 0, full: false });
+    documents.setMarkdown = setMarkdown;
+    // Not on every run: the row says the read failed for this version.
+    expect((await sync()).bodies).toBe(0);
+    // The page is not listed as changed any more; the row remembers.
+    const full = await sync({ full: true });
+    expect(full.bodies).toBe(1);
+    expect(drive.bodies.get(drive.one('Item 7').subject)).toContain(
+      'A new body of item 7.',
+    );
+  });
+});

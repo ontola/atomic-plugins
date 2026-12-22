@@ -1925,7 +1925,9 @@ candidate explicitly and using a reader supporting the incomplete marker.
 `catalog/2026-12-22-storage-metadata-notion-complete.json` the same change on
 `2026-11-16-storage-metadata.json`, for a proxy that is still on that line.
 Both compose the same Notion document. Its overlays, all on the OAD at
-`0c8e2296…`, in order: `auth`, `pagination-v3`, and
+`0c8e2296…`, in order: `auth`, `identity` (`GET /users/me` names the account: the bot user's
+id, labelled with the workspace name; without it an account cannot be added),
+`pagination-v3`, and
 
 - [`operations`](APIs/notion.com/2026-03-11/operations-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml):
   operations the OAD slice lacks. `GET` and `PATCH /pages/{page_id}/markdown`

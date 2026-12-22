@@ -26,7 +26,7 @@ CATALOGS = {
     "catalog/2026-12-22-notion-complete.json": "catalog/2026-11-20-reference-links.json",
     "catalog/2026-12-22-storage-metadata-notion-complete.json": "catalog/2026-11-16-storage-metadata.json",
 }
-OVERLAYS = ["auth", "pagination-v3", "operations", "crud-causality-v2",
+OVERLAYS = ["auth", "identity", "pagination-v3", "operations", "crud-causality-v2",
             "completeness-v2", "write-preconditions-v2", "throttling-v3"]
 FIXTURE = ROOT.parent / "integrations/syncables/app/src/fixtures/notion-complete-catalog.json"
 # Every property type of Notion's page property values reference.
@@ -81,7 +81,7 @@ class NotionCompleteTests(unittest.TestCase):
     def test_operations_a_workspace_sync_needs_are_present(self):
         paths = self.document["paths"]
         for path, method in [
-            ("/search", "post"), ("/users", "get"), ("/users/{user_id}", "get"),
+            ("/search", "post"), ("/users", "get"), ("/users/me", "get"), ("/users/{user_id}", "get"),
             ("/data_sources/{data_source_id}", "get"), ("/data_sources/{data_source_id}/query", "post"),
             ("/pages", "post"), ("/pages/{page_id}", "get"), ("/pages/{page_id}", "patch"),
             ("/pages/{page_id}/markdown", "get"), ("/pages/{page_id}/markdown", "patch"),

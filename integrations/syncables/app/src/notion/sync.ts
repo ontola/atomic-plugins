@@ -112,6 +112,11 @@ export interface WorkspaceSyncOptions {
   /** The least time between two provider requests. Notion: 3 a second. */
   minIntervalMs?: number;
   onProgress?: (message: string) => void;
+  /**
+   * Unix milliseconds. The run stops cleanly once this has passed, between
+   * two pages, and reports `more`; the next run goes on where it stopped.
+   */
+  deadline?: number;
 }
 
 export interface WorkspaceSyncSummary {
@@ -128,6 +133,8 @@ export interface WorkspaceSyncSummary {
   conflicts: string[];
   warnings: string[];
   incomplete: boolean;
+  /** The run stopped at its deadline with work left: run again soon. */
+  more?: boolean;
   full: boolean;
   lastStart: string;
   lastSuccess?: string;
@@ -161,6 +168,14 @@ interface RowState {
   files?: Record<string, string>;
   /** The page could not be read on its own (not shared any more). */
   unavailable?: true;
+  /**
+   * Relation cells that named a page without a row yet, by Property: page
+   * ids. Kept until the run that links them, so a run that stops at its
+   * deadline loses none.
+   */
+  links?: Record<string, string[]>;
+  /** The `edited` whose content could not be read; tried again on a full run. */
+  bodyFailed?: string;
 }
 
 interface TableState {
@@ -169,6 +184,13 @@ interface TableState {
   since?: string;
   lastFull?: string;
 }
+
+/** The row's content is older than its properties, and reading it has not failed. */
+const bodyDue = (state: RowState): boolean =>
+  !!state.edited &&
+  !state.unavailable &&
+  state.body?.edited !== state.edited &&
+  state.bodyFailed !== state.edited;
 
 const DAY = 24 * 60 * 60 * 1000;
 /** `last_edited_time` is rounded to the minute, so a run reads a little further back. */
@@ -285,6 +307,15 @@ export async function syncNotionWorkspace(
     if (warned.has(message) || warned.size >= 50) return;
     warned.add(message);
     summary.warnings.push(message.slice(0, 500));
+  };
+
+  /** Whether the deadline has passed; says so in the summary. */
+  const cut = (): boolean => {
+    if (options.deadline === undefined || now() < options.deadline)
+      return false;
+    summary.more = true;
+
+    return true;
   };
 
   const conflict = (message: string) => {
@@ -596,6 +627,10 @@ export async function syncNotionWorkspace(
   }
 
   /** Relation cells that name a page without a row yet. */
+  /** When this run began: the start of its first part, if a deadline cut it. */
+  let runStarted = started;
+  /** This call goes on with a run that stopped at its deadline. */
+  let resumed = false;
   const pendingRelations: {
     row: HostResource;
     property: string;
@@ -749,6 +784,11 @@ export async function syncNotionWorkspace(
 
     const edited = text(page.last_edited_time);
     if (edited) state.edited = edited;
+    if (relations.length)
+      state.links = Object.fromEntries(
+        relations.map(relation => [relation.property, relation.pages]),
+      );
+    else delete state.links;
     if (read.lossy.length) state.lossy = read.lossy;
     else delete state.lossy;
     if (read.truncated.length) {
@@ -820,7 +860,12 @@ export async function syncNotionWorkspace(
 
     for (const relation of relations)
       pendingRelations.push({ row, ...relation });
-    if (edited && rowState(row)?.body?.edited !== edited)
+    const held = rowState(row);
+    if (
+      edited &&
+      held?.body?.edited !== edited &&
+      (summary.full || held?.bodyFailed !== edited)
+    )
       bodyQueue.set(id, { row, edited });
 
     return row;
@@ -1315,12 +1360,20 @@ export async function syncNotionWorkspace(
     tables.set(id, table);
     summary.tables += 1;
     const state = tableState(table.table);
+    // A full run that goes on after a deadline has read this table already.
+    const readInThisRun =
+      !!state.lastFull && Date.parse(state.lastFull) >= runStarted;
     const incremental =
-      !full && !!state.since && !table.created && !!state.lastFull;
+      (!full || readInThisRun) &&
+      !!state.since &&
+      !table.created &&
+      !!state.lastFull;
     const target = (): Target => ({
       dataSource: id,
       columns: table.columns,
-      rowClasses: [table.rowClass, recordClass],
+      // A row is a page. The host picks a resource's page by its first
+      // class, so the document class leads: opening a row shows its content.
+      rowClasses: [atomic.document, table.rowClass, recordClass],
       parent: table.table.subject,
     });
 
@@ -1335,11 +1388,20 @@ export async function syncNotionWorkspace(
       if (known) {
         nodes.remember([row]);
         noteRow(known.page, row);
+        // Work an earlier run left: it stopped at its deadline, or failed.
+        for (const [property, pages] of Object.entries(known.links ?? {}))
+          pendingRelations.push({ row, property, pages });
+        if (bodyDue(known))
+          bodyQueue.set(known.page, { row, edited: known.edited! });
       } else if (!nodes.keyOf(row)) local.push(row);
     }
 
     // Edits made in Atomic first, so that the read below sees their result.
-    for (const row of held) {
+    // Not when going on after a deadline: looking for edits reads every
+    // row's content, and a table that large would never get to its pages.
+    // The next run from the start looks again.
+    for (const row of resumed ? [] : held) {
+      if (cut()) return;
       const known = rowState(row);
       if (!known || !row.hasClasses(table.rowClass)) continue;
 
@@ -1352,8 +1414,10 @@ export async function syncNotionWorkspace(
       }
     }
 
-    if (canCreate)
+    if (canCreate && !resumed)
       for (const row of local) {
+        if (cut()) return;
+
         try {
           await createPage(target(), row, page => members(page, derived));
         } catch (error) {
@@ -1409,6 +1473,9 @@ export async function syncNotionWorkspace(
     const seen = new Set<string>();
 
     for (const { observation, values } of observed) {
+      // Stopped between two pages. The table's `since` stays where it was,
+      // so the next run reads these pages again and goes on from here.
+      if (cut()) return;
       const page = observation.raw;
       if (typeof page.id !== 'string') continue;
       seen.add(page.id);
@@ -1443,6 +1510,8 @@ export async function syncNotionWorkspace(
         const known = rowState(row);
         if (!known || seen.has(known.page) || !rows.has(known.page)) continue;
         if (rows.get(known.page) !== row) continue;
+
+        if (cut()) return;
 
         if (++checks > MAX_ABSENCE_CHECKS) {
           warn(
@@ -1505,6 +1574,7 @@ export async function syncNotionWorkspace(
   async function syncWorkspacePages() {
     if (!isPlainObject((resources.page?.collections as Json)?.workspace_pages))
       return;
+    if (cut()) return;
     progress('Reading pages…');
     const result = await readAll('workspace_pages', 'page');
     const { row: folder } = await nodes.ensure({
@@ -1534,6 +1604,7 @@ export async function syncNotionWorkspace(
 
     // Edits of a title or a body made in Atomic, before the pages are applied.
     for (const [id, page] of pages) {
+      if (cut()) return;
       const row = await findRow(id);
       const known = row ? rowState(row) : undefined;
       if (!row || !known || trashed(page)) continue;
@@ -1576,7 +1647,10 @@ export async function syncNotionWorkspace(
       }
     };
 
-    for (const id of pages.keys()) await place(id);
+    for (const id of pages.keys()) {
+      if (cut()) return;
+      await place(id);
+    }
 
     if (!result.complete) {
       summary.incomplete = true;
@@ -1591,7 +1665,12 @@ export async function syncNotionWorkspace(
   // ---- Relations, once every row exists ----
 
   async function resolveRelations() {
+    // Not before every table was read: the rows a cell points at may be in
+    // one that is still to come. The cells are in each row's state.
+    if (summary.more) return;
+
     for (const pending of pendingRelations) {
+      if (cut()) return;
       const subjects: string[] = [];
       let missing = 0;
 
@@ -1606,17 +1685,22 @@ export async function syncNotionWorkspace(
           'Some related pages are not shared with this connection; those links are left out.',
         );
       const state = rowState(pending.row);
-      if (same(pending.row.get(pending.property), subjects)) continue;
+      const linked = same(pending.row.get(pending.property), subjects);
+      // Linked as far as it can be: the cell is no longer waiting.
+      const links = { ...state?.links };
+      delete links[pending.property];
+      const next: RowState | undefined = state && {
+        ...state,
+        ...(linked
+          ? {}
+          : { baseline: { ...state.baseline, [pending.property]: subjects } }),
+        links,
+      };
+      if (next && !Object.keys(links).length) delete next.links;
+      if (linked && (!next || same(state, next))) continue;
       await nodes.patch(pending.row, {
-        [pending.property]: subjects,
-        ...(state
-          ? {
-              [stateProperty]: {
-                ...state,
-                baseline: { ...state.baseline, [pending.property]: subjects },
-              },
-            }
-          : {}),
+        ...(linked ? {} : { [pending.property]: subjects }),
+        ...(next ? { [stateProperty]: next } : {}),
       });
     }
 
@@ -1654,6 +1738,7 @@ export async function syncNotionWorkspace(
     let done = 0;
 
     for (const [id, { row, edited }] of bodyQueue) {
+      if (cut()) return;
       const state = rowState(row);
       if (!state) continue;
       progress(`Reading page content (${++done} of ${bodyQueue.size})…`);
@@ -1672,6 +1757,7 @@ export async function syncNotionWorkspace(
             query: { markdown_version: 'v2' },
           }),
         );
+        delete state.bodyFailed;
         const files = { ...state.files };
         const replacements = new Map<string, string>();
         let hosted = 0;
@@ -1726,6 +1812,17 @@ export async function syncNotionWorkspace(
       } catch (error) {
         summary.incomplete = true;
         warn(`Page content could not be read: ${messageOf(error)}`);
+
+        // Not again every few minutes: the next full run tries once more.
+        try {
+          const failed = rowState(row);
+          if (failed)
+            await nodes.patch(row, {
+              [stateProperty]: { ...failed, bodyFailed: edited },
+            });
+        } catch {
+          // The row itself cannot be written: the warning says enough.
+        }
       }
     }
   }
@@ -1737,11 +1834,16 @@ export async function syncNotionWorkspace(
   const previous = principal.get(statusProperty);
   const before = isPlainObject(previous) ? previous : {};
   const lastFull = Date.parse(String(before.lastFull ?? ''));
+  // A run that stopped at its deadline goes on as the run it was.
+  resumed = before.more === true;
   const full =
     options.full === true ||
+    (resumed && before.full === true) ||
     !Number.isFinite(lastFull) ||
     started - lastFull >= DAY;
   summary.full = full;
+  const earlier = Date.parse(String(before.runStart ?? ''));
+  runStarted = resumed && Number.isFinite(earlier) ? earlier : started;
 
   try {
     await syncUsers();
@@ -1756,6 +1858,7 @@ export async function syncNotionWorkspace(
     }
 
     for (const observation of sources.observations) {
+      if (cut()) break;
       if (typeof observation.raw.id !== 'string' || trashed(observation.raw))
         continue;
 
@@ -1774,7 +1877,7 @@ export async function syncNotionWorkspace(
     await resolveRelations();
     await syncBodies();
     summary.error = null;
-    if (!summary.incomplete)
+    if (!summary.incomplete && !summary.more)
       summary.lastSuccess = new Date(now()).toISOString();
   } catch (error) {
     summary.incomplete = true;
@@ -1785,10 +1888,12 @@ export async function syncNotionWorkspace(
     [statusProperty]: {
       ...before,
       ...summary,
+      more: summary.more === true,
+      runStart: new Date(runStarted).toISOString(),
       ...(summary.lastSuccess ? {} : { lastSuccess: before.lastSuccess }),
       lastFull:
-        full && !summary.incomplete
-          ? new Date(started).toISOString()
+        full && !summary.incomplete && !summary.more
+          ? new Date(runStarted).toISOString()
           : before.lastFull,
       rows: rows.size,
     },
