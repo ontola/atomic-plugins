@@ -55,6 +55,14 @@ Every signed request carries Atomic's own headers:
 | `x-atomic-signature` | base64 Ed25519 signature over the message below |
 | `x-atomic-signature-version` | `2` |
 
+A caller may add `x-atomic-read-only` (any value) to hold a request to
+reads: a `GET`, or a `POST` the catalog declares as a read (`listMethod:
+POST` on a collection, or its continuation). Anything else is answered with
+403 `{"error":"read_only"}` and never reaches the provider. The header is
+not part of the signature: it only narrows what the signer may do.
+`GET /catalog/apps` lists `"features": ["read-only-requests"]` on a proxy
+that enforces it.
+
 The signed message is five lines joined by `\n`, with no trailing newline:
 
 ```text

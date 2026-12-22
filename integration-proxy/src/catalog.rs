@@ -1065,8 +1065,15 @@ pub async fn list(State(state): State<AppState>) -> Json<Vec<String>> {
 #[serde(rename_all = "camelCase")]
 pub struct AppIndex {
     version: u8,
+    /// What this proxy does beyond the first protocol, by name, so a caller
+    /// can refuse to rely on something an older proxy would ignore.
+    features: &'static [&'static str],
     platforms: Vec<AppEntry>,
 }
+
+/// `/proxy` holds a request that carries `x-atomic-read-only` to the reads
+/// the catalog declares.
+pub(crate) const FEATURE_READ_ONLY: &str = "read-only-requests";
 
 #[derive(serde::Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -1116,6 +1123,7 @@ pub async fn apps(State(state): State<AppState>) -> Json<AppIndex> {
 
     Json(AppIndex {
         version: 1,
+        features: &[FEATURE_READ_ONLY],
         platforms,
     })
 }
@@ -2222,6 +2230,7 @@ mod tests {
             serde_json::from_slice(&to_bytes(index.into_body(), usize::MAX).await.unwrap())
                 .unwrap();
         assert_eq!(index["version"], 1);
+        assert_eq!(index["features"], serde_json::json!(["read-only-requests"]));
         assert_eq!(index["platforms"].as_array().unwrap().len(), names.len());
         assert!(index["platforms"].as_array().unwrap().iter().any(|entry| {
             entry["id"] == "github-issues"
@@ -2716,6 +2725,9 @@ mod tests {
             "catalog/2026-12-22-storage-metadata-notion-complete.json",
         ] {
             let catalog = checked_in_platform(file, "notion").await;
+            // The name a person sees, not the pinned document's working title.
+            let document: Value = serde_yaml::from_str(catalog.get("notion").unwrap()).unwrap();
+            assert_eq!(document["info"]["title"], "Notion");
             for (method, path) in [
                 ("POST", "/v1/search"),
                 ("GET", "/v1/users"),
@@ -2741,6 +2753,14 @@ mod tests {
                     catalog.allows("notion", method, path).is_none(),
                     "{file}: {method} {path}"
                 );
+            }
+            // What a grant without `writes` may still send: the two reads
+            // Notion takes as a POST, and nothing that changes a page.
+            for path in ["/v1/search", "/v1/data_sources/invented/query"] {
+                assert!(catalog.is_read_post("notion", path), "{file}: {path}");
+            }
+            for path in ["/v1/pages", "/v1/oauth/token"] {
+                assert!(!catalog.is_read_post("notion", path), "{file}: {path}");
             }
             let markdown = "/v1/pages/invented/markdown";
             assert_eq!(

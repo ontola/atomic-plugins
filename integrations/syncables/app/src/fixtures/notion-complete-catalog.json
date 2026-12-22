@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Notion API (integration-proxy slice)",
+    "title": "Notion",
     "version": "2026-03-11",
     "description": "Read and write data sources, pages, and views using the Notion public API. This document is a compatible subset for the generic integration proxy; provider-specific mapping belongs in overlays and the connector lens.",
     "license": {
@@ -803,8 +803,8 @@
         "collections": {
           "data_sources": {
             "urlTemplate": "/search",
-            "x-list-method": "POST",
-            "x-list-body": {
+            "listMethod": "POST",
+            "listBody": {
               "filter": { "property": "object", "value": "data_source" },
               "page_size": 100
             }
@@ -830,8 +830,8 @@
         "collections": {
           "pages": {
             "urlTemplate": "/data_sources/{data_source_id}/query",
-            "x-list-method": "POST",
-            "x-list-body": { "page_size": 100 },
+            "listMethod": "POST",
+            "listBody": { "page_size": 100 },
             "x-completeness": {
               "absent": "removed",
               "notFound": "unavailable",
@@ -840,8 +840,8 @@
           },
           "workspace_pages": {
             "urlTemplate": "/search",
-            "x-list-method": "POST",
-            "x-list-body": {
+            "listMethod": "POST",
+            "listBody": {
               "filter": { "property": "object", "value": "page" },
               "page_size": 100
             }

@@ -174,25 +174,110 @@ interface RowState {
    * deadline loses none.
    */
   links?: Record<string, string[]>;
-  /** The `edited` whose content could not be read; tried again on a full run. */
+  /** The `edited` whose content could not be read. */
   bodyFailed?: string;
+  /** When to try that content again, and how often it has failed. */
+  bodyRetry?: { at: number; tries: number };
 }
 
 interface TableState {
   v: 1;
-  /** The start of the last run that read this data source without errors. */
+  /** The start of the last read of this data source that reached its end. */
   since?: string;
   lastFull?: string;
+  /** The run (its start) that finished this table: its later slices skip it. */
+  done?: string;
+  /** A read of this table that has begun and not reached its end. */
+  progress?: TableProgress;
 }
 
-/** The row's content is older than its properties, and reading it has not failed. */
-const bodyDue = (state: RowState): boolean =>
+/**
+ * Where a table's read is, so that a call that stops at its deadline, or is
+ * killed, goes on from here instead of from the start.
+ */
+interface TableProgress {
+  /** When the read began: the table's next `since`. */
+  began: string;
+  /** Rows looked at for edits made in Atomic: the last one's subject, `true` for all. */
+  pushed?: string | true;
+  /** The listing asks for pages edited since then; absent, for every page. */
+  since?: string;
+  /** Notion's cursor for the window of the listing the read is at. */
+  cursor?: string;
+  /** Pages of that window already applied. */
+  skip?: number;
+  /** The listing reached its end. */
+  listed?: true;
+  /** Which rows the listing has shown so far, of a listing of every page. */
+  seen?: PackedSeen;
+}
+
+/** A set of page ids as bits over the table's sorted page ids. */
+interface PackedSeen {
+  count: number;
+  hash: string;
+  bits: string;
+}
+
+function packSeen(ids: string[], seen: Set<string>): PackedSeen {
+  let bits = '';
+
+  for (let i = 0; i < ids.length; i += 4) {
+    let nibble = 0;
+    for (let j = 0; j < 4 && i + j < ids.length; j++)
+      if (seen.has(ids[i + j]!)) nibble |= 1 << j;
+    bits += nibble.toString(16);
+  }
+
+  return {
+    count: ids.length,
+    hash: sourceConfigFingerprint(ids.join('\n')),
+    bits,
+  };
+}
+
+/** The set, or nothing when the table's rows are not the ones it was packed over. */
+function unpackSeen(
+  packed: PackedSeen | undefined,
+  ids: string[],
+): Set<string> | undefined {
+  if (
+    !packed ||
+    packed.count !== ids.length ||
+    packed.hash !== sourceConfigFingerprint(ids.join('\n'))
+  )
+    return undefined;
+
+  return new Set(
+    ids.filter(
+      (_, i) => (parseInt(packed.bits[i >> 2] ?? '0', 16) >> (i & 3)) & 1,
+    ),
+  );
+}
+
+/**
+ * The row's content is older than its properties, and reading it has not
+ * failed, or failed long enough ago to try again.
+ */
+const bodyDue = (state: RowState, at: number): boolean =>
   !!state.edited &&
   !state.unavailable &&
   state.body?.edited !== state.edited &&
-  state.bodyFailed !== state.edited;
+  (state.bodyFailed !== state.edited || at >= (state.bodyRetry?.at ?? 0));
+
+/** A content read that failed is tried again after this long, doubling up to a day. */
+const BODY_RETRY = 15 * 60 * 1000;
+/** List requests per window: its pages are applied before the next is asked for. */
+const WINDOW_REQUESTS = 1;
 
 const DAY = 24 * 60 * 60 * 1000;
+/**
+ * A listing in a fixed order, so that a cursor kept between two calls goes
+ * on where it was: a page's creation time never changes.
+ */
+const LISTING_ORDER = {
+  sorts: [{ timestamp: 'created_time', direction: 'ascending' }],
+};
 /** `last_edited_time` is rounded to the minute, so a run reads a little further back. */
 const OVERLAP = 2 * 60 * 1000;
 /** The most pages one run reads on their own to learn why a query no longer lists them. */
@@ -395,12 +480,65 @@ export async function syncNotionWorkspace(
     maxRetries: 0,
   };
 
-  /** One collection of the catalog, read to its end by the Syncables reader. */
+  /** A window of a listing: where it starts, how long it is, where the next starts. */
+  interface Paging {
+    start?: string;
+    requests: number;
+    /** Set when the listing goes on after this window: Notion's cursor. */
+    next?: string;
+  }
+
+  /**
+   * The transport for one window of a list. The reader pages as the catalog
+   * says; this starts it at a cursor of an earlier window, and ends it after
+   * `requests` pages by answering as Notion does for a last page, keeping
+   * the cursor Notion gave (`start_cursor`, `has_more`, `next_cursor`:
+   * https://developers.notion.com/reference/intro#pagination).
+   */
+  const windowed = (paging: Paging): Transport => {
+    let sent = 0;
+
+    return async call => {
+      if (call.purpose === 'describer') return transport(call);
+      const first = sent++ === 0;
+      const response = await transport(
+        first && paging.start
+          ? {
+              ...call,
+              body: JSON.stringify({
+                ...(JSON.parse(call.body ?? '{}') as Json),
+                start_cursor: paging.start,
+              }),
+            }
+          : call,
+      );
+      if (sent < paging.requests || response.status !== 200) return response;
+      const answer: unknown = JSON.parse(response.body);
+      if (
+        !isPlainObject(answer) ||
+        answer.has_more !== true ||
+        typeof answer.next_cursor !== 'string'
+      )
+        return response;
+      paging.next = answer.next_cursor;
+
+      return {
+        ...response,
+        body: JSON.stringify({ ...answer, has_more: false, next_cursor: null }),
+      };
+    };
+  };
+
+  /**
+   * One collection of the catalog, read by the Syncables reader: to its
+   * end, or with `paging` one window of it.
+   */
   async function readAll(
     collection: string,
     resource: string,
     pathParams: Record<string, string> = {},
     body?: Json,
+    paging?: Paging,
   ) {
     let doc = document;
 
@@ -430,7 +568,12 @@ export async function syncNotionWorkspace(
     return readSelection(
       doc,
       { version: 1, resource, source: { kind: 'bound', bound } },
-      { transport, querySelection: context.querySelection, limits, sleep },
+      {
+        transport: paging ? windowed(paging) : transport,
+        querySelection: context.querySelection,
+        limits,
+        sleep,
+      },
     );
   }
 
@@ -629,8 +772,6 @@ export async function syncNotionWorkspace(
   /** Relation cells that name a page without a row yet. */
   /** When this run began: the start of its first part, if a deadline cut it. */
   let runStarted = started;
-  /** This call goes on with a run that stopped at its deadline. */
-  let resumed = false;
   const pendingRelations: {
     row: HostResource;
     property: string;
@@ -864,7 +1005,9 @@ export async function syncNotionWorkspace(
     if (
       edited &&
       held?.body?.edited !== edited &&
-      (summary.full || held?.bodyFailed !== edited)
+      (summary.full ||
+        held?.bodyFailed !== edited ||
+        now() >= (held.bodyRetry?.at ?? 0))
     )
       bodyQueue.set(id, { row, edited });
 
@@ -1360,14 +1503,10 @@ export async function syncNotionWorkspace(
     tables.set(id, table);
     summary.tables += 1;
     const state = tableState(table.table);
-    // A full run that goes on after a deadline has read this table already.
-    const readInThisRun =
-      !!state.lastFull && Date.parse(state.lastFull) >= runStarted;
+    const run = new Date(runStarted).toISOString();
+    // Without a read of every page behind it, a table cannot be read in part.
     const incremental =
-      (!full || readInThisRun) &&
-      !!state.since &&
-      !table.created &&
-      !!state.lastFull;
+      !full && !!state.since && !table.created && !!state.lastFull;
     const target = (): Target => ({
       dataSource: id,
       columns: table.columns,
@@ -1380,6 +1519,7 @@ export async function syncNotionWorkspace(
     // Everything the table holds: rows of earlier runs, and rows a person added.
     const held = await nodes.children(table.table.subject);
     const local: HostResource[] = [];
+    const synced: { row: HostResource; page: string }[] = [];
 
     for (const row of held) {
       if (!row.hasClasses(table.rowClass)) continue;
@@ -1388,130 +1528,255 @@ export async function syncNotionWorkspace(
       if (known) {
         nodes.remember([row]);
         noteRow(known.page, row);
+        synced.push({ row, page: known.page });
         // Work an earlier run left: it stopped at its deadline, or failed.
         for (const [property, pages] of Object.entries(known.links ?? {}))
           pendingRelations.push({ row, property, pages });
-        if (bodyDue(known))
+        if (bodyDue(known, started))
           bodyQueue.set(known.page, { row, edited: known.edited! });
       } else if (!nodes.keyOf(row)) local.push(row);
     }
 
-    // Edits made in Atomic first, so that the read below sees their result.
-    // Not when going on after a deadline: looking for edits reads every
-    // row's content, and a table that large would never get to its pages.
-    // The next run from the start looks again.
-    for (const row of resumed ? [] : held) {
-      if (cut()) return;
-      const known = rowState(row);
-      if (!known || !row.hasClasses(table.rowClass)) continue;
+    // An earlier slice of this run finished this table.
+    if (state.done === run) return;
 
-      try {
-        await pushRow(target(), row, known, page => members(page, derived));
-      } catch (error) {
-        warn(
-          `An edit of "${text(row.get(atomic.name)) ?? known.page}" could not be sent: ${messageOf(error)}`,
-        );
-      }
-    }
+    // Go on with a read that did not reach its end, unless this run has to
+    // read every page and that one asked for the edited ones only.
+    const left = state.progress;
+    const reading: TableProgress =
+      left && (incremental || left.since === undefined)
+        ? { ...left }
+        : {
+            began: new Date(started).toISOString(),
+            ...(incremental
+              ? {
+                  since: new Date(
+                    Date.parse(state.since!) - OVERLAP,
+                  ).toISOString(),
+                }
+              : {}),
+          };
+    /** Page ids of the table's rows, as the next call will find them. */
+    const gone = new Set<string>();
+    const listedHere = new Set<string>();
 
-    if (canCreate && !resumed)
-      for (const row of local) {
-        if (cut()) return;
+    const pageIds = () =>
+      [
+        ...new Set([
+          ...synced.map(item => item.page),
+          ...[...listedHere].filter(page => rows.has(page)),
+        ]),
+      ]
+        .filter(page => !gone.has(page))
+        .sort();
+
+    /** Pages the listing has shown; nothing when that is not known any more. */
+    let seen: Set<string> | undefined =
+      reading.since !== undefined
+        ? undefined
+        : reading.cursor || reading.listed
+          ? unpackSeen(reading.seen, pageIds())
+          : new Set();
+
+    const keep = () => {
+      if (seen) reading.seen = packSeen(pageIds(), seen);
+      else delete reading.seen;
+
+      return nodes.patch(table.table, {
+        [stateProperty]: {
+          ...state,
+          v: 1,
+          progress: reading,
+        } satisfies TableState,
+      });
+    };
+
+    // Edits made in Atomic first, so that the listing below sees their
+    // result. Looking for them reads every row's content, so a large table
+    // does it over several calls, row after row in a fixed order.
+    if (reading.pushed !== true) {
+      const ordered = [...synced].sort((a, b) =>
+        a.row.subject < b.row.subject ? -1 : 1,
+      );
+
+      for (const { row } of ordered) {
+        if (typeof reading.pushed === 'string' && row.subject <= reading.pushed)
+          continue;
+
+        if (cut()) {
+          await keep();
+
+          return;
+        }
+
+        const known = rowState(row);
+        if (!known) continue;
 
         try {
-          await createPage(target(), row, page => members(page, derived));
+          await pushRow(target(), row, known, page => members(page, derived));
         } catch (error) {
-          warn(`A new row could not be sent to Notion: ${messageOf(error)}`);
+          warn(
+            `An edit of "${text(row.get(atomic.name)) ?? known.page}" could not be sent: ${messageOf(error)}`,
+          );
+        }
+
+        reading.pushed = row.subject;
+      }
+
+      if (canCreate)
+        for (const row of local) {
+          if (cut()) {
+            await keep();
+
+            return;
+          }
+
+          try {
+            await createPage(target(), row, page => members(page, derived));
+          } catch (error) {
+            warn(`A new row could not be sent to Notion: ${messageOf(error)}`);
+          }
+        }
+
+      reading.pushed = true;
+    }
+
+    // The listing, a window at a time: its pages are applied and the cursor
+    // is kept before the next window is asked for, so a table of any size
+    // gets further with every call.
+    while (!reading.listed) {
+      if (cut()) {
+        await keep();
+
+        return;
+      }
+
+      const paging: Paging = {
+        requests: WINDOW_REQUESTS,
+        ...(reading.cursor ? { start: reading.cursor } : {}),
+      };
+      const result = await readAll(
+        'pages',
+        'page',
+        { data_source_id: id },
+        {
+          ...LISTING_ORDER,
+          ...(reading.since
+            ? {
+                filter: {
+                  timestamp: 'last_edited_time',
+                  last_edited_time: { on_or_after: reading.since },
+                },
+              }
+            : {}),
+        },
+        paging,
+      );
+      for (const message of result.warnings ?? []) warn(message);
+
+      if (!result.complete) {
+        summary.incomplete = true;
+        warn(
+          `${title} was not read to its end: ${result.errors.join('; ') || 'incomplete'}`,
+        );
+
+        // A cursor Notion no longer takes: the listing starts again.
+        if (reading.cursor) {
+          delete reading.cursor;
+          delete reading.skip;
+          seen = reading.since === undefined ? new Set() : undefined;
+          await keep();
+        }
+
+        return;
+      }
+
+      // A date that became a range needs its end column before the rows.
+      const ranges = new Set<string>();
+      const observed: {
+        observation: EntityObservation;
+        values: { values: Record<string, unknown> };
+      }[] = [];
+
+      for (const observation of result.observations) {
+        const interpreted =
+          observation.runtime && !observation.runtime.noClass
+            ? observation.runtime
+            : members(observation.raw, derived);
+        observed.push({ observation, values: interpreted });
+        for (const spec of specs)
+          if (
+            spec.type === 'date' &&
+            !spec.endOf &&
+            isPlainObject(interpreted.values[spec.id]) &&
+            text((interpreted.values[spec.id] as Json).end)
+          )
+            ranges.add(endColumn(spec.id));
+      }
+
+      if ([...ranges].some(column => !table.columns.has(column))) {
+        table = await ensureRuntimeTable(nodes, { ...shape, include: ranges });
+        tables.set(id, table);
+      }
+
+      for (const [index, { observation, values }] of observed.entries()) {
+        const page = observation.raw;
+        const applied = index < (reading.skip ?? 0);
+
+        // Stopped between two pages. The next call asks for this window
+        // again (the order is fixed) and goes on at this page.
+        if (!applied && cut()) {
+          reading.skip = index;
+          await keep();
+
+          return;
+        }
+
+        if (typeof page.id !== 'string') continue;
+        seen?.add(page.id);
+        listedHere.add(page.id);
+        if (applied) continue;
+
+        try {
+          await applyPage(target(), page, values);
+        } catch (error) {
+          summary.incomplete = true;
+          warn(
+            `"${pageTitle(page) || page.id}" could not be saved: ${messageOf(error)}`,
+          );
         }
       }
 
-    const since = incremental
-      ? new Date(Date.parse(state.since!) - OVERLAP).toISOString()
-      : undefined;
-    const result = await readAll(
-      'pages',
-      'page',
-      { data_source_id: id },
-      since
-        ? {
-            filter: {
-              timestamp: 'last_edited_time',
-              last_edited_time: { on_or_after: since },
-            },
-          }
-        : undefined,
-    );
-    for (const message of result.warnings ?? []) warn(message);
-    // A date that became a range needs its end column before the rows.
-    const ranges = new Set<string>();
-    const observed: {
-      observation: EntityObservation;
-      values: { values: Record<string, unknown> };
-    }[] = [];
+      delete reading.skip;
 
-    for (const observation of result.observations) {
-      const interpreted =
-        observation.runtime && !observation.runtime.noClass
-          ? observation.runtime
-          : members(observation.raw, derived);
-      observed.push({ observation, values: interpreted });
-      for (const spec of specs)
-        if (
-          spec.type === 'date' &&
-          !spec.endOf &&
-          isPlainObject(interpreted.values[spec.id]) &&
-          text((interpreted.values[spec.id] as Json).end)
-        )
-          ranges.add(endColumn(spec.id));
-    }
-
-    if ([...ranges].some(column => !table.columns.has(column))) {
-      table = await ensureRuntimeTable(nodes, { ...shape, include: ranges });
-      tables.set(id, table);
-    }
-
-    const seen = new Set<string>();
-
-    for (const { observation, values } of observed) {
-      // Stopped between two pages. The table's `since` stays where it was,
-      // so the next run reads these pages again and goes on from here.
-      if (cut()) return;
-      const page = observation.raw;
-      if (typeof page.id !== 'string') continue;
-      seen.add(page.id);
-
-      try {
-        await applyPage(target(), page, values);
-      } catch (error) {
-        summary.incomplete = true;
-        warn(
-          `"${pageTitle(page) || page.id}" could not be saved: ${messageOf(error)}`,
-        );
+      if (paging.next) {
+        reading.cursor = paging.next;
+        await keep();
+      } else {
+        delete reading.cursor;
+        reading.listed = true;
       }
     }
 
-    if (!result.complete) {
-      summary.incomplete = true;
-      warn(
-        `${title} was not read to its end: ${result.errors.join('; ') || 'incomplete'}`,
-      );
-
-      return;
-    }
-
     // Collection Completeness on this read: `absent: removed`, and only for
-    // the whole collection. A page a complete, unfiltered query no longer
-    // lists is read on its own: 404 means not shared (`notFound:
+    // the whole collection, so only once a listing of every page has reached
+    // its end, and only when every window of it is accounted for. A page it
+    // no longer lists is read on its own: 404 means not shared (`notFound:
     // unavailable`), so the row stays; trashed or archived means removed.
-    if (!incremental) {
+    if (reading.since === undefined && reading.listed && seen) {
       let checks = 0;
 
-      for (const row of held) {
+      for (const { row, page: pageId } of synced) {
+        if (seen.has(pageId) || gone.has(pageId)) continue;
+        if (rows.get(pageId) !== row) continue;
         const known = rowState(row);
-        if (!known || seen.has(known.page) || !rows.has(known.page)) continue;
-        if (rows.get(known.page) !== row) continue;
+        if (!known) continue;
 
-        if (cut()) return;
+        if (cut()) {
+          await keep();
+
+          return;
+        }
 
         if (++checks > MAX_ABSENCE_CHECKS) {
           warn(
@@ -1527,10 +1792,15 @@ export async function syncNotionWorkspace(
             await nodes.patch(row, {
               [stateProperty]: { ...known, unavailable: true },
             });
+          // Not asked again by a later call of this run.
+          seen.add(pageId);
           warn(
             `Some rows of ${title} are no longer shared with this connection; they stay in Atomic as they were.`,
           );
-        } else if (trashed(page)) await removeRow(row, known.page);
+        } else if (trashed(page)) {
+          await removeRow(row, known.page);
+          gone.add(pageId);
+        } else seen.add(pageId);
         // Otherwise it moved to another data source, whose own read places it.
       }
     }
@@ -1538,10 +1808,9 @@ export async function syncNotionWorkspace(
     await nodes.patch(table.table, {
       [stateProperty]: {
         v: 1,
-        since: new Date(started).toISOString(),
-        lastFull: incremental
-          ? state.lastFull
-          : new Date(started).toISOString(),
+        since: reading.began,
+        lastFull: reading.since === undefined ? reading.began : state.lastFull,
+        done: run,
       } satisfies TableState,
     });
   }
@@ -1758,6 +2027,7 @@ export async function syncNotionWorkspace(
           }),
         );
         delete state.bodyFailed;
+        delete state.bodyRetry;
         const files = { ...state.files };
         const replacements = new Map<string, string>();
         let hosted = 0;
@@ -1813,13 +2083,29 @@ export async function syncNotionWorkspace(
         summary.incomplete = true;
         warn(`Page content could not be read: ${messageOf(error)}`);
 
-        // Not again every few minutes: the next full run tries once more.
+        // Not again every few minutes: after a quarter of an hour, then
+        // twice as long each time, up to a day. A full run tries at once.
         try {
           const failed = rowState(row);
-          if (failed)
+
+          if (failed) {
+            const tries =
+              failed.bodyFailed === edited
+                ? (failed.bodyRetry?.tries ?? 0) + 1
+                : 1;
             await nodes.patch(row, {
-              [stateProperty]: { ...failed, bodyFailed: edited },
+              [stateProperty]: {
+                ...failed,
+                bodyFailed: edited,
+                bodyRetry: {
+                  tries,
+                  at:
+                    now() +
+                    Math.min(DAY, BODY_RETRY * 2 ** Math.min(tries - 1, 10)),
+                },
+              } satisfies RowState,
             });
+          }
         } catch {
           // The row itself cannot be written: the warning says enough.
         }
@@ -1835,7 +2121,7 @@ export async function syncNotionWorkspace(
   const before = isPlainObject(previous) ? previous : {};
   const lastFull = Date.parse(String(before.lastFull ?? ''));
   // A run that stopped at its deadline goes on as the run it was.
-  resumed = before.more === true;
+  const resumed = before.more === true;
   const full =
     options.full === true ||
     (resumed && before.full === true) ||

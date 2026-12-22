@@ -25,8 +25,18 @@
  * 5. turned off, nothing runs any more.
  *
  * `SHOTS=<dir>` also saves screenshots (desktop and 390 px, scale 2).
+ *
+ * `E2E_PROXY=real` puts the integration proxy itself in the place of the
+ * mock: its router, PostgreSQL store, OAuth code flow, signatures and key
+ * grants, with the catalog `E2E_CATALOG` composed from this checkout's
+ * `overlays/`, and the same Notion workspace behind it as an HTTP server. The
+ * proxy's binary cannot be pointed at a local provider, so this starts the
+ * crate's harness test (`integration-proxy/src/local_harness.rs`); it needs
+ * `TEST_DATABASE_URL` and a Rust toolchain. Notion's own authorization page
+ * is answered in the browser. It also restarts the proxy between two runs.
  */
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -49,11 +59,17 @@ const BIN = resolve(
     join(BROWSER, '../target/debug/atomic-server'),
 );
 const SHOTS = process.env.SHOTS;
+/** A picture in a synced page, answered by the browser's route below. */
+const PICTURE = 'https://pictures.example/chart.svg';
+const PICTURE_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240"><rect width="640" height="240" fill="#f3f1ea"/><g fill="#3b6fd4"><rect x="70" y="130" width="70" height="70"/><rect x="190" y="90" width="70" height="110"/><rect x="310" y="110" width="70" height="90"/><rect x="430" y="50" width="70" height="150"/></g><path d="M50 200h540" stroke="#555" stroke-width="2"/></svg>';
 const LARGE = Number(process.env.LARGE_PAGES ?? 500);
 const PORT = Number(process.env.E2E_SERVER_PORT ?? 19470);
 const PROXY_PORT = Number(process.env.E2E_PROXY_PORT ?? 19472);
 const ORIGIN = `http://localhost:${PORT}`;
 const PROXY = `http://127.0.0.1:${PROXY_PORT}`;
+const REAL = process.env.E2E_PROXY === 'real';
+const UPSTREAM_PORT = PROXY_PORT + 1;
 const P = 'https://atomicdata.dev/properties/';
 const I = 'https://atomicdata.dev/integrations/properties/';
 const S = 'https://atomicdata.dev/syncables/v1/';
@@ -126,14 +142,123 @@ const killServer = signal =>
     server.kill(signal);
   });
 
-fixtures.notion = workspace;
-const proxy = mockProxy({
-  platforms: ['notion'],
-  frontendOrigin: ORIGIN,
-  baseUrl: PROXY,
-});
-await new Promise(done => proxy.listen(PROXY_PORT, '127.0.0.1', done));
-const notion = proxy.fixtures.notion.notion;
+let notion;
+let closeProxy;
+/** Stops the proxy and starts it again; only the real one keeps state. */
+let restartProxy;
+/** What the provider was sent that is not an API call (the real proxy). */
+const provider = { tokens: [], authorizations: new Set() };
+
+if (REAL) {
+  // Notion itself, as an HTTP server: the fake the mock proxy has inside.
+  notion = workspace.create().notion;
+  const upstream = createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://notion.invalid');
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const text = Buffer.concat(chunks).toString('utf8');
+
+    const answer = (status, value, headers = {}) => {
+      res.writeHead(status, { 'content-type': 'application/json', ...headers });
+      res.end(JSON.stringify(value ?? null));
+    };
+
+    // The proxy's test hook sends every token request to `/token`.
+    if (url.pathname === '/token') {
+      provider.tokens.push({ authorization: req.headers.authorization, text });
+
+      return answer(200, {
+        access_token: 'fake-notion-access-token',
+        token_type: 'bearer',
+        bot_id: 'bot-1',
+        workspace_id: 'workspace-1',
+        workspace_name: 'Example workspace',
+        owner: { type: 'user', user: { object: 'user', id: 'user-ann' } },
+      });
+    }
+
+    provider.authorizations.add(req.headers.authorization);
+    const result = notion.request({
+      method: req.method,
+      path: url.pathname,
+      query: Object.fromEntries(url.searchParams),
+      ...(req.method === 'GET' ? {} : { body: text || '{}' }),
+    });
+    answer(result.status, result.body, result.headers);
+  });
+  await new Promise(done => upstream.listen(UPSTREAM_PORT, '127.0.0.1', done));
+
+  const crate = resolve(here, '../../../integration-proxy');
+  const harness =
+    process.env.PROXY_HARNESS_BIN ??
+    execFileSync('cargo', ['test', '--no-run', '--message-format=json'], {
+      cwd: crate,
+      encoding: 'utf8',
+      maxBuffer: 1 << 28,
+      stdio: ['ignore', 'pipe', 'inherit'],
+    })
+      .split('\n')
+      .filter(line => line.startsWith('{'))
+      .map(line => JSON.parse(line))
+      .find(
+        message =>
+          message.reason === 'compiler-artifact' &&
+          message.executable &&
+          message.target.kind.includes('lib'),
+      ).executable;
+  let child;
+
+  const start = () => {
+    child = spawn(harness, ['local_harness', '--ignored', '--nocapture'], {
+      env: {
+        ...process.env,
+        HARNESS_PORT: String(PROXY_PORT),
+        HARNESS_UPSTREAM: `http://127.0.0.1:${UPSTREAM_PORT}`,
+        HARNESS_CATALOG:
+          process.env.E2E_CATALOG ??
+          'catalog/2026-12-22-storage-metadata-notion-complete.json',
+        OAUTH_NOTION_CLIENT_ID: 'fixture-client',
+        OAUTH_NOTION_CLIENT_SECRET: 'fixture-secret',
+        RUST_LOG: process.env.PROXY_LOG ?? 'warn',
+      },
+      stdio: ['ignore', 'inherit', 'inherit'],
+    });
+
+    return until(
+      'the integration proxy',
+      async () => (await fetch(`${PROXY}/healthz`)).ok,
+    );
+  };
+
+  const stop = () =>
+    new Promise(done => {
+      child.once('exit', done);
+      child.kill('SIGKILL');
+    });
+  process.on('exit', () => child?.kill('SIGKILL'));
+  await start();
+
+  restartProxy = async () => {
+    await stop();
+    await start();
+  };
+
+  closeProxy = async () => {
+    await stop();
+    upstream.close();
+  };
+} else {
+  fixtures.notion = workspace;
+  const proxy = mockProxy({
+    platforms: ['notion'],
+    frontendOrigin: ORIGIN,
+    baseUrl: PROXY,
+  });
+  await new Promise(done => proxy.listen(PROXY_PORT, '127.0.0.1', done));
+  notion = proxy.fixtures.notion.notion;
+  closeProxy = () => proxy.close();
+}
+
 const zip = await packagePlugin();
 const version = JSON.parse(
   readFileSync(join(here, '../app/package.json'), 'utf8'),
@@ -212,18 +337,18 @@ await context.route('**/integrations/catalog.json', route =>
 await context.route('**/packages/syncables/**/syncables.zip', route =>
   route.fulfill({ body: zip, contentType: 'application/zip' }),
 );
-// The mock proxy has no service list; the Apps page asks for one.
-await context.route(`${PROXY}/catalog/apps`, route =>
-  route.fulfill({
-    headers: { 'Access-Control-Allow-Origin': '*' },
-    json: {
-      version: 1,
-      platforms: [
-        { id: 'notion', name: 'Notion', description: 'Pages and databases' },
-      ],
-    },
-  }),
-);
+// Notion's own authorization page is not ours to run: answer it as Notion
+// does after a yes, with a code for the redirect address the proxy gave.
+if (REAL)
+  await context.route('https://api.notion.com/v1/oauth/authorize**', route => {
+    const asked = new URL(route.request().url());
+    const back = new URL(asked.searchParams.get('redirect_uri'));
+    back.searchParams.set('code', 'fake-authorization-code');
+    back.searchParams.set('state', asked.searchParams.get('state'));
+    provider.authorize = Object.fromEntries(asked.searchParams);
+
+    return route.fulfill({ status: 302, headers: { location: back.href } });
+  });
 
 await page.goto(`${ORIGIN}/app/dev-drive`);
 await page.waitForURL(/(?:did(?:%3A|:)ad|atomic)(?:%3A|:)/, {
@@ -410,6 +535,15 @@ log('browser closed');
 // 1. A database added in Notion becomes a table with rows and content.
 const requestsBefore = notion.calls.length;
 addDatabase(notion, 'ds-notes', 'Notes', 30, { id: 'ds-projects', count: 4 });
+// One page with a picture, linked from outside Notion: the link is kept as
+// it is. (A file Notion hosts is copied into Atomic; this server refuses to
+// fetch from a local host, so that path is tested in atomic-server and in
+// `sync.test.ts`.)
+notion.markdown.set('ds-notes-page-6', {
+  markdown: `Notes for item 7 of Notes.\n\n![A chart](${PICTURE})\n\n- first point\n- second point\n`,
+  truncated: false,
+  unknown_block_ids: [],
+});
 state = await runNow();
 let notes = await table('Notes');
 check(
@@ -424,6 +558,10 @@ check(
     'https://atomicdata.dev/classes/DocumentV2',
   ) && (await body(note7.subject)).includes('Notes for item 7 of Notes.'),
 );
+check(
+  '1. a picture in the page is in the document',
+  (await body(note7.subject)).includes(`![A chart](${PICTURE})`),
+);
 const projects = await table('Projects');
 const cells = note7.getPropVals();
 const linked = (
@@ -434,6 +572,31 @@ const linked = (
     value.includes(projects.rows.get('Projects 3')?.subject),
 );
 check('1. a relation points at the row of the other table', linked);
+
+if (REAL) {
+  const token = provider.tokens[0];
+  check(
+    'real proxy: the OAuth code was exchanged once, as the registered client',
+    provider.tokens.length === 1 &&
+      provider.authorize?.client_id === 'fixture-client' &&
+      new URL(provider.authorize.redirect_uri).origin === PROXY &&
+      /^Basic /.test(token.authorization ?? '') &&
+      token.text.includes('fake-authorization-code'),
+    `${provider.tokens.length} token requests`,
+  );
+  check(
+    'real proxy: Notion only ever saw the token the proxy keeps',
+    provider.authorizations.size === 1 &&
+      provider.authorizations.has('Bearer fake-notion-access-token'),
+    [...provider.authorizations]
+      .map(value => String(value).slice(0, 12))
+      .join(),
+  );
+  // Everything the proxy knows is in PostgreSQL; the server only holds the
+  // key grant it was handed when background sync was turned on.
+  await restartProxy();
+  log('proxy restarted');
+}
 
 // 2. A change made in Notion is picked up by the next run.
 notion.edit('ds-notes-page-4', notionPage => {
@@ -474,6 +637,12 @@ check(
     .join('') === 'Edited in Atomic',
   JSON.stringify(remote.properties.Name.title).slice(0, 120),
 );
+
+if (REAL)
+  check(
+    'real proxy: after its restart the stored key grant still reads and writes',
+    provider.tokens.length === 1 && provider.authorizations.size === 1,
+  );
 
 // 4. Killed in the middle of a large sync, restarted: it goes on, no doubles.
 // `LARGE_PAGES=0` leaves this part out.
@@ -584,6 +753,9 @@ if (SHOTS) {
       deviceScaleFactor: 2,
       viewport,
     });
+    await view.route(PICTURE, route =>
+      route.fulfill({ contentType: 'image/svg+xml', body: PICTURE_SVG }),
+    );
     const tab = view.pages()[0] ?? (await view.newPage());
 
     const open = async (subject, name, text) => {
@@ -610,7 +782,7 @@ if (SHOTS) {
 }
 
 await killServer('SIGTERM');
-proxy.close();
+await closeProxy();
 rmSync(store, { recursive: true, force: true });
 rmSync(profile, { recursive: true, force: true });
 process.exit(process.exitCode ?? 0);

@@ -163,7 +163,11 @@ export interface SyncAppStore {
       | { status: 'cancelled' }
     >;
   };
-  ui: { openResource(subject: string): Promise<unknown> };
+  ui: {
+    openResource(subject: string): Promise<unknown>;
+    /** The person's language, where the host says it. */
+    environment?(): Promise<{ locale?: string } | undefined>;
+  };
   /** Document bodies as Markdown. Feature-detected (a newer atomic-server). */
   documents?: HostDocuments;
   /** Copies a file into Atomic. Feature-detected (a newer atomic-server). */
@@ -2016,6 +2020,82 @@ function el<Tag extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/**
+ * The page's own rules, on the host's variables (`--t-*`, which the host
+ * puts on `:root` of every frame): a centred column with the padding, width
+ * and headings of an ordinary page. The fallbacks are for a host without them.
+ */
+const VIEW_STYLE = [
+  ':root{font-family:var(--t-font-family,system-ui,sans-serif)}',
+  'body{margin:0;font-size:var(--t-font-size-body,1rem);line-height:1.5;color:var(--t-color-text,inherit)}',
+  '#root{box-sizing:border-box;width:min(100%,var(--t-container-width,40rem));margin:0 auto;padding:var(--t-size-4,1rem) var(--t-size-4,1rem) 6rem}',
+  'h1,h2{font-family:var(--t-font-family-header,inherit);line-height:1.2;margin:0}',
+  'h1{font-size:var(--t-font-size-h1,1.5rem);margin-bottom:var(--t-size-2,.5rem)}',
+  'h2{font-size:1.1rem;margin-top:var(--t-size-6,1.5rem);margin-bottom:var(--t-size-2,.5rem)}',
+  'p{margin:0 0 var(--t-size-3,.75rem)}',
+  'ul{margin:0 0 var(--t-size-3,.75rem);padding-inline-start:1.2rem}',
+  '.controls{display:flex;gap:var(--t-size-2,.5rem);align-items:center;flex-wrap:wrap;margin:var(--t-size-4,1rem) 0}',
+  'button,input:not([type=checkbox]),select{font:inherit;color:inherit;padding:.45rem .9rem;border:1px solid var(--t-color-bg-2,#bbb);border-radius:var(--t-radius,8px)}',
+  'button{cursor:pointer}',
+  'button:hover:not(:disabled){background:var(--t-color-bg-1,transparent)}',
+  'button:disabled{opacity:.55;cursor:default}',
+  'button.primary{border-color:var(--t-color-main,#1b50d8);background:var(--t-color-main,#1b50d8);color:var(--t-color-bg,#fff)}',
+  'button.primary:hover:not(:disabled){background:var(--t-color-main-light,var(--t-color-main,#1b50d8))}',
+  '.rows{display:flex;flex-direction:column;margin:0 0 var(--t-size-4,1rem)}',
+  'button.row{display:block;width:100%;text-align:start;padding:.6rem 0;border:0;border-radius:0;background:none;color:var(--t-color-main,inherit)}',
+  'button.row+button.row{border-top:1px solid var(--t-color-bg-1,#ddd)}',
+  'button.row:hover:not(:disabled){background:none;text-decoration:underline}',
+  '.muted{color:var(--t-color-text-light,#777)}',
+  '.error{color:var(--t-color-alert,#c33)}',
+  'section.error{margin:var(--t-size-4,1rem) 0}',
+  'label{display:flex;gap:var(--t-size-2,.5rem);align-items:center;margin:var(--t-size-2,.5rem) 0}',
+  'input[type=checkbox]{accent-color:var(--t-color-main,auto);inline-size:1rem;block-size:1rem;margin:0}',
+].join('');
+
+type ViewButton = (
+  label: unknown,
+  action: () => unknown,
+  className?: string,
+) => HTMLButtonElement;
+
+/**
+ * Formats a moment the way the person reads dates: in the host's language
+ * when it says one, otherwise the browser's.
+ */
+async function dates(store: SyncAppStore) {
+  const locale = await store.ui
+    .environment?.()
+    .then(environment => environment?.locale)
+    .catch(() => undefined);
+  let format: Intl.DateTimeFormat;
+
+  try {
+    format = new Intl.DateTimeFormat(locale || undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+  } catch {
+    format = new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+  }
+
+  return (at: string | number) => {
+    const date = new Date(at);
+
+    return Number.isNaN(date.getTime()) ? String(at) : format.format(date);
+  };
+}
+
+/** A list of things to open, one plain row each. */
+function rowList(label: string) {
+  const rows = el('nav', undefined, 'rows');
+  rows.setAttribute('aria-label', label);
+
+  return rows;
+}
+
 const FOLDER_CLASS = 'https://atomicdata.dev/classes/Folder';
 let workspaceRun: Promise<unknown> | undefined;
 
@@ -2031,9 +2111,10 @@ async function mountWorkspace({
   app: ReturnType<typeof createSyncApp>;
   store: SyncAppStore;
   title: string;
-  button: (label: unknown, action: () => unknown) => HTMLButtonElement;
+  button: ViewButton;
 }) {
-  root.append(el('h3', `${title} workspace`));
+  const when = await dates(store);
+  root.append(el('h1', `${title} workspace`));
   root.append(
     el(
       'p',
@@ -2044,7 +2125,7 @@ async function mountWorkspace({
     ),
   );
   const background = store.background;
-  const keep = el('label');
+  const keep = el('label', undefined, 'choice');
   const keepBox = el('input');
   keepBox.type = 'checkbox';
   keepBox.setAttribute('data-background-toggle', '');
@@ -2054,8 +2135,7 @@ async function mountWorkspace({
   let backgroundState: BackgroundState | undefined;
   let watching: ReturnType<typeof setTimeout> | undefined;
 
-  const time = (at: unknown) =>
-    typeof at === 'number' ? new Date(at).toLocaleString() : undefined;
+  const time = (at: unknown) => (typeof at === 'number' ? when(at) : undefined);
 
   /** The toggle and its line, from the host's state. */
   const showBackground = (state: BackgroundState | undefined) => {
@@ -2102,7 +2182,7 @@ async function mountWorkspace({
     const node = el('ul');
     for (const line of lines.slice(0, 50)) node.append(el('li', line));
 
-    return [el('h4', heading), node];
+    return [el('h2', heading), node];
   };
 
   const render = async () => {
@@ -2112,7 +2192,7 @@ async function mountWorkspace({
       report.append(
         el(
           'p',
-          `Last synced ${new Date(status.lastSuccess).toLocaleString()}: ${Number(status.added ?? 0)} added, ${Number(status.changed ?? 0)} changed, ${Number(status.removed ?? 0)} removed, ${Number(status.pushed ?? 0)} sent to ${title}.`,
+          `Last synced ${when(status.lastSuccess)}: ${Number(status.added ?? 0)} added, ${Number(status.changed ?? 0)} changed, ${Number(status.removed ?? 0)} removed, ${Number(status.pushed ?? 0)} sent to ${title}.`,
         ),
       );
     else if (!workspaceRun) report.append(el('p', 'Not synced yet.', 'muted'));
@@ -2128,11 +2208,17 @@ async function mountWorkspace({
     const children = (await app.children()).filter(
       row => row.hasClasses(tableClass) || row.hasClasses(FOLDER_CLASS),
     );
-    if (children.length) tables.append(el('h3', 'Tables'));
+    if (!children.length) return;
+    const rows = rowList('Tables');
     for (const row of children)
-      tables.append(
-        button(row.get(core.name), () => store.ui.openResource(row.subject)),
+      rows.append(
+        button(
+          row.get(core.name),
+          () => store.ui.openResource(row.subject),
+          'row',
+        ),
       );
+    tables.append(el('h2', 'Tables'), rows);
   };
 
   /** Follows a background run to its end, then shows what it did. */
@@ -2204,7 +2290,7 @@ async function mountWorkspace({
 
   const controls = el('div', undefined, 'controls');
   controls.append(
-    button('Sync now', () => run(false)),
+    button('Sync now', () => run(false), 'primary'),
     button('Full sync', () => run(true)),
   );
   keepBox.addEventListener('change', () => {
@@ -2453,8 +2539,7 @@ export async function view({
   }
 
   const style = document.createElement('style');
-  style.textContent =
-    ':root{font-family:"Open Sans","Segoe UI",sans-serif;color-scheme:light dark}body{margin:0;font-size:14px}#root{padding:12px 0}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}button,input,select{font:inherit;padding:7px 12px;border:1px solid #aaa;border-radius:8px;color:inherit;background:transparent}button{cursor:pointer}button:disabled{opacity:.55}.muted{color:#777}.error{padding:12px;border:1px solid #c66;border-radius:8px}label{display:flex;gap:8px;align-items:center;margin:8px 0}';
+  style.textContent = VIEW_STYLE;
   document.head.append(style);
 
   const showError = (reason: unknown) => {
@@ -2465,8 +2550,8 @@ export async function view({
     root.prepend(message);
   };
 
-  const button = (label: unknown, action: () => unknown) => {
-    const node = el('button', label);
+  const button: ViewButton = (label, action, className) => {
+    const node = el('button', label, className);
     node.addEventListener('click', async () => {
       node.disabled = true;
 
@@ -2538,19 +2623,24 @@ export async function view({
         await app.openPrincipal(result.connectionId);
     };
 
-    root.append(el('h3', 'Connected principals'));
-    controls.append(button('Add account', () => connect()));
+    root.append(el('h1', 'Accounts'));
+    const accounts = rowList('Accounts');
+    controls.append(button('Add account', () => connect(), 'primary'));
     if (!registered.some(ref => ref.principal.kind === 'public'))
       controls.append(
         button('Public', () =>
           opening('Opening Public…', () => app.openPublic()),
         ),
       );
-    root.append(controls);
+    root.append(accounts, controls);
 
     for (const ref of registered) {
-      root.append(
-        button(ref.name, () => app.openInstalledPrincipal(ref.principal)),
+      accounts.append(
+        button(
+          ref.name,
+          () => app.openInstalledPrincipal(ref.principal),
+          'row',
+        ),
       );
     }
 
@@ -2578,9 +2668,11 @@ export async function view({
         principalOf(principal)?.kind !== 'public' &&
         !registered.some(ref => ref.subject === principal.subject)
       )
-        root.append(
-          button(principal.get(core.name), () =>
-            store.ui.openResource(principal.subject),
+        accounts.append(
+          button(
+            principal.get(core.name),
+            () => store.ui.openResource(principal.subject),
+            'row',
           ),
         );
     if (
@@ -2590,13 +2682,13 @@ export async function view({
       ) &&
       registered.every(ref => ref.principal.kind === 'public')
     )
-      root.append(el('p', 'No accounts connected yet.', 'muted'));
+      accounts.before(el('p', 'No accounts connected yet.', 'muted'));
 
     for (const connection of discovery?.authorizationRequired ?? []) {
       const notice = el('section', undefined, 'error');
       notice.setAttribute('role', 'alert');
       notice.append(
-        el('h4', connection.label || 'Connection needs attention'),
+        el('h2', connection.label || 'Connection needs attention'),
         el('p', connection.error.message),
         el('p', 'Saved accounts and collections are retained.', 'muted'),
         button(
@@ -2633,7 +2725,7 @@ export async function view({
     (context.kind === 'collection' && !context.rule)
   ) {
     if (context.kind === 'collection' && !context.resource) {
-      root.append(el('h3', 'Saved filter sync'));
+      root.append(el('h1', 'Saved filter sync'));
       root.append(
         el(
           'p',
@@ -2672,21 +2764,28 @@ export async function view({
     }
 
     if (context.kind === 'principal') {
-      root.append(el('h3', 'Collections'));
+      root.append(el('h1', 'Collections'));
       const tables = await app.collections();
       if (!tables.length) root.append(el('p', 'No collections yet.', 'muted'));
+      const rows = rowList('Collections');
       for (const table of tables)
-        root.append(
-          button(table.get(core.name), () =>
-            store.ui.openResource(table.subject),
+        rows.append(
+          button(
+            table.get(core.name),
+            () => store.ui.openResource(table.subject),
+            'row',
           ),
         );
+      root.append(rows);
     }
 
     const collectionView = context.kind === 'collection';
     const picker = el('div');
     picker.append(
-      el('h3', collectionView ? 'Set sync scope' : 'Save a filter'),
+      el(
+        collectionView ? 'h1' : 'h2',
+        collectionView ? 'Set sync scope' : 'Save a filter',
+      ),
     );
     const filterName = el('input');
     filterName.setAttribute('aria-label', 'Filter name');
@@ -2887,6 +2986,7 @@ export async function view({
 
   if (!context.rule) throw new Error('Choose a saved filter to sync');
   const selected = await store.getResource(context.rule.subject);
+  const when = await dates(store);
   const start = button('Sync now', async () => {
     await store.execution('start');
     void render().catch(showError);
@@ -2912,7 +3012,7 @@ export async function view({
       ),
     );
   root.append(
-    el('h3', 'Saved filter sync'),
+    el('h1', 'Saved filter sync'),
     el('p', selected.get(core.name)),
     controls,
     pageProgress,
@@ -2976,7 +3076,7 @@ export async function view({
         el(
           'p',
           status.lastSuccess
-            ? 'Last completed sync for this filter: ' + status.lastSuccess
+            ? 'Last completed sync for this filter: ' + when(status.lastSuccess)
             : 'This filter has not completed a sync yet. Existing rows may come from another filter or an earlier import.',
           'muted',
         ),

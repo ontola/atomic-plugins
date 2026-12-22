@@ -101,7 +101,7 @@ class NotionCompleteTests(unittest.TestCase):
         self.assertEqual(sorted(resources), ["data_source", "page", "user"])
         page = resources["page"]
         self.assertEqual(sorted(page["collections"]), ["pages", "workspace_pages"])
-        self.assertEqual(page["collections"]["workspace_pages"]["x-list-body"]["filter"],
+        self.assertEqual(page["collections"]["workspace_pages"]["listBody"]["filter"],
                          {"property": "object", "value": "page"})
         self.assertEqual(page["collections"]["pages"]["x-completeness"]["absent"], "removed")
         # Search "is not guaranteed to return everything": no completeness there.

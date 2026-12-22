@@ -34,6 +34,12 @@ info:
   version: 1.0.0
 extends: https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml
 actions:
+  # The name a person sees for the service (the proxy's app list and consent
+  # page use `info.title`). The pinned OAD calls it "Notion API
+  # (integration-proxy slice)".
+  - target: $.info
+    update:
+      title: Notion
   - target: $.components.parameters
     update:
       UserId:

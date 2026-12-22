@@ -51,15 +51,13 @@ export function pluginJson() {
     background: {
       intervalSeconds: 300,
       reason:
-        'It keeps a connected workspace in sync while nobody has the page open: it reads the service and updates the tables, rows and page content under the account.',
+        'It syncs the tables and pages of this account while the page is closed.',
       proxy: {
-        // Notion asks with POST where it only reads.
-        reads: [
-          { method: 'POST', path: '/v1/search' },
-          { method: 'POST', path: '/v1/data_sources/{data_source_id}/query' },
-        ],
+        // What counts as a read is not said here: without the person's
+        // consent to write, the proxy holds every request to the reads its
+        // catalog declares (Notion's search and query are a POST).
         writeReason:
-          'It sends edits you make in Atomic (cells, new rows, page content) to the service.',
+          'Edits you make here (cells, new rows, page content) are sent there.',
       },
     },
   };

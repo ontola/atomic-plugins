@@ -106,8 +106,8 @@ actions:
           collections:
             data_sources:
               urlTemplate: /search
-              x-list-method: POST
-              x-list-body:
+              listMethod: POST
+              listBody:
                 filter: {property: object, value: data_source}
                 page_size: 100
         user:
@@ -130,13 +130,13 @@ actions:
           collections:
             pages:
               urlTemplate: /data_sources/{data_source_id}/query
-              x-list-method: POST
-              x-list-body:
+              listMethod: POST
+              listBody:
                 page_size: 100
             workspace_pages:
               urlTemplate: /search
-              x-list-method: POST
-              x-list-body:
+              listMethod: POST
+              listBody:
                 filter: {property: object, value: page}
                 page_size: 100
           references:

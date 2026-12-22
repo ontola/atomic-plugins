@@ -11,6 +11,7 @@ import {
 import {
   supportsNotionWorkspace,
   syncNotionWorkspace,
+  type WorkspaceSyncSummary,
   type WorkspaceSyncOptions,
 } from './sync.js';
 import { workspaceSyncFor } from '../workspaceSync.js';
@@ -588,6 +589,31 @@ describe('a first sync', () => {
     ).toBe(true);
   });
 
+  it('imports a file once: a second sync copies nothing again and sends no body back', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const imported = drive.imports.length;
+    const files = [...drive.resources.values()].filter(row =>
+      row.get(P + 'downloadURL'),
+    ).length;
+    const calls = notion.calls.length;
+    const summary = await sync();
+
+    expect(imported).toBeGreaterThan(0);
+    expect(drive.imports).toHaveLength(imported);
+    expect(
+      [...drive.resources.values()].filter(row => row.get(P + 'downloadURL')),
+    ).toHaveLength(files);
+    expect(summary.pushed).toBe(0);
+    expect(
+      notion.calls
+        .slice(calls)
+        .filter(
+          call => call.method !== 'GET' && !/\/(search|query)$/.test(call.path),
+        ),
+    ).toEqual([]);
+  });
+
   it('fetches the blocks Notion left out of a long page, and links what it may not read', async () => {
     const notion = workspace();
     notion.markdown.set('task-2', {
@@ -683,6 +709,8 @@ describe('a later sync', () => {
     )!;
     expect(query.body).toEqual({
       page_size: 100,
+      // A fixed order, so that a cursor kept between two calls stays valid.
+      sorts: [{ timestamp: 'created_time', direction: 'ascending' }],
       filter: {
         timestamp: 'last_edited_time',
         // The start of the last run, less the overlap for minute rounding.
@@ -1235,13 +1263,195 @@ describe('a run with a deadline', () => {
     const failed = await sync();
     expect(failed).toMatchObject({ incomplete: true, bodies: 0, full: false });
     documents.setMarkdown = setMarkdown;
-    // Not on every run: the row says the read failed for this version.
+    // Not on every run: the row says the read failed for this version, and
+    // when to try again. The page is not listed as changed any more.
     expect((await sync()).bodies).toBe(0);
-    // The page is not listed as changed any more; the row remembers.
-    const full = await sync({ full: true });
-    expect(full.bodies).toBe(1);
+    expect((await sync()).bodies).toBe(0);
+    // A quarter of an hour later an ordinary run reads it, without a full sync.
+    const retried = await sync();
+    expect(retried).toMatchObject({
+      bodies: 1,
+      full: false,
+      incomplete: false,
+    });
     expect(drive.bodies.get(drive.one('Item 7').subject)).toContain(
       'A new body of item 7.',
     );
+    expect((await sync()).bodies).toBe(0);
   });
+
+  it('waits twice as long after each failed read of the same content, and a full sync tries at once', async () => {
+    const { drive, sync, notion } = setup(large());
+    await sync();
+    notion.tick(126);
+    notion.edit('item-7', () => undefined);
+    const documents = drive.store.documents!;
+    const setMarkdown = documents.setMarkdown;
+    let attempts = 0;
+
+    documents.setMarkdown = async (subject, markdown) => {
+      if (markdown.includes('item 7.')) {
+        attempts += 1;
+        throw new Error('No room');
+      }
+
+      return setMarkdown(subject, markdown);
+    };
+
+    // Runs are five minutes apart: tried at 0, then after 15, then after 30.
+    for (let run = 0; run < 12; run++) await sync();
+    expect(attempts).toBe(3);
+    await sync({ full: true });
+    expect(attempts).toBe(4);
+  });
+
+  /** One data source of `count` rows; every look at the clock costs 100 ms. */
+  function sliced(count: number) {
+    const notion = fakeNotion();
+    notion.addDataSource('ds-log', 'Log', {
+      Entry: { id: 'title', type: 'title', title: {} },
+    });
+    for (let n = 0; n < count; n++)
+      notion.addPage(
+        `entry-${n}`,
+        { type: 'data_source_id', data_source_id: 'ds-log' },
+        {
+          Entry: { id: 'title', type: 'title', title: richText(`Entry ${n}`) },
+        },
+      );
+    const { drive, context } = setup(notion);
+    let time = Date.parse('2026-12-02T12:00:00.000Z');
+
+    /** One call with a deadline `budget` ms ahead; `fresh` starts a new run. */
+    const slice = (
+      budget: number,
+      extra: WorkspaceSyncOptions = {},
+      fresh = false,
+    ) => {
+      if (fresh) time += 5 * 60_000;
+      const deadline = time + budget;
+
+      return syncNotionWorkspace(drive.store, context, {
+        now: () => (time += 100),
+        sleep: async () => undefined,
+        minIntervalMs: 0,
+        deadline,
+        ...extra,
+      });
+    };
+
+    /** Calls until the run says it is done. */
+    const run = async (
+      budget: number,
+      extra: WorkspaceSyncOptions = {},
+      fresh = true,
+    ) => {
+      const summaries: WorkspaceSyncSummary[] = [];
+
+      for (let n = 0; n < 400; n++) {
+        summaries.push(await slice(budget, extra, fresh && n === 0));
+        if (!summaries.at(-1)!.more) return summaries;
+      }
+
+      throw new Error('The run never finished');
+    };
+
+    const listings = () =>
+      notion.calls.filter(
+        call => call.path === '/v1/data_sources/ds-log/query',
+      );
+
+    return { notion, drive, run, slice, listings };
+  }
+
+  it('reads a table too large to list in one slice, a window at a time, without starting over', async () => {
+    // A slice has time for about 60 rows; the table has 400.
+    const { notion, drive, run, listings } = sliced(400);
+    const summaries = await run(8_000);
+
+    expect(summaries.length).toBeGreaterThan(5);
+    expect(summaries.at(-1)).toMatchObject({ incomplete: false, error: null });
+    expect(summaries.reduce((sum, s) => sum + s.added, 0)).toBe(400);
+    // Some 60 rows a slice, then the links and pages outside the table:
+    // no slice went to rows an earlier one had done.
+    expect(summaries.length).toBeLessThan(40);
+    // The listing began once; every other request went on from a cursor,
+    // and no cursor was asked for more often than a cut window is re-read.
+    const starts = listings().map(call => call.body.start_cursor);
+    // (the first window twice: the first slice was cut inside it).
+    expect(
+      starts.filter(cursor => cursor === undefined).length,
+    ).toBeLessThanOrEqual(2);
+    expect(starts.length).toBeLessThan(10 + 2 * summaries.length);
+    for (let n = 0; n < 400; n += 97)
+      expect(drive.one(`Entry ${n}`)).toBeDefined();
+    expect(notion.writes()).toEqual([]);
+  }, 60_000);
+
+  it('takes a page as removed only once the whole listing is in, however many slices that took', async () => {
+    const { notion, drive, run } = sliced(400);
+    await run(8_000);
+    notion.pages.get('entry-350')!.in_trash = true;
+    // Never listed again, but still there: no longer shared.
+    const kept = notion.pages.get('entry-20')!;
+    notion.pages.delete('entry-20');
+    const summaries = await run(8_000, { full: true });
+
+    expect(summaries.length).toBeGreaterThan(3);
+    // Not before the last window: until then a row not yet listed is no
+    // sign of anything.
+    for (const summary of summaries.slice(0, -1))
+      expect(summary.removed).toBe(0);
+    expect(summaries.at(-1)!.removed).toBe(1);
+    expect(drive.named('Entry 350')).toEqual([]);
+    expect(drive.named('Entry 20')).toHaveLength(1);
+    expect(drive.named('Entry 0')).toHaveLength(1);
+    expect(drive.named('Entry 399')).toHaveLength(1);
+    notion.pages.set('entry-20', kept);
+  }, 60_000);
+
+  it('removes nothing when the rows are not the ones the listing began with', async () => {
+    const { notion, drive, run, slice, listings } = sliced(400);
+    await run(8_000);
+    notion.pages.get('entry-350')!.in_trash = true;
+    const before = listings().length;
+    let first = await slice(8_000, { full: true }, true);
+    // Until the listing is a few windows in.
+    while (listings().length < before + 3) first = await slice(8_000);
+    expect(first.more).toBe(true);
+    // A person deletes a synced row between two slices: which rows the
+    // first windows showed can no longer be told from what was kept.
+    drive.resources.delete(drive.one('Entry 3').subject);
+    const rest = await run(8_000, {}, false);
+
+    expect(rest.at(-1)).toMatchObject({ incomplete: false, removed: 0 });
+    expect(drive.named('Entry 350')).toHaveLength(1);
+    // The next full run, in one go or not, removes it.
+    const next = await run(8_000, { full: true });
+    expect(next.reduce((sum, s) => sum + s.removed, 0)).toBe(1);
+    expect(drive.named('Entry 350')).toEqual([]);
+  }, 60_000);
+
+  it('sends an edit made in Atomic also when it is found in a later slice', async () => {
+    const { notion, drive, run } = sliced(400);
+    await run(8_000);
+    // The last rows the push looks at: well past the first slice.
+    const subjects = Array.from({ length: 400 }, (_, n) =>
+      drive.one(`Entry ${n}`),
+    ).sort((a, b) => (a.subject < b.subject ? -1 : 1));
+    const late = subjects.at(-1)!;
+    const name = String(late.get(P + 'name'));
+    late.set(P + 'name', `${name} (edited)`);
+    const summaries = await run(8_000);
+
+    expect(summaries.length).toBeGreaterThan(2);
+    expect(summaries[0]!.pushed).toBe(0);
+    expect(summaries.reduce((sum, s) => sum + s.pushed, 0)).toBe(1);
+    const page = [...notion.pages.values()].find(
+      candidate =>
+        candidate.properties.Entry.title[0].plain_text === `${name} (edited)`,
+    );
+    expect(page).toBeDefined();
+    expect(notion.writes()).toHaveLength(1);
+  }, 60_000);
 });

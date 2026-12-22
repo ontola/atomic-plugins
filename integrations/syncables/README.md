@@ -146,9 +146,14 @@ you are away. After that the server runs the sync with nobody's tab open:
 - **The same code.** `ui.js` also exports `run(ctx)` (`app/src/background.ts`):
   it prepares the context from the account and the proxy's catalog document,
   without a DOM, and calls the same `syncNotionWorkspace`. `plugin.json`
-  declares it (`background`: every 300 seconds, the two Notion requests that
-  read with `POST`, and why it writes). A host that does not know the field
-  ignores it.
+  declares it (`background`: every 300 seconds, and why it writes). A host
+  that does not know the field ignores it (checked against the pinned
+  atomic-server: its `plugin.json` reader skips unknown fields).
+- **What a read is** is not for this package to say. Notion's search and data
+  source query are a `POST`; the catalog marks them as reads (`listMethod:
+POST` on the collection), and for a run without the write choice the server
+  marks every request `x-atomic-read-only`, which the proxy holds to the
+  reads its catalog declares.
 - **Slices.** The host gives each call a deadline (`ctx.deadline`, about 50
   seconds). The sync stops between two pages 5 seconds before it and returns
   `continue: true`; the next call goes on. A table's `since` marker only moves
@@ -156,11 +161,21 @@ you are away. After that the server runs the sync with nobody's tab open:
   the server, is read again. Content still to fetch and relations still to
   link are kept in each row's state, so they survive too. A full run that is
   cut stays a full run, without reading finished tables in full again.
+- **A table larger than a slice.** A table's listing is read one page of
+  100 at a time, oldest first, and each page is applied before the next is
+  asked for. Where it is (Notion's cursor, and how far into that page) is
+  saved in the table's state, so the next slice goes on there. Rows are
+  removed only after a listing that started without a marker reached its
+  end, and only when the rows are still the ones it began with; a cursor
+  Notion no longer accepts starts the listing again.
+- **Content that failed** (a page Notion could not serve) is tried again by
+  the ordinary runs, after 15 minutes and then at doubling intervals up to a
+  day; a full run tries at once.
 - **Edits made in Atomic** are sent by a background run only when the
   person ticked the second choice. Without it the run reads; edits go out
-  when someone syncs from the page. When going on after a deadline the run
-  does not look for edits (that reads every row's content); the next run
-  from the start does.
+  when someone syncs from the page. Looking for edits is part of a table's
+  work and is kept across slices too (which row it reached), so a run that
+  goes on after a deadline still sends them.
 - **One at a time.** With background sync on, Sync now and Full sync ask the
   server to run. With it off the page runs the sync itself, after claiming
   the account at the host, so a page and the server never sync it at once.
@@ -177,6 +192,21 @@ and the mock proxy with a Notion workspace behind it
 (`fixtures/notion-workspace`): install, connect, turn it on in the browser,
 then with the browser closed a new database, a change in Notion, an edit in
 Atomic, a server kill in the middle of 500 pages, and turning it off.
+
+`E2E_PROXY=real` runs the same against the integration proxy's own code
+with PostgreSQL (`TEST_DATABASE_URL`) and the checked-in catalog
+`2026-12-22-storage-metadata-notion-complete.json`, with the fake Notion as
+an HTTP server: the consent page, the OAuth code exchange, the stored key
+grant, signed requests, and the same grant after the proxy has restarted.
+The released binary cannot do this by design (catalog sources and upstreams
+are HTTPS on public hosts), so the run uses the proxy's test build
+(`integration-proxy/src/local_harness.rs`), which reads the catalog from
+`overlays/` and sends upstream requests to the fake. Not covered there: TLS
+to Notion, Notion's real OAuth pages, and the published overlay URLs.
+
+Still open: the list of loose pages (`/search`) is read whole in each run,
+so a workspace with many thousands of pages outside databases can need more
+than one slice for it.
 
 ## Not yet
 
@@ -198,7 +228,7 @@ Atomic, a server kill in the middle of 500 pages, and turning it off.
 - **E2E in CI.** `e2e/background-sync.e2e.mjs` needs an atomic-server with
   background runs, which the pin (`.atomic-server-ref`) does not have yet, so
   the lane still has `typecheck` and `unit` only. Not verified against a live
-  account or the real proxy.
+  account or a deployed proxy.
 
 ## Moved from atomic-server
 
@@ -231,4 +261,4 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
 `packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
-syncables bundled from source) was 304,741 bytes on 22 Dec 2026.
+syncables bundled from source) was 313,525 bytes on 22 Dec 2026.
