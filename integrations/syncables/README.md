@@ -86,15 +86,24 @@ renders nothing, so a background runner can call it later):
    cell Notion changed since the last sync is not overwritten. A body is
    replaced only when the page's `last_edited_time` still equals the last
    synced value, and never when its Markdown held blocks that could not be
-   read (`<unknown>`), files Notion hosts, or content Atomic gave back
-   differently. Notion wins every conflict, and the page lists them.
+   read (`<unknown>`), files Notion hosts, or content Atomic holds
+   differently from what Notion sent (a callout, a toggle, an HTML table).
+   Notion wins every conflict, and the page lists them.
 4. **Pages outside data sources** become documents in a Pages folder, each
    under its parent page (or under the row it sits in).
 5. **Content**: a page's Markdown (`GET /pages/{id}/markdown`, v2) is the
    row's document body. Blocks Notion left out of a long page are fetched,
    one that cannot be read becomes a link to Notion, and Notion-hosted images
    and files are copied into Atomic (their links expire after about an hour).
-   Content is fetched again only when `last_edited_time` changed.
+   Content is fetched again only when `last_edited_time` changed. Atomic
+   takes plain Markdown, so `notion/markdown.ts` first turns Notion's own
+   tags into it (`fromNotion`): a callout becomes a note (`> [!NOTE]`), an
+   HTML table a pipe table, a tag that points somewhere a link, and any
+   other element (`<toggle>`, `<columns>`) its content. A note written in
+   Atomic goes to Notion as a callout (`toNotion`). The body is written
+   with the version it was read at (`documents.read`, `ifVersion`): when
+   someone typed in the page meanwhile, their text stays, the page lists
+   it, and the next run handles the page as one edited in Atomic.
 
 After the first run a sync asks each data source for the pages edited since
 the last one; once a day, or with **Full sync**, it reads everything and
@@ -106,6 +115,10 @@ It needs three host capabilities, each feature-detected:
 `store.documents.getMarkdown` / `setMarkdown` (content),
 `store.files.importFromUrl` (files and images) and `resource.destroy()`
 (removals). Without one, the rest syncs and the page says what was left out.
+`store.documents.read` is optional: without it a body is written without a
+version check. A host call that fails with the code `rate-limited` (the
+run's write or import budget is spent) stops the run where it is, as a
+deadline does; it is not reported as a failure and the next run goes on.
 
 Not done: deletes in Notion, new pages outside a data source, comments,
 views, changes to a data source's columns from Atomic, a relation with more
@@ -261,4 +274,4 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
 `packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
-syncables bundled from source) was 313,525 bytes on 22 Dec 2026.
+syncables bundled from source) was 318,440 bytes on 22 Dec 2026.

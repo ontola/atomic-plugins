@@ -154,8 +154,18 @@ export interface SyncAppContext {
 export interface HostDocuments {
   /** A resource's document body as Markdown; `''` when it has none. */
   getMarkdown(subject: string): Promise<string>;
-  /** Replaces a resource's document body with this Markdown. */
-  setMarkdown(subject: string, markdown: string): Promise<void>;
+  /** The body with a version of it, on a host that has `ifVersion`. */
+  read?(subject: string): Promise<{ markdown: string; version: string }>;
+  /**
+   * Replaces a resource's whole document body with this Markdown. With
+   * `ifVersion` only when the body is still the one `read` answered;
+   * otherwise it fails with the code `conflict` and writes nothing.
+   */
+  setMarkdown(
+    subject: string,
+    markdown: string,
+    options?: { ifVersion?: string },
+  ): Promise<void>;
 }
 
 export interface HostFiles {

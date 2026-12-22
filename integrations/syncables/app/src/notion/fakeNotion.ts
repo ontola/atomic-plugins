@@ -455,7 +455,18 @@ export function fakeStore(
   if (options.documents !== false)
     store.documents = {
       getMarkdown: async subject => bodies.get(subject) ?? '',
-      setMarkdown: async (subject, text) => {
+      read: async subject => ({
+        markdown: bodies.get(subject) ?? '',
+        version: `v:${bodies.get(subject) ?? ''}`,
+      }),
+      setMarkdown: async (subject, text, write) => {
+        if (
+          write?.ifVersion !== undefined &&
+          write.ifVersion !== `v:${bodies.get(subject) ?? ''}`
+        )
+          throw Object.assign(new Error('The body was edited since'), {
+            code: 'conflict',
+          });
         bodies.set(subject, text);
       },
     };

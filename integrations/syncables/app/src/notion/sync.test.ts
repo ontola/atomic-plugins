@@ -948,6 +948,121 @@ describe('edits made in Atomic', () => {
     expect(drive.bodies.get(row.subject)).toBe('Rewritten in Notion.\n');
   });
 
+  it('keeps what someone types while the page is synced, and handles it next time', async () => {
+    const { drive, notion, sync } = await edited();
+    const row = drive.one('Review');
+    notion.tick(180);
+    notion.edit('task-2', () => undefined);
+    notion.markdown.get('task-2')!.markdown = 'Rewritten in Notion.\n';
+    // Someone types after the body was read and before it is written.
+    const documents = drive.store.documents!;
+    const read = documents.read!;
+
+    documents.read = async subject => {
+      const held = await read(subject);
+      if (subject === row.subject)
+        drive.bodies.set(row.subject, 'Typed meanwhile.\n');
+
+      return held;
+    };
+
+    const summary = await sync();
+    expect(drive.bodies.get(row.subject)).toBe('Typed meanwhile.\n');
+    expect(summary).toMatchObject({ bodies: 0, incomplete: false });
+    expect(summary.conflicts.join(' ')).toMatch(
+      /"Review" was being edited in Atomic while it was synced; the text was kept/,
+    );
+    expect(notion.calls.filter(call => call.method === 'PATCH')).toEqual([]);
+
+    // The next run finds an edit made in Atomic on a page that changed in
+    // Notion too, and says which side it kept.
+    documents.read = read;
+    const next = await sync();
+    expect(next.conflicts).toContain(
+      'The content of "Review" changed in both Atomic and Notion; Notion\'s version was kept.',
+    );
+    expect(drive.bodies.get(row.subject)).toBe('Rewritten in Notion.\n');
+  });
+
+  it('writes over the body unconditionally on a host without versions', async () => {
+    const { drive, notion, sync } = await edited();
+    const row = drive.one('Review');
+    delete drive.store.documents!.read;
+    notion.tick(180);
+    notion.edit('task-2', () => undefined);
+    notion.markdown.get('task-2')!.markdown = 'Rewritten in Notion.\n';
+
+    expect((await sync()).bodies).toBe(1);
+    expect(drive.bodies.get(row.subject)).toBe('Rewritten in Notion.\n');
+  });
+
+  it('stores a callout as a note and never sends such a page back', async () => {
+    const notion = workspace();
+    notion.markdown.set('task-2', {
+      markdown:
+        '<callout icon="💡" color="blue">\n\tMind **this**\n</callout>\n<toggle>\n\tHidden\n</toggle>\n',
+      truncated: false,
+      unknown_block_ids: [],
+    });
+    const { drive, sync } = setup(notion);
+    await sync();
+    const row = drive.one('Review');
+    expect(drive.bodies.get(row.subject)).toBe(
+      '> [!NOTE]\n> Mind **this**\n\nHidden\n',
+    );
+
+    notion.calls.length = 0;
+    drive.bodies.set(row.subject, '> [!NOTE]\n> Mind **that**\n\nHidden\n');
+    const summary = await sync();
+
+    expect(notion.calls.filter(call => call.method === 'PATCH')).toEqual([]);
+    expect(summary.warnings.join(' ')).toMatch(
+      /content of "Review" was edited in Atomic but is not sent to Notion: Atomic cannot hold every block/,
+    );
+  });
+
+  it('sends a note written in Atomic to Notion as a callout', async () => {
+    const { drive, notion, sync } = await edited();
+    const row = drive.one('Review');
+    notion.calls.length = 0;
+    drive.bodies.set(row.subject, 'Text.\n\n> [!NOTE]\n> Mind this\n');
+    await sync();
+
+    expect(
+      notion.calls
+        .filter(call => call.method === 'PATCH')
+        .map(call => (call.body as Loose).replace_content?.new_str),
+    ).toEqual(['Text.\n\n<callout>\n\tMind this\n</callout>\n']);
+  });
+
+  it('stops where the host says its budget is spent, and goes on from there', async () => {
+    const { drive, sync } = setup();
+    const files = drive.store.files!;
+    const importFromUrl = files.importFromUrl;
+
+    files.importFromUrl = async () => {
+      throw Object.assign(new Error('this slice imported enough'), {
+        code: 'rate-limited',
+      });
+    };
+
+    const first = await sync();
+    // Not a failure, and nothing is reported as one.
+    expect(first).toMatchObject({ more: true, incomplete: false, error: null });
+    expect(first.warnings.join(' ')).not.toMatch(/could not/);
+    expect(
+      drive.bodies.get(drive.one('Write the plan').subject),
+    ).toBeUndefined();
+
+    files.importFromUrl = importFromUrl;
+    const next = await sync();
+    expect(next.more).not.toBe(true);
+    expect(next.incomplete).toBe(false);
+    expect(drive.bodies.get(drive.one('Write the plan').subject)).toContain(
+      'https://drive.example/download/',
+    );
+  });
+
   it('never replaces content that held blocks it could not read', async () => {
     const notion = workspace();
     notion.markdown.set('task-2', {

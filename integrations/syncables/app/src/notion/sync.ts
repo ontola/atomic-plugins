@@ -80,10 +80,12 @@ import {
   fileName,
   fileUrls,
   forAtomic,
+  fromNotion,
   hasUnknownTag,
   normalizeMarkdown,
   readPageMarkdown,
   rewriteUrls,
+  toNotion,
 } from './markdown.js';
 
 type Json = Record<string, unknown>;
@@ -401,6 +403,23 @@ export async function syncNotionWorkspace(
     summary.more = true;
 
     return true;
+  };
+
+  /**
+   * The host's write or import budget for this run is spent
+   * (`rate-limited`): not a failure of the page at hand. Thrown on, so the
+   * run stops where it is and goes on from there next time.
+   */
+  const spent = (error: unknown): boolean =>
+    isPlainObject(error) || error instanceof Error
+      ? (error as { code?: unknown }).code === 'rate-limited'
+      : false;
+
+  const isConflict = (error: unknown): boolean =>
+    error instanceof Error && (error as { code?: unknown }).code === 'conflict';
+
+  const unlessSpent = (error: unknown) => {
+    if (spent(error)) throw error;
   };
 
   const conflict = (message: string) => {
@@ -752,6 +771,7 @@ export async function syncNotionWorkspace(
 
       return subject;
     } catch (error) {
+      unlessSpent(error);
       warn(`A file could not be copied into Atomic: ${messageOf(error)}`);
 
       return undefined;
@@ -1250,7 +1270,7 @@ export async function syncNotionWorkspace(
               type: 'replace_content',
               // Never `allow_deleting_content`: Notion then refuses a
               // replacement that would delete a child page or database.
-              replace_content: { new_str: localBody },
+              replace_content: { new_str: toNotion(localBody ?? '') },
             },
           },
         );
@@ -1417,7 +1437,9 @@ export async function syncNotionWorkspace(
       body: {
         parent: { type: 'data_source_id', data_source_id: target.dataSource },
         properties,
-        ...(body.trim() ? { markdown: body, markdown_version: 'v2' } : {}),
+        ...(body.trim()
+          ? { markdown: toNotion(body), markdown_version: 'v2' }
+          : {}),
       },
     });
 
@@ -1615,6 +1637,7 @@ export async function syncNotionWorkspace(
         try {
           await pushRow(target(), row, known, page => members(page, derived));
         } catch (error) {
+          unlessSpent(error);
           warn(
             `An edit of "${text(row.get(atomic.name)) ?? known.page}" could not be sent: ${messageOf(error)}`,
           );
@@ -1634,6 +1657,7 @@ export async function syncNotionWorkspace(
           try {
             await createPage(target(), row, page => members(page, derived));
           } catch (error) {
+            unlessSpent(error);
             warn(`A new row could not be sent to Notion: ${messageOf(error)}`);
           }
         }
@@ -1740,6 +1764,7 @@ export async function syncNotionWorkspace(
         try {
           await applyPage(target(), page, values);
         } catch (error) {
+          unlessSpent(error);
           summary.incomplete = true;
           warn(
             `"${pageTitle(page) || page.id}" could not be saved: ${messageOf(error)}`,
@@ -1883,6 +1908,7 @@ export async function syncNotionWorkspace(
         const fresh = await pushRow(target, row, known, titleMembers);
         if (fresh) pages.set(id, fresh);
       } catch (error) {
+        unlessSpent(error);
         warn(
           `An edit of "${pageTitle(page) || id}" could not be sent: ${messageOf(error)}`,
         );
@@ -1909,6 +1935,7 @@ export async function syncNotionWorkspace(
           parent: parentRow?.subject ?? folder.subject,
         });
       } catch (error) {
+        unlessSpent(error);
         summary.incomplete = true;
         warn(
           `"${pageTitle(page) || id}" could not be saved: ${messageOf(error)}`,
@@ -2012,14 +2039,23 @@ export async function syncNotionWorkspace(
       if (!state) continue;
       progress(`Reading page content (${++done} of ${bodyQueue.size})…`);
 
+      const files = { ...state.files };
+
       try {
-        if (state.body) {
-          const local = await store.documents!.getMarkdown(row.subject);
-          if (sourceConfigFingerprint(local) !== state.body.hash)
-            conflict(
-              `The content of "${text(row.get(atomic.name)) ?? id}" changed in both Atomic and Notion; Notion's version was kept.`,
-            );
-        }
+        // The body as it is now, with its version: the write below only
+        // lands on this one, so what someone types meanwhile is never lost.
+        const held = store.documents!.read
+          ? await store.documents!.read(row.subject)
+          : { markdown: await store.documents!.getMarkdown(row.subject) };
+
+        if (
+          state.body
+            ? sourceConfigFingerprint(held.markdown) !== state.body.hash
+            : held.markdown.trim()
+        )
+          conflict(
+            `The content of "${text(row.get(atomic.name)) ?? id}" changed in both Atomic and Notion; Notion's version was kept.`,
+          );
 
         const read = await readPageMarkdown(id, block =>
           request('GET', `/pages/${encodeURIComponent(block)}/markdown`, {
@@ -2028,7 +2064,6 @@ export async function syncNotionWorkspace(
         );
         delete state.bodyFailed;
         delete state.bodyRetry;
-        const files = { ...state.files };
         const replacements = new Map<string, string>();
         let hosted = 0;
 
@@ -2051,15 +2086,39 @@ export async function syncNotionWorkspace(
           warn(
             'This Atomic Server cannot copy files yet; images and files in page content keep their Notion links, which stop working after about an hour.',
           );
-        const markdown = forAtomic(rewriteUrls(read.markdown, replacements));
-        await store.documents!.setMarkdown(row.subject, markdown);
+        // Notion's own tags (a callout, a toggle, an HTML table) as plain
+        // Markdown: Atomic keeps a tag it is handed as text.
+        const markdown = fromNotion(
+          forAtomic(rewriteUrls(read.markdown, replacements)),
+        );
+
+        try {
+          await store.documents!.setMarkdown(
+            row.subject,
+            markdown,
+            'version' in held ? { ifVersion: held.version } : undefined,
+          );
+        } catch (error) {
+          if (!isConflict(error)) throw error;
+          // Someone typed in the page while Notion was read. Their text
+          // stays, and the state is left as it was: the next run sees the
+          // body as an edit made in Atomic and reads this page again.
+          conflict(
+            `"${text(row.get(atomic.name)) ?? id}" was being edited in Atomic while it was synced; the text was kept and the page is handled again next time.`,
+          );
+          continue;
+        }
+
         // What Atomic gives back is what an edit is later compared against.
         const back = await store.documents!.getMarkdown(row.subject);
+        // Only a page Atomic holds exactly as Notion sent it is written
+        // back: anything converted on the way in (a callout, a toggle)
+        // would come back to Notion as something lesser.
         const reason = read.hasUnknown
           ? 'Notion holds blocks of it that cannot be read here, which a replacement would delete'
           : hosted
             ? 'it holds files Notion hosts, which a replacement would turn into links'
-            : normalizeMarkdown(back) !== normalizeMarkdown(markdown)
+            : normalizeMarkdown(back) !== normalizeMarkdown(read.markdown)
               ? 'Atomic cannot hold every block of it, which a replacement would lose'
               : undefined;
         if (hasUnknownTag(read.markdown) && read.unresolved)
@@ -2080,6 +2139,16 @@ export async function syncNotionWorkspace(
         });
         summary.bodies += 1;
       } catch (error) {
+        if (spent(error)) {
+          // The files copied so far are kept, so a page with more files
+          // than one run may copy still gets there.
+          if (Object.keys(files).length > Object.keys(state.files ?? {}).length)
+            await nodes.patch(row, {
+              [stateProperty]: { ...state, files } satisfies RowState,
+            });
+          throw error;
+        }
+
         summary.incomplete = true;
         warn(`Page content could not be read: ${messageOf(error)}`);
 
@@ -2151,6 +2220,7 @@ export async function syncNotionWorkspace(
       try {
         await syncDataSource(observation.raw, full);
       } catch (error) {
+        unlessSpent(error);
         summary.incomplete = true;
         warn(
           `${dataSourceTitle(observation.raw) || 'A data source'} could not be synced: ${messageOf(error)}`,
@@ -2166,11 +2236,16 @@ export async function syncNotionWorkspace(
     if (!summary.incomplete && !summary.more)
       summary.lastSuccess = new Date(now()).toISOString();
   } catch (error) {
-    summary.incomplete = true;
-    summary.error = messageOf(error).slice(0, 1024);
+    if (spent(error)) {
+      summary.more = true;
+      summary.error = null;
+    } else {
+      summary.incomplete = true;
+      summary.error = messageOf(error).slice(0, 1024);
+    }
   }
 
-  await nodes.patch(principal, {
+  const status = nodes.patch(principal, {
     [statusProperty]: {
       ...before,
       ...summary,
@@ -2184,6 +2259,9 @@ export async function syncNotionWorkspace(
       rows: rows.size,
     },
   });
+  // With the write budget spent the status cannot be saved either; the
+  // host runs the next slice by itself.
+  await (summary.more ? status.catch(unlessSpent) : status);
   progress('');
   if (summary.error) throw new Error(summary.error);
 
