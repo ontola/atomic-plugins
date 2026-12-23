@@ -14,7 +14,6 @@
  *   node integrations/tooling/run-lane.mjs learning --tier e2e
  */
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
 import { before } from '../../../browser/e2e/tests/test-utils';
 import { appVersion } from '../../tooling/apps.mjs';
@@ -26,8 +25,10 @@ const DRIVING = 'Rijbewijs B (auto)';
 const MUSIC = 'Muziektheorie';
 
 test.beforeAll(async () => {
-  // Playwright loads this spec as CommonJS, so __dirname, not import.meta.
-  const file = join(__dirname, '../../../ontology/education/v1/education.json');
+  const file = new URL(
+    '../../../ontology/education/v1/education.json',
+    import.meta.url,
+  );
   const terms = JSON.parse(readFileSync(file, 'utf8')) as { '@id': string }[];
   const missing = (
     await Promise.all(
