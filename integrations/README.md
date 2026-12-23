@@ -274,6 +274,14 @@ catalog. The catalog check downloads the release, checks that Atomic origins
 can read it, and verifies the hash. Atomic uses its normal drive-app loader
 and sandbox for the verified module.
 
+Atomic Education (`learning`) is built in its own repository too, but that one
+is not public and can't serve the module, so the module is committed here like
+any other. `apps.mjs` lists such an app in `HOSTED_APPS`: `check` skips the
+version file, `build.mjs` and the rebuild, and still checks the URL, the
+committed file, its integrity and that no published version changed. `write`
+refuses it; its own release script writes the file and the entry
+([`learning/README.md`](learning/README.md)).
+
 To release a new version of an app built in this repository:
 
 ```sh
@@ -299,7 +307,7 @@ drive app entry has no spec that reads its version.
   or that file is not committed;
 - the committed file's sha384 is not `app-module-integrity`;
 - a fresh build of `integrations/<id>/app/` differs from the committed file
-  for the current version, including after an atomic-server pin bump that
+  for the current version (not for `HOSTED_APPS`), including after an atomic-server pin bump that
   changes esbuild's output (the fix is a new version once the old one is on
   `main`);
 - anything under `apps/` is not an `<id>/<version>/ui.js` file;

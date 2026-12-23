@@ -561,6 +561,48 @@ test('Litewrite checks its external immutable release and its exact integrity', 
     await assert.rejects(write({ base, only: 'litewrite' }), /own repository/);
   }));
 
+test('an app built elsewhere but hosted here needs no source, and keeps every other check', () =>
+  using({}, async base => {
+    // Only the committed module and the catalog entry: no folder, no build.
+    rmSync(join(base, 'integrations/gamma'), { recursive: true });
+    rmSync(join(base, 'apps/gamma'), { recursive: true });
+    const file = join(base, modulePath('learning', '1.2.3'));
+    mkdirSync(join(file, '..'), { recursive: true });
+    writeFileSync(file, TEXT);
+    const catalogFile = join(base, 'integrations/catalog.json');
+    const catalog = readCatalog(base);
+    catalog[1][terms.shortname] = 'learning';
+    catalog[1][terms.module] = moduleUrl('learning', '1.2.3');
+    writeFileSync(catalogFile, JSON.stringify(catalog));
+    const main = commitAsMain(base);
+    assert.deepEqual(await check({ base, published: main }), []);
+
+    // There is nothing to build here, by name or in a run over every app.
+    await assert.rejects(write({ base, only: 'learning' }), /own repository/);
+    assert.deepEqual(await write({ base }), []);
+    assert.deepEqual(readCatalog(base), catalog);
+
+    const [entry] = appEntries(catalog);
+    assert.match(
+      staticProblems(
+        { ...entry, [terms.module]: 'https://example.com/ui.js' },
+        base,
+      )[0],
+      /expected https:\/\/ontola\.github\.io\/atomic-plugins\/apps\/learning\//,
+    );
+
+    writeFileSync(file, 'tampered');
+    assert.deepEqual(await check({ base, published: main }), [
+      `learning: apps/learning/1.2.3/ui.js is ${integrityOf('tampered')}, the catalog pins ${integrityOf(TEXT)}`,
+      `apps/learning/1.2.3/ui.js is published at ${main} and was changed. Published versions are immutable: restore it and release a new version.`,
+    ]);
+
+    rmSync(file);
+    assert.deepEqual(staticProblems(entry, base), [
+      "learning: apps/learning/1.2.3/ui.js is not committed; release it from the app's own repository",
+    ]);
+  }));
+
 test("this repository's app entries are well-formed", () => {
   for (const entry of appEntries(readCatalog(root)))
     assert.deepEqual(staticProblems(entry, root), []);

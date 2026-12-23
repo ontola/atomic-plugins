@@ -106,7 +106,9 @@ for what it has checked.
 
 ## Release v2: learning trees
 
-Three classes for the Leerboom drive app ([`integrations/learning/`](../integrations/learning/README.md)):
+Three classes for learning trees. No app uses them any more: Atomic Education
+([`integrations/learning/`](../integrations/learning/README.md)) has its own terms at
+`https://atomicdata.dev/education/v1`. They are
 `skill-v1` (name, description, `skill-requires`, `skill-recommends`,
 `skill-equivalent-to`, `skill-level`, `skill-mastery-threshold`), `lesson-v1`
 (name, `lesson-teaches`, `lesson-content`, `lesson-format`, `lesson-minutes`,
@@ -125,7 +127,7 @@ it and says so in its description:
 
 `lesson-format` and `mastery-source` are plain strings with a documented list
 of values, because the kit has no enum constraint yet; a view shows an unknown
-value as text. Declared, not verified: no host E2E has used these classes yet.
+value as text.
 
 `name` is `https://atomicdata.dev/properties/name`. Provider data (ids, ETags,
 baselines, import bookkeeping such as `work-source-id` or `bank-source-id`) is
