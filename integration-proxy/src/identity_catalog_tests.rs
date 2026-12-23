@@ -10,6 +10,8 @@ use crate::catalog::Catalog;
 
 type MethodPath<'a> = (&'a str, &'a str);
 type RouteSet<'a> = &'a [MethodPath<'a>];
+/// Platform, scopes, and the `(path, query)` reads it must allow.
+type ReadCase<'a> = (&'a str, &'a [&'a str], &'a [(&'a str, &'a str)]);
 
 fn catalog(platform: &str, source: &str, selection: serde_json::Value) -> Catalog {
     Catalog::from_test_document(platform, serde_yaml::from_str(source).unwrap(), selection)
@@ -409,7 +411,7 @@ async fn linkedin_and_facebook_profiles_are_read_only_and_proxy_compatible() {
         Catalog::load_checked_in_file(&client, "catalog/2026-12-23-linkedin-facebook.json")
             .await
             .expect("catalog and its immutable OAD/overlay pins must load");
-    let cases: [(&str, &[&str], &[(&str, &str)]); 2] = [
+    let cases: [ReadCase<'_>; 2] = [
         (
             "linkedin",
             &["r_dma_portability_self_serve"],
