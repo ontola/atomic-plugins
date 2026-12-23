@@ -398,3 +398,74 @@ async fn clickup_read_profile_is_proxy_compatible_without_invented_scopes() {
         )
         .expect("zero-based page request must validate");
 }
+
+/// LinkedIn and Facebook as the proxy loads them: scopes, no PKCE, the reads
+/// it forwards and the version header it adds for LinkedIn.
+#[tokio::test]
+#[ignore = "downloads the pinned OAD sources"]
+async fn linkedin_and_facebook_profiles_are_read_only_and_proxy_compatible() {
+    let client = crate::build_http_client();
+    let catalog =
+        Catalog::load_checked_in_file(&client, "catalog/2026-12-23-linkedin-facebook.json")
+            .await
+            .expect("catalog and its immutable OAD/overlay pins must load");
+    let cases: [(&str, &[&str], &[(&str, &str)]); 2] = [
+        (
+            "linkedin",
+            &["r_dma_portability_self_serve"],
+            &[
+                ("/rest/memberAuthorizations", "q=memberAndApplication"),
+                (
+                    "/rest/memberSnapshotData",
+                    "q=criteria&domain=PROFILE&start=1",
+                ),
+                (
+                    "/rest/memberChangeLogs",
+                    "q=memberAndApplication&startTime=1&count=50",
+                ),
+            ],
+        ),
+        (
+            "facebook",
+            &["public_profile", "user_posts"],
+            &[
+                ("/v27.0/me", ""),
+                ("/v27.0/me/posts", "fields=id,message"),
+                ("/v27.0/1001/posts", "limit=25&after=cursor"),
+            ],
+        ),
+    ];
+    for (platform, scopes, reads) in cases {
+        let provider = catalog
+            .oauth_provider(platform)
+            .unwrap_or_else(|error| panic!("{platform} profile must parse: {error}"));
+        assert_eq!(provider.scopes, scopes, "{platform}");
+        assert!(!provider.use_pkce, "{platform}");
+        for (path, query) in reads {
+            assert!(
+                catalog.allows(platform, "GET", path).is_some(),
+                "GET {path}"
+            );
+            assert!(
+                catalog.allows(platform, "POST", path).is_none(),
+                "POST {path}"
+            );
+            catalog
+                .validate_request(platform, "GET", path, Some(query), None, false)
+                .unwrap_or_else(|error| panic!("{path}?{query}: {error}"));
+            let version = match platform {
+                "linkedin" => vec![("Linkedin-Version".into(), "202312".into())],
+                _ => vec![],
+            };
+            assert_eq!(
+                catalog.required_headers(platform, "GET", path),
+                Some(version),
+                "{path}"
+            );
+        }
+    }
+    // Page tokens live under /me/accounts; it must stay out of reach.
+    assert!(catalog
+        .allows("facebook", "GET", "/v27.0/me/accounts")
+        .is_none());
+}

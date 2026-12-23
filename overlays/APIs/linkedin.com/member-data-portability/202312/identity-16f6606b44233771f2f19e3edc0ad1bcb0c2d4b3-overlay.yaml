@@ -1,0 +1,18 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/16f6606b44233771f2f19e3edc0ad1bcb0c2d4b3/APIs/linkedin.com/member-data-portability/202312/openapi.yaml
+info:
+  title: LinkedIn authenticated principal
+  version: 1.0.0
+  description: >-
+    The person URN in the member's own authorization. LinkedIn does not say on
+    that page whether the URN is stable or shared between applications, so
+    neither is claimed.
+actions:
+- target: $.paths['/memberAuthorizations'].get
+  update:
+    x-authenticated-principal:
+      kind: user
+      namespace: https://www.linkedin.com
+      subject: $response.body#/elements/0/memberComplianceAuthorizationKey/member
+      identifier:
+        scope: client

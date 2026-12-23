@@ -1,0 +1,17 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/1ae9b57b1d15d7627fc1404123bc66eff1b840d7/APIs/facebook.com/graph/27.0-readonly/openapi.yaml
+info:
+  title: Facebook authenticated principal
+  version: 1.0.0
+  description: The person's id is specific to the app.
+actions:
+- target: $.paths['/me'].get
+  update:
+    x-authenticated-principal:
+      kind: user
+      namespace: https://www.facebook.com
+      subject: $response.body#/id
+      identifier:
+        scope: client
+      claims:
+        name: $response.body#/name
