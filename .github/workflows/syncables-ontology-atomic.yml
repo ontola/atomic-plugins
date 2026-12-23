@@ -12,17 +12,14 @@ name: Syncables ontology to AtomicServer
 #   variable ATOMIC_SERVER_URL    e.g. https://atomicdata.dev
 #   variable ATOMIC_PARENT        the folder resource the terms go under
 #
-# `main` uses the `atomic-ontology` environment (protected to `main`). The
-# test branch below uses `atomic-ontology-test`, pointed at a folder on a
-# test drive; remove it from `branches` before this merges. When an
-# environment has no ATOMIC_SERVER_URL, the job only reports what it would
-# create.
+# It uses the `atomic-ontology` environment (protected to `main`). When the
+# environment has no target configured, the job publishes nothing and says
+# so.
 
 on:
   push:
     branches:
       - main
-      - claude/project-thread-e230iz
     paths:
       - ontology/syncables/**
       - overlays/scripts/syncables-publish/**
@@ -38,7 +35,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment: ${{ github.ref == 'refs/heads/main' && 'atomic-ontology' || 'atomic-ontology-test' }}
+    environment: atomic-ontology
     defaults:
       run:
         working-directory: overlays/scripts/syncables-publish
