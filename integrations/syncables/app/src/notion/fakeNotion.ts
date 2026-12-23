@@ -277,6 +277,7 @@ export function fakeNotion(options: { now?: () => number } = {}) {
 
     if (method === 'POST' && path === '/v1/pages') {
       const page = addPage(`created-${++created}`, body.parent, {});
+      page.created_by = { object: 'user', id: 'bot-1' };
       const dataSource = dataSources.get(body.parent.data_source_id)!;
       for (const definition of Object.values<Json>(dataSource.properties))
         if (definition.type === 'title')

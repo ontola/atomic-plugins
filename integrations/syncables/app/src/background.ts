@@ -48,8 +48,6 @@ export async function run(ctx: BackgroundContext): Promise<BackgroundResult> {
     );
 
   const summary = await syncNotionWorkspace(ctx.store, context, {
-    // The same for every slice: the next one goes on after one that was killed.
-    owner: 'background',
     ...(ctx.request?.full === true ? { full: true } : {}),
     ...(typeof ctx.deadline === 'number'
       ? { deadline: ctx.deadline - MARGIN }

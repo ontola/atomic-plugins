@@ -2047,6 +2047,36 @@ describe('a new row whose page may or may not exist in Notion', () => {
     expect(titled(notion, 'Never arrived')).toHaveLength(1);
   });
 
+  it('is never linked to a page someone made by hand with the same title', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const subject = addRow(drive, 'Tasks', 'Same name', {
+      [column(drive, 'Estimate').subject]: 4,
+    });
+    notion.tick(128);
+    let time = Date.parse('2026-12-01T12:15:00.000Z');
+    const restore = intercept(notion, ({ path }) =>
+      path === '/v1/pages' ? failed(503) : undefined,
+    );
+    await sync({ now: () => time });
+    restore();
+    notion.addPage(
+      'by-hand',
+      { type: 'data_source_id', data_source_id: 'ds-tasks' },
+      { Task: { id: 'title', type: 'title', title: richText('Same name') } },
+    );
+    time += 5 * 60_000;
+    const summary = await sync({ now: () => time, full: true });
+
+    // The row keeps its values and gets a page; the other page gets a row.
+    expect(summary.conflicts).toEqual([]);
+    expect(titled(notion, 'Same name')).toHaveLength(2);
+    expect(drive.named('Same name')).toHaveLength(2);
+    expect(
+      drive.resources.get(subject)!.get(column(drive, 'Estimate').subject),
+    ).toBe(4);
+  });
+
   it('is not guessed when more than one page can be it', async () => {
     const { drive, notion, sync } = setup();
     await sync();
@@ -2056,10 +2086,13 @@ describe('a new row whose page may or may not exist in Notion', () => {
     await sync();
     restore();
     notion.addPage(
-      'by-hand',
+      'also-made',
       { type: 'data_source_id', data_source_id: 'ds-tasks' },
       { Task: { id: 'title', type: 'title', title: richText('Twice') } },
     );
+    notion.edit('also-made', page => {
+      page.created_by = { object: 'user', id: 'bot-1' };
+    });
     const summary = await sync({ full: true });
 
     expect(posts(notion)).toHaveLength(1);
@@ -2068,12 +2101,12 @@ describe('a new row whose page may or may not exist in Notion', () => {
       /More than one new page in Notion can be the row "Twice"/,
     );
     // Renamed in Notion, the other one is a row of its own.
-    notion.edit('by-hand', page => {
-      page.properties.Task.title = richText('By hand');
+    notion.edit('also-made', page => {
+      page.properties.Task.title = richText('Another');
     });
     await sync();
     expect(drive.named('Twice')).toHaveLength(1);
-    expect(drive.named('By hand')).toHaveLength(1);
+    expect(drive.named('Another')).toHaveLength(1);
     expect(titled(notion, 'Twice')).toHaveLength(1);
   });
 

@@ -305,7 +305,9 @@ function backgroundControl(
       });
     },
     disable: () => execution('disable'),
-    start: full => execution('start', { request: { full } }),
+    // The host takes a request only from the person who turned this on.
+    start: full =>
+      execution('start', full ? { request: { full } } : undefined),
     // A host that cannot say (a drive no server hosts) runs nothing itself.
     claim: () =>
       execution('claim', { ttlMs: LEASE_MS }).then(

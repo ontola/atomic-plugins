@@ -118,7 +118,7 @@ export interface WorkspaceSyncOptions {
   /** The least time between two provider requests. Notion: 3 a second. */
   minIntervalMs?: number;
   onProgress?: (message: string) => void;
-  /** Who runs this: the same for every slice of a runner. Default: this call. */
+  /** Who runs this: the same for every run of one page. Default: this call. */
   owner?: string;
   /** The host's claim on the account, asked again while the run goes on. */
   claim?: () => Promise<boolean>;
@@ -1672,8 +1672,13 @@ export async function syncNotionWorkspace(
       }. It stays in Atomic and was not sent.`,
     );
 
-  /** Whether a page can be the one that was asked for. */
+  /**
+   * Whether a page can be the one that was asked for. A connection's pages
+   * are made by its bot, so one a person made by hand is never it.
+   */
   const isMade = (creating: Creating, page: Json): boolean =>
+    isPlainObject(page.created_by) &&
+    page.created_by.id === String(account.subject) &&
     pageTitle(page).trim() === creating.title.trim() &&
     Date.parse(String(page.created_time)) >=
       Date.parse(creating.since) - CREATED_MARGIN;

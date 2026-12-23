@@ -95,6 +95,8 @@ describe('syncStore', () => {
       enabled: true,
     });
     expect(execution).toHaveBeenCalledWith('state');
+    await account.background?.start(false);
+    expect(execution).toHaveBeenLastCalledWith('start', undefined);
     await account.background?.start(true);
     expect(execution).toHaveBeenCalledWith('start', {
       request: { full: true },

@@ -266,7 +266,7 @@ describe('a background slice', () => {
     });
     expect(notion.calls).toEqual([]);
     status.set(T + 'properties/syncable-mirror-status', {
-      lease: { owner: 'background', until: Date.now() + 60_000 },
+      lease: { owner: 'run:other server', until: Date.now() - 1 },
     });
     expect((await runInBackground(slice)).status.added).toBe(1);
   });

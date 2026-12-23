@@ -100,8 +100,8 @@ renders nothing):
    both have a page, in the same run.
 
    A new row gets a marker before its page is asked for. When Notion's answer
-   is lost, the next run looks for the page (made since then, with the same
-   title, no row yet) and links the row to it. It asks again only when there
+   is lost, the next run looks for the page (made since then by this
+   connection's bot, with the same title, no row yet) and links the row to it. It asks again only when there
    is none after two minutes, and with more than one candidate it links none
    and says so.
 
@@ -139,7 +139,10 @@ next run reads from the same moment again. Requests are 350 ms apart, and a 429 
 **One run of an account at a time.** A run holds a lease in the account's
 status (`app/src/lease.ts`): who holds it, and until when. It lasts 90
 seconds, is renewed about every 30, and is given back at the end, so a closed
-tab blocks nobody for long. A run that finds another's lease does not start,
+tab blocks nobody for long. Every page and every
+background slice has a lease of its own, so two servers with the same drive
+do not run at once either. After a slice that was killed, the next one waits
+until its lease ends. A run that finds another's lease does not start,
 and one that loses its own stops; the page says that another page is syncing
 and shows the result when it is there. On a host with background runs the page
 also claims the account there, for the same time.

@@ -50,7 +50,7 @@ export async function takeLease(
   args: {
     subject: string;
     statusProperty: string;
-    /** The same for every slice of one runner, different for every page. */
+    /** The same for every run of one page, different for every page and slice. */
     owner: string;
     now: () => number;
     sleep: (ms: number) => Promise<void>;
