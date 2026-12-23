@@ -1438,7 +1438,10 @@ mod tests {
         let catalog = super::Catalog {
             documents: [(
                 "notion".into(),
-                include_str!("../tests/fixtures/notion-composed.yaml").into(),
+                include_str!(
+                    "../../integrations/syncables/app/src/fixtures/notion-complete-catalog.json"
+                )
+                .into(),
             )]
             .into(),
             ..Default::default()
@@ -2720,142 +2723,138 @@ mod tests {
     #[tokio::test]
     #[ignore = "downloads the pinned Notion OAD"]
     async fn notion_complete_catalog_allows_content_users_and_page_writes() {
-        for file in [
-            "catalog/2026-12-22-notion-complete.json",
-            "catalog/2026-12-22-storage-metadata-notion-complete.json",
+        let file = "catalog/2026-12-22-storage-metadata-notion-complete.json";
+        let catalog = checked_in_platform(file, "notion").await;
+        // The name a person sees, not the pinned document's working title.
+        let document: Value = serde_yaml::from_str(catalog.get("notion").unwrap()).unwrap();
+        assert_eq!(document["info"]["title"], "Notion");
+        for (method, path) in [
+            ("POST", "/v1/search"),
+            ("GET", "/v1/users"),
+            ("GET", "/v1/data_sources/invented"),
+            ("POST", "/v1/data_sources/invented/query"),
+            ("GET", "/v1/pages/invented"),
+            ("PATCH", "/v1/pages/invented"),
+            ("POST", "/v1/pages"),
+            ("GET", "/v1/pages/invented/markdown"),
+            ("PATCH", "/v1/pages/invented/markdown"),
         ] {
-            let catalog = checked_in_platform(file, "notion").await;
-            // The name a person sees, not the pinned document's working title.
-            let document: Value = serde_yaml::from_str(catalog.get("notion").unwrap()).unwrap();
-            assert_eq!(document["info"]["title"], "Notion");
-            for (method, path) in [
-                ("POST", "/v1/search"),
-                ("GET", "/v1/users"),
-                ("GET", "/v1/data_sources/invented"),
-                ("POST", "/v1/data_sources/invented/query"),
-                ("GET", "/v1/pages/invented"),
-                ("PATCH", "/v1/pages/invented"),
-                ("POST", "/v1/pages"),
-                ("GET", "/v1/pages/invented/markdown"),
-                ("PATCH", "/v1/pages/invented/markdown"),
-            ] {
-                assert!(
-                    catalog.allows("notion", method, path).is_some(),
-                    "{file}: {method} {path}"
-                );
-            }
-            for (method, path) in [
-                ("DELETE", "/v1/pages/invented"),
-                ("GET", "/v1/blocks/invented/children"),
-                ("POST", "/v1/comments"),
-            ] {
-                assert!(
-                    catalog.allows("notion", method, path).is_none(),
-                    "{file}: {method} {path}"
-                );
-            }
-            // What a grant without `writes` may still send: the two reads
-            // Notion takes as a POST, and nothing that changes a page.
-            for path in ["/v1/search", "/v1/data_sources/invented/query"] {
-                assert!(catalog.is_read_post("notion", path), "{file}: {path}");
-            }
-            for path in ["/v1/pages", "/v1/oauth/token"] {
-                assert!(!catalog.is_read_post("notion", path), "{file}: {path}");
-            }
-            let markdown = "/v1/pages/invented/markdown";
-            assert_eq!(
-                catalog.validate_request("notion", "GET", markdown, None, None, false),
-                Err("missing required query parameter")
-            );
-            assert_eq!(
-                catalog.validate_request(
-                    "notion",
-                    "GET",
-                    markdown,
-                    Some("markdown_version=v1"),
-                    None,
-                    false
-                ),
-                Err("query parameter value is not permitted")
-            );
-            assert!(catalog
-                .validate_request(
-                    "notion",
-                    "GET",
-                    markdown,
-                    Some("markdown_version=v2"),
-                    None,
-                    false
-                )
-                .is_ok());
-            assert!(catalog
-                .validate_request(
-                    "notion",
-                    "PATCH",
-                    markdown,
-                    None,
-                    Some("application/json"),
-                    true
-                )
-                .is_ok());
-            assert!(catalog
-                .validate_request(
-                    "notion",
-                    "PATCH",
-                    "/v1/pages/invented",
-                    None,
-                    Some("application/json"),
-                    true
-                )
-                .is_ok());
-            // The request bodies are local references in Notion's OAD.
-            for (method, path, has_body, expected) in [
-                ("POST", "/v1/search", true, Ok(())),
-                ("POST", "/v1/search", false, Ok(())),
-                ("POST", "/v1/data_sources/invented/query", true, Ok(())),
-                ("POST", "/v1/pages", true, Ok(())),
-                (
-                    "POST",
-                    "/v1/pages",
-                    false,
-                    Err("operation requires a request body"),
-                ),
-                (
-                    "PATCH",
-                    markdown,
-                    false,
-                    Err("operation requires a request body"),
-                ),
-            ] {
-                assert_eq!(
-                    catalog.validate_request(
-                        "notion",
-                        method,
-                        path,
-                        None,
-                        has_body.then_some("application/json"),
-                        has_body
-                    ),
-                    expected,
-                    "{file}: {method} {path} body {has_body}"
-                );
-            }
-            assert_eq!(
-                catalog.validate_request(
-                    "notion",
-                    "POST",
-                    "/v1/pages",
-                    None,
-                    Some("text/plain"),
-                    true
-                ),
-                Err("unsupported content type")
-            );
-            assert_eq!(
-                catalog.required_headers("notion", "GET", markdown).unwrap(),
-                vec![("Notion-Version".into(), "2026-03-11".into())]
+            assert!(
+                catalog.allows("notion", method, path).is_some(),
+                "{file}: {method} {path}"
             );
         }
+        for (method, path) in [
+            ("DELETE", "/v1/pages/invented"),
+            ("GET", "/v1/blocks/invented/children"),
+            ("POST", "/v1/comments"),
+        ] {
+            assert!(
+                catalog.allows("notion", method, path).is_none(),
+                "{file}: {method} {path}"
+            );
+        }
+        // What a grant without `writes` may still send: the two reads
+        // Notion takes as a POST, and nothing that changes a page.
+        for path in ["/v1/search", "/v1/data_sources/invented/query"] {
+            assert!(catalog.is_read_post("notion", path), "{file}: {path}");
+        }
+        for path in ["/v1/pages", "/v1/oauth/token"] {
+            assert!(!catalog.is_read_post("notion", path), "{file}: {path}");
+        }
+        let markdown = "/v1/pages/invented/markdown";
+        assert_eq!(
+            catalog.validate_request("notion", "GET", markdown, None, None, false),
+            Err("missing required query parameter")
+        );
+        assert_eq!(
+            catalog.validate_request(
+                "notion",
+                "GET",
+                markdown,
+                Some("markdown_version=v1"),
+                None,
+                false
+            ),
+            Err("query parameter value is not permitted")
+        );
+        assert!(catalog
+            .validate_request(
+                "notion",
+                "GET",
+                markdown,
+                Some("markdown_version=v2"),
+                None,
+                false
+            )
+            .is_ok());
+        assert!(catalog
+            .validate_request(
+                "notion",
+                "PATCH",
+                markdown,
+                None,
+                Some("application/json"),
+                true
+            )
+            .is_ok());
+        assert!(catalog
+            .validate_request(
+                "notion",
+                "PATCH",
+                "/v1/pages/invented",
+                None,
+                Some("application/json"),
+                true
+            )
+            .is_ok());
+        // The request bodies are local references in Notion's OAD.
+        for (method, path, has_body, expected) in [
+            ("POST", "/v1/search", true, Ok(())),
+            ("POST", "/v1/search", false, Ok(())),
+            ("POST", "/v1/data_sources/invented/query", true, Ok(())),
+            ("POST", "/v1/pages", true, Ok(())),
+            (
+                "POST",
+                "/v1/pages",
+                false,
+                Err("operation requires a request body"),
+            ),
+            (
+                "PATCH",
+                markdown,
+                false,
+                Err("operation requires a request body"),
+            ),
+        ] {
+            assert_eq!(
+                catalog.validate_request(
+                    "notion",
+                    method,
+                    path,
+                    None,
+                    has_body.then_some("application/json"),
+                    has_body
+                ),
+                expected,
+                "{file}: {method} {path} body {has_body}"
+            );
+        }
+        assert_eq!(
+            catalog.validate_request(
+                "notion",
+                "POST",
+                "/v1/pages",
+                None,
+                Some("text/plain"),
+                true
+            ),
+            Err("unsupported content type")
+        );
+        assert_eq!(
+            catalog.required_headers("notion", "GET", markdown).unwrap(),
+            vec![("Notion-Version".into(), "2026-03-11".into())]
+        );
     }
 
     /// The default Keep profile composes the full refreshed OAD, but exposes

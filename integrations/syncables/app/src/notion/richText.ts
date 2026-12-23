@@ -67,6 +67,17 @@ export function richTextIsLossy(value: unknown): boolean {
   );
 }
 
+/** Whether the text alone is all of this value: a title is held as that. */
+export function isPlainText(value: unknown): boolean {
+  return (
+    !richTextIsLossy(value) &&
+    items(value).every(
+      item =>
+        !hrefOf(item) && !Object.values(item.annotations ?? {}).includes(true),
+    )
+  );
+}
+
 /** Inline Markdown for a rich text value. */
 export function richTextToMarkdown(value: unknown): string {
   return items(value)

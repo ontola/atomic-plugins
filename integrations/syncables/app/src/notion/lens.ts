@@ -21,6 +21,7 @@ import { isPlainObject } from '../util.js';
 import type { ColumnSpec } from '../runtimeTables.js';
 import {
   chunkRichText,
+  isPlainText,
   markdownToRichText,
   richTextIsLossy,
   richTextToMarkdown,
@@ -97,8 +98,6 @@ export type ReferenceTarget =
 export interface NotionColumn extends ColumnSpec {
   /** Notion's property type. */
   type: string;
-  /** The property's current name, which a write is keyed by. */
-  key: string;
   target?: ReferenceTarget;
   /** The date column this one is the end of. */
   endOf?: string;
@@ -158,7 +157,6 @@ export function notionColumns(
     columns.push({
       id,
       name: property.name,
-      key: property.name,
       type: property.type,
       kind,
       writable: WRITABLE.has(property.type),
@@ -184,7 +182,6 @@ export function notionColumns(
       columns.push({
         id: endColumn(id),
         name: `${property.name} (end)`,
-        key: property.name,
         type: 'date',
         kind: 'timestamp',
         writable: true,
@@ -202,8 +199,6 @@ export interface FileReference {
   url: string;
   /** The URL without its query: a pre-signed URL's signature changes per read. */
   key: string;
-  /** Hosted by Notion: its URL expires, about an hour after the read. */
-  hosted: boolean;
 }
 
 /** Values by column id. Option, user and page values are still Notion ids. */
@@ -217,7 +212,7 @@ export type NeutralValue =
 
 export interface ReadValues {
   values: Record<string, NeutralValue>;
-  /** Columns whose value Markdown cannot hold in full; never written back. */
+  /** Columns whose value Atomic cannot hold in full; never written back. */
   lossy: string[];
   /** Columns whose relation list Notion cut (`has_more`). */
   truncated: string[];
@@ -263,7 +258,6 @@ function fileReferences(value: unknown): FileReference[] {
         name: typeof file.name === 'string' && file.name ? file.name : 'file',
         url,
         key: withoutQuery(url),
-        hosted: typeof hosted === 'string',
       },
     ];
   });
@@ -397,6 +391,7 @@ export function readValues(
     switch (column.type) {
       case 'title':
         out = richTextToPlain(value) || undefined;
+        if (!isPlainText(value)) result.lossy.push(column.id);
         break;
       case 'rich_text':
         out = richTextToMarkdown(value) || undefined;

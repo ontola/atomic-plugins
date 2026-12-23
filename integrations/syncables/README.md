@@ -45,14 +45,14 @@ step 1 gave `write` on the Platform.
 ## Notion
 
 For Notion the account's page syncs the whole workspace, both ways, instead
-of one saved filter per collection (`app/src/notion/`, `workspaceSync.ts`).
+of one saved filter per collection (`app/src/notion/`).
 It applies when the proxy's catalog document describes page properties
-against their data source: `overlays/catalog/2026-12-22-notion-complete.json`
-(or `2026-12-22-storage-metadata-notion-complete.json`). On an older catalog
-the account keeps the generic collection tables.
+against their data source:
+`overlays/catalog/2026-12-22-storage-metadata-notion-complete.json`. On an
+older catalog the account keeps the generic collection tables.
 
 What a run does (`syncNotionWorkspace`, which takes a store and a context and
-renders nothing, so a background runner can call it later):
+renders nothing):
 
 1. **People**: `GET /users` into a People table. Someone a page names who is
    not listed (a bot, or a connection without the user capability) still gets
@@ -82,20 +82,44 @@ renders nothing, so a background runner can call it later):
    `PATCH /pages/{id}` (keyed by column id), a row added to a table as
    `POST /pages`, a changed body as `PATCH /pages/{id}/markdown`
    (`replace_content`, never `allow_deleting_content`). Each write follows a
-   fresh read of the page (the catalog's `readVerify` write precondition). A
-   cell Notion changed since the last sync is not overwritten. A body is
-   replaced only when the page's `last_edited_time` still equals the last
-   synced value, and never when its Markdown held blocks that could not be
-   read (`<unknown>`), files Notion hosts, or content Atomic holds
-   differently from what Notion sent (a callout, a toggle, an HTML table).
-   Notion wins every conflict, and the page lists them.
+   fresh read of the page (the catalog's `readVerify` write precondition).
+   Per cell, three values are compared: what the row holds, what the last
+   sync left there, and what Notion holds.
+
+   | Changed in           | Result                                       |
+   | -------------------- | -------------------------------------------- |
+   | Atomic only          | sent; it stays in Atomic until Notion has it |
+   | Notion only          | Notion's value                               |
+   | both, the same value | nothing to do                                |
+   | both, different      | Notion's value, listed as a conflict         |
+   | Atomic, not writable | Notion's value, with a note on the page      |
+
+   Not writable are the read-only columns, and a cell or title that holds
+   more in Notion than Atomic shows (a mention, a link in a title, a related
+   page that is not shared). A link to a row that is new too is sent once
+   both have a page, in the same run.
+
+   A new row gets a marker before its page is asked for. When Notion's answer
+   is lost, the next run looks for the page (made since then, with the same
+   title, no row yet) and links the row to it. It asks again only when there
+   is none after two minutes, and with more than one candidate it links none
+   and says so.
+
+   A body is replaced only when Notion's Markdown, read just before, is what
+   the last sync read; else it is a conflict and Notion's is kept. It is
+   never replaced when its Markdown held blocks that could not be read
+   (`<unknown>`), files Notion hosts, or content Atomic holds differently
+   from what Notion sent (a callout, a toggle, an HTML table).
+
 4. **Pages outside data sources** become documents in a Pages folder, each
    under its parent page (or under the row it sits in).
 5. **Content**: a page's Markdown (`GET /pages/{id}/markdown`, v2) is the
    row's document body. Blocks Notion left out of a long page are fetched,
    one that cannot be read becomes a link to Notion, and Notion-hosted images
    and files are copied into Atomic (their links expire after about an hour).
-   Content is fetched again only when `last_edited_time` changed. Atomic
+   Content is fetched again when `last_edited_time` changed, and once more
+   when it was read within two minutes of that time, which Notion rounds to
+   the minute. Atomic
    takes plain Markdown, so `notion/markdown.ts` first turns Notion's own
    tags into it (`fromNotion`): a callout becomes a note (`> [!NOTE]`), an
    HTML table a pipe table, a tag that points somewhere a link, and any
@@ -108,8 +132,17 @@ renders nothing, so a background runner can call it later):
 After the first run a sync asks each data source for the pages edited since
 the last one; once a day, or with **Full sync**, it reads everything and
 removes the rows whose pages are in Notion's trash. A page that is merely no
-longer shared stays. Requests are 350 ms apart, and a 429 waits for its
+longer shared (404) stays. When a page could not be saved or checked, the
+next run reads from the same moment again. Requests are 350 ms apart, and a 429 waits for its
 `Retry-After`.
+
+**One run of an account at a time.** A run holds a lease in the account's
+status (`app/src/lease.ts`): who holds it, and until when. It lasts 90
+seconds, is renewed about every 30, and is given back at the end, so a closed
+tab blocks nobody for long. A run that finds another's lease does not start,
+and one that loses its own stops; the page says that another page is syncing
+and shows the result when it is there. On a host with background runs the page
+also claims the account there, for the same time.
 
 It needs three host capabilities, each feature-detected:
 `store.documents.getMarkdown` / `setMarkdown` (content),
@@ -123,10 +156,9 @@ deadline does; it is not reported as a failure and the next run goes on.
 Not done: deletes in Notion, new pages outside a data source, comments,
 views, changes to a data source's columns from Atomic, a relation with more
 than 25 pages (read, never written back), and rich text Markdown cannot hold
-(colours, mentions, equations: read as text, never written back). Notion
-rounds `last_edited_time` to the minute, so an edit in Notion in the same
-minute as the last sync can be missed by the content check until the page
-changes again.
+(colours, mentions, equations: read as text, never written back). A cell
+Notion changes between the read just before a write and the write itself is
+overwritten: Notion has no conditional write.
 
 ## Terms
 
@@ -185,13 +217,14 @@ POST` on the collection), and for a run without the write choice the server
   the ordinary runs, after 15 minutes and then at doubling intervals up to a
   day; a full run tries at once.
 - **Edits made in Atomic** are sent by a background run only when the
-  person ticked the second choice. Without it the run reads; edits go out
-  when someone syncs from the page. Looking for edits is part of a table's
+  person ticked the second choice. Without it the run reads, keeps the edits
+  and says how many wait; they go out when someone syncs from the page. Looking for edits is part of a table's
   work and is kept across slices too (which row it reached), so a run that
   goes on after a deadline still sends them.
-- **One at a time.** With background sync on, Sync now and Full sync ask the
-  server to run. With it off the page runs the sync itself, after claiming
-  the account at the host, so a page and the server never sync it at once.
+- **Sync now** and Full sync ask the server to run when it may change things
+  in Notion. Otherwise the page runs the sync itself, so that edits are sent.
+  Every slice takes the account's lease as the same owner, so a slice goes on
+  after one that was killed.
 - **State.** The page shows the last background sync, the next one, and an
   error or the reason it is waiting (for instance a new version of the
   package, which needs turning on again).
@@ -274,4 +307,4 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
 `packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
-syncables bundled from source) was 318,440 bytes on 22 Dec 2026.
+syncables bundled from source) was 323,365 bytes on 23 Dec 2026.

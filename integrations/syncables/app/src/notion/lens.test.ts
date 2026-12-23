@@ -219,7 +219,6 @@ describe('page markdown', () => {
     expect(read).toEqual({
       markdown: 'A\nB\n<unknown url="u#b2" alt="b2"/>\n',
       hasUnknown: true,
-      resolved: 1,
       unresolved: 1,
     });
     await expect(

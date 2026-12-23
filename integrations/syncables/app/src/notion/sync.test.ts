@@ -8,13 +8,13 @@ import {
   type FakeNotion,
   type FakeStore,
 } from './fakeNotion.js';
+import { SyncBusyError } from '../lease.js';
 import {
   supportsNotionWorkspace,
   syncNotionWorkspace,
   type WorkspaceSyncSummary,
   type WorkspaceSyncOptions,
 } from './sync.js';
-import { workspaceSyncFor } from '../workspaceSync.js';
 
 // oxlint-disable-next-line typescript/no-explicit-any
 type Loose = any;
@@ -372,14 +372,13 @@ const cell = (drive: FakeStore, row: string, columnName: string) =>
 describe('the catalog document', () => {
   it('offers a workspace sync only with a runtime schema on pages', () => {
     expect(supportsNotionWorkspace(catalog)).toBe(true);
-    expect(workspaceSyncFor(catalog)?.title).toBe('Notion');
     const old = structuredClone(catalog) as unknown as Loose;
     delete old.components.crudResources.page['x-runtime-schema'];
     expect(supportsNotionWorkspace(old)).toBe(false);
     const other = structuredClone(catalog) as unknown as Loose;
     other.servers[0].url = 'https://api.example.com/v1';
-    expect(workspaceSyncFor(other)).toBeUndefined();
-    expect(workspaceSyncFor(undefined)).toBeUndefined();
+    expect(supportsNotionWorkspace(other)).toBe(false);
+    expect(supportsNotionWorkspace(undefined)).toBe(false);
   });
 });
 
@@ -694,8 +693,10 @@ describe('a later sync', () => {
       pushed: 0,
       bodies: 0,
     });
-    // Only what the run itself records: each table's read mark, and its status.
+    // Only what the run itself records: that it has the account, each
+    // table's read mark, and its status.
     expect(drive.saved.slice(saves)).toEqual([
+      drive.principal,
       drive.one('Tasks', C + 'Table').subject,
       drive.one('Projects', C + 'Table').subject,
       drive.principal,
@@ -1228,6 +1229,8 @@ describe('the host and the provider', () => {
     );
 
     expect(summary.incomplete).toBe(false);
+    // Between taking the account and reading back who has it.
+    expect(sleeps.shift()).toBe(1000);
     expect(sleeps[0]).toBe(2000);
     // After the first, every request waits for its turn: 350 ms apart.
     expect(sleeps.filter(ms => ms === 350).length).toBe(
@@ -1400,6 +1403,7 @@ describe('a run with a deadline', () => {
     await sync();
     notion.tick(126);
     notion.edit('item-7', () => undefined);
+    notion.markdown.get('item-7')!.markdown = 'A new body of item 7.\n';
     const documents = drive.store.documents!;
     const setMarkdown = documents.setMarkdown;
     let attempts = 0;
@@ -1420,7 +1424,7 @@ describe('a run with a deadline', () => {
     expect(attempts).toBe(4);
   });
 
-  /** One data source of `count` rows; every look at the clock costs 100 ms. */
+  /** One data source of `count` rows; every look at the clock costs 40 ms. */
   function sliced(count: number) {
     const notion = fakeNotion();
     notion.addDataSource('ds-log', 'Log', {
@@ -1447,7 +1451,7 @@ describe('a run with a deadline', () => {
       const deadline = time + budget;
 
       return syncNotionWorkspace(drive.store, context, {
-        now: () => (time += 100),
+        now: () => (time += 40),
         sleep: async () => undefined,
         minIntervalMs: 0,
         deadline,
@@ -1569,4 +1573,827 @@ describe('a run with a deadline', () => {
     expect(page).toBeDefined();
     expect(notion.writes()).toHaveLength(1);
   }, 60_000);
+});
+
+/** Puts `answer` before Notion's own answer; undefined lets a call through. */
+function intercept(
+  notion: FakeNotion,
+  answer: (
+    call: { method: string; path: string },
+    real: () => ReturnType<FakeNotion['request']>,
+  ) => ReturnType<FakeNotion['request']> | undefined,
+): () => void {
+  const request = notion.request;
+
+  notion.request = args => answer(args, () => request(args)) ?? request(args);
+
+  return () => {
+    notion.request = request;
+  };
+}
+
+const failed = (status: number, message = 'Not now') => ({
+  status,
+  headers: {},
+  body: { message },
+});
+
+const setCell = (
+  drive: FakeStore,
+  row: string,
+  columnName: string,
+  value: unknown,
+) => drive.one(row).set(column(drive, columnName).subject, value);
+
+const notionValue = (notion: FakeNotion, page: string, id: string): Loose =>
+  notion.member(notion.pages.get(page)!, id);
+
+/** The pages Notion holds with this title. */
+const titled = (notion: FakeNotion, title: string) =>
+  [...notion.pages.values()].filter(page =>
+    Object.values<Loose>(page.properties).some(
+      item =>
+        item.type === 'title' &&
+        item.title.map((part: Loose) => part.plain_text).join('') === title,
+    ),
+  );
+
+const addRow = (
+  drive: FakeStore,
+  tableName: string,
+  name: string,
+  values: Record<string, unknown> = {},
+) => {
+  const table = drive.one(tableName, C + 'Table');
+
+  return drive.add(table.subject, [table.get(P + 'classtype') as string], {
+    [P + 'name']: name,
+    ...values,
+  });
+};
+
+const STATUS = schema.properties['syncable-mirror-status']!;
+
+describe('an edit in Atomic that has not reached Notion', () => {
+  const synced = async () => {
+    const made = setup();
+    await made.sync();
+
+    return made;
+  };
+
+  it('stays in a run that may only read, a full one too, and goes out later', async () => {
+    const { drive, notion, sync } = await synced();
+    setCell(drive, 'Review', 'Estimate', 21);
+    addRow(drive, 'Tasks', 'Made here');
+    const restore = intercept(notion, ({ method, path }) => {
+      if (method === 'PATCH' || path === '/v1/pages')
+        throw Object.assign(new Error('not allowed to change data'), {
+          code: 'needs-approval',
+        });
+
+      return undefined;
+    });
+
+    for (const full of [true, false, true]) {
+      const summary = await sync({ full });
+      expect(cell(drive, 'Review', 'Estimate')).toBe(21);
+      expect(summary).toMatchObject({ conflicts: [], incomplete: false });
+      expect(summary.warnings.join(' ')).toMatch(/wait to be sent \(2\)/);
+    }
+
+    restore();
+    expect(await sync()).toMatchObject({ pushed: 2, conflicts: [] });
+    expect(notionValue(notion, 'task-2', 'c-num').number).toBe(21);
+    expect(titled(notion, 'Made here')).toHaveLength(1);
+  });
+
+  it.each([502, 429, 400])(
+    'stays when Notion answers the write with %i, and is sent again',
+    async status => {
+      const { drive, notion, sync } = await synced();
+      setCell(drive, 'Review', 'Estimate', 21);
+      const restore = intercept(notion, ({ method }) =>
+        method === 'PATCH' ? failed(status) : undefined,
+      );
+      const summary = await sync({ full: true });
+
+      expect(cell(drive, 'Review', 'Estimate')).toBe(21);
+      expect(summary.conflicts).toEqual([]);
+      expect(summary.warnings.join(' ')).toMatch(/stays in Atomic/);
+      restore();
+      await sync();
+      expect(notionValue(notion, 'task-2', 'c-num').number).toBe(21);
+    },
+  );
+
+  it('stays when it was made while the run was reading the table', async () => {
+    const { drive, notion, sync } = await synced();
+    let typed = false;
+    const restore = intercept(notion, ({ path }) => {
+      if (path === '/v1/data_sources/ds-tasks/query' && !typed) {
+        typed = true;
+        setCell(drive, 'Review', 'Estimate', 21);
+        setCell(drive, 'Write the plan', 'Estimate', 22);
+      }
+
+      return undefined;
+    });
+    notion.tick(180);
+    notion.edit('task-1', page => {
+      page.properties.Estimate.number = 99;
+    });
+    const summary = await sync({ full: true });
+
+    expect(cell(drive, 'Review', 'Estimate')).toBe(21);
+    // The one Notion changed as well is a conflict, and said to be.
+    expect(cell(drive, 'Write the plan', 'Estimate')).toBe(99);
+    expect(summary.conflicts).toEqual([
+      '"Estimate" of "Write the plan" changed in both Atomic and Notion; Notion\'s value was kept.',
+    ]);
+    restore();
+    await sync();
+    expect(notionValue(notion, 'task-2', 'c-num').number).toBe(21);
+  });
+
+  it('is no conflict when both sides made the same edit', async () => {
+    const { drive, notion, sync } = await synced();
+    setCell(drive, 'Review', 'Estimate', 13);
+    notion.tick(180);
+    notion.edit('task-2', page => {
+      page.properties.Estimate.number = 13;
+    });
+    notion.calls.length = 0;
+
+    expect(await sync()).toMatchObject({ pushed: 0, conflicts: [] });
+    expect(notion.writes()).toEqual([]);
+    // From here on it is what the two sides agree on.
+    notion.edit('task-2', page => {
+      page.properties.Estimate.number = 14;
+    });
+    expect(await sync({ full: true })).toMatchObject({ conflicts: [] });
+    expect(cell(drive, 'Review', 'Estimate')).toBe(14);
+  });
+
+  it('weighs a date range as one value', async () => {
+    const { drive, notion, sync } = await synced();
+    const day = (date: string) => Date.parse(`${date}T00:00:00Z`);
+    setCell(drive, 'Write the plan', 'Due (end)', day('2026-12-30'));
+    notion.tick(180);
+    notion.edit('task-1', page => {
+      page.properties.Due.date.start = '2026-12-25';
+    });
+    const summary = await sync();
+
+    expect(summary.conflicts).toEqual([
+      '"Due" of "Write the plan" changed in both Atomic and Notion; Notion\'s value was kept.',
+    ]);
+    expect(cell(drive, 'Write the plan', 'Due')).toBe(day('2026-12-25'));
+    expect(cell(drive, 'Write the plan', 'Due (end)')).toBe(day('2026-12-26'));
+
+    // Only the end, and Notion does not answer: both columns stay as they are.
+    setCell(drive, 'Write the plan', 'Due (end)', day('2026-12-31'));
+    const restore = intercept(notion, ({ method }) =>
+      method === 'PATCH' ? failed(503) : undefined,
+    );
+    await sync({ full: true });
+    restore();
+    expect(cell(drive, 'Write the plan', 'Due (end)')).toBe(day('2026-12-31'));
+    await sync();
+    expect(notionValue(notion, 'task-1', 'c-date').date).toMatchObject({
+      start: '2026-12-25',
+      end: '2026-12-31',
+    });
+  });
+
+  it('gives way, with a note, where it can never be sent', async () => {
+    const notion = workspace();
+    notion.pages.get('task-1')!.properties.Notes.rich_text.push({
+      type: 'mention',
+      plain_text: '@Ann',
+      annotations: {},
+    });
+    notion.pages.get('task-2')!.properties.Task.title = [
+      {
+        type: 'text',
+        text: { content: 'Review', link: { url: 'https://example.com' } },
+        plain_text: 'Review',
+        href: 'https://example.com',
+        annotations: {},
+      },
+    ];
+    const { drive, sync } = setup(notion);
+    await sync();
+    setCell(drive, 'Write the plan', 'Notes', 'Rewritten');
+    setCell(drive, 'Write the plan', 'Score', '99');
+    drive.one('Review').set(P + 'name', 'Reviewed');
+    notion.calls.length = 0;
+    const summary = await sync({ full: true });
+
+    expect(notion.writes()).toEqual([]);
+    expect(cell(drive, 'Write the plan', 'Notes')).toBe('Some **bold**@Ann');
+    expect(cell(drive, 'Write the plan', 'Score')).toBe('2');
+    // A title's link would be gone after a rename.
+    expect(drive.named('Review')).toHaveLength(1);
+    expect(summary.conflicts).toEqual([]);
+    const notes = summary.warnings.join('\n');
+    expect(notes).toMatch(/"Notes" of "Write the plan" .*holds more in Notion/);
+    expect(notes).toMatch(/"Score" of "Write the plan" .*cannot be set/);
+    expect(notes).toMatch(/"Task" of "Reviewed" .*holds more in Notion/);
+  });
+
+  it('is told apart from a value the host gives back differently', async () => {
+    const { drive, notion, sync } = setup();
+    // A host that keeps texts without their outer spaces.
+    const getResource = drive.store.getResource;
+    const trim = (value: unknown) =>
+      typeof value === 'string' ? value.trim() : value;
+
+    drive.store.getResource = async subject => {
+      const row = await getResource(subject);
+      const set = row.set.bind(row);
+      row.set = (property, value) => set(property, trim(value));
+
+      return row;
+    };
+
+    await sync();
+    notion.tick(125);
+    notion.edit('task-2', page => {
+      page.properties.Notes.rich_text = richText('Spaced ');
+    });
+    await sync();
+    expect(cell(drive, 'Review', 'Notes')).toBe('Spaced');
+    notion.calls.length = 0;
+    await sync();
+    expect(notion.writes()).toEqual([]);
+    setCell(drive, 'Review', 'Notes', 'Edited');
+
+    expect(await sync()).toMatchObject({ pushed: 1, conflicts: [] });
+    expect(
+      notionValue(notion, 'task-2', 'c-notes').rich_text[0].text.content,
+    ).toBe('Edited');
+  });
+
+  it('keeps an empty title and an unticked box from counting as edits', async () => {
+    const { drive, notion, sync } = await synced();
+    notion.tick(125);
+    notion.edit('task-2', page => {
+      page.properties.Task.title = [];
+    });
+    await sync();
+    drive.one('Untitled').remove(column(drive, 'Finished').subject);
+    notion.calls.length = 0;
+    await sync({ full: true });
+    expect(notion.writes()).toEqual([]);
+  });
+});
+
+describe('links between rows made in Atomic', () => {
+  it('reach Notion in the same run, across tables and between two new rows', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const project = addRow(drive, 'Projects', 'New project');
+    const task = addRow(drive, 'Tasks', 'New task', {
+      [column(drive, 'Project').subject]: [project],
+    });
+    // The other way round as well: neither can be made with its link.
+    drive.get(project).set(column(drive, 'Its tasks').subject, [task]);
+    setCell(drive, 'Review', 'Project', [drive.one('Launch').subject, project]);
+    const summary = await sync();
+    const [newTask] = titled(notion, 'New task');
+    const [newProject] = titled(notion, 'New project');
+
+    expect(summary.conflicts).toEqual([]);
+    expect(summary.warnings).toEqual([]);
+    expect(notion.member(newTask!, 'c-rel')!.relation).toEqual([
+      { id: newProject!.id },
+    ]);
+    expect(notion.member(newProject!, 'p-rel')!.relation).toEqual([
+      { id: newTask!.id },
+    ]);
+    expect(notionValue(notion, 'task-2', 'c-rel').relation).toEqual([
+      { id: 'project-1' },
+      { id: newProject!.id },
+    ]);
+    expect(cell(drive, 'New task', 'Project')).toEqual([project]);
+    expect(cell(drive, 'New project', 'Its tasks')).toEqual([task]);
+    expect(cell(drive, 'Review', 'Project')).toHaveLength(2);
+
+    notion.calls.length = 0;
+    await sync();
+    expect(notion.writes()).toEqual([]);
+  });
+
+  it('stay in Atomic while Notion has no page for the other row', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const project = addRow(drive, 'Projects', 'Refused project');
+    setCell(drive, 'Review', 'Project', [project]);
+    const restore = intercept(notion, ({ path }) =>
+      path === '/v1/pages' ? failed(400) : undefined,
+    );
+    const summary = await sync({ full: true });
+
+    expect(cell(drive, 'Review', 'Project')).toEqual([project]);
+    expect(summary.warnings.join(' ')).toMatch(
+      /"Project" of "Review" .*a row that is not in Notion/,
+    );
+    restore();
+    await sync();
+    expect(notionValue(notion, 'task-2', 'c-rel').relation).toEqual([
+      { id: titled(notion, 'Refused project')[0]!.id },
+    ]);
+  });
+
+  it('are not sent for a relation that names a page Atomic does not have', async () => {
+    const notion = workspace();
+    notion.pages.get('task-2')!.properties.Project.relation = [
+      { id: 'project-1' },
+      { id: 'not-shared' },
+    ];
+    const { drive, sync } = setup(notion);
+    await sync();
+    expect(cell(drive, 'Review', 'Project')).toHaveLength(1);
+    setCell(drive, 'Review', 'Project', []);
+    notion.calls.length = 0;
+    const summary = await sync();
+
+    expect(notion.writes()).toEqual([]);
+    expect(summary.warnings.join(' ')).toMatch(/holds more in Notion/);
+    expect(cell(drive, 'Review', 'Project')).toHaveLength(1);
+  });
+});
+
+describe('a new row whose page may or may not exist in Notion', () => {
+  const posts = (notion: FakeNotion) =>
+    notion.calls.filter(
+      call => call.method === 'POST' && call.path === '/v1/pages',
+    );
+
+  /** Notion makes the page, and its answer never arrives. */
+  const loseAnswers = (notion: FakeNotion, status?: number) =>
+    intercept(notion, ({ path }, real) => {
+      if (path !== '/v1/pages') return undefined;
+      real();
+      if (status) return failed(status);
+      throw new Error('The connection was closed');
+    });
+
+  it.each([502, undefined])(
+    'is one page and one row after a lost answer (%s)',
+    async status => {
+      const { drive, notion, sync } = setup();
+      await sync();
+      const subject = addRow(drive, 'Tasks', 'Lost', {
+        [column(drive, 'Estimate').subject]: 4,
+      });
+      drive.bodies.set(subject, 'Its body.\n');
+      // The fake's clock, near the runs'.
+      notion.tick(128);
+      const restore = loseAnswers(notion, status);
+      await sync({ full: true });
+      restore();
+      // Not imported beside the row it belongs to.
+      expect(drive.named('Lost')).toHaveLength(1);
+      // An edit made meanwhile is one, and not a conflict.
+      setCell(drive, 'Lost', 'Estimate', 5);
+      const next = await sync();
+
+      expect(posts(notion)).toHaveLength(1);
+      expect(next.conflicts).toEqual([]);
+      expect(titled(notion, 'Lost')).toHaveLength(1);
+      expect(drive.one('Lost').subject).toBe(subject);
+      await sync({ full: true });
+      expect(notion.member(titled(notion, 'Lost')[0]!, 'c-num')!.number).toBe(
+        5,
+      );
+      expect(drive.named('Lost')).toHaveLength(1);
+      expect(drive.bodies.get(subject)).toBe('Its body.\n');
+    },
+  );
+
+  it('is adopted after the run ended before it could save the page id', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    addRow(drive, 'Tasks', 'Cut off');
+    notion.tick(128);
+    let made = false;
+    const restore = intercept(notion, ({ path }, real) => {
+      if (path !== '/v1/pages') return undefined;
+      made = true;
+
+      return real();
+    });
+    const getMany = drive.store.getMany;
+
+    // The host's write budget ends exactly after the request.
+    drive.store.getMany = async subjects =>
+      (await getMany(subjects)).map(row => {
+        if (row.error !== undefined) return row;
+        const save = row.save.bind(row);
+        const set = row.set.bind(row);
+        const staged = new Map<string, unknown>();
+        row.set = (property, value) => staged.set(property, value);
+
+        row.save = async () => {
+          if (made)
+            throw Object.assign(new Error('budget'), { code: 'rate-limited' });
+          for (const [property, value] of staged) set(property, value);
+          staged.clear();
+
+          return save();
+        };
+
+        return row;
+      });
+
+    expect((await sync()).more).toBe(true);
+    restore();
+    drive.store.getMany = getMany;
+    await sync();
+    await sync({ full: true });
+
+    expect(posts(notion)).toHaveLength(1);
+    expect(drive.named('Cut off')).toHaveLength(1);
+  });
+
+  it('is asked for again only once it is clear that Notion did not make it', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    addRow(drive, 'Tasks', 'Never arrived');
+    notion.tick(128);
+    let time = Date.parse('2026-12-01T12:15:00.000Z');
+
+    const at = (minutes: number) => {
+      time += minutes * 60_000;
+
+      return { now: () => time };
+    };
+
+    const restore = intercept(notion, ({ path }) =>
+      path === '/v1/pages' ? failed(503) : undefined,
+    );
+    await sync(at(0));
+    restore();
+    notion.calls.length = 0;
+    // Right after, it could still turn up.
+    await sync(at(1));
+    expect(posts(notion)).toHaveLength(0);
+    await sync(at(5));
+    expect(posts(notion)).toHaveLength(1);
+    await sync(at(5));
+    expect(posts(notion)).toHaveLength(1);
+    expect(titled(notion, 'Never arrived')).toHaveLength(1);
+  });
+
+  it('is not guessed when more than one page can be it', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    addRow(drive, 'Tasks', 'Twice');
+    notion.tick(128);
+    const restore = loseAnswers(notion, 502);
+    await sync();
+    restore();
+    notion.addPage(
+      'by-hand',
+      { type: 'data_source_id', data_source_id: 'ds-tasks' },
+      { Task: { id: 'title', type: 'title', title: richText('Twice') } },
+    );
+    const summary = await sync({ full: true });
+
+    expect(posts(notion)).toHaveLength(1);
+    expect(drive.named('Twice')).toHaveLength(1);
+    expect(summary.warnings.join(' ')).toMatch(
+      /More than one new page in Notion can be the row "Twice"/,
+    );
+    // Renamed in Notion, the other one is a row of its own.
+    notion.edit('by-hand', page => {
+      page.properties.Task.title = richText('By hand');
+    });
+    await sync();
+    expect(drive.named('Twice')).toHaveLength(1);
+    expect(drive.named('By hand')).toHaveLength(1);
+    expect(titled(notion, 'Twice')).toHaveLength(1);
+  });
+
+  it('is sent again at once after a clear refusal', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const subject = addRow(drive, 'Tasks', 'Refused');
+    const restore = intercept(notion, ({ path }) =>
+      path === '/v1/pages' ? failed(400, 'No') : undefined,
+    );
+    const before = drive.resources.get(subject)!.size;
+    const summary = await sync();
+    expect(summary.warnings.join(' ')).toMatch(/refused the new row "Refused"/);
+    // Nothing is left on the row.
+    expect(drive.resources.get(subject)!.size).toBe(before);
+    restore();
+    await sync();
+    expect(titled(notion, 'Refused')).toHaveLength(1);
+  });
+});
+
+describe('page content that changed in Notion without its time saying so', () => {
+  it('is not replaced: the edit in Atomic is a conflict', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const row = drive.one('Review');
+    // In the minute of the last read: `last_edited_time` stays the same.
+    notion.markdown.get('task-2')!.markdown = 'Typed on in Notion.\n';
+    drive.bodies.set(row.subject, 'Rewritten in Atomic.\n');
+    notion.calls.length = 0;
+    const summary = await sync();
+
+    expect(notion.writes()).toEqual([]);
+    expect(notion.markdown.get('task-2')!.markdown).toBe(
+      'Typed on in Notion.\n',
+    );
+    expect(drive.bodies.get(row.subject)).toBe('Typed on in Notion.\n');
+    expect(summary.conflicts).toEqual([
+      'The content of "Review" changed in both Atomic and Notion; Notion\'s version was kept.',
+    ]);
+  });
+
+  it('is read once more after that minute, and then not again', async () => {
+    const { drive, notion, sync } = setup();
+    // Edited at 12:04, read at 12:05.
+    notion.tick(123);
+    notion.edit('task-2', () => undefined);
+    await sync();
+    notion.markdown.get('task-2')!.markdown = 'Typed on in Notion.\n';
+    const reads = () =>
+      notion.calls.filter(call => call.path === '/v1/pages/task-2/markdown')
+        .length;
+    const first = reads();
+    expect(await sync()).toMatchObject({ bodies: 1, conflicts: [] });
+    expect(drive.bodies.get(drive.one('Review').subject)).toBe(
+      'Typed on in Notion.\n',
+    );
+    expect(reads()).toBe(first + 1);
+    await sync();
+    expect(reads()).toBe(first + 1);
+  });
+
+  it('is treated as changed when nothing is known of the last read', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const row = drive.one('Review');
+    const [property, state] = [...drive.resources.get(row.subject)!].find(
+      ([, value]) => (value as Loose)?.page === 'task-2',
+    ) as [string, Loose];
+    delete state.body.remote;
+    row.set(property, state);
+    drive.bodies.set(row.subject, 'Rewritten in Atomic.\n');
+    notion.calls.length = 0;
+    const summary = await sync();
+
+    expect(notion.writes()).toEqual([]);
+    expect(summary.conflicts).toHaveLength(1);
+    expect(drive.bodies.get(row.subject)).toBe('Plain text body.\n');
+  });
+
+  it('lets an edit through when only a property changed in Notion', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    drive.bodies.set(drive.one('Review').subject, 'Rewritten in Atomic.\n');
+    notion.tick(125);
+    notion.edit('task-2', page => {
+      page.properties.Estimate.number = 3;
+    });
+    const summary = await sync();
+
+    expect(summary).toMatchObject({ conflicts: [], pushed: 1 });
+    expect(notion.markdown.get('task-2')!.markdown).toBe(
+      'Rewritten in Atomic.\n',
+    );
+    expect(cell(drive, 'Review', 'Estimate')).toBe(3);
+  });
+
+  it('stays unsent after a refusal, also when the page is read again', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const row = drive.one('Review');
+    drive.bodies.set(row.subject, 'Rewritten in Atomic.\n');
+    const restore = intercept(notion, ({ method }) =>
+      method === 'PATCH' ? failed(503) : undefined,
+    );
+    notion.tick(125);
+    notion.edit('task-2', () => undefined);
+    expect((await sync({ full: true })).conflicts).toEqual([]);
+    expect(drive.bodies.get(row.subject)).toBe('Rewritten in Atomic.\n');
+    restore();
+    await sync();
+    expect(notion.markdown.get('task-2')!.markdown).toBe(
+      'Rewritten in Atomic.\n',
+    );
+  });
+});
+
+describe('two runs of one account', () => {
+  const lease = (drive: FakeStore) =>
+    (drive.get(drive.principal).get(STATUS) as Loose)?.lease;
+
+  it('never sync at once: a second first sync makes nothing', async () => {
+    const { drive, notion, sync } = setup();
+    // Each gives way at every wait, as two tabs do.
+    const sleep = () => new Promise<void>(resolve => setTimeout(resolve, 0));
+    const results = await Promise.allSettled([
+      sync({ owner: 'page:a', sleep }),
+      sync({ owner: 'page:b', sleep }),
+    ]);
+
+    expect(results.map(result => result.status).sort()).toEqual([
+      'fulfilled',
+      'rejected',
+    ]);
+    expect(
+      (results.find(result => result.status === 'rejected') as Loose).reason,
+    ).toBeInstanceOf(SyncBusyError);
+    for (const name of ['Tasks', 'Projects', 'People'])
+      expect(drive.named(name, C + 'Table')).toHaveLength(1);
+    expect(drive.named('Review')).toHaveLength(1);
+    expect(notion.calls.filter(call => call.path === '/v1/users')).toHaveLength(
+      1,
+    );
+    // Given back at the end.
+    expect(lease(drive)).toBeUndefined();
+    await sync({ owner: 'page:b' });
+  });
+
+  it('wait for a lease that is held, not for one that ran out or is their own', async () => {
+    const { drive, sync } = setup();
+    const now = Date.parse('2026-12-01T12:00:00.000Z');
+    const hold = (owner: string, until: number) =>
+      drive.get(drive.principal).set(STATUS, { lease: { owner, until } });
+    const at = { now: () => now };
+
+    hold('page:a', now + 80_000);
+    await expect(sync({ ...at, owner: 'page:b' })).rejects.toBeInstanceOf(
+      SyncBusyError,
+    );
+    expect(drive.named('Tasks')).toEqual([]);
+    // The next slice after one that was killed.
+    hold('background', now + 80_000);
+    await sync({ ...at, owner: 'background' });
+    expect(drive.named('Tasks')).toHaveLength(1);
+    // A tab that was closed.
+    hold('page:a', now - 1);
+    await sync({ ...at, owner: 'page:b' });
+  });
+
+  it('renews its lease, and stops without another write once it is lost', async () => {
+    const { drive, notion, sync } = setup();
+    let time = Date.parse('2026-12-01T12:00:00.000Z');
+    let until = 0;
+    let taken = -1;
+    let requests = 0;
+    const restore = intercept(notion, () => {
+      time += 20_000;
+      requests += 1;
+      expect(lease(drive).until).toBeGreaterThan(time - 20_000);
+      until = Math.max(until, lease(drive).until);
+
+      if (requests === 12) {
+        drive
+          .get(drive.principal)
+          .set(STATUS, { lease: { owner: 'page:b', until: time + 90_000 } });
+        taken = drive.saves();
+      }
+
+      return undefined;
+    });
+
+    await expect(
+      sync({ owner: 'page:a', now: () => time }),
+    ).rejects.toBeInstanceOf(SyncBusyError);
+    restore();
+    expect(until).toBeGreaterThan(Date.parse('2026-12-01T12:03:00.000Z'));
+    // Within one renewal: what it was busy with, and nothing of the status.
+    expect(drive.saves() - taken).toBeLessThan(6);
+    expect(lease(drive).owner).toBe('page:b');
+  });
+
+  it('stops when the host gives the account to another frame', async () => {
+    const { drive, notion, sync } = setup();
+    let time = Date.parse('2026-12-01T12:00:00.000Z');
+    intercept(notion, () => {
+      time += 20_000;
+
+      return undefined;
+    });
+    let claims = 0;
+
+    await expect(
+      sync({
+        now: () => time,
+        claim: async () => ++claims < 3,
+      }),
+    ).rejects.toBeInstanceOf(SyncBusyError);
+    expect(claims).toBe(3);
+    expect(drive.get(drive.principal).get(STATUS)).not.toHaveProperty(
+      'lastStart',
+    );
+  });
+});
+
+describe('a read that failed in part', () => {
+  it('is done again by the next run: a page that was not saved', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    notion.tick(123);
+    notion.edit('task-2', page => {
+      page.properties.Estimate.number = 8;
+    });
+    const subject = drive.one('Review').subject;
+    const getResource = drive.store.getResource;
+
+    drive.store.getResource = async wanted => {
+      if (wanted === subject) throw new Error('No answer');
+
+      return getResource(wanted);
+    };
+
+    expect((await sync()).incomplete).toBe(true);
+    drive.store.getResource = getResource;
+    // Later than the overlap reaches.
+    await sync({ now: () => Date.parse('2026-12-01T13:00:00.000Z') });
+    expect(cell(drive, 'Review', 'Estimate')).toBe(8);
+  });
+
+  it('counts for the whole run, also when a later slice ends it', async () => {
+    const { drive, sync } = setup();
+    await sync();
+    const status = drive.get(drive.principal).get(STATUS) as Loose;
+    drive.get(drive.principal).set(STATUS, {
+      ...status,
+      more: true,
+      full: true,
+      incomplete: true,
+      lastFull: undefined,
+    });
+    const summary = await sync();
+    expect(summary.incomplete).toBe(true);
+    expect(
+      (drive.get(drive.principal).get(STATUS) as Loose).lastFull,
+    ).toBeUndefined();
+    // The next run is a new one, and reads everything.
+    expect(await sync()).toMatchObject({ full: true, incomplete: false });
+  });
+
+  it('says a row is no longer shared only when Notion does not know it', async () => {
+    const { drive, notion, sync } = setup();
+    await sync();
+    const page = notion.pages.get('project-1')!;
+    page.parent = { type: 'data_source_id', data_source_id: 'elsewhere' };
+    const restore = intercept(notion, ({ method, path }) =>
+      method === 'GET' && path === '/v1/pages/project-1'
+        ? failed(500)
+        : undefined,
+    );
+    const summary = await sync({ full: true });
+    const unavailable = () =>
+      [...drive.resources.get(drive.one('Launch').subject)!.values()].some(
+        value => (value as Loose)?.unavailable,
+      );
+
+    expect(unavailable()).toBe(false);
+    expect(summary.warnings.join(' ')).toMatch(/could not be checked/);
+    restore();
+    notion.pages.delete('project-1');
+    await sync({ full: true });
+    expect(unavailable()).toBe(true);
+  });
+
+  it.each([
+    [502, true],
+    [400, false],
+  ])('goes on from its cursor after a %i: %s', async (status, resumes) => {
+    const notion = fakeNotion();
+    notion.addDataSource('ds-log', 'Log', {
+      Entry: { id: 'title', type: 'title', title: {} },
+    });
+    for (let n = 0; n < 250; n++)
+      notion.addPage(
+        `entry-${n}`,
+        { type: 'data_source_id', data_source_id: 'ds-log' },
+        {
+          Entry: { id: 'title', type: 'title', title: richText(`E ${n}`) },
+        },
+      );
+    const { drive, sync } = setup(notion);
+    let asked = 0;
+    const restore = intercept(notion, ({ path }) =>
+      path.endsWith('/query') && ++asked === 2 ? failed(status) : undefined,
+    );
+    expect((await sync()).incomplete).toBe(true);
+    restore();
+    notion.calls.length = 0;
+    await sync();
+    const first = notion.calls.find(call => call.path.endsWith('/query'))!;
+
+    expect(first.body.start_cursor).toBe(resumes ? '100' : undefined);
+    expect(drive.named('E 249')).toHaveLength(1);
+  });
 });

@@ -117,6 +117,63 @@ export const same = (left: unknown, right: unknown): boolean =>
   JSON.stringify(canonicalValue(left)) ===
   JSON.stringify(canonicalValue(right));
 
+/** Every resource with this value that can be read. */
+export async function readAllWith<Row extends { error?: unknown }>(
+  store: {
+    query(args: {
+      property: string;
+      value: string;
+      page: number;
+      pageSize: number;
+    }): Promise<string[]>;
+    getMany(subjects: string[]): Promise<Row[]>;
+  },
+  args: { property: string; value: string },
+): Promise<Exclude<Row, { error: string }>[]> {
+  const subjects = new Set<string>();
+
+  for (let page = 0; ; page++) {
+    if (page === 1000)
+      throw new Error('Atomic query limit reached; nothing was changed');
+    const chunk = await store.query({ ...args, page, pageSize: 100 });
+    for (const subject of chunk) subjects.add(subject);
+    if (chunk.length < 100) break;
+  }
+
+  const all = [...subjects];
+  const found: Exclude<Row, { error: string }>[] = [];
+  for (let i = 0; i < all.length; i += 100)
+    for (const row of await store.getMany(all.slice(i, i + 100)))
+      if (!row.error) found.push(row as (typeof found)[number]);
+
+  return found;
+}
+
+/** Sets what differs and saves once. True when anything changed. */
+export async function saveChanges(
+  row: Pick<HostResource, 'get' | 'set' | 'remove' | 'save'>,
+  values: Record<string, unknown>,
+  remove: readonly string[] = [],
+  beforeWrite?: () => Promise<void>,
+): Promise<boolean> {
+  const changed = Object.entries(values).filter(
+    ([property, value]) =>
+      value !== undefined && !same(row.get(property), value),
+  );
+  const removed = remove.filter(
+    property =>
+      row.get(property) !== undefined &&
+      !changed.some(([name]) => name === property),
+  );
+  for (const [property, value] of changed) row.set(property, value);
+  for (const property of removed) row.remove(property);
+  if (!changed.length && !removed.length) return false;
+  await beforeWrite?.();
+  await row.save();
+
+  return true;
+}
+
 export interface NodeScope {
   proxyOrigin: string;
   platform: string;
@@ -124,12 +181,12 @@ export interface NodeScope {
   /** The published `syncable-source-key` and `syncable-node-kind` terms. */
   sourceKeyProperty: string;
   nodeKindProperty: string;
+  beforeWrite?: () => Promise<void>;
 }
 
 /** Finds and makes the resources a lens owns, each by its source key. */
 export function createNodes(store: WorkspaceStore, scope: NodeScope) {
   const cache = new Map<string, HostResource>();
-  let writes = 0;
 
   /** The key of something this lens made that is not a provider record. */
   const key = (role: string, ...ids: string[]): string => {
@@ -152,29 +209,8 @@ export function createNodes(store: WorkspaceStore, scope: NodeScope) {
     return serialized;
   };
 
-  async function queryAll(property: string, value: string): Promise<string[]> {
-    const subjects: string[] = [];
-
-    for (let page = 0; page < 1000; page++) {
-      const chunk = await store.query({ property, value, page, pageSize: 100 });
-      subjects.push(...chunk);
-      if (chunk.length < 100) return [...new Set(subjects)];
-    }
-
-    throw new Error('Atomic query limit reached; nothing was changed');
-  }
-
-  async function getAll(subjects: string[]): Promise<HostResource[]> {
-    const found: HostResource[] = [];
-    for (let i = 0; i < subjects.length; i += 100)
-      for (const row of await store.getMany(subjects.slice(i, i + 100)))
-        if (row.error === undefined) found.push(row);
-
-    return found;
-  }
-
-  const children = async (parent: string) =>
-    getAll(await queryAll(atomic.parent, parent));
+  const children = (parent: string) =>
+    readAllWith(store, { property: atomic.parent, value: parent });
 
   /** Remembers resources read in bulk, so later lookups need no query. */
   const remember = (rows: Iterable<HostResource>) => {
@@ -187,38 +223,21 @@ export function createNodes(store: WorkspaceStore, scope: NodeScope) {
   async function find(sourceKey: string): Promise<HostResource | undefined> {
     const cached = cache.get(sourceKey);
     if (cached) return cached;
-    const matches = await getAll(
-      await queryAll(scope.sourceKeyProperty, sourceKey),
-    );
+    const matches = await readAllWith(store, {
+      property: scope.sourceKeyProperty,
+      value: sourceKey,
+    });
     if (matches.length > 1) throw new Error('The source identity is ambiguous');
     if (matches[0]) cache.set(sourceKey, matches[0]);
 
     return matches[0];
   }
 
-  /** Sets what differs and saves once. True when anything changed. */
-  async function patch(
+  const patch = (
     row: HostResource,
     values: Record<string, unknown>,
-    remove: readonly string[] = [],
-  ): Promise<boolean> {
-    const changed = Object.entries(values).filter(
-      ([property, value]) =>
-        value !== undefined && !same(row.get(property), value),
-    );
-    const removed = remove.filter(
-      property =>
-        row.get(property) !== undefined &&
-        !changed.some(([name]) => name === property),
-    );
-    for (const [property, value] of changed) row.set(property, value);
-    for (const property of removed) row.remove(property);
-    if (!changed.length && !removed.length) return false;
-    await row.save();
-    writes += 1;
-
-    return true;
-  }
+    remove?: readonly string[],
+  ) => saveChanges(row, values, remove, scope.beforeWrite);
 
   async function create(args: {
     key?: string;
@@ -227,6 +246,7 @@ export function createNodes(store: WorkspaceStore, scope: NodeScope) {
     isA: string[];
     values: Record<string, unknown>;
   }): Promise<HostResource> {
+    await scope.beforeWrite?.();
     const row = await store.newResource({
       parent: args.parent,
       isA: args.isA,
@@ -240,7 +260,6 @@ export function createNodes(store: WorkspaceStore, scope: NodeScope) {
         ),
       },
     });
-    writes += 1;
     if (args.key) cache.set(args.key, row);
 
     return row;
@@ -308,11 +327,8 @@ export function createNodes(store: WorkspaceStore, scope: NodeScope) {
     create,
     patch,
     children,
-    getAll,
-    queryAll,
     remember,
     forget: (sourceKey: string) => cache.delete(sourceKey),
-    writes: () => writes,
   };
 }
 

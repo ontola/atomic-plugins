@@ -28,8 +28,6 @@ export interface PageMarkdown {
   markdown: string;
   /** Blocks that could not be fetched remain as `<unknown>` tags. */
   hasUnknown: boolean;
-  /** Blocks Notion left out and a further read answered. */
-  resolved: number;
   /** Blocks that stay unknown: not shared, or past the per-page cap. */
   unresolved: number;
 }
@@ -64,7 +62,6 @@ export async function readPageMarkdown(
     typeof first.body.markdown === 'string' ? first.body.markdown : '';
   const queue = unknownIds(first.body);
   const seen = new Set<string>();
-  let resolved = 0;
   let unresolved = 0;
 
   while (queue.length) {
@@ -96,14 +93,12 @@ export async function readPageMarkdown(
     });
     // A tag that does not name its block: Notion's own example appends.
     if (!placed) markdown += (markdown.endsWith('\n') ? '\n' : '\n\n') + text;
-    resolved += 1;
     queue.push(...unknownIds(part.body));
   }
 
   return {
     markdown,
     hasUnknown: hasUnknownTag(markdown),
-    resolved,
     unresolved,
   };
 }

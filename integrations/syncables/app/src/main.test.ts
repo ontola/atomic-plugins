@@ -99,6 +99,9 @@ describe('syncStore', () => {
     expect(execution).toHaveBeenCalledWith('start', {
       request: { full: true },
     });
+    // As long as the sync's own lease: renewed while it runs.
+    expect(await account.background?.claim()).toBe(true);
+    expect(execution).toHaveBeenCalledWith('claim', { ttlMs: 90_000 });
 
     // A collection's own sync stays in the frame.
     const collection = syncStore(host({ execution }));

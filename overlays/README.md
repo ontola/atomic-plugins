@@ -1920,11 +1920,9 @@ candidate explicitly and using a reader supporting the incomplete marker.
 
 ## Notion, the whole workspace (2026-12-22)
 
-`catalog/2026-12-22-notion-complete.json` is
-`2026-11-20-reference-links.json` with only the Notion entry changed, and
-`catalog/2026-12-22-storage-metadata-notion-complete.json` the same change on
-`2026-11-16-storage-metadata.json`, for a proxy that is still on that line.
-Both compose the same Notion document. Its overlays, all on the OAD at
+`catalog/2026-12-22-storage-metadata-notion-complete.json` is
+`2026-11-16-storage-metadata.json` with only the Notion entry changed. Its
+overlays, all on the OAD at
 `0c8e2296…`, in order: `auth`, `identity` (`GET /users/me` names the account: the bot user's
 id, labelled with the workspace name; without it an account cannot be added),
 `pagination-v3`, and
@@ -1965,7 +1963,7 @@ formula and rollup objects): the spec gives a member's type and where its
 value is, and a consumer converts. The Syncables plugin's Notion module does
 (`integrations/syncables/app/src/notion/`).
 
-`tests/test_notion_complete.py` composes both catalogs, checks that each
+`tests/test_notion_complete.py` composes it, checks that it
 differs from its base in the Notion overlays only, validates the runtime
 schema, and compares the composition with the fixture the plugin's tests
 read. Evidence is Notion's reference; no provider was called.
@@ -1974,8 +1972,8 @@ The proxy needs a release after 0.4.3 for any of this: Notion's OAD declares
 every request body by reference, and up to 0.4.3 the proxy refused each
 request with a body to such an operation (`invalid catalog document`), the
 search and the data source query included. `integration-proxy`'s
-`notion_complete_catalog_allows_content_users_and_page_writes` loads both
-catalogs and checks the operations a workspace sync calls, the required
+`notion_complete_catalog_allows_content_users_and_page_writes` loads the
+catalog and checks the operations a workspace sync calls, the required
 `markdown_version=v2`, and the bodies.
 
 The generator pin in `scripts/syncables-schema/generate.mjs` stays on

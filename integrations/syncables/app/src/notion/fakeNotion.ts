@@ -216,6 +216,7 @@ export function fakeNotion(options: { now?: () => number } = {}) {
     ) {
       const id = decodeURIComponent(match[1]!);
       const since = body?.filter?.last_edited_time?.on_or_after;
+      const made = body?.filter?.created_time?.on_or_after;
 
       return {
         status: 200,
@@ -224,7 +225,8 @@ export function fakeNotion(options: { now?: () => number } = {}) {
             page =>
               page.parent?.data_source_id === id &&
               live(page) &&
-              (!since || page.last_edited_time >= since),
+              (!since || page.last_edited_time >= since) &&
+              (!made || page.created_time >= made),
           ),
           body,
         ),

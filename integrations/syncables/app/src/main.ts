@@ -40,6 +40,7 @@ import {
   type ContextStore,
   type SavedFilter,
 } from './context.js';
+import { LEASE_MS } from './lease.js';
 import { nextRuleRun, readSyncableRuleStatus, sameSubject } from './rules.js';
 import { syncablesSchema } from './syncablesTerms.js';
 
@@ -307,7 +308,7 @@ function backgroundControl(
     start: full => execution('start', { request: { full } }),
     // A host that cannot say (a drive no server hosts) runs nothing itself.
     claim: () =>
-      execution('claim', { ttlMs: 600_000 }).then(
+      execution('claim', { ttlMs: LEASE_MS }).then(
         state => state.claimed !== false,
         () => true,
       ),

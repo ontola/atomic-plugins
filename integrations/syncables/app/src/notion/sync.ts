@@ -10,24 +10,28 @@
  * 2. **Data sources.** Each one is its own Atomic table, with a Class and one
  *    Property per column, keyed by the column's stable id
  *    (`runtimeTables.ts`, `lens.ts`).
- * 3. **Edits made in Atomic** go to Notion first: a changed cell as
- *    `PATCH /pages/{id}`, a new row as `POST /pages`, a changed body as
- *    `PATCH /pages/{id}/markdown`. Each is checked against a fresh read of
- *    the page (the catalog's `readVerify` write precondition): what Notion
- *    changed since the last sync is never overwritten, and is reported as a
- *    conflict that Notion wins.
+ * 3. **Edits made in Atomic** go to Notion first: a new row as `POST /pages`,
+ *    a changed cell as `PATCH /pages/{id}`, a changed body as
+ *    `PATCH /pages/{id}/markdown`. Each follows a fresh read of the page
+ *    (the catalog's `readVerify` write precondition).
  * 4. **Rows.** Every page of each data source (later runs: the pages edited
  *    since the last run), read by the Syncables reader, which interprets
  *    the page's properties against its data source (Runtime Schemas).
  * 5. **Pages outside data sources** into a Pages folder, a page under its
  *    parent page.
- * 6. **Relations** between rows, once every row exists.
+ * 6. **Relations** between rows, once every row exists: first the ones made
+ *    in Atomic that waited for a new row's page, then the ones from Notion.
  * 7. **Content.** A page's Markdown becomes the row's document body, with
  *    its Notion-hosted files copied into Atomic; fetched again only when
  *    the page's `last_edited_time` changed.
  *
- * It takes a store and a context, and renders nothing: the view's frame runs
- * it today, and a background runner can call the same function later.
+ * Per cell three values are compared (`applyPage`): what the row holds, what
+ * the last sync left there, and what Notion holds. Changed only in Atomic, it
+ * stays until Notion has it; changed in both, Notion wins and the run says so.
+ *
+ * It takes a store and a context, and renders nothing: the account's page
+ * runs it in its frame, and `background.ts` on the server. One run of an
+ * account at a time (`lease.ts`).
  * Every provider call goes through `store.proxy.request`, paced to Notion's
  * documented 3 requests a second, and waits out a 429's `Retry-After`.
  *
@@ -42,7 +46,6 @@ import {
   readSelection,
   resolveEntityIdentity,
   runtimeSchemasOf,
-  type EntityObservation,
   type OpenApiDocument,
   type QuerySelection,
   type RuntimeSchema,
@@ -54,6 +57,7 @@ import {
   type SyncablePrincipal,
 } from '../builtinSyncIdentity.js';
 import type { HostResource, WorkspaceStore } from '../hostTypes.js';
+import { SyncBusyError, takeLease, type Lease } from '../lease.js';
 import {
   atomic,
   createNodes,
@@ -95,9 +99,9 @@ export interface WorkspaceSyncContext {
   subject: string;
   platform: string;
   proxyOrigin: string;
-  principal: SyncablePrincipal;
+  principal?: SyncablePrincipal;
   connectionId?: string;
-  document: OpenApiDocument;
+  document?: OpenApiDocument;
   querySelection?: QuerySelection;
   /** The published Syncables terms (`syncablesTerms.ts`). */
   schema: {
@@ -114,6 +118,10 @@ export interface WorkspaceSyncOptions {
   /** The least time between two provider requests. Notion: 3 a second. */
   minIntervalMs?: number;
   onProgress?: (message: string) => void;
+  /** Who runs this: the same for every slice of a runner. Default: this call. */
+  owner?: string;
+  /** The host's claim on the account, asked again while the run goes on. */
+  claim?: () => Promise<boolean>;
   /**
    * Unix milliseconds. The run stops cleanly once this has passed, between
    * two pages, and reports `more`; the next run goes on where it stopped.
@@ -150,22 +158,11 @@ interface RowState {
   dataSource?: string;
   /** The page's `last_edited_time` when its properties were last read. */
   edited?: string;
-  /** What the sync last wrote to each Property; a cell that differs was edited in Atomic. */
+  /** What the sync last left in each Property; a cell that differs was edited in Atomic. */
   baseline: Record<string, unknown>;
-  /** Column ids whose value Markdown cannot hold in full: never written back. */
-  lossy?: string[];
-  /** Relation columns Notion cut at 25 values: never written back. */
-  truncated?: string[];
-  body?: {
-    /** `last_edited_time` of the content the row holds. */
-    edited: string;
-    /** Fingerprint of the body as Atomic gave it back after the sync set it. */
-    hash: string;
-    /** Whether an edit of the body may replace the page's content in Notion. */
-    pushable: boolean;
-    /** Why not. */
-    reason?: string;
-  };
+  /** Notion's own value, where the host gives it back differently. */
+  given?: Record<string, unknown>;
+  body?: BodyState;
   /** Files already copied into Atomic: stable URL to File subject. */
   files?: Record<string, string>;
   /** The page could not be read on its own (not shared any more). */
@@ -180,6 +177,37 @@ interface RowState {
   bodyFailed?: string;
   /** When to try that content again, and how often it has failed. */
   bodyRetry?: { at: number; tries: number };
+}
+
+interface BodyState {
+  /** The page's `last_edited_time` when its content was last read. */
+  edited: string;
+  /** Fingerprint of the body as Atomic gave it back after the sync set it. */
+  hash: string;
+  /** Fingerprint of Notion's Markdown as last read. Without it, nothing is sent. */
+  remote?: string;
+  /**
+   * When to read the content once more: `last_edited_time` is rounded to the
+   * minute, so content read in that minute may have changed after the read.
+   */
+  recheckAt?: number;
+  /** Whether an edit of the body may replace the page's content in Notion. */
+  pushable: boolean;
+  /** Why not. */
+  reason?: string;
+}
+
+/**
+ * On a row a person added, in the place of its state: a page for it was asked
+ * for, and whether Notion made it is not known yet.
+ */
+interface Creating {
+  since: string;
+  title: string;
+  /** What was sent: the baseline, once the page is found. */
+  baseline: Record<string, unknown>;
+  /** Fingerprints of the content, as Atomic holds it and as Notion was sent it. */
+  body?: { hash: string; print: string };
 }
 
 interface TableState {
@@ -210,6 +238,8 @@ interface TableProgress {
   skip?: number;
   /** The listing reached its end. */
   listed?: true;
+  /** A page was not saved: `since` stays, so the next run reads it again. */
+  failed?: true;
   /** Which rows the listing has shown so far, of a listing of every page. */
   seen?: PackedSeen;
 }
@@ -261,11 +291,47 @@ function unpackSeen(
  * The row's content is older than its properties, and reading it has not
  * failed, or failed long enough ago to try again.
  */
-const bodyDue = (state: RowState, at: number): boolean =>
+const bodyDue = (state: RowState, at: number, retry = false): boolean =>
   !!state.edited &&
   !state.unavailable &&
-  state.body?.edited !== state.edited &&
-  (state.bodyFailed !== state.edited || at >= (state.bodyRetry?.at ?? 0));
+  (state.body?.edited !== state.edited ||
+    !state.body.remote ||
+    at >= (state.body.recheckAt ?? Infinity)) &&
+  (retry ||
+    state.bodyFailed !== state.edited ||
+    at >= (state.bodyRetry?.at ?? 0));
+
+/** `last_edited_time` is rounded to the minute, so a run reads a little further back. */
+const OVERLAP = 2 * 60 * 1000;
+
+/** The body, known to be what Notion held at `readAt`. */
+function bodyAt(body: BodyState, edited: string, readAt: number): BodyState {
+  const settled = Date.parse(edited) + OVERLAP;
+  const next = { ...body, edited };
+  if (readAt < settled) next.recheckAt = settled;
+  else delete next.recheckAt;
+
+  return next;
+}
+
+/** Notion's Markdown to compare later: a hosted file's URL is signed anew per read. */
+const markdownPrint = (markdown: string): string =>
+  sourceConfigFingerprint(
+    normalizeMarkdown(
+      rewriteUrls(
+        markdown,
+        new Map(fileUrls(markdown).map(url => [url, url.split('?')[0]!])),
+      ),
+    ),
+  );
+
+/**
+ * How far before `Creating.since` a page may say it was made: the minute it
+ * is rounded to, and clocks that differ.
+ */
+const CREATED_MARGIN = 10 * 60 * 1000;
+/** Not found this soon after it was asked for, a page may still turn up. */
+const CREATE_WAIT = 2 * 60 * 1000;
 
 /** A content read that failed is tried again after this long, doubling up to a day. */
 const BODY_RETRY = 15 * 60 * 1000;
@@ -280,8 +346,6 @@ const DAY = 24 * 60 * 60 * 1000;
 const LISTING_ORDER = {
   sorts: [{ timestamp: 'created_time', direction: 'ascending' }],
 };
-/** `last_edited_time` is rounded to the minute, so a run reads a little further back. */
-const OVERLAP = 2 * 60 * 1000;
 /** The most pages one run reads on their own to learn why a query no longer lists them. */
 const MAX_ABSENCE_CHECKS = 50;
 const JSON_DATATYPE = 'https://atomicdata.dev/datatypes/json';
@@ -291,8 +355,35 @@ const USERS = 'users';
 const messageOf = (error: unknown): string =>
   String((error as { message?: unknown } | null)?.message ?? error);
 
+/** The host's code for a call that failed, such as `rate-limited`. */
+const codeOf = (error: unknown): unknown =>
+  (error as { code?: unknown } | null)?.code;
+
 const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value ? value : undefined;
+
+/** Nothing in it, however the host says so. */
+const blank = (value: unknown): boolean =>
+  value === undefined ||
+  value === null ||
+  value === '' ||
+  (Array.isArray(value) && !value.length);
+
+type Column = BoundColumn<NotionColumn>;
+
+/** Whether two values of a column are the same to a person. */
+function alike(column: Column, left: unknown, right: unknown): boolean {
+  const plain = (value: unknown) =>
+    column.spec.kind === 'boolean'
+      ? value === true
+      : column.property === atomic.name
+        ? (text(value) ?? 'Untitled')
+        : blank(value)
+          ? undefined
+          : value;
+
+  return same(plain(left), plain(right));
+}
 
 const trashed = (page: Json): boolean =>
   page.in_trash === true || page.archived === true;
@@ -329,6 +420,11 @@ export async function syncNotionWorkspace(
   context: WorkspaceSyncContext,
   options: WorkspaceSyncOptions = {},
 ): Promise<WorkspaceSyncSummary> {
+  const { principal: account, document: catalog } = context;
+  if (!account || account.kind === 'public')
+    throw new Error('Connect an account to sync its workspace');
+  if (!catalog)
+    throw new Error('The integration API description is unavailable');
   const now = options.now ?? (() => Date.now());
   const sleep =
     options.sleep ??
@@ -348,16 +444,17 @@ export async function syncNotionWorkspace(
   const scope = {
     proxyOrigin: context.proxyOrigin,
     platform: context.platform,
-    principal: context.principal,
+    principal: account,
   };
+  const statusProperty = term('syncable-mirror-status');
+  let lease: Lease | undefined;
   const nodes = createNodes(store, {
     ...scope,
     sourceKeyProperty: term('syncable-source-key'),
     nodeKindProperty: term('syncable-node-kind'),
+    beforeWrite: async () => lease?.tick(),
   });
-  const document = prepareDocument(
-    structuredClone(context.document) as unknown as Json,
-  );
+  const document = prepareDocument(structuredClone(catalog) as unknown as Json);
   const base = new URL(
     (document.servers as unknown as { url: string }[])[0]!.url,
   ).pathname.replace(/\/$/, '');
@@ -410,16 +507,11 @@ export async function syncNotionWorkspace(
    * (`rate-limited`): not a failure of the page at hand. Thrown on, so the
    * run stops where it is and goes on from there next time.
    */
-  const spent = (error: unknown): boolean =>
-    isPlainObject(error) || error instanceof Error
-      ? (error as { code?: unknown }).code === 'rate-limited'
-      : false;
+  const spent = (error: unknown): boolean => codeOf(error) === 'rate-limited';
 
-  const isConflict = (error: unknown): boolean =>
-    error instanceof Error && (error as { code?: unknown }).code === 'conflict';
-
-  const unlessSpent = (error: unknown) => {
-    if (spent(error)) throw error;
+  /** Rethrows what ends the run: a spent budget, or an account that was taken over. */
+  const unlessOver = (error: unknown) => {
+    if (spent(error) || error instanceof SyncBusyError) throw error;
   };
 
   const conflict = (message: string) => {
@@ -443,7 +535,8 @@ export async function syncNotionWorkspace(
     headers: Record<string, string>;
     body: unknown;
   }> {
-    for (let attempt = 0; ; attempt++) {
+    for (let tries = 0; ; tries++) {
+      await lease?.tick(tries > 0);
       const wait = last + interval - now();
       if (wait > 0) await sleep(wait);
       last = now();
@@ -455,11 +548,13 @@ export async function syncNotionWorkspace(
         query: args.query ?? {},
         ...(args.body !== undefined ? { body: JSON.stringify(args.body) } : {}),
       });
-      if (response.status !== 429 || attempt >= 3) return response;
+      if (response.status !== 429 || tries >= 3) return response;
       const header = Object.entries(response.headers ?? {}).find(
         ([name]) => name.toLowerCase() === 'retry-after',
       )?.[1];
       const seconds = Number(header);
+      // The wait may be longer than a lease has left.
+      await lease?.tick(true);
       // "at most 60 seconds" (Notion request limits); never wait longer.
       await sleep(
         Math.min(60, Number.isFinite(seconds) && seconds > 0 ? seconds : 1) *
@@ -505,6 +600,8 @@ export async function syncNotionWorkspace(
     requests: number;
     /** Set when the listing goes on after this window: Notion's cursor. */
     next?: string;
+    /** Notion's last answer. */
+    status?: number;
   }
 
   /**
@@ -531,6 +628,7 @@ export async function syncNotionWorkspace(
             }
           : call,
       );
+      paging.status = response.status;
       if (sent < paging.requests || response.status !== 200) return response;
       const answer: unknown = JSON.parse(response.body);
       if (
@@ -564,7 +662,7 @@ export async function syncNotionWorkspace(
     if (body) {
       // A filtered query is this run's own read: the same collection with
       // more fixed body fields. The reader pages and interprets it as usual.
-      const copy = structuredClone(context.document) as unknown as Json;
+      const copy = structuredClone(catalog) as unknown as Json;
       const definition = (
         (((copy.components as Json).crudResources as Json)[resource] as Json)
           .collections as Json
@@ -596,6 +694,24 @@ export async function syncNotionWorkspace(
     );
   }
 
+  // ---- The account is this run's from here on ----
+
+  try {
+    lease = await takeLease(store, {
+      subject: context.subject,
+      statusProperty,
+      owner: options.owner ?? `run:${started}:${Math.random()}`,
+      now,
+      sleep,
+      claim: options.claim,
+    });
+  } catch (error) {
+    if (!spent(error)) throw error;
+    summary.more = true;
+
+    return summary;
+  }
+
   // ---- State kept in the drive ----
 
   const stateProperty = (
@@ -624,6 +740,14 @@ export async function syncNotionWorkspace(
       value.v === 1 &&
       typeof value.page === 'string'
       ? (structuredClone(value) as unknown as RowState)
+      : undefined;
+  };
+
+  const creatingOf = (row: HostResource): Creating | undefined => {
+    const value = row.get(stateProperty);
+
+    return isPlainObject(value) && isPlainObject(value.creating)
+      ? (value.creating as unknown as Creating)
       : undefined;
   };
 
@@ -743,12 +867,7 @@ export async function syncNotionWorkspace(
 
     // People already in the drive, for a row that names one not listed now.
     const table = await people();
-
-    for (const row of await nodes.children(table.table.subject)) {
-      const key = nodes.keyOf(row);
-      if (!key) continue;
-      nodes.remember([row]);
-    }
+    nodes.remember(await nodes.children(table.table.subject));
   }
 
   // ---- Files ----
@@ -762,6 +881,7 @@ export async function syncNotionWorkspace(
     if (!store.files?.importFromUrl) return undefined;
 
     try {
+      await lease?.tick();
       const { subject } = await store.files.importFromUrl({
         url: file.url,
         parent,
@@ -771,7 +891,7 @@ export async function syncNotionWorkspace(
 
       return subject;
     } catch (error) {
-      unlessSpent(error);
+      unlessOver(error);
       warn(`A file could not be copied into Atomic: ${messageOf(error)}`);
 
       return undefined;
@@ -783,38 +903,45 @@ export async function syncNotionWorkspace(
   interface Target {
     /** The Notion data source; absent for pages outside one. */
     dataSource?: string;
-    columns: Map<string, BoundColumn<NotionColumn>>;
+    columns: Map<string, Column>;
     rowClasses: string[];
     /** Where a new row goes. */
     parent: string;
+    /** A page's column values by column id. */
+    interpret: (page: Json) => { values: Record<string, unknown> };
   }
 
-  /** Relation cells that name a page without a row yet. */
   /** When this run began: the start of its first part, if a deadline cut it. */
   let runStarted = started;
-  const pendingRelations: {
-    row: HostResource;
-    property: string;
-    pages: string[];
-  }[] = [];
+  /** Relation cells that name a page without a row yet: page, Property, pages. */
+  const pendingRelations = new Map<string, Map<string, string[]>>();
+  /** Rows with a link made in Atomic to a row Notion has no page for yet. */
+  const waitingLinks = new Map<string, Target>();
   /** Pages whose content this run should look at. */
-  const bodyQueue = new Map<string, { row: HostResource; edited: string }>();
+  const bodyQueue = new Set<string>();
+  /** The host lets this run only read Notion: edits wait for one that may write. */
+  let readOnly = false;
+  let waiting = 0;
 
   /** Atomic's value for one column, from the lens's neutral value. */
   async function atomicValue(
-    column: BoundColumn<NotionColumn>,
+    column: Column,
     value: unknown,
     row: { subject?: string; files: Record<string, string> },
     page: Json,
-    later: (pages: string[]) => void,
+    /** Atomic cannot hold all of it yet: an option or a page it does not know. */
+    partial: () => void,
   ): Promise<unknown> {
     const spec = column.spec;
 
     if (spec.kind === 'select' || spec.kind === 'multiSelect')
       return (value as string[]).flatMap(option => {
         const tag = column.tagByOption?.get(option);
-        if (!tag)
+
+        if (!tag) {
+          partial();
           warn(`An option of "${spec.name}" is not in its data source.`);
+        }
 
         return tag ? [tag] : [];
       });
@@ -840,15 +967,12 @@ export async function syncNotionWorkspace(
 
     if (spec.target?.kind === 'page') {
       const subjects: string[] = [];
-      const missing: string[] = [];
 
       for (const id of value as string[]) {
         const target = await findRow(id);
         if (target) subjects.push(target.subject);
-        else missing.push(id);
+        else partial();
       }
-
-      if (missing.length) later(value as string[]);
 
       return subjects;
     }
@@ -877,89 +1001,217 @@ export async function syncNotionWorkspace(
     return value;
   }
 
+  /** What Notion holds in some columns, as Atomic would hold it. */
+  interface Remote {
+    /** By Property; absent when empty. */
+    values: Map<string, unknown>;
+    /** Columns whose value has more in Notion than Atomic shows. */
+    lossy: Set<string>;
+    /** Columns with an option or a page Atomic does not know (yet). */
+    partial: Set<string>;
+    /** The pages of a relation in `partial`, by Property. */
+    links: Record<string, string[]>;
+  }
+
+  async function remoteValues(
+    target: Target,
+    columns: Column[],
+    page: Json,
+    row: { subject?: string; files: Record<string, string> },
+  ): Promise<Remote> {
+    const read = readValues(
+      columns.map(column => column.spec),
+      target.interpret(page),
+      page,
+    );
+    const remote: Remote = {
+      values: new Map(),
+      lossy: new Set([...read.lossy, ...read.truncated]),
+      partial: new Set(),
+      links: {},
+    };
+    if (read.truncated.length)
+      warn(
+        'A relation with more than 25 pages was cut by Notion; such a cell is not written back.',
+      );
+
+    for (const column of columns) {
+      const { id, target: points } = column.spec;
+      const neutral = read.values[id];
+      if (neutral === undefined) continue;
+      const value = await atomicValue(column, neutral, row, page, () => {
+        remote.partial.add(id);
+        if (points?.kind === 'page')
+          remote.links[column.property] = neutral as string[];
+      });
+      if (!blank(value)) remote.values.set(column.property, value);
+    }
+
+    return remote;
+  }
+
+  /** The columns of each Notion value: a date and its end are one. */
+  const cellsOf = (target: Target): Column[][] =>
+    [...target.columns.values()]
+      .filter(column => !column.spec.endOf)
+      .map(column =>
+        [column, target.columns.get(endColumn(column.spec.id))].filter(
+          (item): item is Column => !!item,
+        ),
+      );
+
+  const isEdited = (
+    cell: Column[],
+    row: HostResource,
+    baseline: Record<string, unknown>,
+  ): boolean =>
+    cell.some(
+      part => !alike(part, row.get(part.property), baseline[part.property]),
+    );
+
   /**
-   * Writes one page as its row: every column from Notion's current values,
-   * and the state the next run compares against.
+   * Whose value a cell gets, from what it holds, what the last sync left
+   * there and what Notion holds. `atomic`: the edit stays, with its old
+   * baseline, until Notion has it. `refused`: an edit that can never be sent.
+   * With `sent`, Notion has just taken those values.
+   */
+  function weigh(
+    cell: Column[],
+    row: HostResource,
+    state: RowState | undefined,
+    remote: Remote,
+    sent?: Record<string, unknown>,
+  ): 'notion' | 'atomic' | 'conflict' | 'refused' {
+    const { spec, property } = cell[0]!;
+    const taken = !!sent && property in sent;
+    const baseline = taken ? sent : state?.baseline;
+    const partial = remote.partial.has(spec.id);
+    const agree = cell.every(part =>
+      alike(part, row.get(part.property), remote.values.get(part.property)),
+    );
+    if (agree) return 'notion';
+    // Nothing known of an earlier sync: whatever stands there may be an edit.
+    const edited = baseline
+      ? isEdited(cell, row, baseline)
+      : cell.some(part => !blank(row.get(part.property)));
+    if (!edited) return taken && partial ? 'atomic' : 'notion';
+    if (taken) return 'atomic';
+    if (!spec.writable || partial || remote.lossy.has(spec.id))
+      return 'refused';
+    const changed =
+      !baseline ||
+      cell.some(part => {
+        const value = remote.values.get(part.property);
+        const given = state?.given?.[part.property];
+
+        return (
+          !alike(part, value, baseline[part.property]) &&
+          !(given !== undefined && same(value, given))
+        );
+      });
+
+    return changed ? 'conflict' : 'atomic';
+  }
+
+  /**
+   * Writes one page as its row, and the state the next run compares against.
+   * The one place that decides between an edit in Atomic and one in Notion.
    */
   async function applyPage(
     target: Target,
     page: Json,
-    members: { values: Record<string, unknown> },
-    how: { existing?: HostResource; parent?: string; counted?: boolean } = {},
-  ): Promise<HostResource | undefined> {
+    how: {
+      existing?: HostResource;
+      parent?: string;
+      /** What Notion has just been sent, by Property. */
+      sent?: Record<string, unknown>;
+      counted?: boolean;
+    } = {},
+  ): Promise<void> {
     const id = String(page.id);
-    let row = how.existing ?? (await findRow(id));
+    const known = how.existing ?? (await findRow(id));
 
     if (trashed(page)) {
-      if (row) await removeRow(row, id);
+      if (known) await removeRow(known, id);
 
-      return undefined;
+      return;
     }
 
-    const state: RowState = {
-      ...(row ? rowState(row) : undefined),
-      v: 1,
-      page: id,
-      baseline: {},
-    };
+    // As it is now: someone may have typed in it since this run read it.
+    let row = known && (await store.getResource(known.subject));
+    const before = row && rowState(row);
+    const state: RowState = { ...before, v: 1, page: id, baseline: {} };
     if (target.dataSource) state.dataSource = target.dataSource;
     else delete state.dataSource;
     delete state.unavailable;
+    delete state.given;
+    delete state.links;
     const files = { ...state.files };
-    const columns = [...target.columns.values()];
-    const read = readValues(
-      columns.map(column => column.spec),
-      members,
+    const remote = await remoteValues(
+      target,
+      [...target.columns.values()],
       page,
+      { subject: row?.subject, files },
     );
     const values: Record<string, unknown> = {};
     const cleared: string[] = [];
-    const relations: { property: string; pages: string[] }[] = [];
-    let needsFiles = false;
+    const taken: string[] = [];
+    const given: Record<string, unknown> = {};
+    const links: Record<string, string[]> = {};
+    const name = text(row?.get(atomic.name)) ?? id;
 
-    for (const column of columns) {
-      const neutral = read.values[column.spec.id];
-      if (column.spec.kind === 'files' && neutral !== undefined && !row)
-        needsFiles = true;
-      const value =
-        neutral === undefined
-          ? undefined
-          : await atomicValue(
-              column,
-              neutral,
-              { subject: row?.subject, files },
-              page,
-              pages => relations.push({ property: column.property, pages }),
-            );
-      const empty =
-        value === undefined || (Array.isArray(value) && !value.length);
+    for (const cell of cellsOf(target)) {
+      const verdict = row
+        ? weigh(cell, row, before, remote, how.sent)
+        : 'notion';
+      const { spec } = cell[0]!;
+      const label = `"${spec.name}" of "${name}"`;
+      if (verdict === 'conflict')
+        conflict(
+          `${label} changed in both Atomic and Notion; Notion's value was kept.`,
+        );
+      if (verdict === 'refused')
+        warn(
+          `${label} was edited in Atomic but ${
+            spec.writable
+              ? 'holds more in Notion than Atomic can show'
+              : 'cannot be set in Notion'
+          }; it was not sent, and Notion's value was put back.`,
+        );
 
-      if (column.property === atomic.name) {
-        values[atomic.name] = text(value) ?? 'Untitled';
-        continue;
+      for (const { property } of cell) {
+        const value = remote.values.get(property);
+
+        if (verdict === 'atomic') {
+          const baseline = !(how.sent && property in how.sent)
+            ? before?.baseline[property]
+            : remote.partial.has(spec.id)
+              ? how.sent[property]
+              : value;
+          if (baseline !== undefined) state.baseline[property] = baseline;
+          if (before?.given?.[property] !== undefined)
+            given[property] = before.given[property];
+          continue;
+        }
+
+        taken.push(property);
+        if (property === atomic.name)
+          values[property] = text(value) ?? 'Untitled';
+        else if (value === undefined) cleared.push(property);
+        else values[property] = value;
+        if (remote.links[property]) links[property] = remote.links[property];
       }
-
-      if (empty) cleared.push(column.property);
-      else values[column.property] = value;
     }
 
     const edited = text(page.last_edited_time);
     if (edited) state.edited = edited;
-    if (relations.length)
-      state.links = Object.fromEntries(
-        relations.map(relation => [relation.property, relation.pages]),
-      );
-    else delete state.links;
-    if (read.lossy.length) state.lossy = read.lossy;
-    else delete state.lossy;
-    if (read.truncated.length) {
-      state.truncated = read.truncated;
-      warn(
-        'A relation with more than 25 pages was cut by Notion; such a cell is not written back.',
-      );
-    } else delete state.truncated;
+    if (Object.keys(links).length) state.links = links;
     if (Object.keys(files).length) state.files = files;
-    const parent = how.parent ?? target.parent;
+    const parent =
+      how.parent ??
+      // A page outside a data source stays where it was put.
+      (target.dataSource ? undefined : text(row?.get(atomic.parent))) ??
+      target.parent;
     const own = {
       [term('syncable-source-key')]: pageKey(id),
       [term('syncable-node-kind')]: 'record',
@@ -979,8 +1231,10 @@ export async function syncNotionWorkspace(
       noteRow(id, row);
 
       // Files hang under the row, so they follow its creation.
-      if (needsFiles)
-        return applyPage(target, page, members, {
+      if (
+        [...target.columns.values()].some(({ spec }) => spec.kind === 'files')
+      )
+        return applyPage(target, page, {
           existing: row,
           parent,
           counted: true,
@@ -992,7 +1246,6 @@ export async function syncNotionWorkspace(
         !target.rowClasses.every(
           subject => Array.isArray(classes) && classes.includes(subject),
         );
-      const before = rowState(row);
       const changed = await nodes.patch(
         row,
         {
@@ -1006,32 +1259,28 @@ export async function syncNotionWorkspace(
       );
 
       // The baseline is what the row holds now, as the host gives it back.
-      for (const column of columns) {
-        const held = row.get(column.property);
-        if (held !== undefined) state.baseline[column.property] = held;
+      for (const property of taken) {
+        const held = row.get(property);
+        if (held === undefined) continue;
+        state.baseline[property] = held;
+        if (values[property] !== undefined && !same(held, values[property]))
+          given[property] = values[property];
       }
+
+      if (Object.keys(given).length) state.given = given;
 
       if (!same(before, state))
         await nodes.patch(row, { [stateProperty]: state });
-      if (!before) nodes.remember([row]);
+      nodes.remember([row]);
       // A freshly created row comes back here once, for its files.
       if (!how.counted) summary[changed ? 'changed' : 'unchanged'] += 1;
       noteRow(id, row);
     }
 
-    for (const relation of relations)
-      pendingRelations.push({ row, ...relation });
-    const held = rowState(row);
-    if (
-      edited &&
-      held?.body?.edited !== edited &&
-      (summary.full ||
-        held?.bodyFailed !== edited ||
-        now() >= (held.bodyRetry?.at ?? 0))
-    )
-      bodyQueue.set(id, { row, edited });
-
-    return row;
+    pendingRelations.delete(id);
+    if (state.links)
+      pendingRelations.set(id, new Map(Object.entries(state.links)));
+    if (bodyDue(state, now(), summary.full)) bodyQueue.add(id);
   }
 
   async function removeRow(row: HostResource, id: string) {
@@ -1047,6 +1296,7 @@ export async function syncNotionWorkspace(
       return;
     }
 
+    await lease?.tick();
     await row.destroy();
     nodes.forget(pageKey(id));
     summary.removed += 1;
@@ -1056,33 +1306,7 @@ export async function syncNotionWorkspace(
     page: Json,
     derived: Parameters<typeof readRuntimeMembers>[1],
   ) => readRuntimeMembers(runtime!, derived, page);
-  /** A page's column values by column id, for the table the page is in. */
-  type Interpret = (page: Json) => { values: Record<string, unknown> };
-
   // ---- Edits made in Atomic ----
-
-  /** The cells of a row that differ from what the sync last wrote, by column id. */
-  function editedColumns(target: Target, row: HostResource, state: RowState) {
-    const edited = new Map<string, BoundColumn<NotionColumn>>();
-
-    for (const column of target.columns.values()) {
-      if (!column.spec.writable) continue;
-      const held = row.get(column.property);
-      const baseline = state.baseline[column.property];
-      const blank = (value: unknown) =>
-        value === undefined ||
-        value === null ||
-        value === '' ||
-        (Array.isArray(value) && !value.length);
-      if (blank(held) && blank(baseline)) continue;
-      if (same(held, baseline)) continue;
-      // A date range is one Notion value: an edit of its end is an edit of the date.
-      const id = column.spec.endOf ?? column.spec.id;
-      edited.set(id, target.columns.get(id) ?? column);
-    }
-
-    return edited;
-  }
 
   /** The Notion id of the page or person a referenced row stands for. */
   async function remoteId(
@@ -1115,7 +1339,7 @@ export async function syncNotionWorkspace(
   /** The value a cell now holds, in the terms of a Notion write. */
   async function heldValue(
     target: Target,
-    column: BoundColumn<NotionColumn>,
+    column: Column,
     row: HostResource,
     fresh: Json | undefined,
   ): Promise<WriteValue | undefined> {
@@ -1209,35 +1433,151 @@ export async function syncNotionWorkspace(
   const canReadBody =
     has('/pages/{page_id}/markdown', 'get') && !!store.documents;
 
+  const contentOf = (id: string) =>
+    readPageMarkdown(id, block =>
+      request('GET', `/pages/${encodeURIComponent(block)}/markdown`, {
+        query: { markdown_version: 'v2' },
+      }),
+    );
+
   /**
-   * Sends one row's edits to Notion, each only when Notion still holds what
-   * the sync last read there. Returns the page as Notion has it afterwards,
-   * when it read the page at all.
+   * One attempt to change something in Notion. What fails stays in Atomic as
+   * an edit, so a later run finds and sends it.
+   */
+  async function attempt<T>(
+    what: string,
+    work: () => Promise<T>,
+  ): Promise<T | undefined> {
+    try {
+      return await work();
+    } catch (error) {
+      unlessOver(error);
+
+      if (codeOf(error) === 'needs-approval') {
+        readOnly = true;
+        waiting += 1;
+      } else warn(`${what} could not be sent: ${messageOf(error)}`);
+
+      return undefined;
+    }
+  }
+
+  /**
+   * Replaces a page's content, only when Notion still holds what was last
+   * read of it. Otherwise it is read again, which settles the two versions.
+   * Returns the page as it is afterwards.
+   */
+  async function pushBody(
+    row: HostResource,
+    state: RowState & { body: BodyState },
+    markdown: string,
+    page: Json,
+    name: string,
+  ): Promise<Json> {
+    // The time alone does not say it: Notion rounds it to the minute.
+    const held = await contentOf(state.page);
+
+    if (markdownPrint(held.markdown) !== state.body.remote) {
+      state.body.recheckAt = 0;
+      await nodes.patch(row, { [stateProperty]: state });
+
+      return page;
+    }
+
+    const readAt = now();
+    const response = await request(
+      'PATCH',
+      `/pages/${encodeURIComponent(state.page)}/markdown`,
+      {
+        body: {
+          markdown_version: 'v2',
+          type: 'replace_content',
+          // Never `allow_deleting_content`: Notion then refuses a
+          // replacement that would delete a child page or database.
+          replace_content: { new_str: toNotion(markdown) },
+        },
+      },
+    );
+
+    if (response.status < 200 || response.status >= 300) {
+      warn(
+        `Notion refused the new content of "${name}" (${response.status}): ${errorText(response.body)}`,
+      );
+
+      return page;
+    }
+
+    summary.pushed += 1;
+    const answer = isPlainObject(response.body) ? response.body : {};
+    const after = await freshPage(state.page);
+    if (typeof after !== 'number') page = after;
+    const { remote: _, ...body } = state.body;
+    state.body = bodyAt(
+      {
+        ...body,
+        hash: sourceConfigFingerprint(markdown),
+        // Without a whole answer the content is read again.
+        ...(typeof answer.markdown === 'string' &&
+        answer.truncated !== true &&
+        !hasUnknownTag(answer.markdown)
+          ? { remote: markdownPrint(answer.markdown) }
+          : {}),
+      },
+      text(page.last_edited_time) ?? body.edited,
+      readAt,
+    );
+    await nodes.patch(row, { [stateProperty]: state });
+
+    return page;
+  }
+
+  const linksPages = (column: Column): boolean =>
+    column.spec.target?.kind === 'page';
+
+  /**
+   * Sends one row's edits to Notion and brings the row in step with the page.
+   * Returns the page as Notion has it afterwards, when it read it at all.
+   * `links`: only the relations that waited for another row's page.
    */
   async function pushRow(
     target: Target,
     row: HostResource,
     state: RowState,
-    interpret: Interpret,
+    links = false,
   ): Promise<Json | undefined> {
     const name = text(row.get(atomic.name)) ?? state.page;
-    const edited = canUpdate ? editedColumns(target, row, state) : new Map();
-    let localBody: string | undefined;
-    let bodyEdited = false;
+    const edited = cellsOf(target).filter(
+      cell =>
+        canUpdate &&
+        cell[0]!.spec.writable &&
+        (!links || linksPages(cell[0]!)) &&
+        isEdited(cell, row, state.baseline),
+    );
+    const local =
+      canWriteBody && state.body && !links
+        ? await store.documents!.getMarkdown(row.subject)
+        : undefined;
+    const bodyEdited =
+      local !== undefined &&
+      sourceConfigFingerprint(local) !== state.body!.hash;
+    if (!edited.length && !bodyEdited) return undefined;
 
-    if (canWriteBody && state.body) {
-      localBody = await store.documents!.getMarkdown(row.subject);
-      bodyEdited = sourceConfigFingerprint(localBody) !== state.body.hash;
+    if (readOnly) {
+      waiting += 1;
+
+      return undefined;
     }
 
-    if (!edited.size && !bodyEdited) return undefined;
     // Write Preconditions `readVerify`: read the page just before writing.
     let page = await freshPage(state.page);
 
     if (typeof page === 'number') {
-      conflict(
-        `"${name}" was edited in Atomic but can no longer be read in Notion (${page}); nothing was sent.`,
-      );
+      if (page === 404)
+        conflict(
+          `"${name}" was edited in Atomic but can no longer be read in Notion (404); nothing was sent.`,
+        );
+      else
+        warn(`An edit of "${name}" waits: Notion could not be read (${page}).`);
 
       return undefined;
     }
@@ -1246,237 +1586,278 @@ export async function syncNotionWorkspace(
       conflict(
         `"${name}" was edited in Atomic but is in Notion's trash; nothing was sent.`,
       );
-      await applyPage(target, page, interpret(page), { existing: row });
+      await applyPage(target, page, { existing: row });
 
       return page;
     }
 
     if (bodyEdited && state.body) {
-      if (text(page.last_edited_time) !== state.body.edited)
-        conflict(
-          `The content of "${name}" changed in both Atomic and Notion; Notion's version was kept.`,
+      if (state.body.pushable)
+        page = await pushBody(
+          row,
+          state as RowState & { body: BodyState },
+          local,
+          page,
+          name,
         );
-      else if (!state.body.pushable)
+      else
         warn(
           `The content of "${name}" was edited in Atomic but is not sent to Notion: ${state.body.reason}.`,
         );
-      else {
-        const response = await request(
-          'PATCH',
-          `/pages/${encodeURIComponent(state.page)}/markdown`,
-          {
-            body: {
-              markdown_version: 'v2',
-              type: 'replace_content',
-              // Never `allow_deleting_content`: Notion then refuses a
-              // replacement that would delete a child page or database.
-              replace_content: { new_str: toNotion(localBody ?? '') },
-            },
-          },
-        );
-
-        if (response.status >= 200 && response.status < 300) {
-          summary.pushed += 1;
-          const after = await freshPage(state.page);
-
-          if (typeof after !== 'number') {
-            state.body = {
-              ...state.body,
-              edited: text(after.last_edited_time) ?? state.body.edited,
-              hash: sourceConfigFingerprint(localBody),
-            };
-            // The properties were not read again; only the content moved on.
-            await nodes.patch(row, { [stateProperty]: state });
-            page = after;
-          }
-        } else
-          warn(
-            `Notion refused the new content of "${name}" (${response.status}): ${errorText(response.body)}`,
-          );
-      }
     }
 
-    if (edited.size) {
-      const current = readValues(
-        [...target.columns.values()].map(column => column.spec),
-        interpret(page),
-        page,
+    const properties: Json = {};
+    let sent: Record<string, unknown> = {};
+    const remote = await remoteValues(target, edited.flat(), page, {
+      subject: row.subject,
+      files: { ...state.files },
+    });
+
+    for (const cell of edited) {
+      // What else it is, `applyPage` below settles and reports.
+      if (weigh(cell, row, state, remote) !== 'atomic') continue;
+      const column = cell[0]!;
+      const held = await heldValue(target, column, row, page);
+      const value = held && writeValue(column.spec, held);
+
+      if (value) {
+        properties[column.spec.id] = value;
+        for (const part of cell) sent[part.property] = row.get(part.property);
+      } else if (!held && linksPages(column) && !links)
+        waitingLinks.set(state.page, target);
+      else unsendable(column, name);
+    }
+
+    if (Object.keys(properties).length) {
+      const bodyInStep = state.body?.edited === text(page.last_edited_time);
+      const response = await request(
+        'PATCH',
+        `/pages/${encodeURIComponent(state.page)}`,
+        { body: { properties } },
       );
-      const properties: Json = {};
 
-      for (const [id, column] of edited) {
-        const spec = column.spec;
-        const label = `"${spec.name}" of "${name}"`;
-        // Compare in the form it is read: Notion's value now, as Atomic
-        // would hold it, against what the sync last wrote.
-        const scratch = { subject: row.subject, files: { ...state.files } };
-        const involved = [column, target.columns.get(endColumn(id))].filter(
-          (item): item is BoundColumn<NotionColumn> => !!item,
+      if (
+        response.status >= 200 &&
+        response.status < 300 &&
+        isPlainObject(response.body)
+      ) {
+        summary.pushed += 1;
+        page = response.body;
+        const moved = text(page.last_edited_time);
+
+        // The write moved `last_edited_time`; the content did not change.
+        if (state.body && bodyInStep && moved) {
+          state.body = bodyAt(state.body, moved, now());
+          await nodes.patch(row, { [stateProperty]: state });
+        }
+      } else {
+        sent = {};
+        warn(
+          `Notion refused an edit of "${name}" (${response.status}): ${errorText(response.body)}. It stays in Atomic and is sent again on the next sync.`,
         );
-        let remoteChanged = false;
-
-        for (const part of involved) {
-          const neutral = current.values[part.spec.id];
-          const remote =
-            neutral === undefined
-              ? undefined
-              : await atomicValue(
-                  part,
-                  neutral,
-                  scratch,
-                  page,
-                  () => undefined,
-                );
-          const baseline = state.baseline[part.property];
-          const blank = (value: unknown) =>
-            value === undefined || (Array.isArray(value) && !value.length);
-          const title = part.property === atomic.name;
-          if (
-            !(blank(remote) && blank(baseline)) &&
-            !same(title ? (remote ?? 'Untitled') : remote, baseline)
-          )
-            remoteChanged = true;
-        }
-
-        if (remoteChanged) {
-          conflict(
-            `${label} changed in both Atomic and Notion; Notion's value was kept.`,
-          );
-          continue;
-        }
-
-        if (state.lossy?.includes(id) || state.truncated?.includes(id)) {
-          warn(
-            `${label} was edited in Atomic but holds more in Notion than Atomic can show; it was not sent.`,
-          );
-          continue;
-        }
-
-        const held = await heldValue(target, column, row, page);
-        const value = held && writeValue(spec, held);
-
-        if (!value) {
-          warn(
-            `${label} was edited in Atomic to a value Notion cannot take; it was not sent.`,
-          );
-          continue;
-        }
-
-        properties[id] = value;
-      }
-
-      if (Object.keys(properties).length) {
-        const bodyInStep =
-          !!state.body && state.body.edited === text(page.last_edited_time);
-        const response = await request(
-          'PATCH',
-          `/pages/${encodeURIComponent(state.page)}`,
-          { body: { properties } },
-        );
-
-        if (
-          response.status >= 200 &&
-          response.status < 300 &&
-          isPlainObject(response.body)
-        ) {
-          summary.pushed += 1;
-          page = response.body;
-
-          // The write moved `last_edited_time`; the content did not change.
-          if (bodyInStep && text(page.last_edited_time)) {
-            state.body = {
-              ...state.body!,
-              edited: String(page.last_edited_time),
-            };
-            await nodes.patch(row, { [stateProperty]: state });
-          }
-        } else
-          warn(
-            `Notion refused an edit of "${name}" (${response.status}): ${errorText(response.body)}`,
-          );
       }
     }
 
-    // Whatever was sent or held back, the row ends as Notion has the page.
-    await applyPage(target, page, interpret(page), { existing: row });
+    await applyPage(target, page, { existing: row, sent });
 
     return page;
   }
 
-  /** A row a person added to the table in Atomic: a new page in the data source. */
-  async function createPage(
+  const unsendable = (column: Column, name: string) =>
+    warn(
+      `"${column.spec.name}" of "${name}" was edited in Atomic to a value Notion ${
+        linksPages(column)
+          ? 'does not have: a row that is not in Notion'
+          : 'cannot take'
+      }. It stays in Atomic and was not sent.`,
+    );
+
+  /** Whether a page can be the one that was asked for. */
+  const isMade = (creating: Creating, page: Json): boolean =>
+    pageTitle(page).trim() === creating.title.trim() &&
+    Date.parse(String(page.created_time)) >=
+      Date.parse(creating.since) - CREATED_MARGIN;
+
+  /** Pages of the data source that can be the one asked for and are no row yet. */
+  async function madeSince(target: Target, creating: Creating) {
+    const result = await readAll(
+      'pages',
+      'page',
+      { data_source_id: target.dataSource! },
+      {
+        ...LISTING_ORDER,
+        filter: {
+          timestamp: 'created_time',
+          created_time: {
+            on_or_after: new Date(
+              Date.parse(creating.since) - CREATED_MARGIN,
+            ).toISOString(),
+          },
+        },
+      },
+    );
+    if (!result.complete)
+      throw new Error(
+        `whether Notion already has it is not known (${result.errors.join('; ') || 'incomplete'})`,
+      );
+    const found: Json[] = [];
+    for (const { raw } of result.observations)
+      if (isMade(creating, raw) && !(await findRow(String(raw.id))))
+        found.push(raw);
+
+    return found;
+  }
+
+  /** The page a person's row became, with `creating` as it was sent. */
+  async function bindPage(
     target: Target,
     row: HostResource,
-    interpret: Interpret,
+    page: Json,
+    creating: Creating,
+    fresh: boolean,
   ) {
-    const properties: Json = {};
+    summary.pushed += 1;
+    const id = String(page.id);
+    const edited = text(page.last_edited_time);
+    const readAt = now();
+    const state: RowState = { v: 1, page: id, baseline: creating.baseline };
+    if (edited && creating.body)
+      state.body = { edited, hash: creating.body.hash, pushable: true };
+    // First the identity, so that a failure after this never makes a second page.
+    await nodes.patch(row, {
+      [term('syncable-source-key')]: pageKey(id),
+      [stateProperty]: state,
+    });
+    nodes.remember([row]);
+    noteRow(id, row);
 
-    for (const column of target.columns.values()) {
-      const spec = column.spec;
-      if (!spec.writable || spec.endOf) continue;
-      const held = await heldValue(target, column, row, undefined);
-      if (!held) continue;
-      if (held.kind === 'text' && held.value === undefined) continue;
-      if (held.kind === 'number' && held.value === undefined) continue;
-      if (held.kind === 'date' && held.start === undefined) continue;
+    if (edited && state.body && canReadBody) {
+      const content = await contentOf(id).catch(unlessOver);
+      const print = content && markdownPrint(content.markdown);
+
+      // Found later, it may have been edited since: then it is read as such.
+      if (print && (fresh || print === creating.body!.print)) {
+        state.body = bodyAt({ ...state.body, remote: print }, edited, readAt);
+        await nodes.patch(row, { [stateProperty]: state });
+      }
+    }
+
+    waitingLinks.set(id, target);
+    await applyPage(target, page, {
+      existing: row,
+      ...(fresh ? { sent: creating.baseline } : {}),
+    });
+  }
+
+  /** A row a person added to the table in Atomic: a new page in the data source. */
+  async function createPage(target: Target, row: HostResource) {
+    const name = text(row.get(atomic.name)) ?? 'Untitled';
+    const asked = creatingOf(row);
+
+    if (asked) {
+      const found = await madeSince(target, asked);
+
+      if (found.length > 1) {
+        warn(
+          `More than one new page in Notion can be the row "${name}", so none was linked to it. Delete the row here, or rename the pages that are not it in Notion.`,
+        );
+
+        return;
+      }
+
+      if (found[0]) return bindPage(target, row, found[0], asked, false);
+
+      if (now() - Date.parse(asked.since) < CREATE_WAIT) {
+        warn(
+          `Notion did not say whether it made a page for the row "${name}"; a later sync looks again.`,
+        );
+
+        return;
+      }
+    }
+
+    if (readOnly) {
+      waiting += 1;
+
+      return;
+    }
+
+    const properties: Json = {};
+    const baseline: Record<string, unknown> = {};
+
+    for (const cell of cellsOf(target)) {
+      const column = cell[0]!;
       if (
-        (held.kind === 'options' || held.kind === 'ids') &&
-        !held.value.length
+        !column.spec.writable ||
+        cell.every(part => alike(part, row.get(part.property), undefined))
       )
         continue;
-      if (held.kind === 'boolean' && !held.value) continue;
-      const value = writeValue(spec, held);
-      if (value) properties[spec.id] = value;
+      const held = await heldValue(target, column, row, undefined);
+      const value = held && writeValue(column.spec, held);
+
+      if (value) {
+        properties[column.spec.id] = value;
+        for (const part of cell)
+          baseline[part.property] = row.get(part.property);
+      } else if (held || !linksPages(column)) unsendable(column, name);
+      // A link to a row without a page follows once both have one.
     }
 
     const body =
       canWriteBody && store.documents
         ? await store.documents.getMarkdown(row.subject).catch(() => '')
         : '';
-    const response = await request('POST', '/pages', {
-      body: {
-        parent: { type: 'data_source_id', data_source_id: target.dataSource },
-        properties,
-        ...(body.trim()
-          ? { markdown: toNotion(body), markdown_version: 'v2' }
-          : {}),
-      },
-    });
-
-    if (
-      response.status < 200 ||
-      response.status >= 300 ||
-      !isPlainObject(response.body) ||
-      typeof response.body.id !== 'string'
-    ) {
-      warn(
-        `Notion refused the new row "${text(row.get(atomic.name)) ?? 'Untitled'}" (${response.status}): ${errorText(response.body)}`,
-      );
-
-      return;
-    }
-
-    const page = response.body;
-    summary.pushed += 1;
-    const edited = text(page.last_edited_time);
-    const state: RowState = {
-      v: 1,
-      page: String(page.id),
-      baseline: {},
-      ...(edited && store.documents
+    const creating: Creating = {
+      since: new Date(now()).toISOString(),
+      title: text(row.get(atomic.name)) ?? '',
+      baseline,
+      ...(store.documents
         ? {
             body: {
-              edited,
               hash: sourceConfigFingerprint(body),
-              pushable: true,
+              print: markdownPrint(toNotion(body)),
             },
           }
         : {}),
     };
-    // First the identity, so that a failure after this never makes a second page.
-    await nodes.adopt(row, pageKey(String(page.id)));
-    await nodes.patch(row, { [stateProperty]: state });
-    await applyPage(target, page, interpret(page), { existing: row });
+    // Before the request, so that a lost answer never leads to a second page.
+    await nodes.patch(row, { [stateProperty]: { v: 1, creating } });
+    const notMade = () => nodes.patch(row, {}, [stateProperty]);
+    let response: Awaited<ReturnType<typeof request>>;
+
+    try {
+      response = await request('POST', '/pages', {
+        body: {
+          parent: { type: 'data_source_id', data_source_id: target.dataSource },
+          properties,
+          ...(body.trim()
+            ? { markdown: toNotion(body), markdown_version: 'v2' }
+            : {}),
+        },
+      });
+    } catch (error) {
+      if (codeOf(error) === 'needs-approval') await notMade();
+      throw error;
+    }
+
+    const { status, body: page } = response;
+
+    if (
+      status >= 200 &&
+      status < 300 &&
+      isPlainObject(page) &&
+      typeof page.id === 'string'
+    )
+      return bindPage(target, row, page, creating, true);
+
+    const refused =
+      status >= 400 && status < 500 && ![408, 409, 429].includes(status);
+    if (refused) await notMade();
+    warn(
+      refused
+        ? `Notion refused the new row "${name}" (${status}): ${errorText(page)}`
+        : `Notion did not say whether it made a page for the row "${name}" (${status}); a later sync looks again.`,
+    );
   }
 
   const errorText = (body: unknown): string =>
@@ -1536,6 +1917,7 @@ export async function syncNotionWorkspace(
       // class, so the document class leads: opening a row shows its content.
       rowClasses: [atomic.document, table.rowClass, recordClass],
       parent: table.table.subject,
+      interpret: page => members(page, derived),
     });
 
     // Everything the table holds: rows of earlier runs, and rows a person added.
@@ -1552,10 +1934,12 @@ export async function syncNotionWorkspace(
         noteRow(known.page, row);
         synced.push({ row, page: known.page });
         // Work an earlier run left: it stopped at its deadline, or failed.
-        for (const [property, pages] of Object.entries(known.links ?? {}))
-          pendingRelations.push({ row, property, pages });
-        if (bodyDue(known, started))
-          bodyQueue.set(known.page, { row, edited: known.edited! });
+        if (known.links)
+          pendingRelations.set(
+            known.page,
+            new Map(Object.entries(known.links)),
+          );
+        if (bodyDue(known, started)) bodyQueue.add(known.page);
       } else if (!nodes.keyOf(row)) local.push(row);
     }
 
@@ -1617,6 +2001,21 @@ export async function syncNotionWorkspace(
     // result. Looking for them reads every row's content, so a large table
     // does it over several calls, row after row in a fixed order.
     if (reading.pushed !== true) {
+      // New rows before edited ones, whose links may point at them.
+      if (canCreate)
+        for (const row of local) {
+          if (cut()) {
+            await keep();
+
+            return;
+          }
+
+          await attempt(
+            `The new row "${text(row.get(atomic.name)) ?? 'Untitled'}"`,
+            () => createPage(target(), row),
+          );
+        }
+
       const ordered = [...synced].sort((a, b) =>
         a.row.subject < b.row.subject ? -1 : 1,
       );
@@ -1633,37 +2032,20 @@ export async function syncNotionWorkspace(
 
         const known = rowState(row);
         if (!known) continue;
-
-        try {
-          await pushRow(target(), row, known, page => members(page, derived));
-        } catch (error) {
-          unlessSpent(error);
-          warn(
-            `An edit of "${text(row.get(atomic.name)) ?? known.page}" could not be sent: ${messageOf(error)}`,
-          );
-        }
-
+        await attempt(
+          `An edit of "${text(row.get(atomic.name)) ?? known.page}"`,
+          () => pushRow(target(), row, known),
+        );
         reading.pushed = row.subject;
       }
 
-      if (canCreate)
-        for (const row of local) {
-          if (cut()) {
-            await keep();
-
-            return;
-          }
-
-          try {
-            await createPage(target(), row, page => members(page, derived));
-          } catch (error) {
-            unlessSpent(error);
-            warn(`A new row could not be sent to Notion: ${messageOf(error)}`);
-          }
-        }
-
       reading.pushed = true;
     }
+
+    /** Pages asked for whose answer was lost: not to be imported beside their row. */
+    const unanswered = local
+      .map(creatingOf)
+      .filter((creating): creating is Creating => !!creating);
 
     // The listing, a window at a time: its pages are applied and the cursor
     // is kept before the next window is asked for, so a table of any size
@@ -1704,36 +2086,30 @@ export async function syncNotionWorkspace(
           `${title} was not read to its end: ${result.errors.join('; ') || 'incomplete'}`,
         );
 
-        // A cursor Notion no longer takes: the listing starts again.
-        if (reading.cursor) {
+        // A cursor Notion no longer takes: the listing starts again. After
+        // any other failure the next run goes on where this one is.
+        if (reading.cursor && paging.status === 400) {
           delete reading.cursor;
           delete reading.skip;
           seen = reading.since === undefined ? new Set() : undefined;
-          await keep();
         }
+
+        await keep();
 
         return;
       }
 
       // A date that became a range needs its end column before the rows.
       const ranges = new Set<string>();
-      const observed: {
-        observation: EntityObservation;
-        values: { values: Record<string, unknown> };
-      }[] = [];
 
-      for (const observation of result.observations) {
-        const interpreted =
-          observation.runtime && !observation.runtime.noClass
-            ? observation.runtime
-            : members(observation.raw, derived);
-        observed.push({ observation, values: interpreted });
+      for (const { raw } of result.observations) {
+        const { values } = members(raw, derived);
         for (const spec of specs)
           if (
             spec.type === 'date' &&
             !spec.endOf &&
-            isPlainObject(interpreted.values[spec.id]) &&
-            text((interpreted.values[spec.id] as Json).end)
+            isPlainObject(values[spec.id]) &&
+            text((values[spec.id] as Json).end)
           )
             ranges.add(endColumn(spec.id));
       }
@@ -1743,8 +2119,7 @@ export async function syncNotionWorkspace(
         tables.set(id, table);
       }
 
-      for (const [index, { observation, values }] of observed.entries()) {
-        const page = observation.raw;
+      for (const [index, { raw: page }] of result.observations.entries()) {
         const applied = index < (reading.skip ?? 0);
 
         // Stopped between two pages. The next call asks for this window
@@ -1761,10 +2136,19 @@ export async function syncNotionWorkspace(
         listedHere.add(page.id);
         if (applied) continue;
 
+        if (
+          unanswered.some(creating => isMade(creating, page)) &&
+          !(await findRow(page.id))
+        ) {
+          reading.failed = true;
+          continue;
+        }
+
         try {
-          await applyPage(target(), page, values);
+          await applyPage(target(), page);
         } catch (error) {
-          unlessSpent(error);
+          unlessOver(error);
+          reading.failed = true;
           summary.incomplete = true;
           warn(
             `"${pageTitle(page) || page.id}" could not be saved: ${messageOf(error)}`,
@@ -1793,9 +2177,9 @@ export async function syncNotionWorkspace(
 
       for (const { row, page: pageId } of synced) {
         if (seen.has(pageId) || gone.has(pageId)) continue;
-        if (rows.get(pageId) !== row) continue;
-        const known = rowState(row);
-        if (!known) continue;
+        const current = rows.get(pageId);
+        const known = current && rowState(current);
+        if (current?.subject !== row.subject || !known) continue;
 
         if (cut()) {
           await keep();
@@ -1813,17 +2197,27 @@ export async function syncNotionWorkspace(
         const page = await freshPage(known.page);
 
         if (typeof page === 'number') {
-          if (!known.unavailable)
-            await nodes.patch(row, {
-              [stateProperty]: { ...known, unavailable: true },
-            });
           // Not asked again by a later call of this run.
           seen.add(pageId);
+
+          if (page !== 404) {
+            reading.failed = true;
+            summary.incomplete = true;
+            warn(
+              `Some rows of ${title} could not be checked in Notion (${page}); the next sync looks again.`,
+            );
+            continue;
+          }
+
+          if (!known.unavailable)
+            await nodes.patch(current, {
+              [stateProperty]: { ...known, unavailable: true },
+            });
           warn(
             `Some rows of ${title} are no longer shared with this connection; they stay in Atomic as they were.`,
           );
         } else if (trashed(page)) {
-          await removeRow(row, known.page);
+          await removeRow(current, known.page);
           gone.add(pageId);
         } else seen.add(pageId);
         // Otherwise it moved to another data source, whose own read places it.
@@ -1833,8 +2227,11 @@ export async function syncNotionWorkspace(
     await nodes.patch(table.table, {
       [stateProperty]: {
         v: 1,
-        since: reading.began,
-        lastFull: reading.since === undefined ? reading.began : state.lastFull,
+        since: reading.failed ? state.since : reading.began,
+        lastFull:
+          reading.since === undefined && !reading.failed
+            ? reading.began
+            : state.lastFull,
         done: run,
       } satisfies TableState,
     });
@@ -1842,11 +2239,10 @@ export async function syncNotionWorkspace(
 
   // ---- Pages outside data sources ----
 
-  const titleColumn: BoundColumn<NotionColumn> = {
+  const titleColumn: Column = {
     spec: {
       id: 'title',
       name: 'Title',
-      key: 'title',
       type: 'title',
       kind: 'name',
       writable: true,
@@ -1883,6 +2279,7 @@ export async function syncNotionWorkspace(
       columns: new Map([['title', titleColumn]]),
       rowClasses: [atomic.document, recordClass],
       parent: folder.subject,
+      interpret: titleMembers,
     };
     // Search lists rows of data sources too; those belong to their table.
     const pages = new Map<string, Json>();
@@ -1903,16 +2300,11 @@ export async function syncNotionWorkspace(
       const known = row ? rowState(row) : undefined;
       if (!row || !known || trashed(page)) continue;
 
-      try {
-        // Search answered before the write: go on with the page as it is now.
-        const fresh = await pushRow(target, row, known, titleMembers);
-        if (fresh) pages.set(id, fresh);
-      } catch (error) {
-        unlessSpent(error);
-        warn(
-          `An edit of "${pageTitle(page) || id}" could not be sent: ${messageOf(error)}`,
-        );
-      }
+      // Search answered before the write: go on with the page as it is now.
+      const fresh = await attempt(`An edit of "${pageTitle(page) || id}"`, () =>
+        pushRow(target, row, known),
+      );
+      if (fresh) pages.set(id, fresh);
     }
 
     // A page under its parent page: parents first, whatever order search gave.
@@ -1931,11 +2323,11 @@ export async function syncNotionWorkspace(
       const parentRow = parentId ? await findRow(parentId) : undefined;
 
       try {
-        await applyPage(target, page, titleMembers(page), {
+        await applyPage(target, page, {
           parent: parentRow?.subject ?? folder.subject,
         });
       } catch (error) {
-        unlessSpent(error);
+        unlessOver(error);
         summary.incomplete = true;
         warn(
           `"${pageTitle(page) || id}" could not be saved: ${messageOf(error)}`,
@@ -1965,39 +2357,58 @@ export async function syncNotionWorkspace(
     // one that is still to come. The cells are in each row's state.
     if (summary.more) return;
 
-    for (const pending of pendingRelations) {
+    for (const [id, target] of waitingLinks) {
       if (cut()) return;
-      const subjects: string[] = [];
-      let missing = 0;
+      const row = rows.get(id);
+      const known = row && rowState(row);
+      if (known)
+        await attempt(`A link of "${text(row.get(atomic.name)) ?? id}"`, () =>
+          pushRow(target, row, known, true),
+        );
+    }
 
-      for (const id of pending.pages) {
-        const target = await findRow(id);
-        if (target) subjects.push(target.subject);
-        else missing += 1;
+    for (const [id, links] of pendingRelations) {
+      if (cut()) return;
+      const held = rows.get(id);
+      if (!held) continue;
+      const row = await store.getResource(held.subject);
+      const state = rowState(row);
+      if (!state) continue;
+      const values: Record<string, unknown> = {};
+
+      for (const [property, pages] of links) {
+        const subjects: string[] = [];
+
+        for (const page of pages) {
+          const target = await findRow(page);
+          if (target) subjects.push(target.subject);
+          else
+            warn(
+              'Some related pages are not shared with this connection; those links are left out, and such a cell is not written back.',
+            );
+        }
+
+        if (
+          !same(row.get(property) ?? [], state.baseline[property] ?? []) &&
+          !same(row.get(property), subjects)
+        )
+          conflict(
+            `A relation of "${text(row.get(atomic.name)) ?? id}" changed in both Atomic and Notion; Notion's value was kept.`,
+          );
+        values[property] = subjects;
       }
 
-      if (missing)
-        warn(
-          'Some related pages are not shared with this connection; those links are left out.',
-        );
-      const state = rowState(pending.row);
-      const linked = same(pending.row.get(pending.property), subjects);
-      // Linked as far as it can be: the cell is no longer waiting.
-      const links = { ...state?.links };
-      delete links[pending.property];
-      const next: RowState | undefined = state && {
-        ...state,
-        ...(linked
-          ? {}
-          : { baseline: { ...state.baseline, [pending.property]: subjects } }),
-        links,
-      };
-      if (next && !Object.keys(links).length) delete next.links;
-      if (linked && (!next || same(state, next))) continue;
-      await nodes.patch(pending.row, {
-        ...(linked ? {} : { [pending.property]: subjects }),
-        ...(next ? { [stateProperty]: next } : {}),
+      // Linked as far as it can be: no cell is waiting any more.
+      delete state.links;
+      await nodes.patch(row, {
+        ...values,
+        [stateProperty]: {
+          ...state,
+          baseline: { ...state.baseline, ...values },
+        },
       });
+      noteRow(id, row);
+      nodes.remember([row]);
     }
 
     // A relation column says which table its cells point into.
@@ -2033,10 +2444,12 @@ export async function syncNotionWorkspace(
 
     let done = 0;
 
-    for (const [id, { row, edited }] of bodyQueue) {
+    for (const id of bodyQueue) {
       if (cut()) return;
-      const state = rowState(row);
-      if (!state) continue;
+      const row = rows.get(id);
+      const state = row && rowState(row);
+      const edited = state?.edited;
+      if (!row || !state || !edited) continue;
       progress(`Reading page content (${++done} of ${bodyQueue.size})…`);
 
       const files = { ...state.files };
@@ -2048,22 +2461,20 @@ export async function syncNotionWorkspace(
           ? await store.documents!.read(row.subject)
           : { markdown: await store.documents!.getMarkdown(row.subject) };
 
-        if (
-          state.body
-            ? sourceConfigFingerprint(held.markdown) !== state.body.hash
-            : held.markdown.trim()
-        )
-          conflict(
-            `The content of "${text(row.get(atomic.name)) ?? id}" changed in both Atomic and Notion; Notion's version was kept.`,
-          );
-
-        const read = await readPageMarkdown(id, block =>
-          request('GET', `/pages/${encodeURIComponent(block)}/markdown`, {
-            query: { markdown_version: 'v2' },
-          }),
-        );
+        const readAt = now();
+        const read = await contentOf(id);
+        const remote = markdownPrint(read.markdown);
         delete state.bodyFailed;
         delete state.bodyRetry;
+
+        // Only the page's properties changed, or nothing did: an edit made in
+        // Atomic stays, to be sent.
+        if (state.body?.remote === remote) {
+          state.body = bodyAt(state.body, edited, readAt);
+          await nodes.patch(row, { [stateProperty]: state });
+          continue;
+        }
+
         const replacements = new Map<string, string>();
         let hosted = 0;
 
@@ -2092,14 +2503,25 @@ export async function syncNotionWorkspace(
           forAtomic(rewriteUrls(read.markdown, replacements)),
         );
 
+        if (
+          (state.body
+            ? sourceConfigFingerprint(held.markdown) !== state.body.hash
+            : held.markdown.trim()) &&
+          normalizeMarkdown(held.markdown) !== normalizeMarkdown(markdown)
+        )
+          conflict(
+            `The content of "${text(row.get(atomic.name)) ?? id}" changed in both Atomic and Notion; Notion's version was kept.`,
+          );
+
         try {
+          await lease?.tick();
           await store.documents!.setMarkdown(
             row.subject,
             markdown,
             'version' in held ? { ifVersion: held.version } : undefined,
           );
         } catch (error) {
-          if (!isConflict(error)) throw error;
+          if (codeOf(error) !== 'conflict') throw error;
           // Someone typed in the page while Notion was read. Their text
           // stays, and the state is left as it was: the next run sees the
           // body as an edit made in Atomic and reads this page again.
@@ -2129,16 +2551,23 @@ export async function syncNotionWorkspace(
           [stateProperty]: {
             ...state,
             ...(Object.keys(files).length ? { files } : {}),
-            body: {
+            body: bodyAt(
+              {
+                edited,
+                hash: sourceConfigFingerprint(back),
+                remote,
+                pushable: !reason,
+                ...(reason ? { reason } : {}),
+              },
               edited,
-              hash: sourceConfigFingerprint(back),
-              pushable: !reason,
-              ...(reason ? { reason } : {}),
-            },
+              readAt,
+            ),
           } satisfies RowState,
         });
         summary.bodies += 1;
       } catch (error) {
+        if (error instanceof SyncBusyError) throw error;
+
         if (spent(error)) {
           // The files copied so far are kept, so a page with more files
           // than one run may copy still gets there.
@@ -2185,9 +2614,8 @@ export async function syncNotionWorkspace(
   // ---- The run ----
 
   const principal = await store.getResource(context.subject);
-  const statusProperty = term('syncable-mirror-status');
   const previous = principal.get(statusProperty);
-  const before = isPlainObject(previous) ? previous : {};
+  const { lease: _, ...before } = isPlainObject(previous) ? previous : {};
   const lastFull = Date.parse(String(before.lastFull ?? ''));
   // A run that stopped at its deadline goes on as the run it was.
   const resumed = before.more === true;
@@ -2199,6 +2627,8 @@ export async function syncNotionWorkspace(
   summary.full = full;
   const earlier = Date.parse(String(before.runStart ?? ''));
   runStarted = resumed && Number.isFinite(earlier) ? earlier : started;
+  // What an earlier slice could not read still misses from this run.
+  if (resumed && before.incomplete === true) summary.incomplete = true;
 
   try {
     await syncUsers();
@@ -2220,7 +2650,7 @@ export async function syncNotionWorkspace(
       try {
         await syncDataSource(observation.raw, full);
       } catch (error) {
-        unlessSpent(error);
+        unlessOver(error);
         summary.incomplete = true;
         warn(
           `${dataSourceTitle(observation.raw) || 'A data source'} could not be synced: ${messageOf(error)}`,
@@ -2232,10 +2662,17 @@ export async function syncNotionWorkspace(
     progress('Linking related rows…');
     await resolveRelations();
     await syncBodies();
+    if (waiting)
+      warn(
+        `Edits made in Atomic wait to be sent (${waiting}): this sync may only read Notion. Sync from the account's page to send them.`,
+      );
     summary.error = null;
     if (!summary.incomplete && !summary.more)
       summary.lastSuccess = new Date(now()).toISOString();
   } catch (error) {
+    // The other run writes the status from here on.
+    if (error instanceof SyncBusyError) throw error;
+
     if (spent(error)) {
       summary.more = true;
       summary.error = null;
@@ -2245,23 +2682,21 @@ export async function syncNotionWorkspace(
     }
   }
 
-  const status = nodes.patch(principal, {
-    [statusProperty]: {
-      ...before,
-      ...summary,
-      more: summary.more === true,
-      runStart: new Date(runStarted).toISOString(),
-      ...(summary.lastSuccess ? {} : { lastSuccess: before.lastSuccess }),
-      lastFull:
-        full && !summary.incomplete && !summary.more
-          ? new Date(runStarted).toISOString()
-          : before.lastFull,
-      rows: rows.size,
-    },
+  const status = lease.release({
+    ...before,
+    ...summary,
+    more: summary.more === true,
+    runStart: new Date(runStarted).toISOString(),
+    ...(summary.lastSuccess ? {} : { lastSuccess: before.lastSuccess }),
+    lastFull:
+      full && !summary.incomplete && !summary.more
+        ? new Date(runStarted).toISOString()
+        : before.lastFull,
+    rows: rows.size,
   });
   // With the write budget spent the status cannot be saved either; the
   // host runs the next slice by itself.
-  await (summary.more ? status.catch(unlessSpent) : status);
+  await (summary.more ? status.catch(unlessOver) : status);
   progress('');
   if (summary.error) throw new Error(summary.error);
 

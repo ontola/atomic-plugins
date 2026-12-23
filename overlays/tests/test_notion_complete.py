@@ -1,8 +1,7 @@
-"""The Notion entry of the 2026-12-22 catalogs composes a whole workspace.
+"""The Notion entry of the 2026-12-22 catalog composes a whole workspace.
 
-`catalog/2026-12-22-notion-complete.json` and
-`catalog/2026-12-22-storage-metadata-notion-complete.json` change only the
-Notion entry of the catalog each is based on. The composed document must
+`catalog/2026-12-22-storage-metadata-notion-complete.json` changes only the
+Notion entry of the catalog it is based on. The composed document must
 describe page properties against their data source (Runtime Schemas), the
 Markdown content endpoints, the users list, pages outside data sources, and
 page writes. The Syncables plugin's tests read the same composition from a
@@ -22,10 +21,8 @@ from generate_identity_catalog_fixtures import ROOT, compose, platform_config
 
 NOTION = "APIs/notion.com/2026-03-11/"
 PIN = "0c8e229623efdcc1d4ab50111d17bcca3214a899"
-CATALOGS = {
-    "catalog/2026-12-22-notion-complete.json": "catalog/2026-11-20-reference-links.json",
-    "catalog/2026-12-22-storage-metadata-notion-complete.json": "catalog/2026-11-16-storage-metadata.json",
-}
+CATALOG = "catalog/2026-12-22-storage-metadata-notion-complete.json"
+BASE = "catalog/2026-11-16-storage-metadata.json"
 OVERLAYS = ["auth", "identity", "pagination-v3", "operations", "crud-causality-v2",
             "completeness-v2", "write-preconditions-v2", "throttling-v3"]
 FIXTURE = ROOT.parent / "integrations/syncables/app/src/fixtures/notion-complete-catalog.json"
@@ -48,30 +45,19 @@ def validator(extension):
 class NotionCompleteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.documents = {}
+        cls.catalog = json.loads((ROOT / CATALOG).read_text())
         with tempfile.TemporaryDirectory() as cache:
-            for name in CATALOGS:
-                catalog = json.loads((ROOT / name).read_text())
-                cls.documents[name], _ = compose("notion", Path(cache), catalog)
-        cls.document = cls.documents["catalog/2026-12-22-notion-complete.json"]
+            cls.document, _ = compose("notion", Path(cache), cls.catalog)
 
-    def test_each_catalog_changes_only_the_notion_overlays(self):
-        for name, base in CATALOGS.items():
-            with self.subTest(catalog=name):
-                catalog = json.loads((ROOT / name).read_text())
-                previous = json.loads((ROOT / base).read_text())
-                notion = platform_config("notion", catalog)
-                prefix = "https://ontola.github.io/atomic-plugins/overlays/" + NOTION
-                self.assertEqual(
-                    notion["overlays"],
-                    [f"{prefix}{kind}-{PIN}-overlay.yaml" for kind in OVERLAYS])
-                restored = copy.deepcopy(catalog)
-                platform_config("notion", restored)["overlays"] = platform_config("notion", previous)["overlays"]
-                self.assertEqual(restored, previous)
-
-    def test_both_catalogs_compose_the_same_notion_document(self):
-        first, second = self.documents.values()
-        self.assertEqual(first, second)
+    def test_the_catalog_changes_only_the_notion_overlays(self):
+        previous = json.loads((ROOT / BASE).read_text())
+        prefix = "https://ontola.github.io/atomic-plugins/overlays/" + NOTION
+        self.assertEqual(
+            platform_config("notion", self.catalog)["overlays"],
+            [f"{prefix}{kind}-{PIN}-overlay.yaml" for kind in OVERLAYS])
+        restored = copy.deepcopy(self.catalog)
+        platform_config("notion", restored)["overlays"] = platform_config("notion", previous)["overlays"]
+        self.assertEqual(restored, previous)
 
     def test_the_plugin_fixture_is_this_composition(self):
         # json round trip: the fixture holds what the proxy would serve.

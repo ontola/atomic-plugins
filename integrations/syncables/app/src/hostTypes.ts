@@ -191,7 +191,7 @@ export interface HostResource {
   destroy?(): Promise<unknown>;
 }
 
-/** What a workspace sync (`workspaceSync.ts`) needs of the host's `store`. */
+/** What a workspace sync (`notion/sync.ts`) needs of the host's `store`. */
 export interface WorkspaceStore {
   query(args: {
     property: string;

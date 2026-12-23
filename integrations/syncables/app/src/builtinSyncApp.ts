@@ -27,7 +27,6 @@ import {
   type TransportResponse,
 } from 'syncables/browser';
 import {
-  canonicalValue,
   principalIdentity,
   sourceKey,
   sourceConfigFingerprint,
@@ -45,10 +44,13 @@ import {
 } from './builtinSyncFlatState.js';
 import { validateSyncableReferenceEvidence } from './builtinSyncReferenceIdentity.js';
 
+import { leasedUntil, SyncBusyError } from './lease.js';
 import {
-  workspaceSyncFor,
+  supportsNotionWorkspace,
+  syncNotionWorkspace,
   type WorkspaceSyncOptions,
-} from './workspaceSync.js';
+} from './notion/sync.js';
+import { readAllWith, same, saveChanges } from './runtimeTables.js';
 import type {
   ConnectionReference,
   FlatMigrationBlock,
@@ -131,7 +133,10 @@ export interface BackgroundControl {
   enable(): Promise<BackgroundState>;
   disable(): Promise<BackgroundState>;
   start(full: boolean): Promise<BackgroundState>;
-  /** Before a run in this frame: false while the host is running one. */
+  /**
+   * Before a run in this frame, and again while it goes on: false while the
+   * host or another frame has the account.
+   */
   claim(): Promise<boolean>;
   release(): Promise<unknown>;
 }
@@ -245,9 +250,6 @@ const viewClass = 'https://atomicdata.dev/classes/View';
 const tableViews = P + 'table-views';
 const defaultView = P + 'table-default-view';
 const viewKind = P + 'view-kind';
-const same = (left: unknown, right: unknown) =>
-  JSON.stringify(canonicalValue(left)) ===
-  JSON.stringify(canonicalValue(right));
 
 const relatedSelection = (
   navigation: CollectionNavigation,
@@ -363,28 +365,7 @@ export function createSyncApp(
       ...values,
     });
 
-  async function queryAll(args: ResourceQuery) {
-    const subjects: string[] = [];
-
-    for (let page = 0; page < 200; page++) {
-      const chunk = await store.query({ ...args, page, pageSize: 100 });
-      subjects.push(...chunk);
-      if (chunk.length < 100) return [...new Set(subjects)];
-    }
-
-    throw new Error('Atomic query limit reached; cached rows were retained');
-  }
-
-  async function resources(args: ResourceQuery) {
-    const subjects = await queryAll(args);
-    const found: AppResource[] = [];
-    for (let i = 0; i < subjects.length; i += 100)
-      found.push(
-        ...(await store.getMany(subjects.slice(i, i + 100))).filter(readable),
-      );
-
-    return found;
-  }
+  const resources = (args: ResourceQuery) => readAllWith(store, args);
 
   async function withinRoot(subject: string | undefined) {
     const seen = new Set();
@@ -405,15 +386,8 @@ export function createSyncApp(
   ) {
     // A global source lookup never extends this frame's host-selected write scope.
     if (!(await withinRoot(row.subject))) return false;
-    const changed = Object.entries(values).filter(
-      ([key, value]) => value !== undefined && !same(row.get(key), value),
-    );
-    const removed = remove.filter(key => row.get(key) !== undefined);
-    for (const [key, value] of changed) row.set(key, value);
-    for (const key of removed) row.remove(key);
-    if (changed.length || removed.length) await row.save();
 
-    return changed.length > 0 || removed.length > 0;
+    return saveChanges(row, values, remove);
   }
 
   const adoptionMatches = new Map<string, FlatIdentityAlias>();
@@ -1034,7 +1008,10 @@ export function createSyncApp(
   ) {
     // A workspace sync makes this account's tables itself, one per
     // describing object, so the generic one-table-per-resource is left out.
-    if (principal.kind !== 'public' && workspaceSyncFor(context.document))
+    if (
+      principal.kind !== 'public' &&
+      supportsNotionWorkspace(context.document)
+    )
       return [];
     await prepareCollections();
     const created = [];
@@ -1963,23 +1940,19 @@ export function createSyncApp(
     return { connections, authorizationRequired, errors };
   }
 
-  /** The whole account, both ways, when a lens covers this service. */
+  /** The service's name, when one run syncs the whole account, both ways. */
   const workspace = () =>
-    context.kind === 'principal' && context.principal?.kind !== 'public'
-      ? workspaceSyncFor(context.document)
+    context.kind === 'principal' &&
+    context.principal?.kind !== 'public' &&
+    supportsNotionWorkspace(context.document)
+      ? 'Notion'
       : undefined;
-
-  async function syncWorkspace(options?: WorkspaceSyncOptions) {
-    const sync = workspace();
-    if (!sync) throw new Error('This account has no workspace sync');
-
-    return sync.run(store, context, options);
-  }
 
   return {
     refresh,
     workspace,
-    syncWorkspace,
+    syncWorkspace: (options?: WorkspaceSyncOptions) =>
+      syncNotionWorkspace(store, context, options),
     /** Everything directly under this resource. */
     children: () => resources({ property: core.parent, value: root }),
     status,
@@ -2098,6 +2071,8 @@ function rowList(label: string) {
 
 const FOLDER_CLASS = 'https://atomicdata.dev/classes/Folder';
 let workspaceRun: Promise<unknown> | undefined;
+/** This page, as the owner of an account's lease. */
+const PAGE = `page:${Date.now()}:${Math.random()}`;
 
 /** An account's page when one run syncs its whole workspace. */
 async function mountWorkspace({
@@ -2221,56 +2196,59 @@ async function mountWorkspace({
     tables.append(el('h2', 'Tables'), rows);
   };
 
-  /** Follows a background run to its end, then shows what it did. */
-  const watch = () => {
-    if (!background || watching !== undefined) return;
-
+  /** Follows a run that is not this page's to its end, then shows what it did. */
+  const watch = (delay = 1000) => {
     const look = async () => {
-      watching = undefined;
-      if (!root.isConnected) return;
-      const state = await background.state().catch(() => undefined);
+      if (!root.isConnected || workspaceRun) return;
+      const state = await background?.state().catch(() => undefined);
       showBackground(state ?? backgroundState);
-      if (state?.running || state?.queued) watching = setTimeout(look, 2000);
-      else await render();
+      const status = await app.status();
+      const inBackground = !!(state?.running || state?.queued);
+
+      if (inBackground || leasedUntil(status, Date.now())) {
+        progress.textContent = inBackground
+          ? 'A background sync is running; its result shows here when it is done.'
+          : 'Another page is syncing this account; its result shows here when it is done.';
+        watch(2000);
+
+        return;
+      }
+
+      progress.textContent = '';
+      await render();
     };
 
-    watching = setTimeout(look, 1000);
+    clearTimeout(watching);
+    watching = setTimeout(look, delay);
   };
 
-  /** A run in this frame, unless the host is running one or does it itself. */
+  /** A run in this frame, unless the host or another page is running one. */
   const runHere = async (full: boolean) => {
-    // The host decides who runs: never both at once (its `claim`).
-    const claimed = background ? await background.claim() : true;
-
-    if (!claimed) {
-      progress.textContent =
-        'A background sync is running; its result shows here when it is done.';
-      watch();
-
-      return;
-    }
-
-    // A long run keeps its claim; the host lets go of one that is abandoned.
-    const renew = background
-      ? setInterval(() => void background.claim().catch(() => false), 120_000)
-      : undefined;
+    if (background && !(await background.claim())) throw new SyncBusyError();
 
     try {
       await app.syncWorkspace({
         full,
+        owner: PAGE,
+        ...(background ? { claim: () => background.claim() } : {}),
         onProgress: message => {
           progress.textContent = message;
         },
       });
     } finally {
-      clearInterval(renew);
       await background?.release().catch(() => undefined);
     }
   };
 
   const run = (full: boolean) => {
-    // With background sync on, the host runs it: this page only asks.
-    if (background && backgroundState?.enabled && !backgroundState.paused)
+    // With background sync on, the host runs it: this page only asks. Not
+    // when that may only read, because then edits would never be sent.
+    if (
+      background &&
+      backgroundState?.enabled &&
+      !backgroundState.paused &&
+      backgroundState.externalWrites
+    )
       return background.start(full).then(state => {
         showBackground(state);
         watch();
@@ -2281,11 +2259,16 @@ async function mountWorkspace({
       workspaceRun = undefined;
     });
 
-    return workspaceRun.finally(() => {
-      progress.textContent = '';
+    return workspaceRun
+      .finally(() => {
+        progress.textContent = '';
 
-      return render();
-    });
+        return render();
+      })
+      .catch(error => {
+        if (!(error instanceof SyncBusyError)) throw error;
+        watch(0);
+      });
   };
 
   const controls = el('div', undefined, 'controls');
@@ -2313,15 +2296,18 @@ async function mountWorkspace({
   showBackground(undefined);
   await render();
 
-  if (background) {
+  if (background)
     showBackground(await background.state().catch(() => undefined));
-    if (backgroundState?.running || backgroundState?.queued) watch();
-  }
-
   const status = (await app.status()) as Record<string, unknown>;
 
+  if (
+    backgroundState?.running ||
+    backgroundState?.queued ||
+    (!workspaceRun && leasedUntil(status, Date.now()))
+  )
+    watch(0);
   // A new account syncs at once; afterwards a person starts each run.
-  if (typeof status.lastStart !== 'string' && !workspaceRun)
+  else if (typeof status.lastStart !== 'string' && !workspaceRun)
     void run(true).catch(error => {
       report.prepend(el('p', messageOf(error), 'error'));
     });
@@ -2755,7 +2741,7 @@ export async function view({
         root,
         app,
         store,
-        title: workspace.title,
+        title: workspace,
         button,
       });
       root.append(...warnings());

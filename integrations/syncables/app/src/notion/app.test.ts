@@ -2,9 +2,11 @@
 import { readFileSync } from 'node:fs';
 import { URL as NodeURL } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
+import { run as runInBackground } from '../background.js';
 import {
   createSyncApp,
   view,
+  type BackgroundState,
   type SyncAppStore,
   type SyncAppViewContext,
 } from '../builtinSyncApp.js';
@@ -87,9 +89,9 @@ describe('the Notion account page', () => {
 
   it('offers the workspace sync for a connected account only', () => {
     const connected = setup(account);
-    expect(
-      createSyncApp(connected.store, connected.context).workspace()?.title,
-    ).toBe('Notion');
+    expect(createSyncApp(connected.store, connected.context).workspace()).toBe(
+      'Notion',
+    );
     const anonymous = setup({ kind: 'public' });
     expect(
       createSyncApp(anonymous.store, anonymous.context).workspace(),
@@ -130,5 +132,142 @@ describe('the Notion account page', () => {
         drive.one('Books', C + 'Table').subject,
       ),
     );
+  });
+
+  const STATUS = T + 'properties/syncable-mirror-status';
+  const syncNow = (root: HTMLElement) =>
+    [...root.querySelectorAll('button')]
+      .find(button => button.textContent === 'Sync now')!
+      .click();
+
+  /** An account synced before, on a host with background runs. */
+  function withBackground(state: Partial<BackgroundState>, claimed = true) {
+    const made = setup(account);
+    made.drive
+      .get(made.drive.principal)
+      .set(STATUS, { lastStart: '2026-12-01T12:00:00.000Z' });
+    const now = { enabled: true, declared: {}, ...state };
+    const background = {
+      state: vi.fn(async () => now),
+      enable: vi.fn(async () => now),
+      disable: vi.fn(async () => now),
+      start: vi.fn(async () => now),
+      claim: vi.fn(async () => claimed),
+      release: vi.fn(async () => undefined),
+    };
+
+    return {
+      ...made,
+      background,
+      store: { ...made.store, background } as SyncAppStore,
+    };
+  }
+
+  it('syncs in the page when the background may only read, and else asks it', async () => {
+    const reading = withBackground({ externalWrites: false });
+    const root = document.createElement('div');
+    document.body.append(root);
+    await view({ root, store: reading.store });
+    syncNow(root);
+    await vi.waitFor(() => expect(root.textContent).toContain('1 added'), {
+      timeout: 10_000,
+    });
+    expect(reading.background.start).not.toHaveBeenCalled();
+    expect(reading.background.claim).toHaveBeenCalled();
+    expect(reading.background.release).toHaveBeenCalledTimes(1);
+
+    const writing = withBackground({ externalWrites: true });
+    root.replaceChildren();
+    await view({ root, store: writing.store });
+    syncNow(root);
+    await vi.waitFor(() =>
+      expect(writing.background.start).toHaveBeenCalledWith(false),
+    );
+    expect(writing.background.claim).not.toHaveBeenCalled();
+    root.remove();
+  });
+
+  it('says so while another page syncs, and shows what that one did', async () => {
+    const { drive, store, notion } = setup(account);
+    const status = drive.get(drive.principal);
+    status.set(STATUS, {
+      lease: { owner: 'page:other', until: Date.now() + 60_000 },
+    });
+    const root = document.createElement('div');
+    document.body.append(root);
+    await view({ root, store });
+    const line = 'Another page is syncing this account';
+    await vi.waitFor(() => expect(root.textContent).toContain(line));
+    // Asked for by hand it gives the same answer, and no error.
+    syncNow(root);
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(root.textContent).toContain(line);
+    expect(root.querySelector('.error')).toBeNull();
+    expect(notion.calls).toEqual([]);
+
+    status.set(STATUS, {
+      lastStart: '2026-12-01T12:00:00.000Z',
+      lastSuccess: '2026-12-01T12:01:00.000Z',
+      added: 7,
+    });
+    await vi.waitFor(() => expect(root.textContent).toContain('7 added'), {
+      timeout: 5_000,
+    });
+    expect(root.textContent).not.toContain(line);
+    root.remove();
+  });
+
+  it('does not start when the host gave the account to another frame', async () => {
+    const { background, store, notion } = withBackground(
+      { externalWrites: false },
+      false,
+    );
+    const root = document.createElement('div');
+    document.body.append(root);
+    await view({ root, store });
+    syncNow(root);
+    await vi.waitFor(() => expect(background.claim).toHaveBeenCalled());
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(notion.calls).toEqual([]);
+    // The claim is the other frame's: not this one's to give back.
+    expect(background.release).not.toHaveBeenCalled();
+    root.remove();
+  });
+});
+
+describe('a background slice', () => {
+  it('leaves an account alone that a page is syncing', async () => {
+    const { drive, store, notion } = setup(account);
+    const slice = {
+      store: {
+        ...store,
+        proxy: {
+          ...drive.store.proxy,
+          document: async () => ({ text: JSON.stringify(catalog) }),
+        },
+      },
+      target: drive.principal,
+    } as unknown as Parameters<typeof runInBackground>[0];
+    drive.get(drive.principal).set(T + 'properties/syncable-source-config', {
+      version: 2,
+      proxyOrigin: 'https://proxy.example',
+      platform: 'notion',
+      principal: { ...account, namespace: 'https://api.notion.com' },
+      connectionId: 'c'.repeat(43),
+    });
+    const status = drive.get(drive.principal);
+    status.set(T + 'properties/syncable-mirror-status', {
+      lease: { owner: 'page:other', until: Date.now() + 60_000 },
+    });
+
+    expect(await runInBackground(slice)).toEqual({
+      continue: false,
+      status: { busy: true },
+    });
+    expect(notion.calls).toEqual([]);
+    status.set(T + 'properties/syncable-mirror-status', {
+      lease: { owner: 'background', until: Date.now() + 60_000 },
+    });
+    expect((await runInBackground(slice)).status.added).toBe(1);
   });
 });
