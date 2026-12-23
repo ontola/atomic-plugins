@@ -117,11 +117,17 @@ export type {
   CollectionSnapshot,
 } from './read/collections.js';
 export type { RawReadResponse, StoreReadResponse } from './read/responses.js';
+export {
+  deriveRuntimeClass,
+  readRuntimeMembers,
+  runtimeSchemasOf,
+} from './read/runtime-schemas.js';
 export type {
   RuntimeClass,
   RuntimeDescriber,
   RuntimeMembers,
   RuntimeProperty,
+  RuntimeSchema,
 } from './read/runtime-schemas.js';
 export {
   absoluteIri,
@@ -260,6 +266,7 @@ export {
   resolveCollectionNavigation,
   readBoundCollection,
   validateCollectionRead,
+  validateDescriberRead,
   validateCollectionNavigationRead,
   validateCollectionEntryRead,
 } from './read/navigation.js';

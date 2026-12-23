@@ -27,7 +27,6 @@ import {
   type TransportResponse,
 } from 'syncables/browser';
 import {
-  canonicalValue,
   principalIdentity,
   sourceKey,
   sourceConfigFingerprint,
@@ -45,9 +44,18 @@ import {
 } from './builtinSyncFlatState.js';
 import { validateSyncableReferenceEvidence } from './builtinSyncReferenceIdentity.js';
 
+import { leasedUntil, SyncBusyError } from './lease.js';
+import {
+  supportsNotionWorkspace,
+  syncNotionWorkspace,
+  type WorkspaceSyncOptions,
+} from './notion/sync.js';
+import { readAllWith, same, saveChanges } from './runtimeTables.js';
 import type {
   ConnectionReference,
   FlatMigrationBlock,
+  HostDocuments,
+  HostFiles,
   HostRequest,
   SyncAppContext,
   SyncableFlatAdoptionRule,
@@ -90,6 +98,8 @@ interface AppResource {
   remove(property: string): unknown;
   hasClasses(...classes: string[]): boolean;
   save(): Promise<unknown>;
+  /** Feature-detected: a host that lets a frame delete what it may write. */
+  destroy?(): Promise<unknown>;
 }
 
 interface AppResourceFailure {
@@ -103,7 +113,37 @@ interface ExecutionState {
   progress?: { page: number; total?: number };
 }
 
+/** A host's background runner for one account, as the page uses it. */
+export interface BackgroundState {
+  /** The package declares background work and this host can run it. */
+  declared?: unknown;
+  enabled: boolean;
+  running?: boolean;
+  queued?: boolean;
+  lastSucceededAt?: number;
+  lastError?: string;
+  nextRunAt?: number;
+  paused?: string;
+  externalWrites?: boolean;
+}
+
+export interface BackgroundControl {
+  state(): Promise<BackgroundState>;
+  /** Asks the person, in the host's own UI. `enabled` says what they chose. */
+  enable(): Promise<BackgroundState>;
+  disable(): Promise<BackgroundState>;
+  start(full: boolean): Promise<BackgroundState>;
+  /**
+   * Before a run in this frame, and again while it goes on: false while the
+   * host or another frame has the account.
+   */
+  claim(): Promise<boolean>;
+  release(): Promise<unknown>;
+}
+
 export interface SyncAppStore {
+  /** Present on a host with background runs, on an account's page. */
+  background?: BackgroundControl;
   query(
     args: ResourceQuery & Pick<ViewQuery, 'page' | 'pageSize'>,
   ): Promise<string[]>;
@@ -128,7 +168,15 @@ export interface SyncAppStore {
       | { status: 'cancelled' }
     >;
   };
-  ui: { openResource(subject: string): Promise<unknown> };
+  ui: {
+    openResource(subject: string): Promise<unknown>;
+    /** The person's language, where the host says it. */
+    environment?(): Promise<{ locale?: string } | undefined>;
+  };
+  /** Document bodies as Markdown. Feature-detected (a newer atomic-server). */
+  documents?: HostDocuments;
+  /** Copies a file into Atomic. Feature-detected (a newer atomic-server). */
+  files?: HostFiles;
 }
 
 export interface SyncAppViewContext extends SyncAppContext {
@@ -202,9 +250,6 @@ const viewClass = 'https://atomicdata.dev/classes/View';
 const tableViews = P + 'table-views';
 const defaultView = P + 'table-default-view';
 const viewKind = P + 'view-kind';
-const same = (left: unknown, right: unknown) =>
-  JSON.stringify(canonicalValue(left)) ===
-  JSON.stringify(canonicalValue(right));
 
 const relatedSelection = (
   navigation: CollectionNavigation,
@@ -320,28 +365,7 @@ export function createSyncApp(
       ...values,
     });
 
-  async function queryAll(args: ResourceQuery) {
-    const subjects: string[] = [];
-
-    for (let page = 0; page < 200; page++) {
-      const chunk = await store.query({ ...args, page, pageSize: 100 });
-      subjects.push(...chunk);
-      if (chunk.length < 100) return [...new Set(subjects)];
-    }
-
-    throw new Error('Atomic query limit reached; cached rows were retained');
-  }
-
-  async function resources(args: ResourceQuery) {
-    const subjects = await queryAll(args);
-    const found: AppResource[] = [];
-    for (let i = 0; i < subjects.length; i += 100)
-      found.push(
-        ...(await store.getMany(subjects.slice(i, i + 100))).filter(readable),
-      );
-
-    return found;
-  }
+  const resources = (args: ResourceQuery) => readAllWith(store, args);
 
   async function withinRoot(subject: string | undefined) {
     const seen = new Set();
@@ -362,15 +386,8 @@ export function createSyncApp(
   ) {
     // A global source lookup never extends this frame's host-selected write scope.
     if (!(await withinRoot(row.subject))) return false;
-    const changed = Object.entries(values).filter(
-      ([key, value]) => value !== undefined && !same(row.get(key), value),
-    );
-    const removed = remove.filter(key => row.get(key) !== undefined);
-    for (const [key, value] of changed) row.set(key, value);
-    for (const key of removed) row.remove(key);
-    if (changed.length || removed.length) await row.save();
 
-    return changed.length > 0 || removed.length > 0;
+    return saveChanges(row, values, remove);
   }
 
   const adoptionMatches = new Map<string, FlatIdentityAlias>();
@@ -989,6 +1006,13 @@ export function createSyncApp(
     principal: SyncablePrincipal,
     connectionId?: string,
   ) {
+    // A workspace sync makes this account's tables itself, one per
+    // describing object, so the generic one-table-per-resource is left out.
+    if (
+      principal.kind !== 'public' &&
+      supportsNotionWorkspace(context.document)
+    )
+      return [];
     await prepareCollections();
     const created = [];
 
@@ -1916,8 +1940,21 @@ export function createSyncApp(
     return { connections, authorizationRequired, errors };
   }
 
+  /** The service's name, when one run syncs the whole account, both ways. */
+  const workspace = () =>
+    context.kind === 'principal' &&
+    context.principal?.kind !== 'public' &&
+    supportsNotionWorkspace(context.document)
+      ? 'Notion'
+      : undefined;
+
   return {
     refresh,
+    workspace,
+    syncWorkspace: (options?: WorkspaceSyncOptions) =>
+      syncNotionWorkspace(store, context, options),
+    /** Everything directly under this resource. */
+    children: () => resources({ property: core.parent, value: root }),
     status,
     saveStatus,
     openPrincipal,
@@ -1954,6 +1991,326 @@ function el<Tag extends keyof HTMLElementTagNameMap>(
   if (className) node.className = className;
 
   return node;
+}
+
+/**
+ * The page's own rules, on the host's variables (`--t-*`, which the host
+ * puts on `:root` of every frame): a centred column with the padding, width
+ * and headings of an ordinary page. The fallbacks are for a host without them.
+ */
+const VIEW_STYLE = [
+  ':root{font-family:var(--t-font-family,system-ui,sans-serif)}',
+  'body{margin:0;font-size:var(--t-font-size-body,1rem);line-height:1.5;color:var(--t-color-text,inherit)}',
+  '#root{box-sizing:border-box;width:min(100%,var(--t-container-width,40rem));margin:0 auto;padding:var(--t-size-4,1rem) var(--t-size-4,1rem) 6rem}',
+  'h1,h2{font-family:var(--t-font-family-header,inherit);line-height:1.2;margin:0}',
+  'h1{font-size:var(--t-font-size-h1,1.5rem);margin-bottom:var(--t-size-2,.5rem)}',
+  'h2{font-size:1.1rem;margin-top:var(--t-size-6,1.5rem);margin-bottom:var(--t-size-2,.5rem)}',
+  'p{margin:0 0 var(--t-size-3,.75rem)}',
+  'ul{margin:0 0 var(--t-size-3,.75rem);padding-inline-start:1.2rem}',
+  '.controls{display:flex;gap:var(--t-size-2,.5rem);align-items:center;flex-wrap:wrap;margin:var(--t-size-4,1rem) 0}',
+  'button,input:not([type=checkbox]),select{font:inherit;color:inherit;padding:.45rem .9rem;border:1px solid var(--t-color-bg-2,#bbb);border-radius:var(--t-radius,8px)}',
+  'button{cursor:pointer}',
+  'button:hover:not(:disabled){background:var(--t-color-bg-1,transparent)}',
+  'button:disabled{opacity:.55;cursor:default}',
+  'button.primary{border-color:var(--t-color-main,#1b50d8);background:var(--t-color-main,#1b50d8);color:var(--t-color-bg,#fff)}',
+  'button.primary:hover:not(:disabled){background:var(--t-color-main-light,var(--t-color-main,#1b50d8))}',
+  '.rows{display:flex;flex-direction:column;margin:0 0 var(--t-size-4,1rem)}',
+  'button.row{display:block;width:100%;text-align:start;padding:.6rem 0;border:0;border-radius:0;background:none;color:var(--t-color-main,inherit)}',
+  'button.row+button.row{border-top:1px solid var(--t-color-bg-1,#ddd)}',
+  'button.row:hover:not(:disabled){background:none;text-decoration:underline}',
+  '.muted{color:var(--t-color-text-light,#777)}',
+  '.error{color:var(--t-color-alert,#c33)}',
+  'section.error{margin:var(--t-size-4,1rem) 0}',
+  'label{display:flex;gap:var(--t-size-2,.5rem);align-items:center;margin:var(--t-size-2,.5rem) 0}',
+  'input[type=checkbox]{accent-color:var(--t-color-main,auto);inline-size:1rem;block-size:1rem;margin:0}',
+].join('');
+
+type ViewButton = (
+  label: unknown,
+  action: () => unknown,
+  className?: string,
+) => HTMLButtonElement;
+
+/**
+ * Formats a moment the way the person reads dates: in the host's language
+ * when it says one, otherwise the browser's.
+ */
+async function dates(store: SyncAppStore) {
+  const locale = await store.ui
+    .environment?.()
+    .then(environment => environment?.locale)
+    .catch(() => undefined);
+  let format: Intl.DateTimeFormat;
+
+  try {
+    format = new Intl.DateTimeFormat(locale || undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+  } catch {
+    format = new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+  }
+
+  return (at: string | number) => {
+    const date = new Date(at);
+
+    return Number.isNaN(date.getTime()) ? String(at) : format.format(date);
+  };
+}
+
+/** A list of things to open, one plain row each. */
+function rowList(label: string) {
+  const rows = el('nav', undefined, 'rows');
+  rows.setAttribute('aria-label', label);
+
+  return rows;
+}
+
+const FOLDER_CLASS = 'https://atomicdata.dev/classes/Folder';
+let workspaceRun: Promise<unknown> | undefined;
+/** This page, as the owner of an account's lease. */
+const PAGE = `page:${Date.now()}:${Math.random()}`;
+
+/** An account's page when one run syncs its whole workspace. */
+async function mountWorkspace({
+  root,
+  app,
+  store,
+  title,
+  button,
+}: {
+  root: HTMLElement;
+  app: ReturnType<typeof createSyncApp>;
+  store: SyncAppStore;
+  title: string;
+  button: ViewButton;
+}) {
+  const when = await dates(store);
+  root.append(el('h1', `${title} workspace`));
+  root.append(
+    el(
+      'p',
+      store.background
+        ? 'Every database becomes a table, every page a document. Edits made here go back on the next sync.'
+        : 'Every database becomes a table, every page a document. Edits made here go back on the next sync. Syncing runs while this page is open.',
+      'muted',
+    ),
+  );
+  const background = store.background;
+  const keep = el('label', undefined, 'choice');
+  const keepBox = el('input');
+  keepBox.type = 'checkbox';
+  keepBox.setAttribute('data-background-toggle', '');
+  keep.append(keepBox, 'Keep in sync in the background');
+  const keepStatus = el('p', '', 'muted');
+  keepStatus.setAttribute('data-background-status', '');
+  let backgroundState: BackgroundState | undefined;
+  let watching: ReturnType<typeof setTimeout> | undefined;
+
+  const time = (at: unknown) => (typeof at === 'number' ? when(at) : undefined);
+
+  /** The toggle and its line, from the host's state. */
+  const showBackground = (state: BackgroundState | undefined) => {
+    backgroundState = state;
+    keep.hidden = keepStatus.hidden = !state?.declared;
+    if (!state?.declared) return;
+    keepBox.checked = state.enabled;
+    keepBox.disabled = false;
+    keepStatus.className =
+      state.enabled && (state.paused || state.lastError) ? 'error' : 'muted';
+    keepStatus.textContent = !state.enabled
+      ? 'Off: syncing runs while this page is open.'
+      : state.paused
+        ? state.paused
+        : state.lastError
+          ? `The last background sync failed: ${state.lastError}${time(state.nextRunAt) ? ` It tries again at ${time(state.nextRunAt)}.` : ''}`
+          : state.running || state.queued
+            ? 'Syncing in the background…'
+            : [
+                time(state.lastSucceededAt)
+                  ? `Last background sync ${time(state.lastSucceededAt)}.`
+                  : 'On: the first background sync starts soon.',
+                time(state.nextRunAt) ? `Next ${time(state.nextRunAt)}.` : '',
+                state.externalWrites
+                  ? ''
+                  : `Edits made here are sent to ${title} when you sync from this page.`,
+              ]
+                .filter(Boolean)
+                .join(' ');
+  };
+
+  const progress = el('p', '', 'muted');
+  progress.setAttribute('role', 'status');
+  progress.setAttribute('data-workspace-progress', '');
+  const report = el('div');
+  report.setAttribute('data-workspace-report', '');
+  const tables = el('div');
+
+  const list = (heading: string, items: unknown) => {
+    const lines = (Array.isArray(items) ? items : []).filter(
+      (item): item is string => typeof item === 'string',
+    );
+    if (!lines.length) return [];
+    const node = el('ul');
+    for (const line of lines.slice(0, 50)) node.append(el('li', line));
+
+    return [el('h2', heading), node];
+  };
+
+  const render = async () => {
+    const status = (await app.status()) as Record<string, unknown>;
+    report.replaceChildren();
+    if (typeof status.lastSuccess === 'string')
+      report.append(
+        el(
+          'p',
+          `Last synced ${when(status.lastSuccess)}: ${Number(status.added ?? 0)} added, ${Number(status.changed ?? 0)} changed, ${Number(status.removed ?? 0)} removed, ${Number(status.pushed ?? 0)} sent to ${title}.`,
+        ),
+      );
+    else if (!workspaceRun) report.append(el('p', 'Not synced yet.', 'muted'));
+    if (status.incomplete === true)
+      report.append(el('p', 'The last sync did not finish.', 'error'));
+    if (typeof status.error === 'string' && status.error)
+      report.append(el('p', status.error, 'error'));
+    report.append(
+      ...list('Conflicts', status.conflicts),
+      ...list('Notes', status.warnings),
+    );
+    tables.replaceChildren();
+    const children = (await app.children()).filter(
+      row => row.hasClasses(tableClass) || row.hasClasses(FOLDER_CLASS),
+    );
+    if (!children.length) return;
+    const rows = rowList('Tables');
+    for (const row of children)
+      rows.append(
+        button(
+          row.get(core.name),
+          () => store.ui.openResource(row.subject),
+          'row',
+        ),
+      );
+    tables.append(el('h2', 'Tables'), rows);
+  };
+
+  /** Follows a run that is not this page's to its end, then shows what it did. */
+  const watch = (delay = 1000) => {
+    const look = async () => {
+      if (!root.isConnected || workspaceRun) return;
+      const state = await background?.state().catch(() => undefined);
+      showBackground(state ?? backgroundState);
+      const status = await app.status();
+      const inBackground = !!(state?.running || state?.queued);
+
+      if (inBackground || leasedUntil(status, Date.now())) {
+        progress.textContent = inBackground
+          ? 'A background sync is running; its result shows here when it is done.'
+          : 'Another page is syncing this account; its result shows here when it is done.';
+        watch(2000);
+
+        return;
+      }
+
+      progress.textContent = '';
+      await render();
+    };
+
+    clearTimeout(watching);
+    watching = setTimeout(look, delay);
+  };
+
+  /** A run in this frame, unless the host or another page is running one. */
+  const runHere = async (full: boolean) => {
+    if (background && !(await background.claim())) throw new SyncBusyError();
+
+    try {
+      await app.syncWorkspace({
+        full,
+        owner: PAGE,
+        ...(background ? { claim: () => background.claim() } : {}),
+        onProgress: message => {
+          progress.textContent = message;
+        },
+      });
+    } finally {
+      await background?.release().catch(() => undefined);
+    }
+  };
+
+  const run = (full: boolean) => {
+    // With background sync on, the host runs it: this page only asks. Not
+    // when that may only read, because then edits would never be sent.
+    if (
+      background &&
+      backgroundState?.enabled &&
+      !backgroundState.paused &&
+      backgroundState.externalWrites
+    )
+      return background.start(full).then(state => {
+        showBackground(state);
+        watch();
+      });
+
+    // One run at a time, also when the page is rendered again meanwhile.
+    workspaceRun ??= runHere(full).finally(() => {
+      workspaceRun = undefined;
+    });
+
+    return workspaceRun
+      .finally(() => {
+        progress.textContent = '';
+
+        return render();
+      })
+      .catch(error => {
+        if (!(error instanceof SyncBusyError)) throw error;
+        watch(0);
+      });
+  };
+
+  const controls = el('div', undefined, 'controls');
+  controls.append(
+    button('Sync now', () => run(false), 'primary'),
+    button('Full sync', () => run(true)),
+  );
+  keepBox.addEventListener('change', () => {
+    if (!background) return;
+    const on = keepBox.checked;
+    keepBox.disabled = true;
+    // The host asks the person itself before it turns anything on.
+    (on ? background.enable() : background.disable())
+      .then(state => {
+        showBackground(state);
+        if (state.enabled) watch();
+      })
+      .catch(error => {
+        showBackground(backgroundState);
+        keepStatus.className = 'error';
+        keepStatus.textContent = messageOf(error);
+      });
+  });
+  root.append(controls, keep, keepStatus, progress, report, tables);
+  showBackground(undefined);
+  await render();
+
+  if (background)
+    showBackground(await background.state().catch(() => undefined));
+  const status = (await app.status()) as Record<string, unknown>;
+
+  if (
+    backgroundState?.running ||
+    backgroundState?.queued ||
+    (!workspaceRun && leasedUntil(status, Date.now()))
+  )
+    watch(0);
+  // A new account syncs at once; afterwards a person starts each run.
+  else if (typeof status.lastStart !== 'string' && !workspaceRun)
+    void run(true).catch(error => {
+      report.prepend(el('p', messageOf(error), 'error'));
+    });
 }
 
 function mountStoredSourcePicker({
@@ -2161,14 +2518,14 @@ export async function view({
 
   if (context.worker) {
     await store.execution('state');
-    await app.refresh();
+    if (app.workspace()) await app.syncWorkspace();
+    else await app.refresh();
 
     return;
   }
 
   const style = document.createElement('style');
-  style.textContent =
-    ':root{font-family:"Open Sans","Segoe UI",sans-serif;color-scheme:light dark}body{margin:0;font-size:14px}#root{padding:12px 0}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}button,input,select{font:inherit;padding:7px 12px;border:1px solid #aaa;border-radius:8px;color:inherit;background:transparent}button{cursor:pointer}button:disabled{opacity:.55}.muted{color:#777}.error{padding:12px;border:1px solid #c66;border-radius:8px}label{display:flex;gap:8px;align-items:center;margin:8px 0}';
+  style.textContent = VIEW_STYLE;
   document.head.append(style);
 
   const showError = (reason: unknown) => {
@@ -2179,8 +2536,8 @@ export async function view({
     root.prepend(message);
   };
 
-  const button = (label: unknown, action: () => unknown) => {
-    const node = el('button', label);
+  const button: ViewButton = (label, action, className) => {
+    const node = el('button', label, className);
     node.addEventListener('click', async () => {
       node.disabled = true;
 
@@ -2252,19 +2609,24 @@ export async function view({
         await app.openPrincipal(result.connectionId);
     };
 
-    root.append(el('h3', 'Connected principals'));
-    controls.append(button('Add account', () => connect()));
+    root.append(el('h1', 'Accounts'));
+    const accounts = rowList('Accounts');
+    controls.append(button('Add account', () => connect(), 'primary'));
     if (!registered.some(ref => ref.principal.kind === 'public'))
       controls.append(
         button('Public', () =>
           opening('Opening Public…', () => app.openPublic()),
         ),
       );
-    root.append(controls);
+    root.append(accounts, controls);
 
     for (const ref of registered) {
-      root.append(
-        button(ref.name, () => app.openInstalledPrincipal(ref.principal)),
+      accounts.append(
+        button(
+          ref.name,
+          () => app.openInstalledPrincipal(ref.principal),
+          'row',
+        ),
       );
     }
 
@@ -2292,9 +2654,11 @@ export async function view({
         principalOf(principal)?.kind !== 'public' &&
         !registered.some(ref => ref.subject === principal.subject)
       )
-        root.append(
-          button(principal.get(core.name), () =>
-            store.ui.openResource(principal.subject),
+        accounts.append(
+          button(
+            principal.get(core.name),
+            () => store.ui.openResource(principal.subject),
+            'row',
           ),
         );
     if (
@@ -2304,13 +2668,13 @@ export async function view({
       ) &&
       registered.every(ref => ref.principal.kind === 'public')
     )
-      root.append(el('p', 'No accounts connected yet.', 'muted'));
+      accounts.before(el('p', 'No accounts connected yet.', 'muted'));
 
     for (const connection of discovery?.authorizationRequired ?? []) {
       const notice = el('section', undefined, 'error');
       notice.setAttribute('role', 'alert');
       notice.append(
-        el('h4', connection.label || 'Connection needs attention'),
+        el('h2', connection.label || 'Connection needs attention'),
         el('p', connection.error.message),
         el('p', 'Saved accounts and collections are retained.', 'muted'),
         button(
@@ -2347,7 +2711,7 @@ export async function view({
     (context.kind === 'collection' && !context.rule)
   ) {
     if (context.kind === 'collection' && !context.resource) {
-      root.append(el('h3', 'Saved filter sync'));
+      root.append(el('h1', 'Saved filter sync'));
       root.append(
         el(
           'p',
@@ -2370,22 +2734,44 @@ export async function view({
       return;
     }
 
+    const workspace = app.workspace();
+
+    if (workspace) {
+      await mountWorkspace({
+        root,
+        app,
+        store,
+        title: workspace,
+        button,
+      });
+      root.append(...warnings());
+
+      return;
+    }
+
     if (context.kind === 'principal') {
-      root.append(el('h3', 'Collections'));
+      root.append(el('h1', 'Collections'));
       const tables = await app.collections();
       if (!tables.length) root.append(el('p', 'No collections yet.', 'muted'));
+      const rows = rowList('Collections');
       for (const table of tables)
-        root.append(
-          button(table.get(core.name), () =>
-            store.ui.openResource(table.subject),
+        rows.append(
+          button(
+            table.get(core.name),
+            () => store.ui.openResource(table.subject),
+            'row',
           ),
         );
+      root.append(rows);
     }
 
     const collectionView = context.kind === 'collection';
     const picker = el('div');
     picker.append(
-      el('h3', collectionView ? 'Set sync scope' : 'Save a filter'),
+      el(
+        collectionView ? 'h1' : 'h2',
+        collectionView ? 'Set sync scope' : 'Save a filter',
+      ),
     );
     const filterName = el('input');
     filterName.setAttribute('aria-label', 'Filter name');
@@ -2586,6 +2972,7 @@ export async function view({
 
   if (!context.rule) throw new Error('Choose a saved filter to sync');
   const selected = await store.getResource(context.rule.subject);
+  const when = await dates(store);
   const start = button('Sync now', async () => {
     await store.execution('start');
     void render().catch(showError);
@@ -2611,7 +2998,7 @@ export async function view({
       ),
     );
   root.append(
-    el('h3', 'Saved filter sync'),
+    el('h1', 'Saved filter sync'),
     el('p', selected.get(core.name)),
     controls,
     pageProgress,
@@ -2675,7 +3062,7 @@ export async function view({
         el(
           'p',
           status.lastSuccess
-            ? 'Last completed sync for this filter: ' + status.lastSuccess
+            ? 'Last completed sync for this filter: ' + when(status.lastSuccess)
             : 'This filter has not completed a sync yet. Existing rows may come from another filter or an earlier import.',
           'muted',
         ),

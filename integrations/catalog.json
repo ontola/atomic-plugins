@@ -640,11 +640,11 @@
     "https://atomicdata.dev/integrations/properties/listed": false,
     "https://atomicdata.dev/properties/name": "Syncables",
     "https://atomicdata.dev/properties/emoji": "🔄",
-    "https://atomicdata.dev/properties/description": "Connects a service of the integration proxy: add its accounts, and sync their collections into Atomic tables, each with a Sync tab.",
-    "https://atomicdata.dev/integrations/properties/limitation": "Installed by a service's Connect button on the Apps page, never by hand: core creates the service in the drive root and opens it here. A sync runs in the open view and stops when it closes; there is no background sync yet. Reads only: nothing is written back to the service. The terms under https://atomicdata.dev/syncables/v1 resolve once atomicdata.dev serves the refreshed vocabulary. Unit-tested only: not yet verified against a live account or the real integration proxy.",
-    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
-    "https://atomicdata.dev/integrations/properties/plugin-package": "https://ontola.github.io/atomic-plugins/packages/syncables/0.1.0/syncables.zip",
-    "https://atomicdata.dev/integrations/properties/plugin-package-integrity": "sha384-/W5bmIH5wS3tibIStRbQ2Zl1qMsdc2UMca/ax5BmmPOA29i8uV9STvpLsGpXkPmD",
+    "https://atomicdata.dev/properties/description": "Connects a service of the integration proxy: add its accounts, and sync their collections into Atomic tables, each with a Sync tab. A Notion account syncs its whole workspace, both ways.",
+    "https://atomicdata.dev/integrations/properties/limitation": "Installed by a service's Connect button on the Apps page, never by hand: core creates the service in the drive root and opens it here. A sync runs in the open view and stops when it closes, except Notion: on a server with background runs a person can turn on \"Keep in sync in the background\" on the account page, and the server then syncs every 5 minutes with nobody's tab open. Reads only, except Notion: with the proxy on the 2026-12-22 Notion catalog, a Notion account syncs its whole workspace (a table per data source, pages as documents, their content and files) and sends edits made here back, Notion winning a conflict; that sync is tested against a fake Notion only, end to end on a real server. The terms under https://atomicdata.dev/syncables/v1 resolve once atomicdata.dev serves the refreshed vocabulary. Unit-tested only: not yet verified against a live account or the real integration proxy.",
+    "https://atomicdata.dev/integrations/properties/version": "0.3.0",
+    "https://atomicdata.dev/integrations/properties/plugin-package": "https://ontola.github.io/atomic-plugins/packages/syncables/0.3.0/syncables.zip",
+    "https://atomicdata.dev/integrations/properties/plugin-package-integrity": "sha384-chkYNxPNVPT2lhQbYJkbdiVa6ctoKlf/Y+qIGTYoYKVqBqCNOSc61PUXED9ySXiC",
     "https://atomicdata.dev/integrations/properties/service-class": "https://atomicdata.dev/syncables/v1/classes/platform"
   }
 ]

@@ -2832,8 +2832,10 @@ mod tests {
 
     #[test]
     fn composed_notion_fixture_builds_json_token_request() {
-        let document: Value =
-            serde_yaml::from_str(include_str!("../tests/fixtures/notion-composed.yaml")).unwrap();
+        let document: Value = serde_yaml::from_str(include_str!(
+            "../../integrations/syncables/app/src/fixtures/notion-complete-catalog.json"
+        ))
+        .unwrap();
         let provider = Provider::from_document(&document, Some("notionOAuth")).unwrap();
         let client_auth = provider.select_client_auth(None).unwrap();
         assert_eq!(client_auth, ClientAuth::SecretBasic);

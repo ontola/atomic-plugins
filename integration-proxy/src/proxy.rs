@@ -318,6 +318,11 @@ async fn refresh_connection(
     Err(RefreshFailure::Unavailable)
 }
 
+/// A request with this header, whatever its value, is refused unless the
+/// catalog classifies it as a read. [`crate::catalog::FEATURE_READ_ONLY`] in
+/// `/catalog/apps` tells a caller that this proxy enforces it.
+pub(crate) const READ_ONLY: &str = "x-atomic-read-only";
+
 /// How a request was allowed to use a connection.
 #[derive(Debug, PartialEq, Eq)]
 enum Caller {
@@ -519,6 +524,15 @@ async fn forward_inner(
         &body,
     )
     .await?;
+    // A caller that may only read says so on every request, and the catalog
+    // decides what a read is: `GET`, or a `POST` it declares as the read of a
+    // collection. Nothing the caller sends can widen that.
+    if headers.contains_key(READ_ONLY)
+        && method != Method::GET
+        && !(method == Method::POST && state.catalog.is_read_post(platform, &request_path))
+    {
+        return Err(ApiError::ReadOnly);
+    }
     // Only an authenticated use keeps a connection alive.
     let (delegate, runtime) = match &caller {
         Caller::Owner | Caller::Device => (None, None),
@@ -598,6 +612,20 @@ async fn forward_inner(
     }
     target.set_path(&request_path);
     target.set_query(query.as_deref());
+    // Tests only: a composed catalog names the provider's own server
+    // (always https), and a test has a local stand-in for it. A test document
+    // that names its own local server keeps it.
+    #[cfg(test)]
+    if let Some(upstream) = state
+        .test_upstream
+        .as_deref()
+        .and_then(|upstream| Url::parse(upstream).ok())
+        .filter(|_| target.scheme() == "https")
+    {
+        let _ = target.set_scheme(upstream.scheme());
+        let _ = target.set_host(upstream.host_str());
+        let _ = target.set_port(upstream.port());
+    }
     let injection = match resolve_injection(state, platform, &credential, &mut target) {
         Ok(injection) => injection,
         Err(InjectionError::Api(error)) => return Err(error),
@@ -2790,6 +2818,107 @@ mod tests {
                 HeaderValue::from_str(&format!("Capability {token}")).unwrap(),
             );
             self.send(request).await
+        }
+    }
+
+    /// A caller that may only read sends `x-atomic-read-only`. The catalog,
+    /// not the caller, says what a read is: `GET`, and a `POST` declared as
+    /// a collection's read. Everything else is refused before the provider
+    /// is called; without the header nothing changes.
+    #[tokio::test]
+    #[ignore = "requires TEST_DATABASE_URL; CI runs with --include-ignored"]
+    async fn postgres_a_read_only_request_is_held_to_the_reads_the_catalog_declares() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let calls = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        let seen = calls.clone();
+        let app = axum::Router::new().fallback(move |method: Method, uri: axum::http::Uri| {
+            seen.lock()
+                .unwrap()
+                .push(format!("{method} {}", uri.path()));
+            async { Json(json!({})) }
+        });
+        let _server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        let body = json!({"requestBody": {"content": {"application/json": {}}}});
+        let security = security().await;
+        let mut s = state(Some(security.clone()));
+        s.catalog = crate::catalog::Catalog::from_test_document(
+            "clockify",
+            json!({
+                "servers": [{"url": format!("http://{address}")}],
+                "components": {
+                    "securitySchemes": {"clockifyApiKey": {
+                        "type": "apiKey", "in": "header", "name": "X-Api-Key"
+                    }},
+                    "crudResources": {"workspace": {"collections": {"found": {
+                        "urlTemplate": "/workspaces/search", "listMethod": "POST"
+                    }}}}
+                },
+                "security": [{"clockifyApiKey": []}],
+                "paths": {
+                    "/workspaces": {"get": {}, "post": body.clone(), "patch": body.clone(), "delete": {}},
+                    "/workspaces/search": {"post": body.clone()},
+                    "/workspaces/export": {"post": body}
+                }
+            }),
+            json!({}),
+        );
+        let owner = Agent::new(47);
+        let id = security
+            .create_connection("clockify", &owner.id(), &api_key_credential())
+            .await
+            .unwrap();
+        let send = |method: &'static str, path: &'static str, read_only: bool| {
+            let payload = if method == "GET" || method == "DELETE" {
+                vec![]
+            } else {
+                b"{}".to_vec()
+            };
+            let mut request = signed_request(
+                &s,
+                &owner,
+                method,
+                &format!("/proxy/{id}/clockify{path}"),
+                payload,
+            );
+            request.headers_mut().insert(
+                header::CONTENT_TYPE,
+                HeaderValue::from_static("application/json"),
+            );
+            if read_only {
+                request
+                    .headers_mut()
+                    .insert(READ_ONLY, HeaderValue::from_static("1"));
+            }
+            crate::router(s.clone()).oneshot(request)
+        };
+        for (method, path) in [("GET", "/workspaces"), ("POST", "/workspaces/search")] {
+            let response = send(method, path, true).await.unwrap();
+            assert_eq!(response.status(), StatusCode::OK, "{method} {path}");
+        }
+        for (method, path) in [
+            ("POST", "/workspaces"),
+            ("PATCH", "/workspaces"),
+            ("DELETE", "/workspaces"),
+            // In the catalog, but not declared as the read of a collection.
+            ("POST", "/workspaces/export"),
+        ] {
+            expect_error(
+                send(method, path, true).await.unwrap(),
+                StatusCode::FORBIDDEN,
+                "read_only",
+            )
+            .await;
+        }
+        assert_eq!(
+            *calls.lock().unwrap(),
+            ["GET /workspaces", "POST /workspaces/search"],
+            "a refused request never reaches the provider"
+        );
+        // Without the header the same connection writes as before.
+        for (method, path) in [("POST", "/workspaces"), ("POST", "/workspaces/export")] {
+            let response = send(method, path, false).await.unwrap();
+            assert_eq!(response.status(), StatusCode::OK, "{method} {path}");
         }
     }
 

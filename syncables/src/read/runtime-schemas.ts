@@ -346,6 +346,28 @@ export function describerPath(
   }
 }
 
+/**
+ * Whether `path` (relative to `servers[0].url`) can be a describer of
+ * `runtime`: the describer's `identity.urlTemplate` with one non-empty
+ * segment per variable. A bound read uses it to let a describer read through
+ * its request scope without knowing the items yet.
+ */
+export function matchesDescriberPath(
+  runtime: RuntimeSchema,
+  path: string,
+): boolean {
+  const template = runtime.describer.urlTemplate.split('/');
+  const actual = path.split('/');
+  return (
+    template.length === actual.length &&
+    template.every((segment, index) =>
+      /^\{[^{}]+\}$/.test(segment)
+        ? (actual[index] as string).length > 0
+        : segment === actual[index],
+    )
+  );
+}
+
 function definitionsOf(
   runtime: RuntimeSchema,
   describer: unknown,

@@ -1,0 +1,1100 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Notion",
+    "version": "2026-03-11",
+    "description": "Read and write data sources, pages, and views using the Notion public API. This document is a compatible subset for the generic integration proxy; provider-specific mapping belongs in overlays and the connector lens.",
+    "license": {
+      "name": "Notion API Terms",
+      "url": "https://developers.notion.com/reference/intro"
+    }
+  },
+  "servers": [
+    { "url": "https://api.notion.com/v1", "description": "Notion public API" }
+  ],
+  "security": [{ "notionOAuth": [] }],
+  "paths": {
+    "/oauth/token": {
+      "post": {
+        "operationId": "notionOAuthToken",
+        "security": [{ "notionOAuthClient": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/NotionVersion" }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["grant_type"],
+                "properties": {
+                  "grant_type": { "type": "string" },
+                  "code": { "type": "string" },
+                  "redirect_uri": { "type": "string" },
+                  "refresh_token": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "OAuth token response" } }
+      }
+    },
+    "/data_sources/{data_source_id}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/DataSourceId" },
+        { "$ref": "#/components/parameters/NotionVersion" }
+      ],
+      "get": {
+        "operationId": "retrieveDataSource",
+        "summary": "Retrieve a data source schema",
+        "responses": {
+          "200": { "$ref": "#/components/responses/DataSource" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-crud": { "action": "read", "resource": "data_source" }
+      },
+      "patch": {
+        "operationId": "updateDataSource",
+        "summary": "Update data source schema or title",
+        "requestBody": { "$ref": "#/components/requestBodies/JsonObject" },
+        "responses": {
+          "200": { "$ref": "#/components/responses/DataSource" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/data_sources/{data_source_id}/query": {
+      "parameters": [
+        { "$ref": "#/components/parameters/DataSourceId" },
+        { "$ref": "#/components/parameters/NotionVersion" }
+      ],
+      "post": {
+        "operationId": "queryDataSource",
+        "summary": "Query pages in a data source",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/NotionCursorListRequest"
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/PageList" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-pagination": [{ "scheme": "bodyCursorPages" }],
+        "x-crud": {
+          "action": "list",
+          "resource": "page",
+          "collection": "pages"
+        }
+      }
+    },
+    "/pages/{page_id}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/PageId" },
+        { "$ref": "#/components/parameters/NotionVersion" }
+      ],
+      "get": {
+        "operationId": "retrievePage",
+        "summary": "Retrieve a page",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Page" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-crud": { "action": "read", "resource": "page" }
+      },
+      "patch": {
+        "operationId": "updatePage",
+        "summary": "Update page properties",
+        "requestBody": { "$ref": "#/components/requestBodies/JsonObject" },
+        "responses": {
+          "200": { "$ref": "#/components/responses/Page" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "description": "A partial update in Notion's own format (CRUD Causality patchFormat custom): `properties` holds only the properties to change, each keyed by its name or its id and shaped as its type's page property value; properties left out keep their value. `in_trash: true` moves the page to the trash.",
+        "x-crud": {
+          "action": "update",
+          "mode": "patch",
+          "patchFormat": "custom",
+          "resource": "page"
+        },
+        "x-write-precondition": {
+          "kind": "readVerify",
+          "refuseWhen": [
+            {
+              "field": "in_trash",
+              "values": [true],
+              "description": "The page's owner moved it to the trash."
+            },
+            {
+              "field": "archived",
+              "values": [true],
+              "description": "The deprecated alias of in_trash, for responses that still send only it."
+            }
+          ],
+          "description": "Notion documents no conditional update for pages, so a client reads the page (GET /pages/{page_id}) just before the PATCH and sends it only when every property it writes still holds its baseline; an edit made in Notion between that read and the PATCH is overwritten. A trashed page is not written. idempotent is left at its default (false for PATCH): Notion does not document repeating a page update, so an unknown outcome is resolved by reading the page and comparing the written properties."
+        }
+      }
+    },
+    "/pages": {
+      "parameters": [{ "$ref": "#/components/parameters/NotionVersion" }],
+      "post": {
+        "operationId": "createPage",
+        "summary": "Create a page",
+        "requestBody": { "$ref": "#/components/requestBodies/JsonObject" },
+        "responses": {
+          "200": { "$ref": "#/components/responses/Page" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-crud": {
+          "action": "create",
+          "resource": "page",
+          "url": { "source": "bodyField", "name": "id" },
+          "addedFields": {
+            "id": { "source": "generated" },
+            "created_time": { "source": "generated" },
+            "last_edited_time": { "source": "generated" },
+            "url": { "source": "generated" },
+            "archived": { "source": "generated" },
+            "in_trash": { "source": "generated" }
+          }
+        }
+      }
+    },
+    "/views": {
+      "parameters": [{ "$ref": "#/components/parameters/NotionVersion" }],
+      "get": {
+        "operationId": "listViews",
+        "summary": "List views",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "database_id",
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "in": "query",
+            "name": "data_source_id",
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          { "$ref": "#/components/parameters/PageSize" },
+          { "$ref": "#/components/parameters/StartCursor" }
+        ],
+        "responses": {
+          "200": { "$ref": "#/components/responses/ViewList" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-pagination": [{ "scheme": "queryCursorPages" }]
+      }
+    },
+    "/views/{view_id}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/ViewId" },
+        { "$ref": "#/components/parameters/NotionVersion" }
+      ],
+      "get": {
+        "operationId": "retrieveView",
+        "summary": "Retrieve a view",
+        "responses": {
+          "200": { "$ref": "#/components/responses/View" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        }
+      },
+      "patch": {
+        "operationId": "updateView",
+        "summary": "Update a view",
+        "requestBody": { "$ref": "#/components/requestBodies/JsonObject" },
+        "responses": {
+          "200": { "$ref": "#/components/responses/View" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/search": {
+      "parameters": [{ "$ref": "#/components/parameters/NotionVersion" }],
+      "post": {
+        "operationId": "search",
+        "summary": "Search pages and databases",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/NotionCursorListRequest"
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/SearchList" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-pagination": [{ "scheme": "bodyCursorPages" }]
+      }
+    },
+    "/users/me": {
+      "get": {
+        "operationId": "getNotionAuthenticatedPrincipal",
+        "summary": "Get the bot user of the token",
+        "security": [{ "notionOAuth": [] }],
+        "x-authenticated-principal": {
+          "kind": "bot",
+          "namespace": "https://www.notion.so",
+          "subject": "$response.body#/id",
+          "identifier": {
+            "scope": "provider",
+            "stable": true,
+            "reassigned": false
+          },
+          "claims": {
+            "name": "$response.body#/bot/workspace_name",
+            "picture": "$response.body#/avatar_url"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The bot user of the token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "name": { "type": "string", "nullable": true },
+                    "avatar_url": { "type": "string", "nullable": true },
+                    "bot": {
+                      "type": "object",
+                      "properties": {
+                        "workspace_name": { "type": "string", "nullable": true }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pages/{page_id}/markdown": {
+      "parameters": [
+        { "$ref": "#/components/parameters/PageId" },
+        { "$ref": "#/components/parameters/NotionVersion" }
+      ],
+      "get": {
+        "operationId": "retrievePageMarkdown",
+        "summary": "Retrieve a page's content as markdown",
+        "parameters": [{ "$ref": "#/components/parameters/MarkdownVersion" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/PageMarkdown" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        }
+      },
+      "patch": {
+        "operationId": "updatePageMarkdown",
+        "summary": "Update a page's content with markdown",
+        "requestBody": { "$ref": "#/components/requestBodies/JsonObject" },
+        "responses": {
+          "200": { "$ref": "#/components/responses/PageMarkdown" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/users": {
+      "parameters": [{ "$ref": "#/components/parameters/NotionVersion" }],
+      "get": {
+        "operationId": "listUsers",
+        "summary": "List all users",
+        "parameters": [
+          { "$ref": "#/components/parameters/PageSize" },
+          { "$ref": "#/components/parameters/StartCursor" }
+        ],
+        "responses": {
+          "200": { "$ref": "#/components/responses/UserList" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-pagination": [{ "scheme": "queryCursorPages" }],
+        "x-crud": {
+          "action": "list",
+          "resource": "user",
+          "collection": "users"
+        }
+      }
+    },
+    "/users/{user_id}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/UserId" },
+        { "$ref": "#/components/parameters/NotionVersion" }
+      ],
+      "get": {
+        "operationId": "retrieveUser",
+        "summary": "Retrieve a user",
+        "responses": {
+          "200": { "$ref": "#/components/responses/User" },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" }
+        },
+        "x-crud": { "action": "read", "resource": "user" }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "notionOAuthClient": { "type": "http", "scheme": "basic" },
+      "notionBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Notion installation access token"
+      },
+      "notionOAuth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://api.notion.com/v1/oauth/authorize",
+            "tokenUrl": "https://api.notion.com/v1/oauth/token",
+            "scopes": {}
+          }
+        },
+        "x-oauth-authentication-details": {
+          "authorizationServerMetadata": {
+            "token_endpoint_auth_methods_supported": ["client_secret_basic"]
+          },
+          "authorizationCode": {
+            "pkce": { "requirement": "unsupported" },
+            "profile": {
+              "parameters": [
+                {
+                  "parameter": {
+                    "name": "owner",
+                    "in": "query",
+                    "schema": { "type": "string", "enum": ["user"] }
+                  },
+                  "value": "user"
+                }
+              ]
+            }
+          },
+          "tokenEndpointOperation": "#/paths/~1oauth~1token/post",
+          "refreshEndpointOperation": "#/paths/~1oauth~1token/post"
+        }
+      }
+    },
+    "parameters": {
+      "NotionVersion": {
+        "in": "header",
+        "name": "Notion-Version",
+        "required": true,
+        "schema": { "type": "string", "enum": ["2026-03-11"] }
+      },
+      "DataSourceId": {
+        "in": "path",
+        "name": "data_source_id",
+        "required": true,
+        "schema": { "type": "string", "format": "uuid" }
+      },
+      "PageId": {
+        "in": "path",
+        "name": "page_id",
+        "required": true,
+        "schema": { "type": "string", "format": "uuid" }
+      },
+      "ViewId": {
+        "in": "path",
+        "name": "view_id",
+        "required": true,
+        "schema": { "type": "string", "format": "uuid" }
+      },
+      "PageSize": {
+        "in": "query",
+        "name": "page_size",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 100
+        }
+      },
+      "StartCursor": {
+        "in": "query",
+        "name": "start_cursor",
+        "schema": { "type": "string" }
+      },
+      "UserId": {
+        "in": "path",
+        "name": "user_id",
+        "required": true,
+        "schema": { "type": "string", "format": "uuid" }
+      },
+      "MarkdownVersion": {
+        "in": "query",
+        "name": "markdown_version",
+        "required": true,
+        "description": "The Markdown syntax of the response. Only Notion-flavored Markdown (v2): enhanced markdown (v1), this Notion-Version's default, is deprecated.",
+        "schema": { "type": "string", "enum": ["v2"] }
+      }
+    },
+    "requestBodies": {
+      "JsonObject": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/JsonObject" }
+          }
+        }
+      },
+      "JsonObjectOptional": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/JsonObject" }
+          }
+        }
+      },
+      "NotionCursorListRequest": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/NotionCursorListBody" }
+          }
+        }
+      }
+    },
+    "responses": {
+      "DataSource": {
+        "description": "Data source schema.",
+        "headers": {
+          "Notion-Version": { "$ref": "#/components/headers/NotionVersion" }
+        },
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/JsonObject" }
+          }
+        }
+      },
+      "Page": {
+        "description": "Page object with properties.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/JsonObject" }
+          }
+        }
+      },
+      "View": {
+        "description": "View configuration.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/JsonObject" }
+          }
+        }
+      },
+      "PageList": {
+        "description": "Paginated page results.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/PageList" }
+          }
+        }
+      },
+      "ViewList": {
+        "description": "Paginated view references.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ViewList" }
+          }
+        }
+      },
+      "SearchList": {
+        "description": "Paginated search results.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/SearchList" }
+          }
+        }
+      },
+      "Error": {
+        "description": "Notion API error.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/JsonObject" }
+          }
+        }
+      },
+      "PageMarkdown": {
+        "description": "A page's content as Notion-flavored Markdown.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/NotionPageMarkdown" }
+          }
+        }
+      },
+      "User": {
+        "description": "A user of the workspace.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/NotionUser" }
+          }
+        }
+      },
+      "UserList": {
+        "description": "Paginated users of the workspace.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/NotionUserList" }
+          }
+        }
+      }
+    },
+    "headers": {
+      "NotionVersion": {
+        "schema": { "type": "string" },
+        "description": "API version used to render the response."
+      }
+    },
+    "schemas": {
+      "JsonObject": { "type": "object", "additionalProperties": true },
+      "PageList": {
+        "type": "object",
+        "required": ["object", "results", "has_more"],
+        "properties": {
+          "object": { "type": "string", "enum": ["list"] },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/JsonObject" }
+          },
+          "next_cursor": { "type": "string", "nullable": true },
+          "has_more": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      },
+      "ViewList": { "$ref": "#/components/schemas/PageList" },
+      "SearchList": { "$ref": "#/components/schemas/PageList" },
+      "NotionCursorListBody": {
+        "allOf": [
+          { "$ref": "#/components/schemas/JsonObject" },
+          {
+            "type": "object",
+            "properties": {
+              "start_cursor": {
+                "type": "string",
+                "description": "Opaque next_cursor from the previous page; omit on the first request."
+              },
+              "page_size": { "type": "integer", "minimum": 1, "maximum": 100 }
+            }
+          }
+        ]
+      },
+      "NotionPageMarkdown": {
+        "type": "object",
+        "required": [
+          "object",
+          "id",
+          "markdown",
+          "truncated",
+          "unknown_block_ids"
+        ],
+        "properties": {
+          "object": { "type": "string", "enum": ["page_markdown"] },
+          "id": { "type": "string", "format": "uuid" },
+          "markdown": { "type": "string" },
+          "truncated": { "type": "boolean" },
+          "unknown_block_ids": {
+            "type": "array",
+            "items": { "type": "string", "format": "uuid" }
+          },
+          "warnings": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/JsonObject" }
+          }
+        },
+        "additionalProperties": true
+      },
+      "NotionUser": {
+        "type": "object",
+        "required": ["object", "id"],
+        "properties": {
+          "object": { "type": "string" },
+          "id": { "type": "string", "format": "uuid" },
+          "type": { "type": "string", "description": "person or bot." },
+          "name": { "type": "string", "nullable": true },
+          "avatar_url": { "type": "string", "nullable": true },
+          "person": { "type": "object", "additionalProperties": true },
+          "bot": { "type": "object", "additionalProperties": true }
+        },
+        "additionalProperties": true
+      },
+      "NotionUserList": {
+        "type": "object",
+        "required": ["object", "results", "has_more"],
+        "properties": {
+          "object": { "type": "string", "enum": ["list"] },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/NotionUser" }
+          },
+          "next_cursor": { "type": "string", "nullable": true },
+          "has_more": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      },
+      "NotionDataSource": {
+        "type": "object",
+        "required": ["object", "id"],
+        "properties": {
+          "object": { "type": "string" },
+          "id": { "type": "string", "format": "uuid" },
+          "created_time": { "type": "string", "format": "date-time" },
+          "last_edited_time": { "type": "string", "format": "date-time" },
+          "title": {
+            "type": "array",
+            "description": "Rich text title of the data source.",
+            "items": { "$ref": "#/components/schemas/JsonObject" }
+          },
+          "properties": {
+            "type": "object",
+            "description": "The data source's property schema, keyed by property name.",
+            "additionalProperties": true
+          },
+          "parent": { "type": "object", "additionalProperties": true },
+          "url": { "type": "string" },
+          "archived": { "type": "boolean" },
+          "in_trash": { "type": "boolean" }
+        }
+      },
+      "NotionPage": {
+        "type": "object",
+        "required": ["object", "id"],
+        "properties": {
+          "object": { "type": "string" },
+          "id": { "type": "string", "format": "uuid" },
+          "created_time": { "type": "string", "format": "date-time" },
+          "last_edited_time": { "type": "string", "format": "date-time" },
+          "properties": {
+            "type": "object",
+            "description": "Property values keyed by property name; each value carries its stable property id.",
+            "additionalProperties": true
+          },
+          "parent": { "type": "object", "additionalProperties": true },
+          "url": { "type": "string" },
+          "archived": { "type": "boolean" },
+          "in_trash": { "type": "boolean" }
+        }
+      },
+      "NotionOption": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "color": { "type": "string" }
+        }
+      },
+      "NotionRichText": {
+        "type": "array",
+        "description": "Rich text objects; each has plain_text, annotations and an optional href.",
+        "items": { "$ref": "#/components/schemas/JsonObject" }
+      },
+      "NotionUserReference": {
+        "type": "object",
+        "required": ["object", "id"],
+        "properties": {
+          "object": { "type": "string" },
+          "id": { "type": "string", "format": "uuid" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "paginationSchemes": {
+      "bodyCursorPages": {
+        "type": "pageToken",
+        "autoDetect": false,
+        "description": "Send next_cursor as start_cursor on the next request. Omit start_cursor on the first request; null or absent next_cursor marks the last page. Preserve the original filters and sorts.",
+        "request": {
+          "bodyFields": {
+            "start_cursor": { "role": "pageToken" },
+            "page_size": { "role": "pageSize" }
+          }
+        },
+        "response": {
+          "envelope": { "itemsField": "results" },
+          "bodyFields": { "next_cursor": { "role": "nextPageToken" } },
+          "incomplete": {
+            "field": "request_status.type",
+            "equals": "incomplete",
+            "description": "Past Notion's result cap has_more is false and every page carries request_status type incomplete; such a read is not complete."
+          }
+        }
+      },
+      "queryCursorPages": {
+        "type": "pageToken",
+        "autoDetect": false,
+        "description": "Send next_cursor as start_cursor on the next request. Omit start_cursor on the first request; null or absent next_cursor marks the last page. Preserve the original filters and sorts.",
+        "request": {
+          "queryParameters": {
+            "start_cursor": { "role": "pageToken" },
+            "page_size": { "role": "pageSize" }
+          }
+        },
+        "response": {
+          "envelope": { "itemsField": "results" },
+          "bodyFields": { "next_cursor": { "role": "nextPageToken" } }
+        }
+      }
+    },
+    "crudResources": {
+      "data_source": {
+        "description": "A Notion data source (the table behind a database) shared with the connection.",
+        "schema": { "$ref": "#/components/schemas/NotionDataSource" },
+        "identity": {
+          "urlTemplate": "/data_sources/{data_source_id}",
+          "bindings": { "data_source_id": { "field": "id" } }
+        },
+        "collections": {
+          "data_sources": {
+            "urlTemplate": "/search",
+            "listMethod": "POST",
+            "listBody": {
+              "filter": { "property": "object", "value": "data_source" },
+              "page_size": 100
+            }
+          }
+        }
+      },
+      "user": {
+        "description": "A user of the workspace, a person or a bot.",
+        "schema": { "$ref": "#/components/schemas/NotionUser" },
+        "identity": {
+          "urlTemplate": "/users/{user_id}",
+          "bindings": { "user_id": { "field": "id" } }
+        },
+        "collections": { "users": { "urlTemplate": "/users" } }
+      },
+      "page": {
+        "description": "A Notion page, a row of a data source or a page of the workspace.",
+        "schema": { "$ref": "#/components/schemas/NotionPage" },
+        "identity": {
+          "urlTemplate": "/pages/{page_id}",
+          "bindings": { "page_id": { "field": "id" } }
+        },
+        "collections": {
+          "pages": {
+            "urlTemplate": "/data_sources/{data_source_id}/query",
+            "listMethod": "POST",
+            "listBody": { "page_size": 100 },
+            "x-completeness": {
+              "absent": "removed",
+              "notFound": "unavailable",
+              "description": "A data source's pages, every page of the query. A page leaves the query when archived (the query \"returns non-archived pages\" by default), when no longer shared with the connection, or when deleted, and possibly when trashed (not documented), so absence is removed. Notion answers 404 both when a page does not exist and when it \"has not been shared with owner of the bearer token\", so a 404 from its own read is unavailable. A read capped at 10,000 results is not complete; select this with pagination-v3, which marks such a read incomplete."
+            }
+          },
+          "workspace_pages": {
+            "urlTemplate": "/search",
+            "listMethod": "POST",
+            "listBody": {
+              "filter": { "property": "object", "value": "page" },
+              "page_size": 100
+            }
+          }
+        },
+        "references": {
+          "data_source": {
+            "resource": "data_source",
+            "required": false,
+            "bindings": {
+              "data_source_id": { "field": "parent.data_source_id" }
+            }
+          }
+        },
+        "x-runtime-schema": {
+          "field": "properties",
+          "keyedBy": "name",
+          "match": "id",
+          "memberId": "id",
+          "memberType": "type",
+          "describedBy": {
+            "reference": "data_source",
+            "definitions": "properties",
+            "shape": "map"
+          },
+          "definition": {
+            "id": "id",
+            "name": "name",
+            "type": "type",
+            "description": "description"
+          },
+          "types": {
+            "title": {
+              "value": "title",
+              "schema": { "$ref": "#/components/schemas/NotionRichText" }
+            },
+            "rich_text": {
+              "value": "rich_text",
+              "schema": { "$ref": "#/components/schemas/NotionRichText" }
+            },
+            "number": {
+              "value": "number",
+              "schema": { "type": "number", "nullable": true }
+            },
+            "checkbox": {
+              "value": "checkbox",
+              "schema": { "type": "boolean" }
+            },
+            "url": {
+              "value": "url",
+              "schema": { "type": "string", "nullable": true }
+            },
+            "email": {
+              "value": "email",
+              "schema": { "type": "string", "nullable": true }
+            },
+            "phone_number": {
+              "value": "phone_number",
+              "schema": { "type": "string", "nullable": true }
+            },
+            "select": {
+              "value": "select",
+              "schema": {
+                "type": "object",
+                "nullable": true,
+                "allOf": [{ "$ref": "#/components/schemas/NotionOption" }]
+              },
+              "options": {
+                "field": "select.options",
+                "id": "id",
+                "name": "name",
+                "valueId": "id"
+              }
+            },
+            "status": {
+              "value": "status",
+              "schema": {
+                "type": "object",
+                "nullable": true,
+                "allOf": [{ "$ref": "#/components/schemas/NotionOption" }]
+              },
+              "options": {
+                "field": "status.options",
+                "id": "id",
+                "name": "name",
+                "valueId": "id"
+              }
+            },
+            "multi_select": {
+              "value": "multi_select",
+              "schema": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/NotionOption" }
+              },
+              "options": {
+                "field": "multi_select.options",
+                "id": "id",
+                "name": "name",
+                "valueId": "id"
+              },
+              "multiple": true
+            },
+            "date": {
+              "value": "date",
+              "schema": {
+                "type": "object",
+                "nullable": true,
+                "description": "start, and for a range end; a date or a date-time, with an optional time_zone.",
+                "properties": {
+                  "start": { "type": "string" },
+                  "end": { "type": "string", "nullable": true },
+                  "time_zone": { "type": "string", "nullable": true }
+                }
+              }
+            },
+            "people": {
+              "value": "people",
+              "schema": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/NotionUserReference" }
+              }
+            },
+            "files": {
+              "value": "files",
+              "schema": {
+                "type": "array",
+                "description": "File objects: name, type (file, file_upload or external) and the URL under that key. A Notion-hosted URL is pre-signed and expires (expiry_time).",
+                "items": { "$ref": "#/components/schemas/JsonObject" }
+              }
+            },
+            "relation": {
+              "value": "relation",
+              "schema": {
+                "type": "array",
+                "description": "Page references ({id}) into the related data source; has_more marks a list cut at 25.",
+                "items": { "$ref": "#/components/schemas/JsonObject" }
+              }
+            },
+            "formula": {
+              "value": "formula",
+              "schema": {
+                "type": "object",
+                "description": "Computed, read-only. type (string, number, boolean or date) names the key that holds the result.",
+                "additionalProperties": true
+              }
+            },
+            "rollup": {
+              "value": "rollup",
+              "schema": {
+                "type": "object",
+                "description": "Computed, read-only. type (number, date, array, unsupported or incomplete) names the key that holds the result.",
+                "additionalProperties": true
+              }
+            },
+            "unique_id": {
+              "value": "unique_id",
+              "schema": {
+                "type": "object",
+                "description": "Generated, read-only.",
+                "properties": {
+                  "number": { "type": "integer", "nullable": true },
+                  "prefix": { "type": "string", "nullable": true }
+                }
+              }
+            },
+            "created_time": {
+              "value": "created_time",
+              "schema": { "type": "string", "format": "date-time" }
+            },
+            "last_edited_time": {
+              "value": "last_edited_time",
+              "schema": { "type": "string", "format": "date-time" }
+            },
+            "created_by": {
+              "value": "created_by",
+              "schema": { "$ref": "#/components/schemas/NotionUserReference" }
+            },
+            "last_edited_by": {
+              "value": "last_edited_by",
+              "schema": { "$ref": "#/components/schemas/NotionUserReference" }
+            },
+            "verification": {
+              "value": "verification",
+              "schema": {
+                "type": "object",
+                "nullable": true,
+                "additionalProperties": true
+              }
+            },
+            "place": {
+              "value": "place",
+              "schema": {
+                "type": "object",
+                "nullable": true,
+                "additionalProperties": true
+              }
+            },
+            "button": {
+              "value": "button",
+              "schema": {
+                "type": "object",
+                "description": "No value; a button holds none.",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-throttling": {
+    "limits": {
+      "perConnection": {
+        "partitionBy": ["credential"],
+        "description": "The per-connection limit. A connection (an integration in one workspace) authenticates with its own token, so it is partitioned by credential. \"a fixed budget of requests per 60-second window\" that can be spent \"in a single burst\" and resets: a fixed window, phase unknown.",
+        "tiers": [
+          {
+            "plans": ["Business", "Enterprise"],
+            "requests": 600,
+            "window": { "seconds": 60, "kind": "fixed" }
+          },
+          {
+            "plans": ["All other plans"],
+            "requests": 180,
+            "window": { "seconds": 60, "kind": "fixed" }
+          }
+        ]
+      }
+    },
+    "applies": ["perConnection"],
+    "headers": {
+      "Retry-After": {
+        "role": "retryAfter",
+        "unit": "deltaSeconds",
+        "description": "Sent with a 429; Notion documents its value as \"an integer number of seconds\"."
+      }
+    },
+    "signals": [
+      {
+        "status": [429],
+        "body": {
+          "pointer": "/additional_data/rate_limit_reason",
+          "equals": "public_api_request_blocked"
+        },
+        "meaning": "blocked",
+        "description": "\"This connection's API access has been restricted. Retrying won't help. Contact Notion support.\" Listed first: the response also carries the code rate_limited, which the next signal matches."
+      },
+      {
+        "status": [429],
+        "body": { "pointer": "/code", "equals": "rate_limited" },
+        "meaning": "throttled",
+        "description": "Notion's documented rate-limit response. additional_data.rate_limit_reason says which limit was hit (the connection's, the workspace's, an endpoint's, or an upstream one), so no bucket is named."
+      }
+    ]
+  }
+}

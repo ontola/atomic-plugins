@@ -967,6 +967,10 @@ Tests under `__tests__/unit/` mirror this `src/` layout one-to-one (e.g.
   through `checkProduces`, covers `resourcesProducing`, the read model and
   `ApiClient.produces`, and `lensFits` on the published lenses read from
   `ontology/lenses/`.
+- `unit/read/flat-selection-runtime.test.ts` runs `readSelection` on the same
+  example: `runtime` on each observation, `describers`, the guard allowing
+  the describer read and refusing another path, and an unreadable describer
+  as a warning on a complete read.
 - `unit/read/runtime-schemas-reference.test.ts` mirrors the spec's
   `ReadingTests` (same TABLE and ROW) against `deriveRuntimeClass` and
   `readRuntimeMembers`, plus the declarations `runtimeSchemasOf` refuses.

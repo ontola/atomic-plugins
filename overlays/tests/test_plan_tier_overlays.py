@@ -3,8 +3,8 @@
 Asana throttling-v2, Notion throttling-v3 and Clockify's first throttling
 overlay are each composed with their pinned OAD and must pass the throttling
 validator and add only x-throttling; their tiers must be the documented
-numbers, a consumer without a configured plan must keep within every tier, and each revision must keep what its earlier revision declared. No
-dated catalog selects them. No provider is called. Use --directory for a
+numbers, a consumer without a configured plan must keep within every tier, and each revision must keep what its earlier revision declared. Only
+the 2026-12-22 Notion catalogs select one (Notion's). No provider is called. Use --directory for a
 full-history openapi-directory checkout; otherwise the full-SHA source URLs
 are downloaded.
 """
@@ -136,12 +136,19 @@ class PlanTierOverlayTests(unittest.TestCase):
         self.assertEqual(throttling.classify(clockify, 429, {}, None, NOW),
                          {"meaning": "throttled", "bucket": None, "retryAt": None})
 
-    def test_no_dated_catalog_selects_them(self):
+    def test_only_the_notion_complete_catalog_selects_one(self):
+        # Notion's, without a configured plan: the proxy then keeps within
+        # every tier (180 a minute).
+        selected = {OVERLAYS["notion"].rsplit("/", 1)[1]: {
+            "2026-12-22-storage-metadata-notion-complete.json"}}
         for path in OVERLAYS.values():
             name = path.rsplit("/", 1)[1]
             for catalog in (ROOT / "catalog").glob("*.json"):
                 with self.subTest(overlay=name, catalog=catalog.name):
-                    self.assertNotIn(name, catalog.read_text())
+                    if catalog.name in selected.get(name, ()):
+                        self.assertIn(name, catalog.read_text())
+                    else:
+                        self.assertNotIn(name, catalog.read_text())
 
 
 if __name__ == "__main__":

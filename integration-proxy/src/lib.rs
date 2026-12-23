@@ -52,6 +52,8 @@ mod connections;
 mod device;
 #[cfg(test)]
 mod identity_catalog_tests;
+#[cfg(test)]
+mod local_harness;
 mod oauth;
 mod pacing;
 mod providers;
