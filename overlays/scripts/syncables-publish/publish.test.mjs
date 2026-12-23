@@ -49,8 +49,11 @@ test('drift names the properties that differ, ignoring extra server properties',
   assert.deepEqual(drift(want, { [NAME]: 'other', recommends: ['b', 'a'] }), [NAME, 'recommends']);
 });
 
-test('every property the Syncables files use has a known datatype', () => {
-  const terms = readTerms(join(import.meta.dirname, '../../../ontology/syncables/v1'));
+test('every property the published files use has a known datatype', () => {
+  const ontology = join(import.meta.dirname, '../../../ontology');
+  const terms = readTerms(join(ontology, 'syncables/v1'), join(ontology, 'education/v1'));
+  assert.ok(terms.has('https://atomicdata.dev/syncables/v1/github/issue'));
+  assert.ok(terms.has('https://atomicdata.dev/education/v1'));
   for (const { resource } of terms.values()) {
     for (const prop of Object.keys(resource)) {
       if (prop === '@id' || prop === PARENT || prop.endsWith('/isA')) continue;
