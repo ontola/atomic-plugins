@@ -1,0 +1,67 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/d8048ab7bf03d49cfc766ce25e7b955f415d5d87/APIs/mastodon.local/1.0/openapi.yaml
+info:
+  title: Mastodon post and notification pages
+  version: 1.0.0
+  description: >-
+    Adds the two lists the pagination overlay leaves out, and the post list's missing paging
+    parameters. Mastodon's guide describes the Link header for all paged lists: https://docs.joinmastodon.org/api/guidelines/#pagination.
+actions:
+  - target: $.components
+    update:
+      paginationSchemes:
+        linkedItems:
+          type: nextLink
+          autoDetect: false
+          description: Follow only rel="next" in the Link header, until there is none.
+          request:
+            queryParameters:
+              limit:
+                role: pageSize
+          response:
+            headers:
+              Link:
+                role: nextLink
+  - target: $.paths['/api/v1/accounts/{id}/statuses'].get
+    update:
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 40
+        - name: max_id
+          in: query
+          schema:
+            type: string
+        - name: since_id
+          in: query
+          schema:
+            type: string
+        - name: min_id
+          in: query
+          schema:
+            type: string
+  - target: $.paths['/api/v1/accounts/{id}/statuses'].get.responses['200']
+    update:
+      headers:
+        Link:
+          description: RFC 8288 pagination links.
+          schema:
+            type: string
+  - target: $.paths['/api/v1/accounts/{id}/statuses'].get
+    update:
+      x-pagination:
+        - scheme: linkedItems
+  - target: $.paths['/api/v1/notifications'].get.responses['200']
+    update:
+      headers:
+        Link:
+          description: RFC 8288 pagination links.
+          schema:
+            type: string
+  - target: $.paths['/api/v1/notifications'].get
+    update:
+      x-pagination:
+        - scheme: linkedItems

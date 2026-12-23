@@ -1,13 +1,29 @@
 # overlays
 OpenAPI Overlay files that complete existing OpenAPI files with Pagination Schemes and other additions
 
-## LinkedIn and Facebook
+## Personal data platforms
 
-`catalog/2026-12-23-linkedin-facebook.json` joins the two 20 November catalogs
+`catalog/2026-12-23-personal-data.json` joins the two 20 November catalogs
 (`2026-11-20-calendar-reconnect-consent.json` with the GitHub entry of
-`2026-11-20-reference-links.json`) and adds `linkedin` and `facebook`, both
-read-only. A proxy selects it through `CATALOG_PATH`; no default changes.
-Nothing has been read from a live account.
+`2026-11-20-reference-links.json`) and adds eleven platforms, all read-only. A
+proxy selects it through `CATALOG_PATH`; no default changes. Nothing has been
+read from a live account.
+
+| Platform | Syncables reads | Not covered, and why |
+| --- | --- | --- |
+| `linkedin` | nothing | See below. |
+| `facebook` | posts | See below. |
+| `gmail` | message ids, threads with a snippet, labels | The text of a message. A list has only ids, and Syncables does not read each item after listing it. One message, and its attachments, can be read through the proxy. |
+| `google-contacts` | contacts, contact groups | "Other contacts", which Google saves by itself. |
+| `interactive-brokers` | nothing | A report is XML or CSV, and takes two requests with a wait between them; Syncables reads JSON pages. Both requests work through the proxy. |
+| `mastodon-social` | posts, follows, followers, bookmarks, favourites, notifications | Other servers: each has its own address and applications, so its own overlay and entry. The user enters their account id. |
+| `bluesky` | nothing | The account and the record type are query parameters, which a Syncables user can't enter, and a record has a `uri` but no `id`. Records can be listed through the proxy, with paging. Accounts on another host need their own entry. |
+| `hackmd` | notes, teams, team notes | The Markdown, as with Gmail's text. |
+| `vimeo` | nothing | An item has a `uri` but no `id`, which Syncables needs. The lists can be read through the proxy, with paging. |
+| `outlook` | mail, top-level mail folders, default contacts folder, calendars, default calendar | Subfolders, and the events of other calendars. |
+| `onedrive` | file and folder metadata | File content: the download is a redirect, which the proxy does not follow. If a file changes during the read, Microsoft can list it twice, and the read then fails and has to be repeated. |
+
+## LinkedIn and Facebook
 
 **LinkedIn** has no general API for reading a member's data. It is read through
 the Member Data Portability APIs, which only members in the EEA can consent to

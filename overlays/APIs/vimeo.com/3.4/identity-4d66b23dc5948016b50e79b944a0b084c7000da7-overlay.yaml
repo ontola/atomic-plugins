@@ -1,0 +1,17 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/4d66b23dc5948016b50e79b944a0b084c7000da7/APIs/vimeo.com/3.4/openapi.yaml
+info:
+  title: Vimeo authenticated principal
+  version: 1.0.0
+  description: The user's uri, such as /users/123.
+actions:
+  - target: $.paths['/me'].get
+    update:
+      x-authenticated-principal:
+        kind: user
+        namespace: https://vimeo.com
+        subject: $response.body#/uri
+        identifier:
+          scope: provider
+        claims:
+          name: $response.body#/name

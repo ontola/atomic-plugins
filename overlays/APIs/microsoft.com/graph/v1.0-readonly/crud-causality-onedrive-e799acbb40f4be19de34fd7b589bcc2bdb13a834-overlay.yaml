@@ -1,0 +1,38 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/e799acbb40f4be19de34fd7b589bcc2bdb13a834/APIs/microsoft.com/graph/v1.0-readonly/openapi.yaml
+info:
+  title: OneDrive files
+  version: 1.0.0
+  description: >-
+    Lists every file and folder through the delta endpoint, because the children endpoint
+    lists one folder. Microsoft says that a delta can repeat an item when it changes during
+    the read: https://learn.microsoft.com/graph/api/driveitem-delta.
+actions:
+  - target: $.components
+    update:
+      crudResources:
+        driveItem:
+          schema:
+            $ref: '#/components/schemas/microsoft.graph.driveItem'
+          description: A file or folder in your OneDrive.
+          identity:
+            urlTemplate: /me/drive/items/{driveItem-id}
+            bindings:
+              driveItem-id:
+                field: id
+          collections:
+            driveItems:
+              urlTemplate: /me/drive/root/delta
+              envelope:
+                itemsField: value
+  - target: $.paths['/me/drive/root/delta'].get
+    update:
+      x-crud:
+        action: list
+        resource: driveItem
+        collection: driveItems
+  - target: $.paths['/me/drive/items/{driveItem-id}'].get
+    update:
+      x-crud:
+        action: read
+        resource: driveItem

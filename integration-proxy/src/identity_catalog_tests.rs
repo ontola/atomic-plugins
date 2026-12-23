@@ -7,6 +7,7 @@
 use serde_json::json;
 
 use crate::catalog::Catalog;
+use crate::providers::SecurityScheme;
 
 type MethodPath<'a> = (&'a str, &'a str);
 type RouteSet<'a> = &'a [MethodPath<'a>];
@@ -407,10 +408,9 @@ async fn clickup_read_profile_is_proxy_compatible_without_invented_scopes() {
 #[ignore = "downloads the pinned OAD sources"]
 async fn linkedin_and_facebook_profiles_are_read_only_and_proxy_compatible() {
     let client = crate::build_http_client();
-    let catalog =
-        Catalog::load_checked_in_file(&client, "catalog/2026-12-23-linkedin-facebook.json")
-            .await
-            .expect("catalog and its immutable OAD/overlay pins must load");
+    let catalog = Catalog::load_checked_in_file(&client, "catalog/2026-12-23-personal-data.json")
+        .await
+        .expect("catalog and its immutable OAD/overlay pins must load");
     let cases: [ReadCase<'_>; 2] = [
         (
             "linkedin",
@@ -470,4 +470,175 @@ async fn linkedin_and_facebook_profiles_are_read_only_and_proxy_compatible() {
     assert!(catalog
         .allows("facebook", "GET", "/v27.0/me/accounts")
         .is_none());
+}
+
+/// The other platforms of the same catalog as the proxy loads them: the
+/// credential each asks for, and the reads it forwards.
+#[tokio::test]
+#[ignore = "downloads the pinned OAD sources"]
+async fn personal_data_platforms_are_read_only_and_proxy_compatible() {
+    let client = crate::build_http_client();
+    let catalog = Catalog::load_checked_in_file(&client, "catalog/2026-12-23-personal-data.json")
+        .await
+        .expect("catalog and its immutable OAD/overlay pins must load");
+    const GMAIL: &str = "https://www.googleapis.com/auth/gmail.readonly";
+    const CONTACTS: &str = "https://www.googleapis.com/auth/contacts.readonly";
+    // The scopes are empty for a platform that takes a pasted token or nothing.
+    let cases: [ReadCase<'_>; 9] = [
+        (
+            "gmail",
+            &[GMAIL],
+            &[
+                ("/gmail/v1/users/me/messages", "maxResults=500&pageToken=a"),
+                ("/gmail/v1/users/me/messages/m1", "format=full"),
+                ("/gmail/v1/users/me/messages/m1/attachments/a1", ""),
+                ("/gmail/v1/users/me/threads", "maxResults=500"),
+                ("/gmail/v1/users/me/labels", ""),
+            ],
+        ),
+        (
+            "google-contacts",
+            &[CONTACTS],
+            &[
+                (
+                    "/v1/people/me/connections",
+                    "personFields=names,emailAddresses&pageSize=1000",
+                ),
+                ("/v1/people/c1", "personFields=names"),
+                ("/v1/contactGroups", ""),
+            ],
+        ),
+        (
+            "mastodon-social",
+            &[
+                "read:accounts",
+                "read:bookmarks",
+                "read:favourites",
+                "read:notifications",
+                "read:statuses",
+            ],
+            &[
+                ("/api/v1/accounts/verify_credentials", ""),
+                ("/api/v1/accounts/7/statuses", "limit=40&max_id=1"),
+                ("/api/v1/accounts/7/following", "limit=80"),
+                ("/api/v1/bookmarks", "limit=40&max_id=1"),
+                ("/api/v1/favourites", "limit=40"),
+                ("/api/v1/notifications", "limit=40"),
+            ],
+        ),
+        (
+            "vimeo",
+            &["private", "public"],
+            &[
+                ("/me/videos", "page=2&per_page=100"),
+                ("/me/projects/1/videos", ""),
+                ("/videos/123", ""),
+            ],
+        ),
+        (
+            "outlook",
+            &[
+                "Calendars.Read",
+                "Contacts.Read",
+                "Mail.Read",
+                "User.Read",
+                "offline_access",
+            ],
+            &[
+                ("/v1.0/me/messages", "%24top=50&%24skip=50"),
+                ("/v1.0/me/messages/AAMk", ""),
+                ("/v1.0/me/events", "$top=50"),
+                ("/v1.0/me/contacts", ""),
+            ],
+        ),
+        (
+            "onedrive",
+            &["Files.Read", "User.Read", "offline_access"],
+            &[
+                ("/v1.0/me/drive/root/delta", "token=a"),
+                ("/v1.0/me/drive/root/delta(token='a')", ""),
+                ("/v1.0/me/drive/items/01ABC", ""),
+            ],
+        ),
+        (
+            "interactive-brokers",
+            &[],
+            &[
+                (
+                    "/AccountManagement/FlexWebService/SendRequest",
+                    "q=123456&v=3",
+                ),
+                (
+                    "/AccountManagement/FlexWebService/GetStatement",
+                    "q=1234567890&v=3",
+                ),
+            ],
+        ),
+        (
+            "bluesky",
+            &[],
+            &[(
+                "/xrpc/com.atproto.repo.listRecords",
+                "repo=bsky.app&collection=app.bsky.feed.post&limit=100&cursor=a",
+            )],
+        ),
+        (
+            "hackmd",
+            &[],
+            &[
+                ("/v1/notes", ""),
+                ("/v1/notes/n1", ""),
+                ("/v1/teams/team-a/notes", ""),
+            ],
+        ),
+    ];
+    for (platform, scopes, reads) in cases {
+        let scheme = catalog
+            .security_scheme(platform)
+            .unwrap_or_else(|error| panic!("{platform} must resolve: {error}"));
+        match (platform, scheme) {
+            ("interactive-brokers", SecurityScheme::ApiKey(key)) => {
+                assert!(key.help_url.is_some() && key.key_check.is_none());
+            }
+            ("bluesky", SecurityScheme::NoCredential) => {}
+            ("hackmd", SecurityScheme::Http(token)) => assert!(token.key_check.is_some()),
+            (_, SecurityScheme::OAuth(provider)) => {
+                let mut asked = provider.scopes.clone();
+                asked.sort_unstable();
+                assert_eq!(asked, scopes, "{platform}");
+                assert_eq!(provider.use_pkce, platform != "vimeo", "{platform}");
+            }
+            _ => panic!("{platform} asks for another kind of credential"),
+        }
+        for (path, query) in reads {
+            assert!(
+                catalog.allows(platform, "GET", path).is_some(),
+                "GET {path}"
+            );
+            for method in ["POST", "PUT", "PATCH", "DELETE"] {
+                assert!(
+                    catalog.allows(platform, method, path).is_none(),
+                    "{method} {path}"
+                );
+            }
+            catalog
+                .validate_request(platform, "GET", path, Some(query), None, false)
+                .unwrap_or_else(|error| panic!("{path}?{query}: {error}"));
+        }
+    }
+    let version = "application/vnd.vimeo.*+json;version=3.4";
+    assert_eq!(
+        catalog.required_headers("vimeo", "GET", "/me/videos"),
+        Some(vec![("Accept".into(), version.into())])
+    );
+    // Reads outside the selected profiles stay out of reach.
+    for (platform, path) in [
+        ("gmail", "/gmail/v1/users/me/settings/forwardingAddresses"),
+        ("google-contacts", "/v1/otherContacts"),
+        ("mastodon-social", "/api/v1/conversations"),
+        ("outlook", "/v1.0/me/drive"),
+        ("onedrive", "/v1.0/me/messages"),
+    ] {
+        assert!(catalog.allows(platform, "GET", path).is_none(), "{path}");
+    }
 }

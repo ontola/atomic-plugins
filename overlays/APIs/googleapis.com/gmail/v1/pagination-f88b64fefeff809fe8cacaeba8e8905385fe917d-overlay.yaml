@@ -1,0 +1,51 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/f88b64fefeff809fe8cacaeba8e8905385fe917d/APIs/googleapis.com/gmail/v1/openapi.yaml
+info:
+  title: Gmail message and thread pages
+  version: 1.0.0
+  description: >-
+    Google leaves an empty list out of the answer. Labels are not paged. Source: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list.
+actions:
+  - target: $.components
+    update:
+      paginationSchemes:
+        forwardPages:
+          type: pageToken
+          autoDetect: false
+          description: >-
+            Send nextPageToken as pageToken until it is absent or empty, including after a
+            short or empty page. Keep the other parameters fixed.
+          request:
+            queryParameters:
+              pageToken:
+                role: cursor
+          response:
+            bodyFields:
+              nextPageToken:
+                role: nextCursor
+  - target: $.paths['/gmail/v1/users/me/messages'].get
+    update:
+      x-pagination:
+        - scheme: forwardPages
+          overrides:
+            request:
+              queryParameters:
+                maxResults:
+                  role: pageSize
+            response:
+              envelope:
+                itemsField: messages
+                emptyWhenAbsent: true
+  - target: $.paths['/gmail/v1/users/me/threads'].get
+    update:
+      x-pagination:
+        - scheme: forwardPages
+          overrides:
+            request:
+              queryParameters:
+                maxResults:
+                  role: pageSize
+            response:
+              envelope:
+                itemsField: threads
+                emptyWhenAbsent: true

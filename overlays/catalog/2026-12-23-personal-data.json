@@ -298,6 +298,105 @@
       "selection": {
         "authenticationProfile": "facebookReadOnly"
       }
+    },
+    {
+      "name": "gmail",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/f88b64fefeff809fe8cacaeba8e8905385fe917d/APIs/googleapis.com/gmail/v1/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/gmail/v1/auth-f88b64fefeff809fe8cacaeba8e8905385fe917d-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/gmail/v1/pagination-f88b64fefeff809fe8cacaeba8e8905385fe917d-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/gmail/v1/crud-causality-f88b64fefeff809fe8cacaeba8e8905385fe917d-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "gmailReadOnly"
+      }
+    },
+    {
+      "name": "google-contacts",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/93f819f19a853849c68f8ffcf5206b0f647883f6/APIs/googleapis.com/people/v1/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/people/v1/auth-93f819f19a853849c68f8ffcf5206b0f647883f6-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/people/v1/pagination-93f819f19a853849c68f8ffcf5206b0f647883f6-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/people/v1/crud-causality-93f819f19a853849c68f8ffcf5206b0f647883f6-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "googleContactsReadOnly"
+      }
+    },
+    {
+      "name": "interactive-brokers",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/4394c51d1865a9e80832079a3b4120a4f50cd0f5/APIs/interactivebrokers.com/flex-web-service/3/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/interactivebrokers.com/flex-web-service/3/auth-4394c51d1865a9e80832079a3b4120a4f50cd0f5-overlay.yaml"
+      ]
+    },
+    {
+      "name": "mastodon-social",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/d8048ab7bf03d49cfc766ce25e7b955f415d5d87/APIs/mastodon.local/1.0/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/mastodon.local/1.0/auth-mastodon-social-d8048ab7bf03d49cfc766ce25e7b955f415d5d87-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/mastodon.local/1.0/identity-mastodon-social-d8048ab7bf03d49cfc766ce25e7b955f415d5d87-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/mastodon.local/1.0/pagination-d8048ab7bf03d49cfc766ce25e7b955f415d5d87-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/mastodon.local/1.0/pagination-timelines-d8048ab7bf03d49cfc766ce25e7b955f415d5d87-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/mastodon.local/1.0/crud-causality-d8048ab7bf03d49cfc766ce25e7b955f415d5d87-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "mastodonReadOnly"
+      }
+    },
+    {
+      "name": "bluesky",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/a0fd0d2e8d17493fbd2ca9e28af6e81e23cdcb06/APIs/bsky.social/atproto-repo/1.0-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/bsky.social/atproto-repo/1.0-readonly/pagination-a0fd0d2e8d17493fbd2ca9e28af6e81e23cdcb06-overlay.yaml"
+      ]
+    },
+    {
+      "name": "hackmd",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/1ef908982cc0299d37d2f8de7269dfe55b284aa1/APIs/hackmd.io/api/1-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/hackmd.io/api/1-readonly/auth-1ef908982cc0299d37d2f8de7269dfe55b284aa1-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/hackmd.io/api/1-readonly/identity-1ef908982cc0299d37d2f8de7269dfe55b284aa1-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/hackmd.io/api/1-readonly/crud-causality-1ef908982cc0299d37d2f8de7269dfe55b284aa1-overlay.yaml"
+      ]
+    },
+    {
+      "name": "vimeo",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/4d66b23dc5948016b50e79b944a0b084c7000da7/APIs/vimeo.com/3.4/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/vimeo.com/3.4/auth-4d66b23dc5948016b50e79b944a0b084c7000da7-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/vimeo.com/3.4/identity-4d66b23dc5948016b50e79b944a0b084c7000da7-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/vimeo.com/3.4/pagination-next-4d66b23dc5948016b50e79b944a0b084c7000da7-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "vimeoReadOnly"
+      }
+    },
+    {
+      "name": "outlook",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/e799acbb40f4be19de34fd7b589bcc2bdb13a834/APIs/microsoft.com/graph/v1.0-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/auth-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/identity-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/pagination-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/crud-causality-outlook-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "outlookReadOnly"
+      }
+    },
+    {
+      "name": "onedrive",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/e799acbb40f4be19de34fd7b589bcc2bdb13a834/APIs/microsoft.com/graph/v1.0-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/auth-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/identity-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/pagination-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/microsoft.com/graph/v1.0-readonly/crud-causality-onedrive-e799acbb40f4be19de34fd7b589bcc2bdb13a834-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "oneDriveReadOnly"
+      }
     }
   ]
 }

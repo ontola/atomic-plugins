@@ -1,0 +1,18 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/e799acbb40f4be19de34fd7b589bcc2bdb13a834/APIs/microsoft.com/graph/v1.0-readonly/openapi.yaml
+info:
+  title: Microsoft authenticated principal
+  version: 1.0.0
+  description: The user object id.
+actions:
+  - target: $.paths['/me'].get
+    update:
+      x-authenticated-principal:
+        kind: user
+        namespace: https://graph.microsoft.com
+        subject: $response.body#/id
+        identifier:
+          scope: provider
+        claims:
+          name: $response.body#/displayName
+          email: $response.body#/mail

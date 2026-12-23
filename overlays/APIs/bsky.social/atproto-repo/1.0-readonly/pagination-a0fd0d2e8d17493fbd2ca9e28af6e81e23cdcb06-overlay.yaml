@@ -1,0 +1,31 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/a0fd0d2e8d17493fbd2ca9e28af6e81e23cdcb06/APIs/bsky.social/atproto-repo/1.0-readonly/openapi.yaml
+info:
+  title: AT Protocol record pages
+  version: 1.0.0
+  description: >-
+    Send cursor back until it is absent. No collection is declared: the account and the record
+    type are query parameters, and a record has a uri but no id.
+actions:
+  - target: $.components
+    update:
+      paginationSchemes:
+        cursorPages:
+          type: pageToken
+          autoDetect: false
+          request:
+            queryParameters:
+              cursor:
+                role: cursor
+              limit:
+                role: pageSize
+          response:
+            bodyFields:
+              cursor:
+                role: nextCursor
+            envelope:
+              itemsField: records
+  - target: $.paths['/xrpc/com.atproto.repo.listRecords'].get
+    update:
+      x-pagination:
+        - scheme: cursorPages

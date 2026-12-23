@@ -27,7 +27,7 @@ const document = prepareDocument(
           ...process.env,
           ONBOARDING_CATALOG_PATH: resolve(
             repo,
-            "overlays/catalog/2026-12-23-linkedin-facebook.json",
+            "overlays/catalog/2026-12-23-personal-data.json",
           ),
         },
       },

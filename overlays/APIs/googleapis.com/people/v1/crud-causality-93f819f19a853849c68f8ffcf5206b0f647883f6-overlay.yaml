@@ -1,0 +1,58 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/93f819f19a853849c68f8ffcf5206b0f647883f6/APIs/googleapis.com/people/v1/openapi.yaml
+info:
+  title: Google contacts and contact groups
+  version: 1.0.0
+  description: >-
+    resourceName is Google's whole name for a contact (people/c1) or group (contactGroups/c1).
+actions:
+  - target: $.components
+    update:
+      crudResources:
+        contact:
+          schema:
+            $ref: '#/components/schemas/Person'
+          description: A contact in your Google Contacts.
+          identity:
+            urlTemplate: /v1/{resourceName}
+            bindings:
+              resourceName:
+                field: resourceName
+                x-path-segments: true
+          collections:
+            contacts:
+              urlTemplate: /v1/people/me/connections
+              listQuery:
+                personFields: names,nicknames,emailAddresses,phoneNumbers,addresses,organizations,birthdays,events,relations,urls,imClients,biographies,userDefined,memberships,metadata
+                pageSize: '1000'
+              envelope:
+                itemsField: connections
+                emptyWhenAbsent: true
+        contactGroup:
+          schema:
+            $ref: '#/components/schemas/ContactGroup'
+          description: A contact group (label).
+          identity:
+            urlTemplate: /v1/{resourceName}
+            bindings:
+              resourceName:
+                field: resourceName
+                x-path-segments: true
+          collections:
+            contactGroups:
+              urlTemplate: /v1/contactGroups
+              envelope:
+                itemsField: contactGroups
+                emptyWhenAbsent: true
+  - target: $.paths['/v1/people/me/connections'].get
+    update:
+      x-crud:
+        action: list
+        resource: contact
+        collection: contacts
+  - target: $.paths['/v1/contactGroups'].get
+    update:
+      x-crud:
+        action: list
+        resource: contactGroup
+        collection: contactGroups

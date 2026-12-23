@@ -1,0 +1,18 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/d8048ab7bf03d49cfc766ce25e7b955f415d5d87/APIs/mastodon.local/1.0/openapi.yaml
+info:
+  title: mastodon.social authenticated principal
+  version: 1.0.0
+  description: An account id is unique on its own server only.
+actions:
+  - target: $.paths['/api/v1/accounts/verify_credentials'].get
+    update:
+      x-authenticated-principal:
+        kind: user
+        namespace: https://mastodon.social
+        subject: $response.body#/id
+        identifier:
+          scope: provider
+        claims:
+          name: $response.body#/display_name
+          picture: $response.body#/avatar

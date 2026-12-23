@@ -1,0 +1,298 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/f88b64fefeff809fe8cacaeba8e8905385fe917d/APIs/googleapis.com/gmail/v1/openapi.yaml
+info:
+  title: Gmail read-only authentication profile
+  version: 1.0.0
+  description: >-
+    Reads of the connected person's own mailbox. The document names the mailbox {userId};
+    the same operations are added with Google's literal `me`, so that nobody has to enter
+    it, and only those are selected. gmail.readonly is a restricted scope: https://developers.google.com/workspace/gmail/api/auth/scopes.
+actions:
+  - target: $.components.securitySchemes
+    update:
+      gmailReadOnlyOAuth:
+        type: oauth2
+        x-oauth-authentication-details:
+          authorizationServerMetadata:
+            token_endpoint_auth_methods_supported:
+              - client_secret_post
+              - client_secret_basic
+            code_challenge_methods_supported:
+              - S256
+          authorizationCode:
+            pkce:
+              requirement: optional
+            profile:
+              parameters:
+                - parameter:
+                    name: access_type
+                    in: query
+                    schema:
+                      type: string
+                      enum:
+                        - offline
+                  value: offline
+                - parameter:
+                    name: prompt
+                    in: query
+                    schema:
+                      type: string
+                      enum:
+                        - consent
+                  value: consent
+            capabilities:
+              - offlineAccess
+        flows:
+          authorizationCode:
+            authorizationUrl: https://accounts.google.com/o/oauth2/v2/auth
+            tokenUrl: https://oauth2.googleapis.com/token
+            scopes:
+              https://www.googleapis.com/auth/gmail.readonly: Read your Gmail messages and
+                settings.
+  - target: $.components
+    update:
+      x-authentication-profiles:
+        gmailReadOnly:
+          securityScheme: gmailReadOnlyOAuth
+          description: Read your messages, threads, labels and attachments.
+  - target: $.paths
+    update:
+      /gmail/v1/users/me/profile:
+        get:
+          operationId: getMyGmailProfile
+          summary: Get the address and message counts
+          parameters: []
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Profile'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly
+      /gmail/v1/users/me/messages:
+        get:
+          operationId: listMyMessages
+          summary: List message ids
+          parameters:
+            - name: maxResults
+              in: query
+              description: Items per page, at most 500.
+              schema:
+                type: integer
+                format: int32
+            - name: pageToken
+              in: query
+              description: The nextPageToken of the previous page.
+              schema:
+                type: string
+            - name: q
+              in: query
+              description: A Gmail search query.
+              schema:
+                type: string
+            - name: labelIds
+              in: query
+              schema:
+                type: array
+                items:
+                  type: string
+              style: form
+              explode: true
+            - name: includeSpamTrash
+              in: query
+              description: Include spam and trash.
+              schema:
+                type: boolean
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/ListMessagesResponse'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly
+      /gmail/v1/users/me/messages/{id}:
+        get:
+          operationId: getMyMessage
+          summary: Get a message
+          parameters:
+            - name: id
+              in: path
+              required: true
+              schema:
+                type: string
+            - name: format
+              in: query
+              description: How much of the message to return.
+              schema:
+                type: string
+                enum:
+                  - minimal
+                  - full
+                  - raw
+                  - metadata
+            - name: metadataHeaders
+              in: query
+              schema:
+                type: array
+                items:
+                  type: string
+              style: form
+              explode: true
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Message'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly
+      /gmail/v1/users/me/messages/{messageId}/attachments/{id}:
+        get:
+          operationId: getMyMessageAttachment
+          summary: Get an attachment
+          parameters:
+            - name: messageId
+              in: path
+              required: true
+              schema:
+                type: string
+            - name: id
+              in: path
+              required: true
+              schema:
+                type: string
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/MessagePartBody'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly
+      /gmail/v1/users/me/threads:
+        get:
+          operationId: listMyThreads
+          summary: List threads
+          parameters:
+            - name: maxResults
+              in: query
+              description: Items per page, at most 500.
+              schema:
+                type: integer
+                format: int32
+            - name: pageToken
+              in: query
+              description: The nextPageToken of the previous page.
+              schema:
+                type: string
+            - name: q
+              in: query
+              description: A Gmail search query.
+              schema:
+                type: string
+            - name: labelIds
+              in: query
+              schema:
+                type: array
+                items:
+                  type: string
+              style: form
+              explode: true
+            - name: includeSpamTrash
+              in: query
+              description: Include spam and trash.
+              schema:
+                type: boolean
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/ListThreadsResponse'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly
+      /gmail/v1/users/me/threads/{id}:
+        get:
+          operationId: getMyThread
+          summary: Get a thread with its messages
+          parameters:
+            - name: id
+              in: path
+              required: true
+              schema:
+                type: string
+            - name: format
+              in: query
+              description: How much of the message to return.
+              schema:
+                type: string
+                enum:
+                  - minimal
+                  - full
+                  - raw
+                  - metadata
+            - name: metadataHeaders
+              in: query
+              schema:
+                type: array
+                items:
+                  type: string
+              style: form
+              explode: true
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Thread'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly
+      /gmail/v1/users/me/labels:
+        get:
+          operationId: listMyLabels
+          summary: List labels
+          parameters: []
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/ListLabelsResponse'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly
+      /gmail/v1/users/me/labels/{id}:
+        get:
+          operationId: getMyLabel
+          summary: Get a label with its message counts
+          parameters:
+            - name: id
+              in: path
+              required: true
+              schema:
+                type: string
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Label'
+          security:
+            - gmailReadOnlyOAuth:
+                - https://www.googleapis.com/auth/gmail.readonly

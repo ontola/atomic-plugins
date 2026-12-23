@@ -1,0 +1,61 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/e799acbb40f4be19de34fd7b589bcc2bdb13a834/APIs/microsoft.com/graph/v1.0-readonly/openapi.yaml
+info:
+  title: Microsoft Graph next-page links
+  version: 1.0.0
+  description: >-
+    Follow @odata.nextLink as it is, until there is none. A drive delta ends with @odata.deltaLink
+    instead. Source: https://learn.microsoft.com/graph/paging.
+actions:
+  - target: $.components
+    update:
+      paginationSchemes:
+        nextPage:
+          type: nextLink
+          autoDetect: false
+          request:
+            queryParameters:
+              $top:
+                role: pageSize
+          response:
+            bodyFields:
+              '["@odata.nextLink"]':
+                role: nextLink
+            envelope:
+              itemsField: value
+  - target: $.paths['/me/messages'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/messages/{message-id}/attachments'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/mailFolders'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/contacts'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/calendars'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/events'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/drive/root/delta'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/drive/root/delta(token={token})'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/drive/delta(token={token})'].get
+    update:
+      x-pagination:
+        - scheme: nextPage

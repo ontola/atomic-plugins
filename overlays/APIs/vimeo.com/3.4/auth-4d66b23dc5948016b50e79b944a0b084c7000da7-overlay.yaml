@@ -1,0 +1,226 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/4d66b23dc5948016b50e79b944a0b084c7000da7/APIs/vimeo.com/3.4/openapi.yaml
+info:
+  title: Vimeo read-only authentication profile
+  version: 1.0.0
+  description: >-
+    Vimeo documents no PKCE and gives no refresh token. The Accept header selects API version
+    3.4; without it Vimeo uses the application's own version. Endpoints and version header
+    are from the official npm client @vimeo/vimeo, read 2026-12-23.
+actions:
+  - target: $.components.securitySchemes
+    update:
+      vimeoReadOnlyOAuth:
+        type: oauth2
+        x-oauth-authentication-details:
+          authorizationServerMetadata:
+            token_endpoint_auth_methods_supported:
+              - client_secret_basic
+          authorizationCode:
+            pkce:
+              requirement: unsupported
+        flows:
+          authorizationCode:
+            authorizationUrl: https://api.vimeo.com/oauth/authorize
+            tokenUrl: https://api.vimeo.com/oauth/access_token
+            scopes:
+              public: Read your public Vimeo data.
+              private: Read your private videos and other private data.
+  - target: $.components
+    update:
+      x-authentication-profiles:
+        vimeoReadOnly:
+          securityScheme: vimeoReadOnlyOAuth
+          description: Read your videos, folders, showcases, likes and follows.
+  - target: $.paths['/me']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/videos/{video_id}']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/videos']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/likes']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/watchlater']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/watched/videos']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/albums']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/albums/{album_id}/videos']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/projects']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/projects/{project_id}/videos']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/channels']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
+  - target: $.paths['/me/following']
+    update:
+      parameters:
+        - name: Accept
+          in: header
+          required: true
+          schema:
+            type: string
+            enum:
+              - application/vnd.vimeo.*+json;version=3.4
+            default: application/vnd.vimeo.*+json;version=3.4
+      get:
+        security:
+          - vimeoReadOnlyOAuth:
+              - public
+              - private
