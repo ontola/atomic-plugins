@@ -1,23 +1,24 @@
 #!/usr/bin/env node
-// Publishes the Syncables term files to an AtomicServer, add-only.
+// Publishes term files (Syncables, Atomic Education) to an AtomicServer,
+// add-only.
 //
-//   node publish.mjs <dir> [--dry-run]
+//   node publish.mjs <dir>... [--dry-run]
 //
 // Environment:
 //   ATOMIC_SERVER_URL    the server to write to, e.g. https://atomicdata.dev
 //   ATOMIC_PARENT        subject of the folder resource the terms go under
 //   ATOMIC_AGENT_SECRET  secret of an agent with `append` on ATOMIC_PARENT
 //
-// Every resource in <dir> (JSON-AD files, index.json skipped) is created on
+// Every resource in each <dir> (JSON-AD files, index.json skipped) is created on
 // the server if its subject is unused there. A subject that already exists is
 // compared with the file: equal is fine, different fails the run. Nothing on
 // the server is ever changed or deleted; the server enforces that too (a
 // genesis commit for an existing subject is refused, and `append` gives no
-// right to edit). Resources without a `parent` (the per-provider ontologies)
+// right to edit). Resources without a `parent` (the ontologies themselves)
 // get ATOMIC_PARENT as their parent.
 
 import { readFileSync, readdirSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const PARENT = 'https://atomicdata.dev/properties/parent';
@@ -42,13 +43,15 @@ export const CORE_DATATYPES = {
   [`${P}constraints`]: `${D}json`,
 };
 
-/** Every resource in the JSON-AD files under `dir`, keyed by subject. */
-export function readTerms(dir) {
+/** Every resource in the JSON-AD files under `dirs`, keyed by subject. */
+export function readTerms(...dirs) {
   const terms = new Map();
-  const files = readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter(entry => entry.isFile() && entry.name !== 'index.json')
-    .map(entry => join(entry.parentPath, entry.name))
-    .sort();
+  const files = dirs.flatMap(dir =>
+    readdirSync(dir, { recursive: true, withFileTypes: true })
+      .filter(entry => entry.isFile() && entry.name !== 'index.json')
+      .map(entry => join(entry.parentPath, entry.name))
+      .sort(),
+  );
 
   for (const file of files) {
     const parsed = JSON.parse(readFileSync(file, 'utf8'));
@@ -64,11 +67,11 @@ export function readTerms(dir) {
 
       if (seen && stableJson(seen.resource) !== stableJson(resource)) {
         throw new Error(
-          `${subject} differs between ${seen.file} and ${relative(dir, file)}`,
+          `${subject} differs between ${seen.file} and ${file}`,
         );
       }
 
-      if (!seen) terms.set(subject, { resource, file: relative(dir, file) });
+      if (!seen) terms.set(subject, { resource, file });
     }
   }
 
@@ -150,10 +153,10 @@ async function fetchExisting(serverUrl, subject) {
   return res.json();
 }
 
-async function publish(dir, { dryRun }) {
+async function publish(dirs, { dryRun }) {
   const serverUrl = requireEnv('ATOMIC_SERVER_URL').replace(/\/$/, '');
   const rootParent = requireEnv('ATOMIC_PARENT');
-  const items = plan(readTerms(dir), rootParent);
+  const items = plan(readTerms(...dirs), rootParent);
 
   let store;
 
@@ -253,14 +256,14 @@ function requireEnv(name) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  const dir = args.find(arg => !arg.startsWith('--'));
+  const dirs = args.filter(arg => !arg.startsWith('--'));
 
-  if (!dir) {
-    console.error('usage: node publish.mjs <dir> [--dry-run]');
+  if (!dirs.length) {
+    console.error('usage: node publish.mjs <dir>... [--dry-run]');
     process.exit(2);
   }
 
-  await publish(dir, { dryRun: args.includes('--dry-run') });
+  await publish(dirs, { dryRun: args.includes('--dry-run') });
   // The store keeps a WebSocket open.
   process.exit(process.exitCode ?? 0);
 }
