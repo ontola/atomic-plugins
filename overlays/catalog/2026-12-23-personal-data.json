@@ -247,7 +247,7 @@
         "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/auth-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml",
         "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/pagination-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml",
         "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/crud-causality-v2-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml",
-        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/authorization-help-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml"
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/authorization-help-v2-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml"
       ],
       "selection": {
         "authenticationProfile": "googleKeep"

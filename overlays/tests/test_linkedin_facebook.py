@@ -40,6 +40,8 @@ class LinkedInFacebookTests(unittest.TestCase):
         expected = copy.deepcopy(CONSENT["platforms"])
         names = [entry["name"] for entry in expected]
         expected[names.index("github")] = platform_config("github", LINKS)
+        keep = platform_config("google-keep", {"platforms": expected})
+        keep["overlays"][-1] = keep["overlays"][-1].replace("/authorization-help-", "/authorization-help-v2-")
         added = CATALOG["platforms"][len(expected):]
         self.assertEqual(CATALOG["platforms"][:len(expected)], expected)
         self.assertEqual([entry["name"] for entry in added], [

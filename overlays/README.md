@@ -7,7 +7,9 @@ OpenAPI Overlay files that complete existing OpenAPI files with Pagination Schem
 (`2026-11-20-calendar-reconnect-consent.json` with the GitHub entry of
 `2026-11-20-reference-links.json`) and adds eleven platforms, all read-only. A
 proxy selects it through `CATALOG_PATH`; no default changes. Nothing has been
-read from a live account.
+read from a live account. The Google Keep entry also gets a clearer notice
+before sign-in: Google only accepts the Keep scope for a Workspace account whose
+administrator approved the app, and answers `invalid_scope` to any other.
 
 | Platform | Syncables reads | Not covered, and why |
 | --- | --- | --- |

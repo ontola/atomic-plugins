@@ -77,6 +77,13 @@ class PersonalDataCatalogTests(unittest.TestCase):
     def test_bluesky_asks_for_no_credential(self):
         self.assertEqual(self.documents["bluesky"]["security"], [])
 
+    def test_google_keep_says_before_sign_in_that_an_administrator_must_approve(self):
+        with tempfile.TemporaryDirectory() as directory:
+            document = compose("google-keep", Path(directory), CATALOG)[0]
+        summary = document["components"]["securitySchemes"]["googleKeepOAuth"]["x-oauth-authorization-help"]["summary"]
+        self.assertIn("administrator has approved", summary)
+        self.assertIn("Personal Google accounts cannot connect", summary)
+
     def test_the_extension_validators_pass(self):
         for platform, document in self.documents.items():
             for name in ("pagination-schemes", "crud-causality"):
