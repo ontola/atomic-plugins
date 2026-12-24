@@ -15,6 +15,30 @@ use crate::AppState;
 pub struct Catalog {
     documents: BTreeMap<String, String>,
     selections: BTreeMap<String, Value>,
+    listings: BTreeMap<String, Listing>,
+}
+
+/// How `/catalog/apps` presents a platform to people. What is missing comes
+/// from the OpenAPI document's `info`, which is written for developers.
+#[derive(Clone, Default, Deserialize)]
+struct Listing {
+    #[serde(default)]
+    title: Option<String>,
+    #[serde(default)]
+    summary: Option<String>,
+    /// An SVG or PNG `data:` URI, or an https URL.
+    #[serde(default)]
+    icon: Option<String>,
+}
+
+/// What Atomic's Apps page accepts for an icon.
+const MAX_ICON_LENGTH: usize = 20_000;
+
+fn valid_icon(icon: &str) -> bool {
+    icon.len() <= MAX_ICON_LENGTH
+        && ["data:image/svg+xml", "data:image/png", "https://"]
+            .iter()
+            .any(|prefix| icon.starts_with(prefix))
 }
 
 #[derive(Deserialize)]
@@ -30,6 +54,8 @@ struct PlatformConfig {
     overlays: Vec<String>,
     #[serde(default)]
     selection: Option<serde_json::Map<String, Value>>,
+    #[serde(flatten)]
+    listing: Listing,
 }
 
 #[derive(Deserialize)]
@@ -58,6 +84,7 @@ impl Catalog {
             )]
             .into(),
             selections: [(platform.to_owned(), selection)].into(),
+            ..Self::default()
         }
     }
     #[cfg(test)]
@@ -112,6 +139,7 @@ impl Catalog {
         let config = parse_catalog_config(&source, path)?;
         let mut documents = BTreeMap::new();
         let mut selections = BTreeMap::new();
+        let mut listings = BTreeMap::new();
 
         for platform in config.platforms {
             valid_platform_name(&platform.name)?;
@@ -137,6 +165,15 @@ impl Catalog {
                 ));
             }
             refuse_ref_path_items(&platform.name, &document)?;
+            if platform
+                .listing
+                .icon
+                .as_deref()
+                .is_some_and(|icon| !valid_icon(icon))
+            {
+                return Err(format!("catalog icon for {} is not valid", platform.name));
+            }
+            listings.insert(platform.name.clone(), platform.listing);
             if let Some(selection) = platform.selection {
                 for problem in crate::pacing::plan_selection_problems(&document, &selection) {
                     tracing::warn!(platform = %platform.name, "{problem}");
@@ -152,6 +189,7 @@ impl Catalog {
         Ok(Self {
             documents,
             selections,
+            listings,
         })
     }
 
@@ -1081,13 +1119,15 @@ pub struct AppEntry {
     id: String,
     name: String,
     description: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    icon: Option<String>,
     document: String,
 }
 
 /// Versioned catalog metadata for user-facing Apps discovery.
 ///
-/// The proxy's composed OpenAPI `info` is already loaded and validated at
-/// startup. Catalog metadata is never evaluated as HTML or JavaScript.
+/// The catalog's own `title`, `summary` and `icon` go first; the composed
+/// OpenAPI `info`, loaded and validated at startup, fills in the rest. Catalog metadata is never evaluated as HTML or JavaScript.
 pub async fn apps(State(state): State<AppState>) -> Json<AppIndex> {
     let platforms = state
         .catalog
@@ -1100,23 +1140,20 @@ pub async fn apps(State(state): State<AppState>) -> Json<AppIndex> {
                 .and_then(|source| serde_yaml::from_str(source).ok())
                 .unwrap_or(Value::Null);
             let info = parsed.get("info");
-            let name = info
-                .and_then(|value| value.get("title"))
-                .and_then(Value::as_str)
-                .filter(|value| !value.trim().is_empty())
-                .unwrap_or(&id)
-                .to_owned();
-            let description = info
-                .and_then(|value| value.get("description"))
-                .and_then(Value::as_str)
-                .filter(|value| !value.trim().is_empty())
-                .map(str::to_owned);
+            let listing = state.catalog.listings.get(&id).cloned().unwrap_or_default();
+            let text = |own: Option<String>, field: &str| {
+                own.or_else(|| Some(info?.get(field)?.as_str()?.to_owned()))
+                    .filter(|value| !value.trim().is_empty())
+            };
+            let name = text(listing.title, "title").unwrap_or_else(|| id.clone());
+            let description = text(listing.summary, "description");
 
             AppEntry {
                 document: format!("/catalog/{id}.yaml"),
                 id,
                 name,
                 description,
+                icon: listing.icon,
             }
         })
         .collect();
@@ -2178,11 +2215,44 @@ mod tests {
     };
     use tower::ServiceExt;
 
+    /// Every service on the Apps page has a name, a text and a logo that
+    /// Atomic accepts, and the listings changed nothing else.
+    #[test]
+    fn service_listings_catalog_presents_every_platform() {
+        let read = |file: &str| -> Vec<Value> {
+            let overlays =
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../overlays/catalog");
+            let source = std::fs::read_to_string(overlays.join(file)).unwrap();
+            let mut catalog: Value = serde_json::from_str(&source).unwrap();
+            catalog["platforms"].as_array_mut().unwrap().split_off(0)
+        };
+        let mut listed = read("2026-12-24-service-listings.json");
+        for platform in &mut listed {
+            let platform = platform.as_object_mut().unwrap();
+            for field in ["title", "summary"] {
+                let text = platform.remove(field).unwrap();
+                assert!(!text.as_str().unwrap().trim().is_empty());
+            }
+            let icon = platform.remove("icon").unwrap();
+            assert!(super::valid_icon(icon.as_str().unwrap()));
+        }
+        assert_eq!(
+            listed,
+            read("2026-12-22-storage-metadata-notion-complete.json")
+        );
+        assert!(!super::valid_icon("javascript:alert(1)"));
+    }
+
     fn test_router() -> axum::Router {
         let config: CatalogConfig = serde_yaml::from_str(
-            "platforms:\n  - { name: github-issues, openapi: https://example.com/github.yaml }\n  - { name: google-calendar, openapi: https://example.com/google.yaml }\n  - { name: moneybird, openapi: https://example.com/moneybird.yaml }\n  - { name: todoist, openapi: https://example.com/todoist.yaml }\n  - { name: spotify, openapi: https://example.com/spotify.yaml }\n  - { name: discord, openapi: https://example.com/discord.yaml }\n",
+            "platforms:\n  - { name: github-issues, openapi: https://example.com/github.yaml }\n  - { name: google-calendar, openapi: https://example.com/google.yaml }\n  - { name: moneybird, openapi: https://example.com/moneybird.yaml }\n  - { name: todoist, openapi: https://example.com/todoist.yaml }\n  - { name: spotify, openapi: https://example.com/spotify.yaml }\n  - { name: discord, title: Discord, summary: Your servers, icon: 'data:image/png,x', openapi: https://example.com/discord.yaml }\n",
         )
         .unwrap();
+        let listings = config
+            .platforms
+            .iter()
+            .map(|platform| (platform.name.clone(), platform.listing.clone()))
+            .collect();
         let documents = config
             .platforms
             .into_iter()
@@ -2195,7 +2265,7 @@ mod tests {
             .collect();
         let mut state = crate::test_support::state(None);
         state.base_url = "http://localhost".into();
-        state.catalog = Catalog { documents, selections: [("moneybird".into(), serde_json::json!({"query_overrides": [{"path":"/records", "values":{"include_archived":true}}]}))].into() };
+        state.catalog = Catalog { documents, listings, selections: [("moneybird".into(), serde_json::json!({"query_overrides": [{"path":"/records", "values":{"include_archived":true}}]}))].into() };
         crate::router(state)
     }
 
@@ -2238,7 +2308,14 @@ mod tests {
         assert!(index["platforms"].as_array().unwrap().iter().any(|entry| {
             entry["id"] == "github-issues"
                 && entry["name"] == "Test"
+                && entry.get("icon").is_none()
                 && entry["document"] == "/catalog/github-issues.yaml"
+        }));
+        assert!(index["platforms"].as_array().unwrap().iter().any(|entry| {
+            entry["id"] == "discord"
+                && entry["name"] == "Discord"
+                && entry["description"] == "Your servers"
+                && entry["icon"] == "data:image/png,x"
         }));
 
         for name in names {

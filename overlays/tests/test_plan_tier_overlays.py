@@ -136,11 +136,13 @@ class PlanTierOverlayTests(unittest.TestCase):
         self.assertEqual(throttling.classify(clockify, 429, {}, None, NOW),
                          {"meaning": "throttled", "bucket": None, "retryAt": None})
 
-    def test_only_the_notion_complete_catalog_selects_one(self):
+    def test_only_the_notion_complete_catalogs_select_one(self):
         # Notion's, without a configured plan: the proxy then keeps within
-        # every tier (180 a minute).
+        # every tier (180 a minute). The service listings catalog is that one
+        # plus names, summaries and logos.
         selected = {OVERLAYS["notion"].rsplit("/", 1)[1]: {
-            "2026-12-22-storage-metadata-notion-complete.json"}}
+            "2026-12-22-storage-metadata-notion-complete.json",
+            "2026-12-24-service-listings.json"}}
         for path in OVERLAYS.values():
             name = path.rsplit("/", 1)[1]
             for catalog in (ROOT / "catalog").glob("*.json"):

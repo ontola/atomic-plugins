@@ -92,6 +92,10 @@ test.describe('learning drive app', () => {
     await button('Next').click();
     await expect(heading('Van eerste les tot rijbewijs')).toHaveCount(0);
     await button('Previous').click();
+
+    // That first lesson is information only; a theory lesson has questions.
+    await button('Course').click();
+    await button(/^Verkeersbegrippen/).click();
     await button('Know this already? Take the test').click();
     await expect(app.getByText('Question 1 of 5')).toBeVisible();
     // The questions are drawn at random, so only that one is judged.
