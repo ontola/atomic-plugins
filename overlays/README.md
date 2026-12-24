@@ -1074,7 +1074,7 @@ stops asking for 200 guilds. No provider was called.
 Three overlays declare [Throttling 0.5.0-draft](../openapi-extensions/spec/throttling/README.md#plan-tiers)
 `tiers`: limits whose amount (or window) depends on the account's plan. A
 consumer that is not told the plan keeps within every tier at once. Only
-the 2026-12-22 Notion catalogs select one, Notion's, without a plan (so 180
+the 2026-12-22 Notion and 2026-12-23 personal data catalogs select one, Notion's, without a plan (so 180
 a minute). `tests/test_plan_tier_overlays.py` composes each
 with its pinned OAD, checks the documented numbers and the limits without a plan, and
 checks that each revision keeps its earlier one. No provider was called.
