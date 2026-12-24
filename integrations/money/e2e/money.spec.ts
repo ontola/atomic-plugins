@@ -707,7 +707,7 @@ test.describe('money integration', () => {
       .first()
       .click();
     await sidebar
-      .getByRole('button', { name: 'Bank transactions', exact: true })
+      .getByRole('link', { name: 'Bank transactions', exact: true })
       .click();
     await expect(
       main.getByRole('heading', { name: 'Bank transactions' }),
