@@ -340,7 +340,7 @@ with `enabled: false`, so the Integrations page does not offer it. The gate
 of `ontology-kit/` requires that while the shared ontology's base is on
 github.io (the card's `limitation` says "Waits for the stable ontology
 domain"). The install path itself works since 0.4.0 (the E2E installs from
-the catalog's Drive apps section): a catalog Install creates the app with a
+the Catalog section): a catalog Install creates the app with a
 row class and table of its own (`createApp` without `rowClass`), and on
 every open the app fixes what that leaves out, inside its own subtree
 (`app/adopt.ts`; #177 spike S2): its own table's `classtype` becomes
@@ -969,7 +969,7 @@ need their expectations updated to the recorded rows. What the recording
 settles is the right-hand column of the table above; nothing in it moves
 until then.
 
-**Install.** From the catalog's Drive apps section, like the other drive
+**Install.** From the Catalog section, like the other drive
 apps (see [Publishing a drive app](../README.md#publishing-a-drive-app)).
 Version 0.3.0 is published at `apps/moneybird/0.3.0/ui.js` (0.2.0 had no
 sync-status card and no rate-limit handling; 0.1.1 imported contacts only;

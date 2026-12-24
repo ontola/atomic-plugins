@@ -6,7 +6,7 @@
  * (`integrations/money/fixtures/moneybird/`, not a recording).
  *
  * The app is installed from the catalog, the way the Pets spec does it:
- * Integrations, Drive apps, Install. The lane's dev-server stands in for
+ * Integrations, Catalog, Install. The lane's dev-server stands in for
  * GitHub Pages: it serves the committed `apps/moneybird/<version>/ui.js` and
  * points the entry's `app-module` there, keeping `app-module-integrity` as
  * committed, and serves the entry enabled although the published catalog
@@ -98,7 +98,7 @@ test.describe('moneybird integration', () => {
     const app = page.frameLocator('iframe[title="App"]');
     const card = app.getByRole('region', { name: 'Sync status' });
 
-    // Discovery and installation from the catalog's Drive apps section.
+    // Discovery and installation from the Catalog section.
     const entry = await openCatalogCard(page);
     await expect(
       entry.getByRole('heading', { name: 'Moneybird' }),
@@ -540,6 +540,6 @@ async function openCatalogCard(page: Page) {
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
 
   return page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator('[data-catalog-app="moneybird"]');
 }
