@@ -82,10 +82,11 @@ in [`integrations/READINESS.md`](integrations/READINESS.md).
    from a catalog entry that has `app-module` (atomic-server#1689;
    [#94](https://github.com/ontola/atomic-plugins/issues/94), closed), and the
    lane e2es install through that UI with the lane's dev-server standing in
-   for GitHub Pages. Only the `pets` and `google-keep` entries are `enabled:
-true`, so the published catalog offers Pets, and Google Keep behind
-   "Show experimental plugins" (it reads only until sending is turned on);
-   the other app entries are `enabled: false` and are not listed. The design of that UI is tracked in
+   for GitHub Pages. Of the apps hosted here only `learning` is `enabled:
+true`, behind "Show experimental apps"; the others are `enabled: false` and
+   are not listed. `learning` has no source here: it is built in its own
+   repository ([`integrations/learning/`](integrations/learning/README.md)).
+   The design of that UI is tracked in
    [#89](https://github.com/ontola/atomic-plugins/issues/89).
 2. **Server-executed sandbox plugins** — a bundled `plugin.js` with a
    `manifest` and a `run(ctx)`, executed server-side in a QuickJS/WASM
@@ -269,7 +270,9 @@ the current one is `openapi-extensions/spec/pagination-schemes/`.
 Pages publish serves them at
 `https://ontola.github.io/atomic-plugins/apps/<id>/<version>/ui.js`. Never
 edit these files by hand. `node integrations/tooling/apps.mjs write <id>`
-writes them. A file that is already on `main` is never changed or deleted;
+writes them, except for an app built in another repository but hosted here
+(`HOSTED_APPS` in `apps.mjs`, now only `learning`), whose own release script
+does. A file that is already on `main` is never changed or deleted;
 CI's `apps.mjs check --published origin/main` enforces that. See
 [Publishing a drive app](integrations/README.md#publishing-a-drive-app).
 

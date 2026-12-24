@@ -7,7 +7,8 @@
  * module, refuses it unless the hash matches, and stores it as a new app's
  * entry point (atomic-server `browser/lib/src/catalog-app.ts`). The module is
  * `integrations/<shortname>/app/build.mjs`'s output (or, for an app listed in
- * `APP_FOLDERS`, that folder's `build.mjs`), committed to this
+ * `APP_FOLDERS`, that folder's `build.mjs`; an app in `HOSTED_APPS` is built
+ * in its own repository), committed to this
  * repository at `apps/<shortname>/<version>/ui.js`. GitHub Pages publishes
  * `main` from the repository root (with the root `.nojekyll`, byte for byte),
  * so the catalog points at:
@@ -96,6 +97,17 @@ export const hasExternalModule = id => Object.hasOwn(EXTERNAL_MODULE_BASES, id);
 const externalModuleUrl = (id, version) =>
   `${EXTERNAL_MODULE_BASES[id]}${id}-${version}.js`;
 
+/**
+ * Apps built and versioned in their own repository, whose module is committed
+ * here under apps/ all the same because that repository cannot serve it. There
+ * is no source here to rebuild or to read a version from; the URL, the
+ * committed file, its integrity and its immutability are checked as for any
+ * other app. The app's own release script writes the file and the entry.
+ */
+const HOSTED_APPS = new Set(['learning']);
+
+export const isHostedApp = id => HOSTED_APPS.has(id);
+
 export const integrityOf = bytes =>
   `sha384-${createHash('sha384').update(bytes).digest('base64')}`;
 
@@ -181,7 +193,7 @@ export function versionFile(id, base = root) {
  * there, the version matches the folder's version file (`versionFile`), the
  * URL is the Pages one for that version, the committed module exists and its
  * hash is the pinned integrity, and the app's folder (`appFolder`) has a
- * `build.mjs`.
+ * `build.mjs`. An app in `HOSTED_APPS` has no version file or folder here.
  */
 export function staticProblems(entry, base = root) {
   const id = entry[terms.shortname];
@@ -221,13 +233,19 @@ export function staticProblems(entry, base = root) {
       : undefined;
     if (!actual)
       problems.push(
-        `${id}: ${modulePath(id, version)} is not committed; run \`node integrations/tooling/apps.mjs write ${id}\``,
+        `${id}: ${modulePath(id, version)} is not committed; ${
+          isHostedApp(id)
+            ? `release it from the app's own repository`
+            : `run \`node integrations/tooling/apps.mjs write ${id}\``
+        }`,
       );
     else if (actual !== entry[terms.integrity])
       problems.push(
         `${id}: ${modulePath(id, version)} is ${actual}, the catalog pins ${entry[terms.integrity]}`,
       );
   }
+
+  if (isHostedApp(id)) return problems;
 
   const file = versionFile(id, base);
 
@@ -509,7 +527,7 @@ async function checkExternalRelease(entry, fetchModule) {
 
 /**
  * All problems with the apps: per entry, `staticProblems` and a fresh build
- * that must equal the committed module; the shape of everything under apps/;
+ * that must equal the committed module (not for `HOSTED_APPS`); the shape of everything under apps/;
  * and, when `published` names a ref, that none of its version files changed.
  */
 export async function check({
@@ -531,6 +549,8 @@ export async function check({
       if (problem) problems.push(problem);
       continue;
     }
+
+    if (isHostedApp(id)) continue;
 
     const path = modulePath(id, entry[terms.version]);
     const { integrity } = await buildApp(id, base, { install });
@@ -564,7 +584,7 @@ export async function write({
   published,
   install = true,
 } = {}) {
-  if (hasExternalModule(only))
+  if (hasExternalModule(only) || isHostedApp(only))
     throw new Error(`${only} is published from its own repository`);
 
   const catalog = readCatalog(base);
@@ -573,7 +593,8 @@ export async function write({
 
   for (const entry of appEntries(catalog)) {
     const id = entry[terms.shortname];
-    if (hasExternalModule(id) || (only && id !== only)) continue;
+    if (hasExternalModule(id) || isHostedApp(id) || (only && id !== only))
+      continue;
     const version = entry[terms.version];
     const path = modulePath(id, version);
     if (!MODULE_PATH.test(path))
