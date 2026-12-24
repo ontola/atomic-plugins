@@ -314,5 +314,5 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 ```
 
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
-`packages/syncables/0.3.1/syncables.zip` (with the Notion workspace sync, and
+`packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
 syncables bundled from source) was 323,365 bytes on 23 Dec 2026.
