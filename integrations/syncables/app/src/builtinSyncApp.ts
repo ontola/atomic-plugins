@@ -1158,17 +1158,17 @@ export function createSyncApp(
   }
 
   async function openPrincipal(connectionId: string, navigate = true) {
-    const document = readDocument();
+    const described = readDocument();
     // An id that may change, be given to someone else, or only holds for an
     // unknown client cannot key an account.
-    const durablyIdentified = describeAuthenticatedPrincipals(document).some(
+    const durablyIdentified = describeAuthenticatedPrincipals(described).some(
       ({ identifier }) =>
         identifier.stable === true &&
         identifier.reassigned === false &&
         (identifier.scope === 'provider' || context.clientContext),
     );
     const principal = durablyIdentified
-      ? await resolveAuthenticatedPrincipal(document, {
+      ? await resolveAuthenticatedPrincipal(described, {
           clientContext: context.clientContext,
           transport: request => transport(request, connectionId),
         })
