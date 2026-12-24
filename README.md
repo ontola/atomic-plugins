@@ -82,7 +82,7 @@ on github.io.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/screenshots/money.png"><img src="docs/screenshots/money.png" alt="The Money drive app, installed from Drive apps, after importing a statement itself: Transactions, Imports and Sources tabs, the account's closing balance with money in and out, and a ledger of an invented company's 31 transactions"></a>
+      <a href="docs/screenshots/money.png"><img src="docs/screenshots/money.png" alt="The Money drive app, installed from the Catalog, after importing a statement itself: Transactions, Imports and Sources tabs, the account's closing balance with money in and out, and a ledger of an invented company's 31 transactions"></a>
       <br><b>🏦 Bank statements and Money</b>: MT940 and camt.053 imports, read as a ledger.
     </td>
     <td width="50%" valign="top">
@@ -108,10 +108,10 @@ invented data only. Calendar, GitHub issues, Clockify and Notion run on the
 user-testing sample accounts
 ([`usertest/sample-data/`](usertest/sample-data/README.md); hence the yellow
 "Sample data" line) at the app versions in the table below. Money (0.4.2) is
-installed from Drive apps and imports the invented Acme Studio August
+installed from the Catalog and imports the invented Acme Studio August
 statement in `integrations/money/fixtures/usertest/` through its own "Import
 statement", with no importer set up; Pets, Moneybird and Todoist
-are installed from Drive apps and connected through the mock proxy: Pets
+are installed from the Catalog and connected through the mock proxy: Pets
 with its static fixture, Moneybird and Todoist with their synthetic
 fixtures (hand-written from the providers' public documentation, not
 recordings; both apps are `enabled: false` in the published catalog, which

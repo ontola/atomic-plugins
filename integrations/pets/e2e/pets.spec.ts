@@ -261,7 +261,7 @@ async function openCatalogCard(page: Page) {
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
 
   return page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator('[data-catalog-app="pets"]');
 }
 

@@ -20,7 +20,7 @@
  * verified.
  *
  * Each test installs the app from the catalog, as the pets spec does: the
- * Integrations page's Drive apps section, with the lane's dev-server serving
+ * Integrations page's Catalog section, with the lane's dev-server serving
  * the committed `apps/calendar/<version>/ui.js` in place of GitHub Pages and
  * the host checking it against the catalog's integrity hash.
  *
@@ -1208,7 +1208,7 @@ async function tableOf(page: Page): Promise<string> {
 
 /**
  * Installs the app the way a user does: Integrations page, experimental
- * plugins shown, Drive apps, Install. The host downloads the catalog's
+ * plugins shown, Catalog, Install. The host downloads the catalog's
  * `app-module` (the lane's dev-server serves the committed
  * `apps/calendar/<version>/ui.js` in place of GitHub Pages) and refuses it
  * unless its bytes match `app-module-integrity`, then opens the new app.
@@ -1223,7 +1223,7 @@ async function installFromCatalog(page: Page) {
   // Disabled while the setting is still saving to the private drive.
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
   const entry = page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator('[data-catalog-app="calendar"]');
   await expect(entry).toContainText(`Version ${VERSION}`);
   await entry.getByRole('button', { name: 'Install Google Calendar' }).click();

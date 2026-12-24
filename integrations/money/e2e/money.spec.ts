@@ -707,7 +707,7 @@ test.describe('money integration', () => {
       .first()
       .click();
     await sidebar
-      .getByRole('button', { name: 'Bank transactions', exact: true })
+      .getByRole('link', { name: 'Bank transactions', exact: true })
       .click();
     await expect(
       main.getByRole('heading', { name: 'Bank transactions' }),
@@ -1041,7 +1041,7 @@ test.describe('money integration', () => {
 
 /**
  * Installs the Money app the way a person does: Integrations page,
- * experimental plugins shown, Drive apps, Install. The host downloads the
+ * experimental plugins shown, Catalog, Install. The host downloads the
  * catalog's `app-module` (the lane's dev-server serves the committed
  * `apps/money/<version>/ui.js` in place of GitHub Pages) and refuses it
  * unless its bytes match `app-module-integrity`, then opens the new app.
@@ -1055,7 +1055,7 @@ async function installFromCatalog(page: Page) {
   // Disabled while the setting is still saving to the private drive.
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
   const entry = page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator('[data-catalog-app="money"]');
   await expect(entry).toContainText(`Version ${VERSION}`);
   await entry.getByRole('button', { name: 'Install Bank statements' }).click();

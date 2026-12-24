@@ -120,7 +120,7 @@ export function parseEnableApps(value) {
  * The catalog with `enabled: false` turned into `enabled: true` on the drive
  * app entries (those with `app-module`) that `enable` names, or on every
  * drive app entry for `'all'`. The lanes need it: the e2e installs through
- * the Integrations page's Drive apps section, which hides a disabled entry,
+ * the Integrations page's Catalog section, which hides a disabled entry,
  * while the published catalog may keep an app disabled until its launch.
  * Like the `app-module` rewrite, it is textual, one `false` per entry, so
  * every other byte stays as committed; CI's hosting-surface check allows

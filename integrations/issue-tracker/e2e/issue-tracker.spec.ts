@@ -5,7 +5,7 @@
  * (`../fixtures/github-issues/scenario.mjs`, `atomic-fixture/tracker`: two
  * issues, one comment):
  *
- * 1. Install from the catalog's Drive apps section (as the pets spec does;
+ * 1. Install from the Catalog section (as the pets spec does;
  *    the lane's dev-server serves the committed
  *    `apps/issue-tracker/<version>/ui.js` in place of GitHub Pages), connect
  *    through the host's consent bar, choose the repository, import.
@@ -914,7 +914,7 @@ async function signedInAgent(page: Page): Promise<string> {
 
 /**
  * Installs the app the way a user does: Integrations page, experimental
- * plugins shown, Drive apps, Install. The host downloads the catalog's
+ * plugins shown, Catalog, Install. The host downloads the catalog's
  * `app-module` (the lane's dev-server serves the committed
  * `apps/issue-tracker/<version>/ui.js` in place of GitHub Pages) and refuses it
  * unless its bytes match `app-module-integrity`, then opens the new app.
@@ -957,7 +957,7 @@ async function installFromCatalog(page: Page) {
   // Disabled while the setting is still saving to the private drive.
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
   const entry = page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator('[data-catalog-app="issue-tracker"]');
   await expect(entry).toContainText(`Version ${VERSION}`);
   await entry.getByRole('button', { name: 'Install GitHub issues' }).click();
