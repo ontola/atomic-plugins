@@ -83,7 +83,7 @@ test.describe('README screenshots', () => {
     await page
       .getByRole('navigation')
       .last()
-      .getByRole('button', { name: 'Pets', exact: true })
+      .getByRole('link', { name: 'Pets', exact: true })
       .nth(1)
       .click();
     await expect(
