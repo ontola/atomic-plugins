@@ -32,6 +32,11 @@ Michiel's design of 17 Dec 2026 (ontola/atomic-server#2972, comment
    with a **Collection** table under it for each resource type the catalog
    document lists, and a saved filter for each collection without
    parameters.
+   The Principal is the account the catalog document's
+   `x-authenticated-principal` operation returns. A service without one, or
+   whose id is not durable, gets a Principal for the connection itself,
+   named after the service: connecting the same account again then makes a
+   second Principal.
 4. The Principal page lists its Collections and saves new filters, which can
    create further Collections.
 5. A Collection is a Table (`isA` Table and `.../classes/collection`), so it
@@ -309,5 +314,5 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 ```
 
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
-`packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
+`packages/syncables/0.3.1/syncables.zip` (with the Notion workspace sync, and
 syncables bundled from source) was 323,365 bytes on 23 Dec 2026.
