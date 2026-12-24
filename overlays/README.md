@@ -5,7 +5,8 @@ OpenAPI Overlay files that complete existing OpenAPI files with Pagination Schem
 
 `catalog/2026-12-23-personal-data.json` joins the two 20 November catalogs
 (`2026-11-20-calendar-reconnect-consent.json` with the GitHub entry of
-`2026-11-20-reference-links.json`) and adds eleven platforms, all read-only. A
+`2026-11-20-reference-links.json` and the Notion entry of
+`2026-12-22-storage-metadata-notion-complete.json`) and adds eleven platforms, all read-only. A
 proxy selects it through `CATALOG_PATH`; no default changes. Nothing has been
 read from a live account. The Google Keep entry also gets a clearer notice
 before sign-in: Google only accepts the Keep scope for a Workspace account whose

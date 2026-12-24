@@ -151,9 +151,13 @@
       "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml",
       "overlays": [
         "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/auth-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/identity-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
         "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/pagination-v3-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
-        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/crud-causality-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
-        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/completeness-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml"
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/operations-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/crud-causality-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/completeness-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/write-preconditions-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/throttling-v3-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml"
       ],
       "selection": {
         "oauthSecurityScheme": "notionOAuth"

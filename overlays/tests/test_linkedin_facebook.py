@@ -13,6 +13,7 @@ from generate_identity_catalog_fixtures import ROOT, compose, platform_config
 SPEC = ROOT.parent / "openapi-extensions/spec"
 CATALOG = json.loads((ROOT / "catalog/2026-12-23-personal-data.json").read_text())
 CONSENT = json.loads((ROOT / "catalog/2026-11-20-calendar-reconnect-consent.json").read_text())
+NOTION = json.loads((ROOT / "catalog/2026-12-22-storage-metadata-notion-complete.json").read_text())
 LINKS = json.loads((ROOT / "catalog/2026-11-20-reference-links.json").read_text())
 
 
@@ -36,10 +37,11 @@ class LinkedInFacebookTests(unittest.TestCase):
             cls.linkedin, _ = compose("linkedin", Path(directory), CATALOG)
             cls.facebook, _ = compose("facebook", Path(directory), CATALOG)
 
-    def test_the_catalog_joins_both_20_november_catalogs_and_then_adds_platforms(self):
+    def test_the_catalog_joins_the_newest_entries_and_then_adds_platforms(self):
         expected = copy.deepcopy(CONSENT["platforms"])
         names = [entry["name"] for entry in expected]
         expected[names.index("github")] = platform_config("github", LINKS)
+        expected[names.index("notion")] = platform_config("notion", NOTION)
         keep = platform_config("google-keep", {"platforms": expected})
         keep["overlays"][-1] = keep["overlays"][-1].replace("/authorization-help-", "/authorization-help-v2-")
         added = CATALOG["platforms"][len(expected):]
