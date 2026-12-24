@@ -113,7 +113,7 @@ the 0.2 proxy.
 committed `apps/pets/0.1.6/ui.js` (`app/build.mjs`'s output) as GitHub Pages
 serves it, and `app-module-integrity` pins its bytes. Open
 Integrations, turn on "Show experimental plugins", and choose **Install** on
-the Pets card under **Drive apps**. See
+the Pets card under **Catalog**. See
 [Publishing a drive app](../README.md#publishing-a-drive-app) for the release
 steps. The host side is atomic-server#1689, in the current pin. Until this
 change is merged to `main` and Pages has deployed it, the Pages URL is a 404,

@@ -36,7 +36,7 @@ read from the atomic-server source at the pin.
   `requires-api-plugins` does not count. It draws a card only for a drive
   app entry (below); no other entry's name or copy is rendered
   (`pluginCatalog.ts`, `IntegrationStore.tsx`).
-- **Drive apps.** The Integrations page's **Drive apps** section
+- **Drive apps.** The Integrations page's **Catalog** section
   (atomic-server#1689, in the pin) shows each catalog entry with an
   `app-module`, behind the same `enabled`/`experimental`/`requires-api-plugins`
   gates. **Install** downloads the module from GitHub Pages, refuses it unless

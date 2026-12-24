@@ -60,7 +60,7 @@ test.describe('README screenshots', () => {
     await experimental.check();
     await expect(experimental).toBeEnabled({ timeout: 30_000 });
     await page
-      .getByRole('region', { name: 'Drive apps' })
+      .getByRole('region', { name: 'Catalog' })
       .locator('[data-catalog-app="pets"]')
       .getByRole('button', { name: 'Install Pets' })
       .click();
@@ -196,7 +196,7 @@ test.describe('README screenshots', () => {
 
   test('money', async ({ page }) => {
     test.setTimeout(300_000);
-    // Installed from Drive apps, as a person does. The app makes its own
+    // Installed from the Catalog, as a person does. The app makes its own
     // Bank transactions table (shared `bank-transaction-v1` class) on first
     // open and writes the imported rows into it itself: no importer.
     await page.goto(new URL('/app/apps', page.url()).href);
@@ -206,7 +206,7 @@ test.describe('README screenshots', () => {
     await experimental.check();
     await expect(experimental).toBeEnabled({ timeout: 30_000 });
     await page
-      .getByRole('region', { name: 'Drive apps' })
+      .getByRole('region', { name: 'Catalog' })
       .locator('[data-catalog-app="money"]')
       .getByRole('button', { name: 'Install Bank statements' })
       .click();
@@ -248,7 +248,7 @@ async function appFrame(page: Page): Promise<FrameLocator> {
   return page.frameLocator(APP_FRAME);
 }
 
-/** Installs an enabled-in-the-dev-server catalog app from Drive apps. */
+/** Installs an enabled-in-the-dev-server catalog app from the Catalog. */
 async function installDriveApp(
   page: Page,
   id: string,
@@ -261,7 +261,7 @@ async function installDriveApp(
   await experimental.check();
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
   await page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator(`[data-catalog-app="${id}"]`)
     .getByRole('button', { name: `Install ${title}` })
     .click();
@@ -294,7 +294,7 @@ async function installSample(
   );
   await page.goto(new URL('/app/apps', page.url()).href);
   const entry = page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator(`[data-catalog-app="${id}-sample"]`);
   await entry
     .getByRole('button', { name: `Install ${title}` })
