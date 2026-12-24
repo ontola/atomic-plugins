@@ -1980,3 +1980,13 @@ The generator pin in `scripts/syncables-schema/generate.mjs` stays on
 `2026-11-20-reference-links.json`: the published Notion terms are immutable,
 and the per-data-source Classes and Properties are data of a drive, not
 published terms.
+
+## Service names and logos
+
+`catalog/2026-12-24-service-listings.json` is
+`2026-12-22-storage-metadata-notion-complete.json` plus a `title`, `summary`
+and `icon` for each platform, which the proxy lists in `/catalog/apps` for
+Atomic's Apps page. A proxy that predates them ignores them. Give every
+platform in a later catalog all three. The marks are from Simple Icons (CC0)
+and, for Moneybird, from moneybird.nl; they belong to their owners and only
+show which service is meant.

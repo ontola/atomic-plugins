@@ -1,0 +1,303 @@
+{
+  "platforms": [
+    {
+      "name": "github-issues",
+      "title": "GitHub Issues",
+      "summary": "Issues and comments from your GitHub repositories.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23181717' d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/9c5cfb87b3f8b64e11069373a73e3fc85de0de5e/APIs/github.com/github-issues/1.1.4/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/github.com/github-issues/1.1.4/auth-9c5cfb87b3f8b64e11069373a73e3fc85de0de5e-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/github.com/github-issues/1.1.4/pagination-9c5cfb87b3f8b64e11069373a73e3fc85de0de5e-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/github.com/github-issues/1.1.4/repositories-read-9c5cfb87b3f8b64e11069373a73e3fc85de0de5e-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/github.com/github-issues/1.1.4/crud-causality-v2-9c5cfb87b3f8b64e11069373a73e3fc85de0de5e-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/github.com/github-issues/1.1.4/canonical-paths-9c5cfb87b3f8b64e11069373a73e3fc85de0de5e-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/github.com/github-issues/1.1.4/identity-9c5cfb87b3f8b64e11069373a73e3fc85de0de5e-overlay.yaml"
+      ],
+      "selection": {
+        "oauthSecurityScheme": "githubOAuth",
+        "tenantIdentity": {
+          "operationId": "getGitHubAuthenticatedPrincipal",
+          "namespace": "https://github.com"
+        }
+      }
+    },
+    {
+      "name": "google-calendar",
+      "title": "Google Calendar",
+      "summary": "Calendars and events from Google Calendar.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234285F4' d='M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/32237fa5d14aa887dc9f3923395dac971e00a36c/APIs/googleapis.com/calendar/v3/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/calendar/v3/auth-32237fa5d14aa887dc9f3923395dac971e00a36c-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/calendar/v3/app-pagination-32237fa5d14aa887dc9f3923395dac971e00a36c-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/calendar/v3/app-crud-causality-32237fa5d14aa887dc9f3923395dac971e00a36c-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/calendar/v3/identity-32237fa5d14aa887dc9f3923395dac971e00a36c-overlay.yaml"
+      ],
+      "selection": {
+        "oauthSecurityScheme": "googleOffline",
+        "tenantIdentity": {
+          "operationId": "getGoogleAuthenticatedPrincipal",
+          "namespace": "https://accounts.google.com"
+        }
+      }
+    },
+    {
+      "name": "moneybird",
+      "title": "Moneybird",
+      "summary": "Invoices, contacts and other bookkeeping from Moneybird. Read only.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 40 40'%3E%3Cpath fill='%230073E6' fill-rule='evenodd' d='M19.6231019,23.7057744 C11.657519,23.093883 9.07019181,18.727137 8.34791195,15.7060866 C8.34791195,15.7060866 9.90539106,16.1273985 11.9399619,16.4058484 C11.9457378,16.4067213 12.4901191,16.4823712 12.5010933,16.3374725 C12.5224643,16.0584407 7.91500611,14.7028524 5.68260975,10.8781671 C3.94058973,7.89348693 3.83402385,5.03159237 3.83402385,5.03159237 C8.50848276,5.93357216 11.3811408,7.06366553 26.0875211,6.69734536 C30.6415519,6.69734536 32.6732347,7.63889587 32.6732347,13.2172044 C32.6732347,17.1125932 30.9687582,23.6301245 19.6231019,23.7057744 M40,13.0088761 C40,12.2788544 39.2260256,11.8106978 38.2689542,11.5101349 L38.2880148,11.4906405 C38.2880148,11.4906405 38.2308331,11.4859851 38.140151,11.4711461 C37.9862225,11.4260471 37.8285397,11.3847306 37.6691241,11.3474876 C37.4536819,11.2680552 37.2229336,11.1464334 37.0499445,10.9596363 C36.8498086,10.743743 36.7290917,10.4690757 36.656315,10.2342699 C36.0492649,6.18787226 33.7539109,2.48597266 26.0875211,2.48597266 L12.7719844,2.48597266 C12.3211731,2.47084268 11.0975427,2.40043006 8.1983154,2.08328233 C5.38659342,1.77573632 2.87088777,0.890050372 2.84749526,0.881903457 L0.379441024,0 L0.0730280188,2.62039675 C0.0357732801,2.93870832 -0.764192814,10.3299962 3.9749565,14.0810682 L3.97091335,14.1244215 C3.78868281,16.108777 4.5482174,20.437698 8.66529922,23.9391253 C17.5896863,31.5294307 29.7191361,26.7649407 32.8219649,23.4261607 C34.763832,21.3361863 36.1566972,18.8679622 36.6381208,15.905686 C36.7085872,15.6592419 36.8327696,15.3551874 37.0499445,15.1206727 C37.1440922,15.0191272 37.2555676,14.9376581 37.3719525,14.870737 C37.6835639,14.7907227 37.9943088,14.697906 38.2874372,14.5896684 L38.2880148,14.5896684 L38.2880148,14.5896684 C39.2364223,14.240224 40,13.7339515 40,13.0088761 M28.3291589,9.22463451 C27.2961341,9.22463451 26.6007123,9.86533112 26.6007123,11.0466337 C26.6007123,12.1476309 27.2961341,12.7685422 28.3291589,12.7685422 C29.3431232,12.7685422 30.0783989,12.1077692 30.0783989,11.0265573 C30.0783989,9.8452548 29.4621073,9.22463451 28.3291589,9.22463451'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/85a6105220036a98ef0d7cd6f228d4aae0036508/APIs/moneybird.com/v2-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/moneybird.com/v2-readonly/auth-85a6105220036a98ef0d7cd6f228d4aae0036508-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/moneybird.com/v2-readonly/pagination-85a6105220036a98ef0d7cd6f228d4aae0036508-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/moneybird.com/v2-readonly/crud-causality-85a6105220036a98ef0d7cd6f228d4aae0036508-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/moneybird.com/v2-readonly/throttling-85a6105220036a98ef0d7cd6f228d4aae0036508-overlay.yaml"
+      ],
+      "selection": {
+        "query_overrides": [
+          {
+            "path": "/{administration_id}/assets.json",
+            "values": {
+              "active": false
+            }
+          },
+          {
+            "path": "/{administration_id}/contacts/{contact_id}/additional_charges.json",
+            "values": {
+              "include_billed": true
+            }
+          },
+          {
+            "path": "/{administration_id}/contacts.json",
+            "values": {
+              "include_archived": true
+            }
+          },
+          {
+            "path": "/{administration_id}/products.json",
+            "values": {
+              "active": false
+            }
+          },
+          {
+            "path": "/{administration_id}/projects.json",
+            "values": {
+              "filter": "state:all"
+            }
+          },
+          {
+            "path": "/{administration_id}/subscriptions/{id}/additional_charges.json",
+            "values": {
+              "include_billed": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "todoist",
+      "title": "Todoist",
+      "summary": "Projects and open tasks from Todoist. Read only.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E44332' d='M21 0H3C1.35 0 0 1.35 0 3v3.858s3.854 2.24 4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.608 8.136-4.675.279-.161.58-.107.748-.01.164.097.606.348.84.48.232.134.221.502.013.622l-9.712 5.59c-.346.2-.69.204-1.048.002C3.478 10.907.998 9.463 0 8.882v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.008.164.096.606.347.84.48.232.133.221.5.013.62-.208.121-9.288 5.346-9.712 5.59-.346.2-.69.205-1.048.002C3.478 14.951.998 13.506 0 12.926v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.009.164.097.606.348.84.48.232.133.221.502.013.622l-9.712 5.59c-.346.199-.69.204-1.048.001C3.478 18.994.998 17.55 0 16.97V21c0 1.65 1.35 3 3 3h18c1.65 0 3-1.35 3-3V3c0-1.65-1.35-3-3-3z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/ac07532b0a0ac101cf8bae2a54177fb1d8ea3779/APIs/todoist.com/1/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/todoist.com/1/auth-ac07532b0a0ac101cf8bae2a54177fb1d8ea3779-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/todoist.com/1/pagination-ac07532b0a0ac101cf8bae2a54177fb1d8ea3779-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/todoist.com/1/crud-causality-ac07532b0a0ac101cf8bae2a54177fb1d8ea3779-overlay.yaml"
+      ]
+    },
+    {
+      "name": "spotify",
+      "title": "Spotify",
+      "summary": "Your playlists from Spotify. Read only.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231ED760' d='M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/2914e6bed4db4389921b36e4ed79e645c2085668/APIs/spotify.com/1.0.0-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/spotify.com/1.0.0-readonly/auth-2914e6bed4db4389921b36e4ed79e645c2085668-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/spotify.com/1.0.0-readonly/pagination-2914e6bed4db4389921b36e4ed79e645c2085668-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/spotify.com/1.0.0-readonly/crud-causality-2914e6bed4db4389921b36e4ed79e645c2085668-overlay.yaml"
+      ]
+    },
+    {
+      "name": "discord",
+      "title": "Discord",
+      "summary": "Servers, channels and messages from Discord.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235865F2' d='M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/9d0d73c6b23cb07ca2d225fb8b3848fede322b21/APIs/discord.com/10/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/discord.com/10/auth-v2-9d0d73c6b23cb07ca2d225fb8b3848fede322b21-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/discord.com/10/pagination-9d0d73c6b23cb07ca2d225fb8b3848fede322b21-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/discord.com/10/crud-causality-9d0d73c6b23cb07ca2d225fb8b3848fede322b21-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "discordUser"
+      }
+    },
+    {
+      "name": "notion",
+      "title": "Notion",
+      "summary": "Databases and pages from your Notion workspace.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000000' d='M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/auth-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/identity-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/pagination-v3-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/operations-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/crud-causality-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/completeness-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/write-preconditions-v2-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/notion.com/2026-03-11/throttling-v3-0c8e229623efdcc1d4ab50111d17bcca3214a899-overlay.yaml"
+      ],
+      "selection": {
+        "oauthSecurityScheme": "notionOAuth"
+      }
+    },
+    {
+      "name": "clockify",
+      "title": "Clockify",
+      "summary": "Your time entries from Clockify. Read only.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2303A9F4' d='M13.3512 20.4035c1.1108 0 2.169-.2217 3.139-.6157l2.6913 2.6944C17.4555 23.4458 15.4688 24 13.3512 24 6.729 24 1.3594 18.627 1.3594 12.0006 1.3594 5.3729 6.7289 0 13.3512 0c2.0964 0 4.0652.5406 5.7789 1.4865L16.4834 4.136c-.9687-.3918-2.0236-.6134-3.1322-.6134-4.6379 0-8.3976 3.779-8.3976 8.441 0 4.6609 3.7597 8.4399 8.3976 8.4399zm2.176-12.1544l5.5104-5.5139 1.5773 1.5772-5.5104 5.514zm-2.2328 5.6348c-1.0784 0-1.952-.8775-1.952-1.961 0-1.0825.8736-1.9611 1.952-1.9611 1.0784 0 1.952.8786 1.952 1.961 0 1.0836-.8736 1.9611-1.952 1.9611zm9.3462 5.6953l-1.5772 1.5783-5.5105-5.514 1.5774-1.5783z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/dd34a70a45c5109479068b4b5d91337baf8822cd/APIs/clockify.me/1.0.0-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/clockify.me/1.0.0-readonly/crud-causality-dd34a70a45c5109479068b4b5d91337baf8822cd-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/clockify.me/1.0.0-readonly/auth-dd34a70a45c5109479068b4b5d91337baf8822cd-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/clockify.me/1.0.0-readonly/pagination-dd34a70a45c5109479068b4b5d91337baf8822cd-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/clockify.me/1.0.0-readonly/time-entry-write-dd34a70a45c5109479068b4b5d91337baf8822cd-overlay.yaml"
+      ]
+    },
+    {
+      "name": "pets",
+      "title": "Pets demo",
+      "summary": "A small example with made-up pets, to try out a connection. No account needed.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext x='12' y='19' font-size='19' text-anchor='middle'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E",
+      "openapi": "https://ontola.github.io/atomic-plugins/overlays/pets-demo/1.0.0/openapi.json",
+      "overlays": []
+    },
+    {
+      "name": "asana",
+      "title": "Asana",
+      "summary": "Tasks and projects from Asana.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F06A6A' d='M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/b58c91d9f59c6a10178916e7948793809edae46d/APIs/asana.com/1.0/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/asana.com/1.0/auth-b58c91d9f59c6a10178916e7948793809edae46d-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/asana.com/1.0/pagination-b58c91d9f59c6a10178916e7948793809edae46d-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/asana.com/1.0/crud-causality-b58c91d9f59c6a10178916e7948793809edae46d-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "asanaReadOnly"
+      }
+    },
+    {
+      "name": "airtable",
+      "title": "Airtable",
+      "summary": "Bases, tables and records from Airtable. Read only.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2318BFFF' d='M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/1f5368e0251bfbaa233860dc8131507c38a4f8b3/APIs/airtable.com/1.0-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/airtable.com/1.0-readonly/auth-1f5368e0251bfbaa233860dc8131507c38a4f8b3-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/airtable.com/1.0-readonly/pagination-1f5368e0251bfbaa233860dc8131507c38a4f8b3-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/airtable.com/1.0-readonly/crud-causality-1f5368e0251bfbaa233860dc8131507c38a4f8b3-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "airtableReadOnly"
+      }
+    },
+    {
+      "name": "gitlab",
+      "title": "GitLab",
+      "summary": "Projects and issues from GitLab.com. Read only.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FC6D26' d='m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/f6d7940e9865903b9c99c5c1fc2d57d92811eef4/APIs/gitlab.com/v4-readonly/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/gitlab.com/v4-readonly/auth-f6d7940e9865903b9c99c5c1fc2d57d92811eef4-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/gitlab.com/v4-readonly/pagination-f6d7940e9865903b9c99c5c1fc2d57d92811eef4-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/gitlab.com/v4-readonly/crud-causality-f6d7940e9865903b9c99c5c1fc2d57d92811eef4-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "gitlabReadOnly",
+        "query_overrides": [
+          {
+            "path": "/projects",
+            "values": {
+              "membership": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "google-tasks",
+      "title": "Google Tasks",
+      "summary": "Task lists and tasks from Google Tasks.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232684FC' d='M11.383.617C5.097.617 0 5.714 0 12c0 6.286 5.097 11.383 11.383 11.383 6.286 0 11.38-5.097 11.38-11.383a11.34 11.34 0 0 0-.878-4.389l-3.203 3.203c.062.387.1.782.1 1.186a7.398 7.398 0 1 1-7.4-7.398c1.499 0 2.889.448 4.054 1.214l2.857-2.857a11.325 11.325 0 0 0-6.91-2.342zm9.674.756c-.292 0-.583.112-.805.334-2.97 2.965-5.934 5.934-8.9 8.902L9.596 8.854a1.139 1.139 0 0 0-1.61 0l-1.775 1.773a1.139 1.139 0 0 0 0 1.61l4.166 4.163a1.421 1.421 0 0 0 2.012 0L23.666 5.121a1.136 1.136 0 0 0 0-1.61l-1.805-1.804a1.136 1.136 0 0 0-.804-.334z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/7ca47c73cf2308c9812692b482b3713b397bc88c/APIs/googleapis.com/tasks/v1/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/tasks/v1/auth-v2-7ca47c73cf2308c9812692b482b3713b397bc88c-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/tasks/v1/pagination-v2-7ca47c73cf2308c9812692b482b3713b397bc88c-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/tasks/v1/crud-causality-7ca47c73cf2308c9812692b482b3713b397bc88c-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "googleTasksReadOnly"
+      }
+    },
+    {
+      "name": "box",
+      "title": "Box",
+      "summary": "Files and folders from Box.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230061D5' d='M.959 5.523c-.54 0-.959.42-.959.899v7.549a4.59 4.59 0 004.613 4.494 4.717 4.717 0 004.135-2.457c.779 1.438 2.337 2.457 4.074 2.457 2.577 0 4.674-2.037 4.674-4.613.06-2.457-2.037-4.495-4.613-4.495-1.738 0-3.295.959-4.074 2.397-.78-1.438-2.338-2.397-4.135-2.397-1.079 0-2.038.36-2.817.899V6.422a.92.92 0 00-.898-.899zM17.602 9.26a.95.95 0 00-.704.158c-.36.3-.479.899-.18 1.318l2.397 3.116-2.396 3.115c-.3.42-.24.96.18 1.26.419.3 1.016.298 1.316-.122l2.039-2.636 2.096 2.697c.3.36.899.419 1.318.12.36-.3.42-.84.121-1.259l-2.338-3.115 2.338-3.057c.3-.419.298-1.018-.121-1.318-.48-.3-1.019-.24-1.318.18l-2.096 2.576-2.04-2.695c-.149-.18-.373-.3-.612-.338zM4.613 11.154c1.558 0 2.817 1.26 2.817 2.758 0 1.558-1.259 2.756-2.817 2.756-1.558 0-2.816-1.198-2.816-2.756 0-1.498 1.258-2.758 2.816-2.758zm8.27 0c1.558 0 2.816 1.26 2.816 2.758-.06 1.558-1.318 2.756-2.816 2.756-1.558 0-2.817-1.198-2.817-2.756 0-1.498 1.259-2.758 2.817-2.758Z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/dec74da7a6785d5d5b83bc6a4cebc07336d67ec9/APIs/box.com/2.0.0/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/box.com/2.0.0/pagination-v3-dec74da7a6785d5d5b83bc6a4cebc07336d67ec9-overlay.yaml"
+      ],
+      "selection": {
+        "oauthSecurityScheme": "OAuth2Security"
+      }
+    },
+    {
+      "name": "google-keep",
+      "title": "Google Keep",
+      "summary": "Notes and lists from Google Keep. Needs a Google Workspace account.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFBB00' d='M4.908 0c-.904 0-1.635.733-1.635 1.637v20.726c0 .904.732 1.637 1.635 1.637H19.09c.904 0 1.637-.733 1.637-1.637V6.5h-6.5V0H4.908zm9.819 0v6h6l-6-6zM11.97 8.229c.224 0 .571.031.765.072.2.04.576.185.842.312.828.414 1.467 1.164 1.774 2.088.168.511.188 1.34.05 1.865a3.752 3.752 0 0 1-1.277 1.952l-.25.193h-1.87c-2.134 0-1.931.042-2.478-.494a3.349 3.349 0 0 1-.984-1.844c-.148-.766-.053-1.437.32-2.203.19-.399.303-.556.65-.899.68-.679 1.513-1.037 2.458-1.042zm-1.866 7.863h3.781v1.328h-3.779v-1.328z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/5ccf0e09eef66d45b43e97dfc364233b2707689c/APIs/googleapis.com/keep/v1/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/auth-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/pagination-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/keep/v1/crud-causality-v2-5ccf0e09eef66d45b43e97dfc364233b2707689c-overlay.yaml"
+      ],
+      "selection": {
+        "authenticationProfile": "googleKeep"
+      }
+    },
+    {
+      "name": "dropbox",
+      "title": "Dropbox",
+      "summary": "Names, folders and dates of your files in Dropbox, not the files themselves.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230061FF' d='M6 1.807L0 5.629l6 3.822 6.001-3.822L6 1.807zM18 1.807l-6 3.822 6 3.822 6-3.822-6-3.822zM0 13.274l6 3.822 6.001-3.822L6 9.452l-6 3.822zM18 9.452l-6 3.822 6 3.822 6-3.822-6-3.822zM6 18.371l6.001 3.822 6-3.822-6-3.822L6 18.371z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/0695e2ed6567106e86ecd28c328624a859b13eee/APIs/dropbox.com/2/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/dropbox.com/2/file-metadata-0695e2ed6567106e86ecd28c328624a859b13eee-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/dropbox.com/2/pagination-0695e2ed6567106e86ecd28c328624a859b13eee-overlay.yaml"
+      ],
+      "selection": {
+        "oauthSecurityScheme": "dropboxOAuth"
+      }
+    },
+    {
+      "name": "google-drive",
+      "title": "Google Drive",
+      "summary": "Files and folders from Google Drive.",
+      "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234285F4' d='M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z'/%3E%3C/svg%3E",
+      "openapi": "https://raw.githubusercontent.com/ontola/openapi-directory/a7dd2d8b4f5f50794e51afd84c539c2e61a182fc/APIs/googleapis.com/drive/v3/openapi.yaml",
+      "overlays": [
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/drive/v3/pagination-v2-a7dd2d8b4f5f50794e51afd84c539c2e61a182fc-overlay.yaml",
+        "https://ontola.github.io/atomic-plugins/overlays/APIs/googleapis.com/drive/v3/file-metadata-a7dd2d8b4f5f50794e51afd84c539c2e61a182fc-overlay.yaml"
+      ],
+      "selection": {
+        "oauthSecurityScheme": "driveMetadata"
+      }
+    }
+  ]
+}

@@ -5,6 +5,13 @@ described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
 
 ## Unreleased
 
+- A platform in the catalog may have a `title`, a `summary` and an `icon`
+  (an SVG or PNG `data:` URI, or an https URL). `GET /catalog/apps` lists
+  them, so an Apps page can show a service with its own name, a plain
+  description and its logo. Without them the name and description come from
+  the OpenAPI document, as before. The opt-in catalog
+  `2026-12-24-service-listings.json` has them for all 17 platforms.
+
 - A request with the header `x-atomic-read-only` is held to reads: a `GET`,
   or a `POST` the catalog declares as a read (a collection's `listMethod:
   POST`, or its continuation). Anything else is refused with 403 `read_only`
