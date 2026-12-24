@@ -84,12 +84,31 @@ describe('syncStore', () => {
     expect(store.getData).toHaveBeenCalledTimes(2);
   });
 
-  it("uses the host's background runner when it has one", async () => {
-    const execution = vi.fn(async () => ({ running: true }));
-    const sync = syncStore(host({ execution }));
+  it("offers the host's background runner on an account page only", async () => {
+    const execution = vi.fn(async () => ({ running: true, enabled: true }));
+    const account = syncStore(host({ execution }), {
+      page: { kind: 'principal' },
+    } as Parameters<typeof syncStore>[1]);
 
-    expect(await sync.execution('start')).toEqual({ running: true });
-    expect(execution).toHaveBeenCalledWith('start');
+    expect(await account.background?.state()).toEqual({
+      running: true,
+      enabled: true,
+    });
+    expect(execution).toHaveBeenCalledWith('state');
+    await account.background?.start(false);
+    expect(execution).toHaveBeenLastCalledWith('start', undefined);
+    await account.background?.start(true);
+    expect(execution).toHaveBeenCalledWith('start', {
+      request: { full: true },
+    });
+    // As long as the sync's own lease: renewed while it runs.
+    expect(await account.background?.claim()).toBe(true);
+    expect(execution).toHaveBeenCalledWith('claim', { ttlMs: 90_000 });
+
+    // A collection's own sync stays in the frame.
+    const collection = syncStore(host({ execution }));
+    expect(collection.background).toBeUndefined();
+    expect(await collection.execution('state')).toEqual({ running: false });
   });
 });
 

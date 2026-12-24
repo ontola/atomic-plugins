@@ -60,6 +60,31 @@ const HANDOFF_MS = 5 * 60 * 1000;
 const REPLAY_MS = 10 * 60 * 1000;
 const MAX_LABEL = 200;
 
+/** Whether `document` declares a POST to `path` as a collection's read. */
+function isReadPost(document, path) {
+  const matches = template => {
+    const wanted = template.split('/');
+    const given = path.split('/');
+
+    return (
+      wanted.length === given.length &&
+      wanted.every(
+        (part, i) => (/^\{.+\}$/.test(part) && given[i]) || part === given[i],
+      )
+    );
+  };
+
+  return Object.values(document?.components?.crudResources ?? {}).some(
+    resource =>
+      Object.values(resource?.collections ?? {}).some(
+        collection =>
+          collection?.listMethod === 'POST' &&
+          typeof collection.urlTemplate === 'string' &&
+          matches(collection.urlTemplate),
+      ),
+  );
+}
+
 /** Whether a fixture's catalog document declares an API-key scheme. */
 const requiresApiKey = fixture =>
   Object.values(fixture.document?.components?.securitySchemes ?? {}).some(
@@ -338,6 +363,19 @@ export function mockProxy({
         return res.end(readFileSync(fixture.documentFile));
       }
     }
+
+    // What the real proxy lists for discovery (catalog.rs `apps`). `features`
+    // tells a caller that a read-only request is held to reads here.
+    if (url.pathname === '/catalog/apps')
+      return json(200, {
+        version: 1,
+        features: ['read-only-requests'],
+        platforms: Object.keys(instances).map(id => ({
+          id,
+          name: fixtures[id].title ?? id,
+          document: `/catalog/${id}.yaml`,
+        })),
+      });
 
     // GET /connect: the consent page. No login and no user_id: whoever
     // redeems the handoff, signing with their key, becomes the owner.
@@ -773,6 +811,18 @@ export function mockProxy({
         : '';
       if (basePath && !`/${rest}`.startsWith(`${basePath}/`))
         return json(404, { error: 'method or path is not in the catalog' });
+      // As the real proxy does (proxy.rs `READ_ONLY`): a request that asks
+      // to be held to reads passes as a GET, or as a POST the document
+      // declares as the read of a collection (`listMethod: POST`).
+      if (
+        req.headers['x-atomic-read-only'] !== undefined &&
+        req.method !== 'GET' &&
+        !(
+          req.method === 'POST' &&
+          isReadPost(fixture.document, `/${rest}`.slice(basePath.length))
+        )
+      )
+        return json(403, { error: 'read_only' });
       let input = {};
 
       if (fixture.jsonBody && body.length) {

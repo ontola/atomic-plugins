@@ -9,6 +9,23 @@ described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
   status and standard error code. It never logs the code, the state or the
   provider's own text; the browser's answer is unchanged.
 
+- A request with the header `x-atomic-read-only` is held to reads: a `GET`,
+  or a `POST` the catalog declares as a read (a collection's `listMethod:
+  POST`, or its continuation). Anything else is refused with 403 `read_only`
+  before it reaches the provider. A server that runs a plugin in the
+  background without the person's consent to change things at the service
+  sends it on every request, so what counts as a read is decided by the
+  catalog and not by the plugin. `GET /catalog/apps` lists
+  `"features": ["read-only-requests"]`, so a caller can tell a proxy that
+  enforces the header from an older one that ignores it.
+
+- A request body declared by reference (`requestBody: { $ref:
+  '#/components/requestBodies/...' }`) is resolved before a request is checked
+  against it. Before, every request with a body to such an operation was
+  refused with `invalid catalog document`, and a required referenced body was
+  not required. Notion's catalog document declares all its bodies this way,
+  so its search, data source query and page writes could not pass the proxy.
+
 - OAuth connections and pending authorizations bind the client ID that issued
   them. Operators can retain previous registrations and an explicit legacy
   fallback while rotating the active client, without sending old refresh tokens

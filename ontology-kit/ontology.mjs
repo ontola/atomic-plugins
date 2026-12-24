@@ -635,11 +635,14 @@ function filesUnder(dir, base) {
   return found.sort();
 }
 
-// Syncables has a separate generator and freshness check in Overlays CI.
-// The shared published-file checks still cover the entire namespace.
+// Syncables has a separate generator and freshness check in Overlays CI, and
+// education/v1 is copied from the atomic-education repo. The shared
+// published-file checks still cover both.
 function sharedTermPaths(base) {
   return filesUnder(resolve(base, TERMS_DIR), base).filter(
-    path => !path.startsWith(`${TERMS_DIR}/syncables/v1/`),
+    path =>
+      !path.startsWith(`${TERMS_DIR}/syncables/v1/`) &&
+      !path.startsWith(`${TERMS_DIR}/education/v1/`),
   );
 }
 

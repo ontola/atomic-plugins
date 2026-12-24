@@ -1,7 +1,7 @@
 // @wc-ignore-file
 /**
  * The Leerboom drive app (`integrations/learning/app/`), end to end in a real
- * host: installed from the catalog's Drive apps section (the lane's
+ * host: installed from the Catalog section (the lane's
  * dev-server serving the committed `apps/learning/<version>/ui.js` in place
  * of GitHub Pages), it runs in its null-origin iframe, turns its own table
  * into a `skill-v1` table, loads the starter tree, and writes a `mastery-v1`
@@ -45,7 +45,7 @@ async function installFromCatalog(page: Page) {
   await experimental.check();
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
   const entry = page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator('[data-catalog-app="learning"]');
   await expect(entry).toContainText(`Version ${VERSION}`);
   await entry.getByRole('button', { name: 'Install Leerboom' }).click();

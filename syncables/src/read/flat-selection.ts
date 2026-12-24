@@ -40,6 +40,7 @@ import {
   readBoundCollection,
   validateCollectionRead,
   validateCollectionNavigationRead,
+  validateDescriberRead,
   type BoundCollection,
   type CollectionDescription,
   type CollectionNavigation,
@@ -49,6 +50,7 @@ import type {
   TransportRequest,
   TransportResponse,
 } from './transport.js';
+import type { RuntimeDescriber, RuntimeMembers } from './runtime-schemas.js';
 
 export type IdentityValue = string | number;
 export type TypedReadContext = Record<string, IdentityValue>;
@@ -120,6 +122,13 @@ export interface EntityObservation {
   representationKey: string;
   partitionKey: string;
   provenance: ReadProvenance;
+  /**
+   * For a resource that declares `x-runtime-schema` (Runtime Schemas
+   * 0.1.0-draft): the record's members interpreted against its describer's
+   * class, as `readCollections` gives them (`runtimeMembers`). Absent for
+   * any other resource.
+   */
+  runtime?: RuntimeMembers;
 }
 export interface SelectionPartition {
   key: string;
@@ -137,6 +146,18 @@ export interface SelectionReadResult {
   partitions: SelectionPartition[];
   complete: boolean;
   errors: string[];
+  /**
+   * Present when the selected resource declares `x-runtime-schema`: every
+   * describer the read's records named, one entry per resource and path
+   * (the last partition's read of it).
+   */
+  describers?: RuntimeDescriber[];
+  /**
+   * Describers that could not be read. They are not in `errors` and do not
+   * make the read incomplete: the records were read, and each affected
+   * record's `runtime` says `noClass`.
+   */
+  warnings?: string[];
 }
 export interface CompileReadSelectionOptions {
   origins?: readonly OriginRecord[];
@@ -863,6 +884,8 @@ async function execute(
     options.sleep,
   );
   const ontology = deriveOntology(document);
+  const describers = new Map<string, RuntimeDescriber>();
+  const warnings: string[] = [];
   let records = 0,
     attempts = 0;
   const transport: Transport = (request) =>
@@ -909,25 +932,40 @@ async function execute(
         ]),
       );
       for (const snapshot of result.collections) {
-        for (const record of snapshot.items) {
+        for (const [index, record] of snapshot.items.entries()) {
           if (++records > limits.maxRecords)
             throw new Error('Selection record budget exceeded');
-          accepted.push(
-            projectObservation(document, {
-              collection: c,
-              record,
-              context: typedContext,
-              provenance,
-              ontology,
-            }),
-          );
+          const observation = projectObservation(document, {
+            collection: c,
+            record,
+            context: typedContext,
+            provenance,
+            ontology,
+          });
+          const runtime = snapshot.runtimeMembers?.[index];
+          if (runtime) observation.runtime = structuredClone(runtime);
+          accepted.push(observation);
         }
         partition.complete = snapshot.complete;
         if (snapshot.error) partition.error = snapshot.error;
         if (snapshot.notComplete) partition.notComplete = snapshot.notComplete;
       }
-      if (result.errors.length) {
-        partition.error = result.errors.join('; ');
+      for (const describer of result.describers ?? [])
+        describers.set(
+          canonicalJson([describer.resource, describer.path]),
+          describer,
+        );
+      // A describer that could not be read is a warning, as in `sync()`:
+      // the records themselves were read. `readCollections` puts those
+      // messages last in `errors`.
+      const describerErrors = result.describerErrors ?? [];
+      warnings.push(...describerErrors);
+      const readErrors = result.errors.slice(
+        0,
+        result.errors.length - describerErrors.length,
+      );
+      if (readErrors.length) {
+        partition.error = readErrors.join('; ');
         partition.complete = false;
       }
       if (partition.error) errors.push(partition.error);
@@ -1045,6 +1083,8 @@ async function execute(
     partitions,
     complete: !errors.length && partitions.every((p) => p.complete),
     errors,
+    ...(describers.size ? { describers: [...describers.values()] } : {}),
+    ...(warnings.length ? { warnings } : {}),
   };
 }
 export async function readSelection(
@@ -1101,13 +1141,16 @@ export function compileReadSelection(
   }
   const allows = (request: TransportRequest): boolean =>
     scopes.some((scope) =>
-      isBound(scope)
-        ? validateCollectionRead(doc, scope, request) &&
-          declaredQuery(scope, request)
-        : scope.kind === 'direct'
-          ? validateCollectionRead(doc, scope.bound, request) &&
-            declaredQuery(scope.bound, request)
-          : validateCollectionNavigationRead(doc, scope, request),
+      // A scope's resource may name its describers (Runtime Schemas §5.2).
+      validateDescriberRead(doc, scope.resource, request)
+        ? true
+        : isBound(scope)
+          ? validateCollectionRead(doc, scope, request) &&
+            declaredQuery(scope, request)
+          : scope.kind === 'direct'
+            ? validateCollectionRead(doc, scope.bound, request) &&
+              declaredQuery(scope.bound, request)
+            : validateCollectionNavigationRead(doc, scope, request),
     );
   return {
     key: readSelectionKey(selection),
@@ -1164,6 +1207,7 @@ export function compileReadSelection(
             observation.raw,
             observation.context,
             observation.fields,
+            observation.runtime ?? null,
           ]);
           if (emitted.get(key) === stamp) continue;
           emitted.set(key, stamp);

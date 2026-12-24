@@ -403,6 +403,6 @@ python3 validate.py examples/conditional-writes.yaml
 ## Reference Implementation
 
 None yet. The Google Calendar drive app (`integrations/calendar/app/`)
-implements `ifMatch` by hand, and the Notion drive app
-(`integrations/notion/app/send.ts`) `readVerify` with a trash refusal; neither
-reads this extension.
+implements `ifMatch` by hand, and the Syncables plugin's Notion module
+(`integrations/syncables/app/src/notion/sync.ts`) `readVerify` with a trash
+refusal; neither reads this extension.

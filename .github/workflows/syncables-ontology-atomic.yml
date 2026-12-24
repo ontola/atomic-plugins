@@ -1,0 +1,64 @@
+name: Ontologies to AtomicServer
+
+# Pushes the term files of Syncables (ontology/syncables/) and Atomic Education
+# (ontology/education/) to an AtomicServer,
+# add-only: a term whose subject is unused there is created, a term that is
+# already there must equal the file or the run fails, and nothing on the
+# server is changed or deleted. See overlays/scripts/syncables-publish/.
+#
+# The target comes from the job's GitHub Environment, never from repo-level
+# secrets:
+#   secret   ATOMIC_AGENT_SECRET  an agent used only by this workflow, with
+#                                 `append` (not `write`) on ATOMIC_PARENT
+#   variable ATOMIC_SERVER_URL    e.g. https://atomicdata.dev
+#   variable ATOMIC_PARENT        the folder resource the terms go under
+#
+# The environment is `atomic-ontology`, protected to `main`. While it lacks
+# one of the three, the job publishes nothing and says so. After setting them,
+# start the workflow by hand.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ontology/syncables/**
+      - ontology/education/**
+      - overlays/scripts/syncables-publish/**
+      - .github/workflows/syncables-ontology-atomic.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: syncables-ontology-atomic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: atomic-ontology
+    defaults:
+      run:
+        working-directory: overlays/scripts/syncables-publish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: overlays/scripts/syncables-publish/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: node --test
+      - name: Publish
+        env:
+          ATOMIC_SERVER_URL: ${{ vars.ATOMIC_SERVER_URL }}
+          ATOMIC_PARENT: ${{ vars.ATOMIC_PARENT }}
+          ATOMIC_AGENT_SECRET: ${{ secrets.ATOMIC_AGENT_SECRET }}
+        run: |
+          if [ -z "$ATOMIC_SERVER_URL" ] || [ -z "$ATOMIC_PARENT" ] || [ -z "$ATOMIC_AGENT_SECRET" ]; then
+            echo "::notice::This environment has no target configured; nothing is published."
+            exit 0
+          fi
+          node publish.mjs ../../../ontology/syncables/v1 ../../../ontology/education/v1

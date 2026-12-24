@@ -73,6 +73,9 @@ pub enum ApiError {
     ConnectionKeyRequired,
     /// The presented key or key grant is not usable here (403).
     InvalidConnectionKey,
+    /// The request asked to be held to reads (`x-atomic-read-only`) and the
+    /// catalog does not classify it as one (403).
+    ReadOnly,
     // 400
     BadRequest(&'static str),
     InvalidHandoff,
@@ -107,7 +110,9 @@ impl ApiError {
             | InvalidTransferProof
             | ConnectionKeyRequired => StatusCode::UNAUTHORIZED,
             NotOwner | NotDelegated | CapabilityScope | TokenScope | AccessDenied(_)
-            | PlatformMismatch | AgentRetired | InvalidConnectionKey => StatusCode::FORBIDDEN,
+            | PlatformMismatch | AgentRetired | InvalidConnectionKey | ReadOnly => {
+                StatusCode::FORBIDDEN
+            }
             TransferBlocked | TransferConflict | ConnectionExists | RefreshInProgress => {
                 StatusCode::CONFLICT
             }
@@ -154,6 +159,7 @@ impl ApiError {
             RefreshInProgress => "refresh_in_progress",
             ConnectionKeyRequired => "connection_key_required",
             InvalidConnectionKey => "invalid_connection_key",
+            ReadOnly => "read_only",
             BadRequest(_) => "bad_request",
             InvalidHandoff => "invalid_handoff",
             ProviderQuota(_) => "provider_quota",
@@ -198,6 +204,7 @@ impl ApiError {
             RefreshInProgress => "a token refresh is in progress for a connection this transfer would re-key; nothing was moved, retry in a few seconds".into(),
             ConnectionKeyRequired => "this request needs the connection's key in x-connection-key (k1.<key>, or an s1.<key grant> encrypted to this proxy); the proxy does not keep it".into(),
             InvalidConnectionKey => "x-connection-key is malformed, is a grant for another connection, caller or proxy, has expired, or is not this connection's key".into(),
+            ReadOnly => "the request carries x-atomic-read-only and the catalog does not declare this method and path as a read".into(),
             BadRequest(message) => (*message).into(),
             InvalidHandoff => "invalid or expired connection code".into(),
             ProviderQuota(_) => "the proxy's requests to this platform are at the provider's announced quota for the proxy's address; retry after Retry-After seconds".into(),

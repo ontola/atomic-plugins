@@ -5,7 +5,7 @@
  * SYNTHETIC todoist fixture (`../fixtures/todoist/`, hand-written from
  * Todoist's API documentation, not a recording; #46 owns the recording).
  *
- * The app is installed from the catalog's Drive apps section, the way the
+ * The app is installed from the Catalog section, the way the
  * GitHub issues spec does it; the lane's dev-server serves the committed
  * `apps/todoist/<version>/ui.js` in place of GitHub Pages and the entry
  * enabled although the published catalog keeps it `enabled: false`.
@@ -341,7 +341,7 @@ async function fixture(name: string, args: unknown[]): Promise<unknown> {
 
 /**
  * Installs the app the way a user does: Integrations page, experimental
- * plugins shown, Drive apps, Install. The host downloads the catalog's
+ * plugins shown, Catalog, Install. The host downloads the catalog's
  * `app-module` and refuses it unless its bytes match
  * `app-module-integrity`, then opens the new app.
  */
@@ -354,7 +354,7 @@ async function installFromCatalog(page: Page) {
   // Disabled while the setting is still saving to the private drive.
   await expect(experimental).toBeEnabled({ timeout: 30_000 });
   const entry = page
-    .getByRole('region', { name: 'Drive apps' })
+    .getByRole('region', { name: 'Catalog' })
     .locator('[data-catalog-app="todoist"]');
   await expect(entry).toContainText(`Version ${VERSION}`);
   await entry.getByRole('button', { name: 'Install Todoist' }).click();

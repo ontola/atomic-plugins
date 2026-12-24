@@ -818,9 +818,7 @@ describe('catalog-driven Sync through the shared app bridge', () => {
 
     await view({ root: element, store: set.store });
 
-    expect(element.querySelector('h3')?.textContent).toBe(
-      'Connected principals',
-    );
+    expect(element.querySelector('h1')?.textContent).toBe('Accounts');
     expect(set.store.getContext.mock.calls).toEqual([[]]);
     const publicButton = [...element.querySelectorAll('button')].find(
       button => button.textContent === 'Public',
@@ -2230,7 +2228,11 @@ describe('shared entity tables and independent saved filters', () => {
     };
     await view({ root: element, store: set.store });
     expect(element.textContent).toContain(
-      'Last completed sync for this filter: ' + completed,
+      'Last completed sync for this filter: ' +
+        new Intl.DateTimeFormat(undefined, {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }).format(new Date(completed)),
     );
     expect(element.textContent).toContain(
       '12 entries read in the last attempt for this filter',

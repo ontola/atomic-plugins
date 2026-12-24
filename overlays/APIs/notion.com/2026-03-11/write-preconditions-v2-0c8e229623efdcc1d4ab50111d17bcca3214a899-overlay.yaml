@@ -1,0 +1,39 @@
+# Reviewed 2026-12-22 against the pinned OAD and official provider documentation; no live calls.
+# Source: https://developers.notion.com/reference/page (in_trash: "Whether the page has been
+# trashed"; archived: "Deprecated. Use in_trash instead. This is an alias for in_trash").
+# The page reference documents no ETag, If-Match or conditional update.
+# v2 of write-preconditions-0c8e2296...: the same declaration. Only the prose changed: v1
+# names integrations/notion/app/send.ts, which no longer exists. The client that follows
+# this declaration is the Syncables plugin's Notion module
+# (integrations/syncables/app/src/notion/).
+# Not declared here: PATCH /pages/{page_id}/markdown (operations-0c8e2296...). It carries no
+# x-crud, so Write Preconditions has nothing to attach to. Notion documents no conditional
+# update for it either; the Syncables plugin reads the page just before, and replaces its
+# content only when last_edited_time still equals the value of its last sync.
+# Needs Write Preconditions 0.1.0-draft (openapi-extensions/spec/write-preconditions).
+overlay: 1.0.0
+info:
+  title: Notion API page write preconditions
+  version: 2.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/0c8e229623efdcc1d4ab50111d17bcca3214a899/APIs/notion.com/2026-03-11/openapi.yaml
+actions:
+  - target: $.paths['/pages/{page_id}'].patch
+    update:
+      x-write-precondition:
+        kind: readVerify
+        refuseWhen:
+          - field: in_trash
+            values: [true]
+            description: The page's owner moved it to the trash.
+          - field: archived
+            values: [true]
+            description: The deprecated alias of in_trash, for responses that still send only it.
+        description: >-
+          Notion documents no conditional update for pages, so a client reads
+          the page (GET /pages/{page_id}) just before the PATCH and sends it
+          only when every property it writes still holds its baseline; an edit
+          made in Notion between that read and the PATCH is overwritten. A
+          trashed page is not written. idempotent is left at its default
+          (false for PATCH): Notion does not document repeating a page update,
+          so an unknown outcome is resolved by reading the page and comparing
+          the written properties.

@@ -72,6 +72,15 @@ and aggregate `complete`. Accepted partial observations survive an error, but
 incomplete discovery or any failed partition keeps the whole selection incomplete.
 An empty complete discovery is complete with no invented descendant reads.
 
+For a resource that declares `x-runtime-schema` (Runtime Schemas), the reader
+also reads each describer the records name, through the same transport and
+budget. Each observation then has `runtime` (`values` by member id, `absent`,
+`unmatched`, `invalid`, or `noClass`), and the result has `describers`. The
+compiled guard's `allows` accepts a describer read (`purpose: 'describer'`,
+`validateDescriberRead`). A describer that could not be read is reported in
+`warnings` and does not make the selection incomplete. What a member's value
+means in a destination is the consumer's: the reader converts nothing.
+
 `projectEntityObservation` returns raw data, canonical identity, typed projected
 values, read/relationship/detail provenance and explicit `value`/`null`/`absent`
 field evidence keyed by ontology shortname. It reuses `projectReadRecord` datatype
