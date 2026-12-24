@@ -5,6 +5,10 @@ described in the README ("Deploying 0.2", and the "0.2.1 and later" notes).
 
 ## Unreleased
 
+- A failed OAuth callback logs which step failed, with the token endpoint's
+  status and standard error code. It never logs the code, the state or the
+  provider's own text; the browser's answer is unchanged.
+
 - A request with the header `x-atomic-read-only` is held to reads: a `GET`,
   or a `POST` the catalog declares as a read (a collection's `listMethod:
   POST`, or its continuation). Anything else is refused with 403 `read_only`

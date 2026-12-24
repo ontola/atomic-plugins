@@ -1,0 +1,109 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/d8048ab7bf03d49cfc766ce25e7b955f415d5d87/APIs/mastodon.local/1.0/openapi.yaml
+info:
+  title: Mastodon posts, follows, bookmarks, favourites and notifications
+  version: 1.0.0
+  description: >-
+    List-only resources. A bookmark, a favourite and a post can be the same object, so each
+    list is its own resource and none names a read. {id} is the person's own account id, the
+    `id` in /api/v1/accounts/verify_credentials.
+actions:
+  - target: $.components
+    update:
+      crudResources:
+        post:
+          schema:
+            $ref: '#/components/schemas/Status'
+          description: A post or boost by your account.
+          collections:
+            posts:
+              description: A post or boost by your account.
+              urlTemplate: /api/v1/accounts/{id}/statuses
+              listQuery:
+                limit: '40'
+        following:
+          schema:
+            $ref: '#/components/schemas/Account'
+          description: An account you follow.
+          collections:
+            followedAccounts:
+              description: An account you follow.
+              urlTemplate: /api/v1/accounts/{id}/following
+              listQuery:
+                limit: '80'
+        follower:
+          schema:
+            $ref: '#/components/schemas/Account'
+          description: An account that follows you.
+          collections:
+            followers:
+              description: An account that follows you.
+              urlTemplate: /api/v1/accounts/{id}/followers
+              listQuery:
+                limit: '80'
+        bookmark:
+          schema:
+            $ref: '#/components/schemas/Status'
+          description: A post you bookmarked.
+          collections:
+            bookmarks:
+              description: A post you bookmarked.
+              urlTemplate: /api/v1/bookmarks
+              listQuery:
+                limit: '40'
+        favourite:
+          schema:
+            $ref: '#/components/schemas/Status'
+          description: A post you marked as favourite.
+          collections:
+            favourites:
+              description: A post you marked as favourite.
+              urlTemplate: /api/v1/favourites
+              listQuery:
+                limit: '40'
+        notification:
+          schema:
+            $ref: '#/components/schemas/Notification'
+          description: A notification.
+          collections:
+            notifications:
+              description: A notification.
+              urlTemplate: /api/v1/notifications
+              listQuery:
+                limit: '40'
+  - target: $.paths['/api/v1/accounts/{id}/statuses'].get
+    update:
+      x-crud:
+        action: list
+        resource: post
+        collection: posts
+  - target: $.paths['/api/v1/accounts/{id}/following'].get
+    update:
+      x-crud:
+        action: list
+        resource: following
+        collection: followedAccounts
+  - target: $.paths['/api/v1/accounts/{id}/followers'].get
+    update:
+      x-crud:
+        action: list
+        resource: follower
+        collection: followers
+  - target: $.paths['/api/v1/bookmarks'].get
+    update:
+      x-crud:
+        action: list
+        resource: bookmark
+        collection: bookmarks
+  - target: $.paths['/api/v1/favourites'].get
+    update:
+      x-crud:
+        action: list
+        resource: favourite
+        collection: favourites
+  - target: $.paths['/api/v1/notifications'].get
+    update:
+      x-crud:
+        action: list
+        resource: notification
+        collection: notifications

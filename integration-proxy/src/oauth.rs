@@ -36,6 +36,42 @@ fn error() -> Response {
     ))
 }
 
+/// Answers a failed callback and logs the step that failed, since every step
+/// gives the browser the same answer. Never log the code, the state or what
+/// the provider said: `step` and `reason` are fixed words.
+fn failed(
+    platform: &str,
+    step: &str,
+    status: Option<StatusCode>,
+    reason: Option<&str>,
+) -> Response {
+    tracing::warn!(
+        platform,
+        step,
+        status = status.map(|status| status.as_u16()),
+        reason,
+        "OAuth callback failed"
+    );
+    error()
+}
+
+/// The RFC 6749 section 5.2 error code a token endpoint's error body names,
+/// if any. Dropbox adds text after the code (`invalid_client: ...`).
+fn token_error_code(body: &[u8]) -> Option<&'static str> {
+    let body: serde_json::Value = serde_json::from_slice(body).ok()?;
+    let error = body.get("error")?.as_str()?;
+    [
+        "invalid_client",
+        "invalid_grant",
+        "invalid_request",
+        "invalid_scope",
+        "unauthorized_client",
+        "unsupported_grant_type",
+    ]
+    .into_iter()
+    .find(|code| error.split(':').next() == Some(code))
+}
+
 fn append_provider_authorization(url: &mut Url, provider: &Provider, challenge: &str) {
     for (key, value) in &provider.authorization_params {
         url.query_pairs_mut().append_pair(key, value);
@@ -118,16 +154,17 @@ async fn callback_response(
         return error();
     };
     let Ok(Some(stored)) = security.take_connect_state(&query.state).await else {
-        return error();
+        // `name` is still whatever the URL says, so it is not logged.
+        return failed("unknown", "state unknown, used or expired", None, None);
     };
     if stored.platform != name {
-        return error();
+        return failed(&stored.platform, "callback of another platform", None, None);
     }
     // Validate the browser binding before looking at a cancellation or
     // exchanging the code: only the browser that approved the consent
     // screen may complete it.
     let Some(context) = crate::connect::oauth_context(security, &stored.context, &jar) else {
-        return error();
+        return failed(&name, "not the browser that started it", None, None);
     };
     if context.request.platform != name {
         return error();
@@ -148,7 +185,7 @@ async fn callback_response(
     let Ok(provider) =
         Provider::configured_for_client(&state.catalog, &name, context.client_id.as_deref())
     else {
-        return error();
+        return failed(&name, "client not configured", None, None);
     };
     #[cfg(test)]
     let provider = {
@@ -174,13 +211,20 @@ async fn callback_response(
         .await
     {
         Ok(r) => r,
-        Err(_) => return error(),
+        Err(_) => return failed(&name, "token endpoint unreachable", None, None),
     };
-    let Ok(response) = response.error_for_status() else {
-        return error();
+    let status = response.status();
+    let Ok(body) = response.bytes().await else {
+        return failed(&name, "token answer cut off", Some(status), None);
     };
-    let Ok(token) = response.json::<Token>().await else {
-        return error();
+    if status.is_client_error() || status.is_server_error() {
+        let reason = token_error_code(&body);
+        return failed(&name, "token exchange refused", Some(status), reason);
+    }
+    let Ok(token) = serde_json::from_slice::<Token>(&body) else {
+        // GitHub refuses a code or client with status 200.
+        let reason = token_error_code(&body);
+        return failed(&name, "no token in the answer", Some(status), reason);
     };
     let credential = crate::proxy::StoredCredential::OAuth {
         provider: name.clone(),
@@ -193,13 +237,33 @@ async fn callback_response(
         Ok(code) => {
             crate::connect::finish_with_connection_code(jar, &context.request.redirect_uri, &code)
         }
-        Err(()) => error(),
+        Err(()) => failed(&name, "could not store the connection", None, None),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_token_error_is_logged_as_a_known_code_only() {
+        let code = |body: &str| token_error_code(body.as_bytes());
+        assert_eq!(
+            code(r#"{"error":"invalid_client: Invalid client_id or client_secret"}"#),
+            Some("invalid_client")
+        );
+        assert_eq!(
+            code(r#"{"error":"invalid_grant","error_description":"secret text"}"#),
+            Some("invalid_grant")
+        );
+        for other in [
+            r#"{"error":"secret text"}"#,
+            r#"{"error":{"code":1}}"#,
+            "<html>",
+        ] {
+            assert_eq!(code(other), None);
+        }
+    }
 
     fn document(requirement: &str) -> serde_json::Value {
         let mut document = serde_json::json!({

@@ -1,0 +1,96 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/f88b64fefeff809fe8cacaeba8e8905385fe917d/APIs/googleapis.com/gmail/v1/openapi.yaml
+info:
+  title: Gmail messages, threads and labels
+  version: 1.0.0
+  description: >-
+    A message in the list has only its id and thread id, and a thread its id and a snippet.
+    The text is in the read of one message. The lists leave out spam and trash.
+actions:
+  - target: $.components
+    update:
+      crudResources:
+        message:
+          schema:
+            $ref: '#/components/schemas/Message'
+          description: 'A message in your mailbox: its id and thread id.'
+          identity:
+            urlTemplate: /gmail/v1/users/me/messages/{id}
+            bindings:
+              id:
+                field: id
+          collections:
+            messages:
+              description: Messages outside spam and trash.
+              urlTemplate: /gmail/v1/users/me/messages
+              listQuery:
+                maxResults: '500'
+              envelope:
+                itemsField: messages
+                emptyWhenAbsent: true
+        thread:
+          schema:
+            $ref: '#/components/schemas/Thread'
+          description: A conversation in your mailbox, with a snippet.
+          identity:
+            urlTemplate: /gmail/v1/users/me/threads/{id}
+            bindings:
+              id:
+                field: id
+          collections:
+            threads:
+              description: Conversations outside spam and trash.
+              urlTemplate: /gmail/v1/users/me/threads
+              listQuery:
+                maxResults: '500'
+              envelope:
+                itemsField: threads
+                emptyWhenAbsent: true
+        label:
+          schema:
+            $ref: '#/components/schemas/Label'
+          description: A Gmail label.
+          identity:
+            urlTemplate: /gmail/v1/users/me/labels/{id}
+            bindings:
+              id:
+                field: id
+          collections:
+            labels:
+              urlTemplate: /gmail/v1/users/me/labels
+              envelope:
+                itemsField: labels
+                emptyWhenAbsent: true
+  - target: $.paths['/gmail/v1/users/me/messages'].get
+    update:
+      x-crud:
+        action: list
+        resource: message
+        collection: messages
+  - target: $.paths['/gmail/v1/users/me/messages/{id}'].get
+    update:
+      x-crud:
+        action: read
+        resource: message
+  - target: $.paths['/gmail/v1/users/me/threads'].get
+    update:
+      x-crud:
+        action: list
+        resource: thread
+        collection: threads
+  - target: $.paths['/gmail/v1/users/me/threads/{id}'].get
+    update:
+      x-crud:
+        action: read
+        resource: thread
+  - target: $.paths['/gmail/v1/users/me/labels'].get
+    update:
+      x-crud:
+        action: list
+        resource: label
+        collection: labels
+  - target: $.paths['/gmail/v1/users/me/labels/{id}'].get
+    update:
+      x-crud:
+        action: read
+        resource: label

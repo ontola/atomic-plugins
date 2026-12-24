@@ -1,0 +1,12 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/4394c51d1865a9e80832079a3b4120a4f50cd0f5/APIs/interactivebrokers.com/flex-web-service/3/openapi.yaml
+info:
+  title: Interactive Brokers Flex token help
+  version: 1.0.0
+  description: >-
+    The token has no check: SendRequest needs a query id, and errors have status 200.
+actions:
+  - target: $.components.securitySchemes.flexToken
+    update:
+      x-api-key-details:
+        helpUrl: https://www.interactivebrokers.com/campus/ibkr-api-page/flex-web-service

@@ -1,0 +1,19 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/1ef908982cc0299d37d2f8de7269dfe55b284aa1/APIs/hackmd.io/api/1-readonly/openapi.yaml
+info:
+  title: HackMD authenticated principal
+  version: 1.0.0
+  description: The user of the token.
+actions:
+  - target: $.paths['/me'].get
+    update:
+      x-authenticated-principal:
+        kind: user
+        namespace: https://hackmd.io
+        subject: $response.body#/id
+        identifier:
+          scope: provider
+        claims:
+          name: $response.body#/name
+          email: $response.body#/email
+          picture: $response.body#/photo

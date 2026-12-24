@@ -1,0 +1,127 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/e799acbb40f4be19de34fd7b589bcc2bdb13a834/APIs/microsoft.com/graph/v1.0-readonly/openapi.yaml
+info:
+  title: Outlook mail, contacts and calendar
+  version: 1.0.0
+  description: >-
+    Folders are the top level ones, contacts those of the default folder, and events those
+    of the default calendar. A repeating event is one item, without its occurrences.
+actions:
+  - target: $.components
+    update:
+      crudResources:
+        message:
+          schema:
+            $ref: '#/components/schemas/microsoft.graph.message'
+          description: A mail message.
+          identity:
+            urlTemplate: /me/messages/{message-id}
+            bindings:
+              message-id:
+                field: id
+          collections:
+            messages:
+              urlTemplate: /me/messages
+              listQuery:
+                $top: '50'
+              envelope:
+                itemsField: value
+        mailFolder:
+          schema:
+            $ref: '#/components/schemas/microsoft.graph.mailFolder'
+          description: A top-level mail folder.
+          collections:
+            mailFolders:
+              urlTemplate: /me/mailFolders
+              listQuery:
+                $top: '100'
+              envelope:
+                itemsField: value
+        contact:
+          schema:
+            $ref: '#/components/schemas/microsoft.graph.contact'
+          description: A contact.
+          identity:
+            urlTemplate: /me/contacts/{contact-id}
+            bindings:
+              contact-id:
+                field: id
+          collections:
+            contacts:
+              urlTemplate: /me/contacts
+              listQuery:
+                $top: '100'
+              envelope:
+                itemsField: value
+        calendar:
+          schema:
+            $ref: '#/components/schemas/microsoft.graph.calendar'
+          description: A calendar.
+          collections:
+            calendars:
+              urlTemplate: /me/calendars
+              listQuery:
+                $top: '100'
+              envelope:
+                itemsField: value
+        event:
+          schema:
+            $ref: '#/components/schemas/microsoft.graph.event'
+          description: An event in your default calendar.
+          identity:
+            urlTemplate: /me/events/{event-id}
+            bindings:
+              event-id:
+                field: id
+          collections:
+            events:
+              urlTemplate: /me/events
+              listQuery:
+                $top: '50'
+              envelope:
+                itemsField: value
+  - target: $.paths['/me/messages'].get
+    update:
+      x-crud:
+        action: list
+        resource: message
+        collection: messages
+  - target: $.paths['/me/messages/{message-id}'].get
+    update:
+      x-crud:
+        action: read
+        resource: message
+  - target: $.paths['/me/mailFolders'].get
+    update:
+      x-crud:
+        action: list
+        resource: mailFolder
+        collection: mailFolders
+  - target: $.paths['/me/contacts'].get
+    update:
+      x-crud:
+        action: list
+        resource: contact
+        collection: contacts
+  - target: $.paths['/me/contacts/{contact-id}'].get
+    update:
+      x-crud:
+        action: read
+        resource: contact
+  - target: $.paths['/me/calendars'].get
+    update:
+      x-crud:
+        action: list
+        resource: calendar
+        collection: calendars
+  - target: $.paths['/me/events'].get
+    update:
+      x-crud:
+        action: list
+        resource: event
+        collection: events
+  - target: $.paths['/me/events/{event-id}'].get
+    update:
+      x-crud:
+        action: read
+        resource: event

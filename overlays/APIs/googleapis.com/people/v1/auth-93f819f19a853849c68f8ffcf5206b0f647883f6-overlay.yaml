@@ -1,0 +1,106 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/93f819f19a853849c68f8ffcf5206b0f647883f6/APIs/googleapis.com/people/v1/openapi.yaml
+info:
+  title: Google Contacts read-only authentication profile
+  version: 1.0.0
+  description: >-
+    Reads of the connected person's contacts and contact groups. The contact list is added
+    with Google's literal `me`, the only value it accepts.
+actions:
+  - target: $.components.securitySchemes
+    update:
+      googleContactsReadOnlyOAuth:
+        type: oauth2
+        x-oauth-authentication-details:
+          authorizationServerMetadata:
+            token_endpoint_auth_methods_supported:
+              - client_secret_post
+              - client_secret_basic
+            code_challenge_methods_supported:
+              - S256
+          authorizationCode:
+            pkce:
+              requirement: optional
+            profile:
+              parameters:
+                - parameter:
+                    name: access_type
+                    in: query
+                    schema:
+                      type: string
+                      enum:
+                        - offline
+                  value: offline
+                - parameter:
+                    name: prompt
+                    in: query
+                    schema:
+                      type: string
+                      enum:
+                        - consent
+                  value: consent
+            capabilities:
+              - offlineAccess
+        flows:
+          authorizationCode:
+            authorizationUrl: https://accounts.google.com/o/oauth2/v2/auth
+            tokenUrl: https://oauth2.googleapis.com/token
+            scopes:
+              https://www.googleapis.com/auth/contacts.readonly: See and download your contacts.
+  - target: $.components
+    update:
+      x-authentication-profiles:
+        googleContactsReadOnly:
+          securityScheme: googleContactsReadOnlyOAuth
+          description: Read your contacts and contact groups.
+  - target: $.paths
+    update:
+      /v1/people/me/connections:
+        get:
+          operationId: listMyContacts
+          summary: List your contacts
+          parameters:
+            - name: personFields
+              in: query
+              required: true
+              description: Comma-separated fields to return, such as names,emailAddresses.
+              schema:
+                type: string
+            - name: pageSize
+              in: query
+              description: Contacts per page.
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 1000
+            - name: pageToken
+              in: query
+              description: The nextPageToken of the previous page.
+              schema:
+                type: string
+          responses:
+            2XX:
+              description: Successful response.
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/ListConnectionsResponse'
+          security:
+            - googleContactsReadOnlyOAuth:
+                - https://www.googleapis.com/auth/contacts.readonly
+  - target: $.paths['/v1/people/{peopleId}'].get
+    update:
+      security:
+        - googleContactsReadOnlyOAuth:
+            - https://www.googleapis.com/auth/contacts.readonly
+  - target: $.paths['/v1/contactGroups'].get
+    update:
+      security:
+        - googleContactsReadOnlyOAuth:
+            - https://www.googleapis.com/auth/contacts.readonly
+  - target: $.paths['/v1/contactGroups/{contactGroupsId}'].get
+    update:
+      security:
+        - googleContactsReadOnlyOAuth:
+            - https://www.googleapis.com/auth/contacts.readonly

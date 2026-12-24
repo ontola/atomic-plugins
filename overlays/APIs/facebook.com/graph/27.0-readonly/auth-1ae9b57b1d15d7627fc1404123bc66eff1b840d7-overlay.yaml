@@ -1,0 +1,27 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/1ae9b57b1d15d7627fc1404123bc66eff1b840d7/APIs/facebook.com/graph/27.0-readonly/openapi.yaml
+info:
+  title: Facebook Login authentication profile
+  version: 1.0.0
+  description: >-
+    Meta's manual login flow with the app secret, without PKCE: Meta documents
+    PKCE only for its OpenID Connect variant. That page shows the token
+    exchange as a GET; the proxy sends the same parameters as a form POST,
+    which has not been tried against Meta. There is no refresh token. Checked
+    2026-12-23 against
+    https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow.
+actions:
+- target: $.components.securitySchemes.facebookLogin
+  update:
+    x-oauth-authentication-details:
+      authorizationServerMetadata:
+        token_endpoint_auth_methods_supported: [client_secret_post]
+      authorizationCode:
+        pkce:
+          requirement: unsupported
+- target: $.components
+  update:
+    x-authentication-profiles:
+      facebookReadOnly:
+        securityScheme: facebookLogin
+        description: Read your name and the posts on your timeline.

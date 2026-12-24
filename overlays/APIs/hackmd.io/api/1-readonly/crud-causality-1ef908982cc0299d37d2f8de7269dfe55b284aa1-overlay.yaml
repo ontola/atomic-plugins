@@ -1,0 +1,66 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/1ef908982cc0299d37d2f8de7269dfe55b284aa1/APIs/hackmd.io/api/1-readonly/openapi.yaml
+info:
+  title: HackMD notes and teams
+  version: 1.0.0
+  description: >-
+    The lists are not paged and leave out the Markdown, which is in the read of one note.
+    HackMD has no read of one team; its identity only supplies the path of its notes.
+actions:
+  - target: $.components
+    update:
+      crudResources:
+        note:
+          schema:
+            $ref: '#/components/schemas/Note'
+          description: A note in your own workspace, without its text.
+          identity:
+            urlTemplate: /notes/{noteId}
+            bindings:
+              noteId:
+                field: id
+          collections:
+            notes:
+              urlTemplate: /notes
+        team:
+          schema:
+            $ref: '#/components/schemas/Team'
+          description: A team you belong to.
+          identity:
+            urlTemplate: /teams/{teampath}
+            bindings:
+              teampath:
+                field: path
+          collections:
+            teams:
+              urlTemplate: /teams
+        teamNote:
+          schema:
+            $ref: '#/components/schemas/Note'
+          description: A note in a team workspace, without its text.
+          collections:
+            teamNotes:
+              urlTemplate: /teams/{teampath}/notes
+  - target: $.paths['/notes'].get
+    update:
+      x-crud:
+        action: list
+        resource: note
+        collection: notes
+  - target: $.paths['/notes/{noteId}'].get
+    update:
+      x-crud:
+        action: read
+        resource: note
+  - target: $.paths['/teams'].get
+    update:
+      x-crud:
+        action: list
+        resource: team
+        collection: teams
+  - target: $.paths['/teams/{teampath}/notes'].get
+    update:
+      x-crud:
+        action: list
+        resource: teamNote
+        collection: teamNotes

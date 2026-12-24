@@ -1,0 +1,66 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/4d66b23dc5948016b50e79b944a0b084c7000da7/APIs/vimeo.com/3.4/openapi.yaml
+info:
+  title: Vimeo next-page links
+  version: 1.0.0
+  description: >-
+    Vimeo's answers wrap the items in `data` and name the next page in `paging.next`, a path
+    on the same server, or null on the last page; the document's schemas leave the wrapper
+    out. No collection is declared: an item has a uri but no id. Source: https://developer.vimeo.com/api/common-formats.
+actions:
+  - target: $.components
+    update:
+      paginationSchemes:
+        nextPage:
+          type: nextLink
+          autoDetect: false
+          request:
+            queryParameters:
+              per_page:
+                role: pageSize
+          response:
+            bodyFields:
+              paging.next:
+                role: nextLink
+            envelope:
+              itemsField: data
+  - target: $.paths['/me/videos'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/likes'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/watchlater'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/watched/videos'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/albums'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/albums/{album_id}/videos'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/projects'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/projects/{project_id}/videos'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/channels'].get
+    update:
+      x-pagination:
+        - scheme: nextPage
+  - target: $.paths['/me/following'].get
+    update:
+      x-pagination:
+        - scheme: nextPage

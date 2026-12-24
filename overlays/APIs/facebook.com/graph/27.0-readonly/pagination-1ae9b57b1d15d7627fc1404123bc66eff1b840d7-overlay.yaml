@@ -1,0 +1,35 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/1ae9b57b1d15d7627fc1404123bc66eff1b840d7/APIs/facebook.com/graph/27.0-readonly/openapi.yaml
+info:
+  title: Facebook next-page links
+  version: 1.0.0
+  description: >-
+    Meta says to stop paging when the next link no longer appears, and not when
+    a page is short or empty
+    (https://developers.facebook.com/docs/graph-api/results/). The link names
+    the user by id, so /{user_id}/posts takes the same scheme.
+actions:
+- target: $.components
+  update:
+    paginationSchemes:
+      nextPage:
+        type: nextLink
+        autoDetect: false
+        request:
+          queryParameters:
+            limit:
+              role: pageSize
+        response:
+          envelope:
+            itemsField: data
+          bodyFields:
+            paging.next:
+              role: nextLink
+- target: $.paths['/me/posts'].get
+  update:
+    x-pagination:
+    - scheme: nextPage
+- target: $.paths['/{user_id}/posts'].get
+  update:
+    x-pagination:
+    - scheme: nextPage

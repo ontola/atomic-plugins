@@ -1,0 +1,30 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/1ae9b57b1d15d7627fc1404123bc66eff1b840d7/APIs/facebook.com/graph/27.0-readonly/openapi.yaml
+info:
+  title: Facebook posts collection
+  version: 1.0.0
+  description: >-
+    A list-only collection. The fields are named because Meta returns only a
+    few by default.
+actions:
+- target: $.components
+  update:
+    crudResources:
+      facebookPost:
+        schema:
+          $ref: '#/components/schemas/Post'
+        description: A post on your Facebook timeline.
+        collections:
+          facebookPosts:
+            description: Posts on your timeline, and posts you are tagged in.
+            urlTemplate: /me/posts
+            listQuery:
+              fields: id,message,created_time,updated_time,permalink_url
+            envelope:
+              itemsField: data
+- target: $.paths['/me/posts'].get
+  update:
+    x-crud:
+      action: list
+      resource: facebookPost
+      collection: facebookPosts

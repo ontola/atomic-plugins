@@ -1,0 +1,39 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/16f6606b44233771f2f19e3edc0ad1bcb0c2d4b3/APIs/linkedin.com/member-data-portability/202312/openapi.yaml
+info:
+  title: LinkedIn member data authentication profiles
+  version: 1.0.0
+  description: >-
+    One profile per LinkedIn product. An application holds one of them, so a
+    catalog selects one. LinkedIn's authorization code flow takes the client
+    secret in the form body, documents no PKCE for web applications, and gives
+    refresh tokens to selected partners only: a connection lasts as long as its
+    access token, which LinkedIn documents as 60 days. Checked 2026-12-23
+    against
+    https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow.
+actions:
+- target: $.components.securitySchemes.linkedinMember
+  update:
+    x-oauth-authentication-details:
+      authorizationServerMetadata:
+        token_endpoint_auth_methods_supported: [client_secret_post]
+      authorizationCode:
+        pkce:
+          requirement: unsupported
+- target: $.components.securitySchemes.linkedinThirdParty
+  update:
+    x-oauth-authentication-details:
+      authorizationServerMetadata:
+        token_endpoint_auth_methods_supported: [client_secret_post]
+      authorizationCode:
+        pkce:
+          requirement: unsupported
+- target: $.components
+  update:
+    x-authentication-profiles:
+      linkedinMember:
+        securityScheme: linkedinMember
+        description: Members in the EEA or Switzerland reading their own LinkedIn data.
+      linkedinThirdParty:
+        securityScheme: linkedinThirdParty
+        description: A reviewed third-party application reading the data of consenting members in the EEA.

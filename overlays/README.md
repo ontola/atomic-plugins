@@ -1,6 +1,66 @@
 # overlays
 OpenAPI Overlay files that complete existing OpenAPI files with Pagination Schemes and other additions
 
+## Personal data platforms
+
+`catalog/2026-12-23-personal-data.json` joins the two 20 November catalogs
+(`2026-11-20-calendar-reconnect-consent.json` with the GitHub entry of
+`2026-11-20-reference-links.json` and the Notion entry of
+`2026-12-22-storage-metadata-notion-complete.json`) and adds eleven platforms, all read-only. A
+proxy selects it through `CATALOG_PATH`; no default changes. Nothing has been
+read from a live account. The Google Keep entry also gets a clearer notice
+before sign-in: Google only accepts the Keep scope for a Workspace account whose
+administrator approved the app, and answers `invalid_scope` to any other.
+
+| Platform | Syncables reads | Not covered, and why |
+| --- | --- | --- |
+| `linkedin` | nothing | See below. |
+| `facebook` | posts | See below. |
+| `gmail` | message ids, threads with a snippet, labels | The text of a message. A list has only ids, and Syncables does not read each item after listing it. One message, and its attachments, can be read through the proxy. |
+| `google-contacts` | contacts, contact groups | "Other contacts", which Google saves by itself. |
+| `interactive-brokers` | nothing | A report is XML or CSV, and takes two requests with a wait between them; Syncables reads JSON pages. Both requests work through the proxy. |
+| `mastodon-social` | posts, follows, followers, bookmarks, favourites, notifications | Other servers: each has its own address and applications, so its own overlay and entry. The user enters their account id. |
+| `bluesky` | nothing | The account and the record type are query parameters, which a Syncables user can't enter, and a record has a `uri` but no `id`. Records can be listed through the proxy, with paging. Accounts on another host need their own entry. |
+| `hackmd` | notes, teams, team notes | The Markdown, as with Gmail's text. |
+| `vimeo` | nothing | An item has a `uri` but no `id`, which Syncables needs. The lists can be read through the proxy, with paging. |
+| `outlook` | mail, top-level mail folders, default contacts folder, calendars, default calendar | Subfolders, and the events of other calendars. |
+| `onedrive` | file and folder metadata | File content: the download is a redirect, which the proxy does not follow. If a file changes during the read, Microsoft can list it twice, and the read then fails and has to be repeated. |
+
+## LinkedIn and Facebook
+
+**LinkedIn** has no general API for reading a member's data. It is read through
+the Member Data Portability APIs, which only members in the EEA can consent to
+(the Member product adds Switzerland). The auth overlay declares a profile per
+LinkedIn product, because an application holds one of them:
+
+- `linkedinMember` (selected): scope `r_dma_portability_self_serve`, for members
+  reading their own data. The application must use LinkedIn's default company
+  page for this product.
+- `linkedinThirdParty`: scope `r_dma_portability_3rd_party`, the fit for a
+  service with many users. LinkedIn verifies the business and reviews the
+  application first. Switching is one word in a new dated catalog.
+
+The snapshot, the change log and the member's authorization can be read through
+the proxy, but no CRUD collection is declared, so Syncables makes no table of
+them. A snapshot row has no id. The change log continues from an inclusive
+`startTime`, which no Pagination Scheme describes: declared without one, a read
+would hold the oldest 50 events and look complete.
+
+**Facebook** requests `public_profile` and `user_posts` and declares one
+collection, `facebookPosts`. Pages follow `paging.next`, which names the user by
+id, so `/{user_id}/posts` is listed beside `/me/posts`. Until Meta has reviewed
+`user_posts`, only people with a role on the app can grant it.
+
+To check on the first live connection:
+
+- Meta documents the token exchange as a GET; the proxy sends a form POST.
+- Meta calls web-login tokens short-lived (1 to 2 hours) unless exchanged for a
+  60-day one, which the proxy does not do. Neither provider gives a refresh
+  token here, so an expired connection has to be made again.
+- `paging.next` must not contain the access token. It is reported to be left
+  out when the token is sent in the `Authorization` header, as the proxy does;
+  Meta does not document it.
+
 ## Canonical GitHub provider ID
 
 `catalog/2026-11-19-github.json` selects the canonical provider ID `github`.
@@ -1014,7 +1074,7 @@ stops asking for 200 guilds. No provider was called.
 Three overlays declare [Throttling 0.5.0-draft](../openapi-extensions/spec/throttling/README.md#plan-tiers)
 `tiers`: limits whose amount (or window) depends on the account's plan. A
 consumer that is not told the plan keeps within every tier at once. Only
-the 2026-12-22 Notion catalogs select one, Notion's, without a plan (so 180
+the 2026-12-22 Notion and 2026-12-23 personal data catalogs select one, Notion's, without a plan (so 180
 a minute). `tests/test_plan_tier_overlays.py` composes each
 with its pinned OAD, checks the documented numbers and the limits without a plan, and
 checks that each revision keeps its earlier one. No provider was called.

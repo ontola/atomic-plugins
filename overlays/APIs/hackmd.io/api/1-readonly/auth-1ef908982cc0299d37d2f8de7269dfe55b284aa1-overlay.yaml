@@ -1,0 +1,15 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/1ef908982cc0299d37d2f8de7269dfe55b284aa1/APIs/hackmd.io/api/1-readonly/openapi.yaml
+info:
+  title: HackMD token help and check
+  version: 1.0.0
+  description: >-
+    The token has the permissions of its user, writing included; this document only has reads.
+actions:
+  - target: $.components.securitySchemes.hackmdToken
+    update:
+      x-api-key-details:
+        helpUrl: https://hackmd.io/@docs/how-to-issue-an-api-token
+        keyCheck:
+          operationId: getMe
+          label: $response.body#/name

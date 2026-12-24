@@ -1,0 +1,146 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/e799acbb40f4be19de34fd7b589bcc2bdb13a834/APIs/microsoft.com/graph/v1.0-readonly/openapi.yaml
+info:
+  title: Outlook and OneDrive read-only authentication profiles
+  version: 1.0.0
+  description: >-
+    One profile per service, so that a person only approves what they use. The `common` endpoints
+    accept personal and work accounts; the registered application has to allow both. offline_access
+    gives the refresh token.
+actions:
+  - target: $.components.securitySchemes
+    update:
+      outlookReadOnlyOAuth:
+        type: oauth2
+        x-oauth-authentication-details:
+          authorizationServerMetadata:
+            token_endpoint_auth_methods_supported:
+              - client_secret_post
+              - client_secret_basic
+            code_challenge_methods_supported:
+              - S256
+          authorizationCode:
+            pkce:
+              requirement: optional
+            capabilities:
+              - offlineAccess
+        flows:
+          authorizationCode:
+            authorizationUrl: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+            tokenUrl: https://login.microsoftonline.com/common/oauth2/v2.0/token
+            scopes:
+              offline_access: Stay connected without signing in again.
+              User.Read: Read your name and email address.
+              Mail.Read: Read your mail.
+              Contacts.Read: Read your contacts.
+              Calendars.Read: Read your calendars.
+      oneDriveReadOnlyOAuth:
+        type: oauth2
+        x-oauth-authentication-details:
+          authorizationServerMetadata:
+            token_endpoint_auth_methods_supported:
+              - client_secret_post
+              - client_secret_basic
+            code_challenge_methods_supported:
+              - S256
+          authorizationCode:
+            pkce:
+              requirement: optional
+            capabilities:
+              - offlineAccess
+        flows:
+          authorizationCode:
+            authorizationUrl: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+            tokenUrl: https://login.microsoftonline.com/common/oauth2/v2.0/token
+            scopes:
+              offline_access: Stay connected without signing in again.
+              User.Read: Read your name and email address.
+              Files.Read: Read your OneDrive files.
+  - target: $.components
+    update:
+      x-authentication-profiles:
+        outlookReadOnly:
+          securityScheme: outlookReadOnlyOAuth
+          description: Read your Outlook mail, contacts and calendar.
+        oneDriveReadOnly:
+          securityScheme: oneDriveReadOnlyOAuth
+          description: Read your OneDrive files.
+  - target: $.paths['/me'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - User.Read
+            - offline_access
+        - oneDriveReadOnlyOAuth:
+            - User.Read
+            - offline_access
+  - target: $.paths['/me/messages'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Mail.Read
+  - target: $.paths['/me/messages/{message-id}'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Mail.Read
+  - target: $.paths['/me/messages/{message-id}/attachments'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Mail.Read
+  - target: $.paths['/me/mailFolders'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Mail.Read
+  - target: $.paths['/me/contacts'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Contacts.Read
+  - target: $.paths['/me/contacts/{contact-id}'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Contacts.Read
+  - target: $.paths['/me/calendars'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Calendars.Read
+  - target: $.paths['/me/events'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Calendars.Read
+  - target: $.paths['/me/events/{event-id}'].get
+    update:
+      security:
+        - outlookReadOnlyOAuth:
+            - Calendars.Read
+  - target: $.paths['/me/drive'].get
+    update:
+      security:
+        - oneDriveReadOnlyOAuth:
+            - Files.Read
+  - target: $.paths['/me/drive/items/{driveItem-id}'].get
+    update:
+      security:
+        - oneDriveReadOnlyOAuth:
+            - Files.Read
+  - target: $.paths['/me/drive/root/delta'].get
+    update:
+      security:
+        - oneDriveReadOnlyOAuth:
+            - Files.Read
+  - target: $.paths['/me/drive/root/delta(token={token})'].get
+    update:
+      security:
+        - oneDriveReadOnlyOAuth:
+            - Files.Read
+  - target: $.paths['/me/drive/delta(token={token})'].get
+    update:
+      security:
+        - oneDriveReadOnlyOAuth:
+            - Files.Read

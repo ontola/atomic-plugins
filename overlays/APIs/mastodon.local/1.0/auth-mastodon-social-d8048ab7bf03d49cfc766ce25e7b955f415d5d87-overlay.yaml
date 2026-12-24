@@ -1,0 +1,95 @@
+overlay: 1.0.0
+extends: https://raw.githubusercontent.com/ontola/openapi-directory/d8048ab7bf03d49cfc766ce25e7b955f415d5d87/APIs/mastodon.local/1.0/openapi.yaml
+info:
+  title: mastodon.social read-only authentication profile
+  version: 1.0.0
+  description: >-
+    Each Mastodon server has its own address and its own registered applications, so each
+    needs an overlay like this one and its own catalog entry. Endpoints, PKCE and token methods
+    are from https://mastodon.social/.well-known/oauth-authorization-server, read 2026-12-23.
+    Only the listed reads are selected.
+actions:
+  - target: $
+    update:
+      servers:
+        - url: https://mastodon.social
+  - target: $.components.securitySchemes
+    update:
+      mastodonSocialOAuth:
+        type: oauth2
+        x-oauth-authentication-details:
+          authorizationServerMetadata:
+            token_endpoint_auth_methods_supported:
+              - client_secret_basic
+              - client_secret_post
+            code_challenge_methods_supported:
+              - S256
+          authorizationCode:
+            pkce:
+              requirement: optional
+        flows:
+          authorizationCode:
+            authorizationUrl: https://mastodon.social/oauth/authorize
+            tokenUrl: https://mastodon.social/oauth/token
+            scopes:
+              read:accounts: See your account and the accounts of others.
+              read:statuses: See your posts.
+              read:bookmarks: See your bookmarks.
+              read:favourites: See your favourites.
+              read:notifications: See your notifications.
+  - target: $.components
+    update:
+      x-authentication-profiles:
+        mastodonReadOnly:
+          securityScheme: mastodonSocialOAuth
+          description: Read your posts, bookmarks, favourites, follows and notifications.
+  - target: $.paths['/api/v1/accounts/verify_credentials'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:accounts
+  - target: $.paths['/api/v1/accounts/{id}'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:accounts
+  - target: $.paths['/api/v1/accounts/{id}/statuses'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:statuses
+  - target: $.paths['/api/v1/accounts/{id}/following'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:accounts
+  - target: $.paths['/api/v1/accounts/{id}/followers'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:accounts
+  - target: $.paths['/api/v1/statuses/{id}'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:statuses
+  - target: $.paths['/api/v1/bookmarks'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:bookmarks
+  - target: $.paths['/api/v1/favourites'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:favourites
+  - target: $.paths['/api/v1/notifications'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:notifications
+  - target: $.paths['/api/v1/notifications/{id}'].get
+    update:
+      security:
+        - mastodonSocialOAuth:
+            - read:notifications
