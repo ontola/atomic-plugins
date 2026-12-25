@@ -37,6 +37,7 @@
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { changedColumns, checkAppSchema } from './app-schema.mjs';
 import { installMissing } from './deps.mjs';
 import {
   existsSync,
@@ -59,6 +60,7 @@ export const terms = {
   version: `${P}version`,
   module: `${P}app-module`,
   integrity: `${P}app-module-integrity`,
+  schema: `${P}app-schema`,
 };
 
 /** Where GitHub Pages serves this repository's `main` (root folder). */
@@ -190,7 +192,8 @@ export function versionFile(id, base = root) {
 
 /**
  * Everything about one app entry that does not need a build: the fields are
- * there, the version matches the folder's version file (`versionFile`), the
+ * there, `app-schema` is one the host accepts when it is given, the version
+ * matches the folder's version file (`versionFile`), the
  * URL is the Pages one for that version, the committed module exists and its
  * hash is the pinned integrity, and the app's folder (`appFolder`) has a
  * `build.mjs`. An app in `HOSTED_APPS` has no version file or folder here.
@@ -206,6 +209,14 @@ export function staticProblems(entry, base = root) {
     problems.push(`${id}: app entry needs a version`);
   if (!/^sha384-[A-Za-z0-9+/]+={0,2}$/.test(entry[terms.integrity] ?? ''))
     problems.push(`${id}: app-module-integrity must be a sha384 SRI hash`);
+
+  if (entry[terms.schema] !== undefined) {
+    try {
+      checkAppSchema(entry[terms.schema]);
+    } catch (error) {
+      problems.push(`${id}: app-schema: ${error.message}`);
+    }
+  }
 
   if (hasExternalModule(id)) {
     if (typeof version === 'string' && version) {
@@ -500,6 +511,30 @@ export function publishedFileProblems(
   return problems;
 }
 
+/**
+ * Columns whose datatype changed since the catalog at `ref`. A host refuses
+ * that update, because the rows people have hold values of the old datatype.
+ */
+export function schemaProblems(ref, base = root) {
+  const path = 'integrations/catalog.json';
+  if (!inTree(ref, path, base)) return [];
+  const published = new Map(
+    appEntries(JSON.parse(git(base, ['show', `${ref}:${path}`]))).map(entry => [
+      entry[terms.shortname],
+      entry[terms.schema],
+    ]),
+  );
+
+  return appEntries(readCatalog(base)).flatMap(entry => {
+    const id = entry[terms.shortname];
+
+    return changedColumns(published.get(id), entry[terms.schema]).map(
+      ({ name, before, now }) =>
+        `${id}: app-schema: column '${name}' is ${before} at ${ref} and ${now} here. A column keeps its datatype: add one with another shortname.`,
+    );
+  });
+}
+
 /** Check the published release without following a redirect to another origin. */
 async function checkExternalRelease(entry, fetchModule) {
   const id = entry[terms.shortname];
@@ -528,7 +563,8 @@ async function checkExternalRelease(entry, fetchModule) {
 /**
  * All problems with the apps: per entry, `staticProblems` and a fresh build
  * that must equal the committed module (not for `HOSTED_APPS`); the shape of everything under apps/;
- * and, when `published` names a ref, that none of its version files changed.
+ * and, when `published` names a ref, that none of its version files changed
+ * and no column of `app-schema` got another datatype.
  */
 export async function check({
   base = root,
@@ -568,7 +604,11 @@ export async function check({
         `${path}: apps/ holds only apps/<id>/<version>/ui.js (see integrations/README.md, "Publishing a drive app")`,
       );
 
-  if (published) problems.push(...publishedProblems(published, base));
+  if (published)
+    problems.push(
+      ...publishedProblems(published, base),
+      ...schemaProblems(published, base),
+    );
 
   return problems;
 }

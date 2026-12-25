@@ -25,6 +25,7 @@
       "https://atomicdata.dev/integrations/properties/app-module-integrity",
       "https://atomicdata.dev/integrations/properties/app-row-name",
       "https://atomicdata.dev/integrations/properties/app-row-name-plural",
+      "https://atomicdata.dev/integrations/properties/app-schema",
       "https://atomicdata.dev/integrations/properties/requires",
       "https://atomicdata.dev/integrations/properties/plugin-package",
       "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
@@ -61,6 +62,7 @@
       "https://atomicdata.dev/integrations/properties/app-module-integrity",
       "https://atomicdata.dev/integrations/properties/app-row-name",
       "https://atomicdata.dev/integrations/properties/app-row-name-plural",
+      "https://atomicdata.dev/integrations/properties/app-schema",
       "https://atomicdata.dev/integrations/properties/requires",
       "https://atomicdata.dev/integrations/properties/plugin-package",
       "https://atomicdata.dev/integrations/properties/plugin-package-integrity",
@@ -341,6 +343,16 @@
     "https://atomicdata.dev/properties/shortname": "app-row-name-plural",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string",
     "https://atomicdata.dev/properties/description": "What the installed app's table and its rows are called, plural (for example 'Pets'). Optional; given together with `app-row-name`."
+  },
+  {
+    "@id": "https://atomicdata.dev/integrations/properties/app-schema",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/integrations/ontology/catalog",
+    "https://atomicdata.dev/properties/shortname": "app-schema",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json",
+    "https://atomicdata.dev/properties/description": "The columns of the installed app's rows: an ontology with exactly one class, the class of the rows (`OntologyInput` in @tomic/lib). Optional; the host adds the columns when it installs or updates the app, and one from before this property ignores it. See integrations/README.md, 'Publishing a drive app'."
   },
   {
     "https://atomicdata.dev/properties/localId": "pets",
