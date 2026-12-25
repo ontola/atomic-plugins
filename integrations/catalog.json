@@ -420,7 +420,7 @@
     "https://atomicdata.dev/integrations/properties/app-row-name": "Skill",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Skills",
     "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/learning/0.5.2/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-u1ha7+FoNvOvpHvNwMQdRYPfqKndVoXoQXPQ73r03BOn7r8ZVnm17rfN2UiLbNdb"
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-FmkWByvqDTRue7KPvp9U8In2jDo4eUuDQyBUmh9F1rsB3gmKqS8LexJaq04lQjON"
   },
   {
     "https://atomicdata.dev/properties/localId": "litewrite",
