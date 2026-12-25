@@ -401,6 +401,156 @@ test('a published version file may not change or disappear', () =>
     );
   }));
 
+const datatype = name => `https://atomicdata.dev/datatypes/${name}`;
+
+/** A valid `app-schema`, with `rowClass` over its class. */
+const schemaWith = (rowClass = {}) => ({
+  shortname: 'recipes',
+  classes: [
+    {
+      shortname: 'recipe',
+      properties: [
+        {
+          shortname: 'servings',
+          name: 'Servings',
+          datatype: datatype('integer'),
+        },
+        { shortname: 'steps', datatype: datatype('markdown') },
+      ],
+      requires: ['servings'],
+      constraints: { servings: { minimum: 1 } },
+      ...rowClass,
+    },
+  ],
+});
+
+const setSchema = (base, schema) => {
+  const catalog = readCatalog(base);
+  catalog[1][terms.schema] = schema;
+  writeFileSync(
+    join(base, 'integrations/catalog.json'),
+    JSON.stringify(catalog, null, 2),
+  );
+};
+
+test('app-schema is optional, and must be one the host accepts', () =>
+  using({}, async base => {
+    const problem = async schema => {
+      setSchema(base, schema);
+      const problems = await check({ base });
+      assert.ok(problems.length < 2, problems.join('\n'));
+
+      return problems[0];
+    };
+
+    const property = (shortname, type = 'string') => ({
+      shortname,
+      datatype: datatype(type),
+    });
+    const many = length =>
+      Array.from({ length }, (_, i) => property(`column-${i}`));
+    const bare = { requires: undefined, constraints: undefined };
+
+    assert.equal(await problem(schemaWith()), undefined);
+    assert.equal(
+      await problem({
+        ...schemaWith({ recommends: ['source'] }),
+        properties: [property('source', 'uri')],
+      }),
+      undefined,
+    );
+    assert.equal(
+      await problem(schemaWith({ ...bare, properties: many(50) })),
+      undefined,
+    );
+
+    for (const [schema, expected] of [
+      [null, /must be an object with `classes`/],
+      ['{}', /must be an object with `classes`/],
+      [{ shortname: 'x', classes: [] }, /has 0 classes/],
+      [
+        { classes: [...schemaWith().classes, { shortname: 'other' }] },
+        /has 2 classes/,
+      ],
+      [schemaWith({ shortname: 'Recipe' }), /invalid class shortname "Recipe"/],
+      [
+        schemaWith({ properties: [property('prepTime')] }),
+        /invalid property shortname "prepTime"/,
+      ],
+      [
+        schemaWith({ properties: [property('servings', 'number')] }),
+        /unknown datatype .*number" for 'servings'/,
+      ],
+      [
+        schemaWith({ properties: [property('name')] }),
+        /every row already has a 'name'/,
+      ],
+      [
+        schemaWith({
+          properties: [property('servings'), property('servings', 'float')],
+        }),
+        /'servings' is declared with two datatypes/,
+      ],
+      [
+        schemaWith({ ...bare, properties: many(51) }),
+        /has 51 properties, at most 50/,
+      ],
+      [schemaWith({ description: 'x'.repeat(65 * 1024) }), /64 KiB/],
+      [schemaWith({ name: 3 }), /are text/],
+      [schemaWith({ requires: ['time'] }), /"time" is not a declared property/],
+      [
+        schemaWith({ recommends: ['time'] }),
+        /"time" is not a declared property/,
+      ],
+      [
+        schemaWith({ recommends: ['servings'] }),
+        /both required and recommended/,
+      ],
+      [
+        schemaWith({ constraints: { time: { minimum: 1 } } }),
+        /a constraint on 'time'/,
+      ],
+      [
+        schemaWith({ constraints: { servings: { min: 1 } } }),
+        /unknown keyword 'min'/,
+      ],
+      [
+        schemaWith({ constraints: { servings: { minimum: '1' } } }),
+        /invalid `minimum` "1"/,
+      ],
+      [
+        schemaWith({ constraints: { steps: { items: { type: 'text' } } } }),
+        /invalid `type` "text"/,
+      ],
+      [
+        schemaWith({ constraints: { steps: { class: 'step' } } }),
+        /names class 'step'/,
+      ],
+    ])
+      assert.match(await problem(schema), expected);
+  }));
+
+test('a column keeps the datatype it was published with', () =>
+  using({}, async base => {
+    setSchema(base, schemaWith());
+    const main = commitAsMain(base);
+    assert.deepEqual(await check({ base, published: main }), []);
+
+    // Leaving a column out, or adding one, is fine.
+    const properties = [
+      { shortname: 'servings', datatype: datatype('integer') },
+      { shortname: 'time', datatype: datatype('integer') },
+    ];
+    setSchema(base, schemaWith({ properties }));
+    assert.deepEqual(await check({ base, published: main }), []);
+
+    properties[0].datatype = datatype('string');
+    setSchema(base, schemaWith({ properties }));
+    assert.deepEqual(await check({ base, published: main }), [
+      `gamma: app-schema: column 'servings' is integer at ${main} and string here. A column keeps its datatype: add one with another shortname.`,
+    ]);
+  }));
+
 test('a branch behind main is told to merge, not to restore what main published since', () =>
   using({}, async base => {
     const git = (...args) =>

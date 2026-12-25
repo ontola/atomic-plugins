@@ -245,6 +245,7 @@ enclosing plugin's `package.json` is not read for it.
 | `app-module`                          | `https://ontola.github.io/atomic-plugins/apps/<id>/<version>/ui.js`: the built module for exactly that version. Not `pluginUrl`, which links to source. |
 | `app-module-integrity`                | `sha384-…` (Subresource Integrity) of those bytes.                                                                                                      |
 | `app-row-name`, `app-row-name-plural` | Optional names for the app's table rows.                                                                                                                |
+| `app-schema`                          | The columns of the rows, optional (below).                                                                                                              |
 
 The host (atomic-server#1689, merged to `develop` in batch #1699 on
 2026-09-24, and in the current `.atomic-server-ref` pin) lists these entries under **Catalog** on the
@@ -257,6 +258,16 @@ The card then shows **Installed <version>** and **Open**. When the catalog's
 version is newer than the installed one it offers **Update to <version>**,
 which replaces only the entry point's source (`updateApp`), so rows, schema,
 identity and rights stay. It never offers a downgrade.
+
+Give `app-schema` when a row holds more than a name. It is an ontology with
+exactly one class, the class of the app's rows, and the host makes its
+properties the typed columns of the app's table, on install and on update. An
+app that puts JSON in `description` instead has rows that the table cannot
+show, filter or sort, and when two people edit one row the last save wins. A
+host from before `app-schema` ignores it, so the app must check that a column
+is there (`store.getColumns`). The format, the limits and what an update may
+change are in atomic-server's
+[Give the rows columns](https://github.com/ontola/atomic-server/blob/develop/docs/src/plugins/publishing-apps.md#give-the-rows-columns).
 
 The module is committed to this repository at `apps/<id>/<version>/ui.js`.
 GitHub Pages publishes `main` from the repository root (legacy build, with
@@ -306,13 +317,16 @@ drive app entry has no spec that reads its version.
 - an entry's `app-module` is not the Pages URL of `apps/<id>/<version>/ui.js`,
   or that file is not committed;
 - the committed file's sha384 is not `app-module-integrity`;
+- an entry's `app-schema` is one the host refuses (`tooling/app-schema.mjs`
+  has the host's rules);
 - a fresh build of `integrations/<id>/app/` differs from the committed file
   for the current version (not for `HOSTED_APPS`), including after an atomic-server pin bump that
   changes esbuild's output (the fix is a new version once the old one is on
   `main`);
 - anything under `apps/` is not an `<id>/<version>/ui.js` file;
 - with `--published <ref>`: a file under `apps/` at `<ref>` was changed or
-  deleted. CI passes `--published origin/main` on pull requests and in the
+  deleted, or a column in an entry's `app-schema` has another datatype than in
+  the catalog at `<ref>`. CI passes `--published origin/main` on pull requests and in the
   merge queue. Locally it defaults to `origin/main` when that ref exists.
 
 Builds pin esbuild's `absWorkingDir` to the repository root, so the bytes do
