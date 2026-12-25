@@ -416,11 +416,11 @@
     "https://atomicdata.dev/integrations/properties/events": "Open the app and choose a course: that adds its skills and lessons to your drive. Progress is saved when you pass a test or change a skill's mark yourself. Nothing runs while the app is closed.",
     "https://atomicdata.dev/integrations/properties/limitation": "The practical driving lessons have not been reviewed by a driving instructor yet. Mastery is what you test yourself on: several tests let you judge your own answer, and the result is no certificate or proof. The maths and physics course has tests and three interactive physics lessons, but no lesson texts yet. The test questions are part of the app, not rows in your drive, and your answers are not kept. Progress has the same access rights as the app, so install it in a drive that is yours.",
     "https://atomicdata.dev/integrations/properties/keywords": "education learning course lessons skills mastery progress test maths mathematics physics music theory driving licence rijbewijs theory exam dutch drive app",
-    "https://atomicdata.dev/integrations/properties/version": "0.5.1",
+    "https://atomicdata.dev/integrations/properties/version": "0.5.2",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Skill",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Skills",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/learning/0.5.1/ui.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-Tm5qfy9An+KAEwbMWv8ZOcs8MkOPYjBZn2t0EzsWqUZtTk3co53I620O7XNmt2wV"
+    "https://atomicdata.dev/integrations/properties/app-module": "https://ontola.github.io/atomic-plugins/apps/learning/0.5.2/ui.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-u1ha7+FoNvOvpHvNwMQdRYPfqKndVoXoQXPQ73r03BOn7r8ZVnm17rfN2UiLbNdb"
   },
   {
     "https://atomicdata.dev/properties/localId": "litewrite",
