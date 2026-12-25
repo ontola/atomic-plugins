@@ -132,6 +132,8 @@ test.describe('learning drive app', () => {
     await button('Course').click();
     await expect(app.getByText('1 of 27 done')).toBeVisible();
 
+    // The course is on screen before it is saved.
+    await expect(app.locator('.lb-saving')).toBeEmpty({ timeout: 120_000 });
     await page.reload();
     await expect(heading('My courses')).toBeVisible({ timeout: 45_000 });
     await expect(app.getByText('1 of 27 done')).toBeVisible();
