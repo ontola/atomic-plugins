@@ -191,6 +191,8 @@ interface BodyState {
    * minute, so content read in that minute may have changed after the read.
    */
   recheckAt?: number;
+  /** A file of it could not be copied: the content still links to Notion. */
+  filesMissing?: true;
   /** Whether an edit of the body may replace the page's content in Notion. */
   pushable: boolean;
   /** Why not. */
@@ -288,14 +290,15 @@ function unpackSeen(
 }
 
 /**
- * The row's content is older than its properties, and reading it has not
- * failed, or failed long enough ago to try again.
+ * The row's content is older than its properties or misses a file, and reading
+ * it has not failed, or failed long enough ago to try again.
  */
 const bodyDue = (state: RowState, at: number, retry = false): boolean =>
   !!state.edited &&
   !state.unavailable &&
   (state.body?.edited !== state.edited ||
     !state.body.remote ||
+    !!state.body.filesMissing ||
     at >= (state.body.recheckAt ?? Infinity)) &&
   (retry ||
     state.bodyFailed !== state.edited ||
@@ -303,6 +306,27 @@ const bodyDue = (state: RowState, at: number, retry = false): boolean =>
 
 /** `last_edited_time` is rounded to the minute, so a run reads a little further back. */
 const OVERLAP = 2 * 60 * 1000;
+
+/**
+ * Not again every few minutes: after a quarter of an hour, then twice as long
+ * each time, up to a day. A full run tries at once.
+ */
+function retryLater(
+  state: RowState,
+  edited: string,
+  at: number,
+): Pick<RowState, 'bodyFailed' | 'bodyRetry'> {
+  const tries =
+    state.bodyFailed === edited ? (state.bodyRetry?.tries ?? 0) + 1 : 1;
+
+  return {
+    bodyFailed: edited,
+    bodyRetry: {
+      tries,
+      at: at + Math.min(DAY, BODY_RETRY * 2 ** Math.min(tries - 1, 10)),
+    },
+  };
+}
 
 /** The body, known to be what Notion held at `readAt`. */
 function bodyAt(body: BodyState, edited: string, readAt: number): BodyState {
@@ -2469,19 +2493,27 @@ export async function syncNotionWorkspace(
         const readAt = now();
         const read = await contentOf(id);
         const remote = markdownPrint(read.markdown);
+        const later = retryLater(state, edited, readAt);
+        // Only for its missing files, and only while nobody edited it here.
+        const forFiles =
+          state.body?.remote === remote &&
+          !!state.body.filesMissing &&
+          sourceConfigFingerprint(held.markdown) === state.body.hash;
         delete state.bodyFailed;
         delete state.bodyRetry;
 
         // Only the page's properties changed, or nothing did: an edit made in
         // Atomic stays, to be sent.
-        if (state.body?.remote === remote) {
+        if (state.body?.remote === remote && !forFiles) {
           state.body = bodyAt(state.body, edited, readAt);
+          delete state.body.filesMissing;
           await nodes.patch(row, { [stateProperty]: state });
           continue;
         }
 
         const replacements = new Map<string, string>();
         let hosted = 0;
+        let missing = 0;
 
         for (const url of fileUrls(read.markdown)) {
           hosted += 1;
@@ -2492,10 +2524,31 @@ export async function syncNotionWorkspace(
             row.subject,
             files,
           );
-          if (!subject) continue;
+
+          if (!subject) {
+            if (store.files?.importFromUrl) missing += 1;
+            continue;
+          }
+
           const file = await store.getResource(subject);
           const download = file.get(atomic.downloadUrl);
           replacements.set(url, text(download) ?? subject);
+        }
+
+        // Not one file more than last time: the body stays as it is.
+        if (
+          forFiles &&
+          missing &&
+          Object.keys(files).length === Object.keys(state.files ?? {}).length
+        ) {
+          await nodes.patch(row, {
+            [stateProperty]: {
+              ...state,
+              ...later,
+              body: bodyAt(state.body!, edited, readAt),
+            } satisfies RowState,
+          });
+          continue;
         }
 
         if (hosted && !store.files?.importFromUrl)
@@ -2556,8 +2609,10 @@ export async function syncNotionWorkspace(
           [stateProperty]: {
             ...state,
             ...(Object.keys(files).length ? { files } : {}),
+            ...(missing ? later : {}),
             body: bodyAt(
               {
+                ...(missing ? { filesMissing: true as const } : {}),
                 edited,
                 hash: sourceConfigFingerprint(back),
                 remote,
@@ -2586,29 +2641,16 @@ export async function syncNotionWorkspace(
         summary.incomplete = true;
         warn(`Page content could not be read: ${messageOf(error)}`);
 
-        // Not again every few minutes: after a quarter of an hour, then
-        // twice as long each time, up to a day. A full run tries at once.
+        // The next runs leave it alone for a while.
         try {
           const failed = rowState(row);
-
-          if (failed) {
-            const tries =
-              failed.bodyFailed === edited
-                ? (failed.bodyRetry?.tries ?? 0) + 1
-                : 1;
+          if (failed)
             await nodes.patch(row, {
               [stateProperty]: {
                 ...failed,
-                bodyFailed: edited,
-                bodyRetry: {
-                  tries,
-                  at:
-                    now() +
-                    Math.min(DAY, BODY_RETRY * 2 ** Math.min(tries - 1, 10)),
-                },
+                ...retryLater(failed, edited, now()),
               } satisfies RowState,
             });
-          }
         } catch {
           // The row itself cannot be written: the warning says enough.
         }

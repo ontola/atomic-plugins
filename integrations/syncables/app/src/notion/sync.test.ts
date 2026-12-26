@@ -1064,6 +1064,55 @@ describe('edits made in Atomic', () => {
     );
   });
 
+  /** Files are refused, as by a host that was not allowed to contact Notion's. */
+  function refuseFiles(drive: FakeStore) {
+    const files = drive.store.files!;
+    const importFromUrl = files.importFromUrl;
+
+    files.importFromUrl = async () => {
+      throw Object.assign(new Error('has to be allowed first'), {
+        code: 'forbidden',
+      });
+    };
+
+    return () => {
+      files.importFromUrl = importFromUrl;
+    };
+  }
+
+  it('copies the files of a page later when the host refused them at first', async () => {
+    const { drive, sync } = setup();
+    const allow = refuseFiles(drive);
+    const first = await sync();
+    const page = drive.one('Write the plan').subject;
+    expect(first.warnings.join(' ')).toMatch(/has to be allowed first/);
+    expect(drive.bodies.get(page)).toContain('amazonaws.com');
+
+    // Not on every run, and a body that got no file is not written again.
+    expect((await sync()).bodies).toBe(0);
+    expect((await sync()).bodies).toBe(0);
+    expect((await sync()).bodies).toBe(0);
+
+    allow();
+    for (let run = 0; run < 6; run++) await sync();
+    expect(drive.bodies.get(page)).toContain('https://drive.example/download/');
+    expect(drive.bodies.get(page)).not.toContain('amazonaws.com');
+    expect((await sync({ full: true })).bodies).toBe(0);
+  });
+
+  it('keeps an edit made in a page that still misses its files', async () => {
+    const { drive, sync } = setup();
+    const allow = refuseFiles(drive);
+    await sync();
+    const page = drive.one('Write the plan').subject;
+    drive.bodies.set(page, 'Typed in Atomic.\n');
+
+    allow();
+    await sync({ full: true });
+    for (let run = 0; run < 6; run++) await sync();
+    expect(drive.bodies.get(page)).toBe('Typed in Atomic.\n');
+  });
+
   it('never replaces content that held blocks it could not read', async () => {
     const notion = workspace();
     notion.markdown.set('task-2', {
