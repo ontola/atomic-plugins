@@ -20,6 +20,7 @@ import {
   type SyncAppViewContext,
 } from './builtinSyncApp.js';
 import type { SyncableRuleConfig } from './hostTypes.js';
+import { parseSyncableSourceConfig } from './syncableSource.js';
 import {
   entityTableKey,
   entitySourceKey,
@@ -800,6 +801,79 @@ describe('catalog-driven Sync through the shared app bridge', () => {
     expect(nodes(set.data, 'record')).toHaveLength(0);
     expect(set.store.ui.openResource).not.toHaveBeenCalled();
     expect(set.store.execution).not.toHaveBeenCalledWith('start');
+  });
+
+  describe('when the document does not say who is signed in', () => {
+    const anonymousSession = () => {
+      const document = apiDocument();
+      delete document.paths!['/session'];
+
+      return document;
+    };
+
+    it('adds the connection itself as the account, without an identity read', async () => {
+      const slot = 'c'.repeat(43);
+      const set = setup('platform', {
+        document: anonymousSession(),
+        preferredConnectionId: slot,
+      });
+      const element = document.createElement('div');
+      await view({ root: element, store: set.store });
+
+      const saved = nodes(set.data, 'principal');
+      expect(saved).toHaveLength(1);
+      const [subject, row] = saved[0];
+      const { principal: account, connectionId } = parseSyncableSourceConfig(
+        config(row),
+      );
+      expect(connectionId).toBe(slot);
+      expect(account).toEqual({
+        kind: 'authenticated',
+        namespace: 'https://proxy-connection.invalid',
+        subject: slot,
+      });
+      expect(nodes(set.data, 'collection').length).toBeGreaterThan(0);
+      expect(set.request).not.toHaveBeenCalled();
+      expect(set.store.ui.openResource.mock.calls).toEqual([[subject]]);
+    });
+
+    it.each([
+      { scope: 'provider' },
+      { scope: 'provider', stable: true, reassigned: true },
+      { scope: 'client', stable: true, reassigned: false },
+    ])('does the same for an identity of %o', async identifier => {
+      const document = apiDocument();
+      const session = document.paths!['/session'] as {
+        get: { 'x-authenticated-principal': { identifier: unknown } };
+      };
+      session.get['x-authenticated-principal'].identifier = identifier;
+      const set = setup('platform', { document });
+      await set.app.openPrincipal('slot');
+
+      const [[, row]] = nodes(set.data, 'principal');
+      expect(config(row).principal).toMatchObject({ subject: 'slot' });
+      expect(set.request).not.toHaveBeenCalled();
+    });
+
+    it('keeps one account per connection, each with its own name', async () => {
+      const set = setup('platform', { document: anonymousSession() });
+      set.store.proxy.connections.mockResolvedValue([
+        { connectionId: 'one', platform: 'example-service' },
+        { connectionId: 'two', platform: 'example-service' },
+        { connectionId: 'three', platform: 'example-service', label: 'Work' },
+      ]);
+      await set.app.discoverPrincipals();
+      const again = await set.app.discoverPrincipals();
+
+      expect(again.errors).toEqual([]);
+      const names = nodes(set.data, 'principal').map(
+        ([, row]) => row[P + 'name'],
+      );
+      expect(names).toHaveLength(3);
+      expect(new Set(names).size).toBe(3);
+      expect(names[1]).toBe(`${names[0]} 2`);
+      expect(names[2]).toBe('Work');
+    });
   });
 
   it('shows the chooser before schema preparation and waits before writing the Public App', async () => {

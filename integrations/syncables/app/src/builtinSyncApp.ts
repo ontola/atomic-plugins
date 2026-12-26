@@ -10,6 +10,7 @@ import {
   compileReadSelection,
   readSelectionKey,
   readSelection,
+  describeAuthenticatedPrincipals,
   resolveAuthenticatedPrincipal,
   ontologyShortname,
   describeResourceFields,
@@ -272,6 +273,12 @@ const relatedSelection = (
     },
   },
 });
+
+/**
+ * The namespace of a Principal identified by its proxy connection. Reserved
+ * (RFC 2606), so it never equals a provider's namespace.
+ */
+const CONNECTION_NAMESPACE = 'https://proxy-connection.invalid';
 
 class PrincipalAuthorizationError extends Error {
   constructor(
@@ -1122,11 +1129,50 @@ export function createSyncApp(
     }
   }
 
+  /**
+   * The account of a connection to a service whose catalog document has no
+   * operation that durably says who is signed in: the connection itself. Its
+   * id is the only durable identity there is, so connecting the same account
+   * again makes a second Principal.
+   */
+  async function connectionPrincipal(connectionId: string) {
+    const label = (
+      await store.proxy.connections({ platform: context.platform })
+    ).find(connection => connection.connectionId === connectionId)?.label;
+    const service = (await store.getResource(root)).get(core.name);
+    const base =
+      label ||
+      `${typeof service === 'string' && service ? service : context.platform} account`;
+    // The proxy rarely has a label, so a second account would look the same.
+    const taken = new Set(
+      (await storedPrincipals()).map(row => row.get(core.name)),
+    );
+    let name = base;
+    for (let n = 2; taken.has(name); n++) name = `${base} ${n}`;
+
+    return {
+      namespace: CONNECTION_NAMESPACE,
+      subject: connectionId,
+      claims: { name },
+    };
+  }
+
   async function openPrincipal(connectionId: string, navigate = true) {
-    const principal = await resolveAuthenticatedPrincipal(readDocument(), {
-      clientContext: context.clientContext,
-      transport: request => transport(request, connectionId),
-    });
+    const described = readDocument();
+    // An id that may change, be given to someone else, or only holds for an
+    // unknown client cannot key an account.
+    const durablyIdentified = describeAuthenticatedPrincipals(described).some(
+      ({ identifier }) =>
+        identifier.stable === true &&
+        identifier.reassigned === false &&
+        (identifier.scope === 'provider' || context.clientContext),
+    );
+    const principal = durablyIdentified
+      ? await resolveAuthenticatedPrincipal(described, {
+          clientContext: context.clientContext,
+          transport: request => transport(request, connectionId),
+        })
+      : await connectionPrincipal(connectionId);
     const durable = principalIdentity(principal);
     const installed = await installedPrincipal(durable);
 

@@ -32,6 +32,11 @@ Michiel's design of 17 Dec 2026 (ontola/atomic-server#2972, comment
    with a **Collection** table under it for each resource type the catalog
    document lists, and a saved filter for each collection without
    parameters.
+   The Principal is the account the catalog document's
+   `x-authenticated-principal` operation returns. A service without one, or
+   whose id is not durable, gets a Principal for the connection itself,
+   named after the service: connecting the same account again then makes a
+   second Principal.
 4. The Principal page lists its Collections and saves new filters, which can
    create further Collections.
 5. A Collection is a Table (`isA` Table and `.../classes/collection`), so it
