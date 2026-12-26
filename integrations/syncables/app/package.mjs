@@ -62,10 +62,7 @@ export function pluginJson() {
       // Where Notion keeps uploaded files; a run may download from no other
       // host. An exact match, so a host Notion adds has to be added here: the
       // sync then warns with its name.
-      importHosts: [
-        'prod-files-secure.s3.us-west-2.amazonaws.com',
-        's3.us-west-2.amazonaws.com',
-      ],
+      importHosts: ['prod-files-secure.s3.us-west-2.amazonaws.com'],
     },
   };
 }

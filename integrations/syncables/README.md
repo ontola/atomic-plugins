@@ -220,7 +220,7 @@ POST` on the collection), and for a run without the write choice the server
   the ordinary runs, after 15 minutes and then at doubling intervals up to a
   day; a full run tries at once.
 - **Files.** A background run downloads only from the hosts `plugin.json`
-  names in `background.importHosts`: the two where Notion keeps uploads. A
+  names in `background.importHosts`: the one where Notion keeps uploads. A
   file elsewhere (a link in a files column) is copied when someone syncs from
   the page. A page whose file could not be copied keeps Notion's link and is
   tried again like content that failed; a files column at the next full run.
@@ -319,4 +319,4 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
 `packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
 syncables bundled from source) was 323,365 bytes on 23 Dec 2026.
-`packages/syncables/0.3.1/syncables.zip` was 323,919 bytes on 26 Dec 2026.
+`packages/syncables/0.3.1/syncables.zip` was 323,883 bytes on 26 Dec 2026.
