@@ -225,7 +225,7 @@ POST` on the collection), and for a run without the write choice the server
   the page. A page whose file could not be copied keeps Notion's link and is
   tried again like content that failed; a files column at the next full run.
   An atomic-server that has background runs but not this field (0.42.3 to
-  0.42.5) refuses the package, so 0.3.1 must not be published before a server
+  0.42.6) refuses the package, so 0.3.1 must not be published before a server
   that knows it is released.
 - **Edits made in Atomic** are sent by a background run only when the
   person ticked the second choice. Without it the run reads, keeps the edits
@@ -319,4 +319,4 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
 `packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
 syncables bundled from source) was 323,365 bytes on 23 Dec 2026.
-`packages/syncables/0.3.1/syncables.zip` was 323,883 bytes on 26 Dec 2026.
+`packages/syncables/0.3.1/syncables.zip` was 323,955 bytes on 27 Dec 2026.

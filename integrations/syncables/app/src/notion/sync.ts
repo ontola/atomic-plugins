@@ -191,8 +191,12 @@ interface BodyState {
    * minute, so content read in that minute may have changed after the read.
    */
   recheckAt?: number;
-  /** A file of it could not be copied: the content still links to Notion. */
-  filesMissing?: true;
+  /**
+   * `missing`: a file could not be copied, the content still links to Notion.
+   * Absent on a body that 0.3.0 stored, which did not say: such a body is
+   * looked at once more when it may hold files (it is not `pushable` then).
+   */
+  files?: 'settled' | 'missing';
   /** Whether an edit of the body may replace the page's content in Notion. */
   pushable: boolean;
   /** Why not. */
@@ -289,6 +293,10 @@ function unpackSeen(
   );
 }
 
+/** Whether the body may still link to files that were never copied. */
+const filesOpen = (body: BodyState): boolean =>
+  body.files === 'missing' || (!body.files && !body.pushable);
+
 /**
  * The row's content is older than its properties or misses a file, and reading
  * it has not failed, or failed long enough ago to try again.
@@ -298,7 +306,7 @@ const bodyDue = (state: RowState, at: number, retry = false): boolean =>
   !state.unavailable &&
   (state.body?.edited !== state.edited ||
     !state.body.remote ||
-    !!state.body.filesMissing ||
+    filesOpen(state.body) ||
     at >= (state.body.recheckAt ?? Infinity)) &&
   (retry ||
     state.bodyFailed !== state.edited ||
@@ -2497,7 +2505,8 @@ export async function syncNotionWorkspace(
         // Only for its missing files, and only while nobody edited it here.
         const forFiles =
           state.body?.remote === remote &&
-          !!state.body.filesMissing &&
+          filesOpen(state.body) &&
+          fileUrls(held.markdown).length > 0 &&
           sourceConfigFingerprint(held.markdown) === state.body.hash;
         delete state.bodyFailed;
         delete state.bodyRetry;
@@ -2506,7 +2515,7 @@ export async function syncNotionWorkspace(
         // Atomic stays, to be sent.
         if (state.body?.remote === remote && !forFiles) {
           state.body = bodyAt(state.body, edited, readAt);
-          delete state.body.filesMissing;
+          state.body.files = 'settled';
           await nodes.patch(row, { [stateProperty]: state });
           continue;
         }
@@ -2545,7 +2554,11 @@ export async function syncNotionWorkspace(
             [stateProperty]: {
               ...state,
               ...later,
-              body: bodyAt(state.body!, edited, readAt),
+              body: bodyAt(
+                { ...state.body!, files: 'missing' },
+                edited,
+                readAt,
+              ),
             } satisfies RowState,
           });
           continue;
@@ -2612,7 +2625,7 @@ export async function syncNotionWorkspace(
             ...(missing ? later : {}),
             body: bodyAt(
               {
-                ...(missing ? { filesMissing: true as const } : {}),
+                files: missing ? 'missing' : 'settled',
                 edited,
                 hash: sourceConfigFingerprint(back),
                 remote,

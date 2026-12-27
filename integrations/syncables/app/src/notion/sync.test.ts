@@ -1100,6 +1100,28 @@ describe('edits made in Atomic', () => {
     expect((await sync({ full: true })).bodies).toBe(0);
   });
 
+  it('copies the files of a page that 0.3.0 stored without them, and leaves its other pages alone', async () => {
+    const { drive, sync } = setup();
+    const allow = refuseFiles(drive);
+    await sync();
+    allow();
+
+    // 0.3.0 kept no note of a file it could not copy.
+    for (const values of drive.resources.values())
+      for (const [property, value] of values)
+        if ((value as Loose | undefined)?.body?.files) {
+          const { bodyFailed: _f, bodyRetry: _r, ...state } = value as Loose;
+          const { files: _, ...body } = state.body;
+          values.set(property, { ...state, body });
+        }
+
+    const page = drive.one('Write the plan').subject;
+    expect(drive.bodies.get(page)).toContain('amazonaws.com');
+    expect((await sync()).bodies).toBe(1);
+    expect(drive.bodies.get(page)).toContain('https://drive.example/download/');
+    expect((await sync()).bodies).toBe(0);
+  });
+
   it('keeps an edit made in a page that still misses its files', async () => {
     const { drive, sync } = setup();
     const allow = refuseFiles(drive);
