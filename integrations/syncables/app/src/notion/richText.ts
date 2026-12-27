@@ -101,7 +101,14 @@ export function richTextToMarkdown(value: unknown): string {
 
       return lead + out + trail;
     })
-    .join('');
+    .reduce(
+      // `!` right before a link would make an image of it.
+      (before, next) =>
+        before.endsWith('!') && next.startsWith('[')
+          ? before.slice(0, -1) + '\\!' + next
+          : before + next,
+      '',
+    );
 }
 
 interface Style {
@@ -162,7 +169,11 @@ export function markdownToRichText(markdown: string): RichTextItem[] {
     for (let i = 0; i < text.length; ) {
       const rest = text.slice(i);
 
-      if (rest[0] === '\\' && rest.length > 1 && /[\\`*_~[\]]/.test(rest[1]!)) {
+      if (
+        rest[0] === '\\' &&
+        rest.length > 1 &&
+        /[\\`*_~[\]!]/.test(rest[1]!)
+      ) {
         plain += rest[1];
         i += 2;
         continue;

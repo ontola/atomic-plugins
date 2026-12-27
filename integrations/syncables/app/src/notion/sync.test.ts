@@ -463,9 +463,8 @@ describe('a first sync', () => {
 
     expect(row.get(P + 'parent')).toBe(drive.one('Tasks', C + 'Table').subject);
     expect(row.hasClasses(schema.classes['syncable-record']!)).toBe(true);
-    expect(row.get(schema.properties['syncable-open-target']!)).toBe(
-      'https://www.notion.so/task-1',
-    );
+    // That term names a resource in the drive, not a page at Notion.
+    expect(row.get(schema.properties['syncable-open-target']!)).toBeUndefined();
     expect(value('Notes')).toBe('Some **bold**');
     expect(value('Estimate')).toBe(3.5);
     expect(value('Finished')).toBe(true);

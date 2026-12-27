@@ -57,6 +57,23 @@ describe('rich text', () => {
     );
   });
 
+  it.each([
+    ['Read this!', 'Read this\\![site](https://example.com/a)'],
+    ['A \\!', 'A \\\\\\![site](https://example.com/a)'],
+    ['Wow! ', 'Wow! [site](https://example.com/a)'],
+  ])('keeps a link after %j a link, not an image', (before, expected) => {
+    const value = [run(before), run('site', {}, 'https://example.com/a')];
+    const markdown = richTextToMarkdown(value);
+    const back = markdownToRichText(markdown);
+
+    expect(markdown).toBe(expected);
+    expect(back.map(item => item.text)).toEqual([
+      { content: before },
+      { content: 'site', link: { url: 'https://example.com/a' } },
+    ]);
+    expect(richTextToMarkdown(back)).toBe(markdown);
+  });
+
   it('marks what Markdown cannot hold, so the cell is never written back', () => {
     expect(richTextIsLossy([run('red', { color: 'red' })])).toBe(true);
     expect(

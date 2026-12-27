@@ -1247,7 +1247,6 @@ export async function syncNotionWorkspace(
     const own = {
       [term('syncable-source-key')]: pageKey(id),
       [term('syncable-node-kind')]: 'record',
-      [term('syncable-open-target')]: text(page.url),
     };
 
     if (!row) {
@@ -1937,7 +1936,6 @@ export async function syncNotionWorkspace(
       name: title,
       description: `A row of the Notion data source ${title}.`,
       columns: specs,
-      values: { [term('syncable-open-target')]: text(dataSource.url) },
     };
     let table = await ensureRuntimeTable(nodes, shape);
     tables.set(id, table);
