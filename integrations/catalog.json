@@ -448,7 +448,31 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://litewrite.pondersource.com/atomic/litewrite-0.1.1.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-yzJxERnpbjNu82mfh1/8VtzdwbhRWaFHgkUAuUdqw2QcEdHFI0qcX2KhbyiackCx",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Note",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Notes"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Notes",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "litewrite",
+      "classes": [
+        {
+          "shortname": "note",
+          "name": "Note",
+          "description": "A Litewrite note. Its name is the first line.",
+          "properties": [
+            {
+              "shortname": "content",
+              "name": "Content",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "The text of the note."
+            },
+            {
+              "shortname": "last-edited",
+              "name": "Last edited",
+              "datatype": "https://atomicdata.dev/datatypes/timestamp",
+              "description": "When the text was last changed."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "todonna",
@@ -464,7 +488,25 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/todonna/2326c60da93694178bb5eb2c3e14500c2018061c/atomic/todonna-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-JStnL/4UAhmCGjmbW5LgaLlFS4gmnGT3IoVHIeKjxEhSZCiBMQiMacOc1QZjAJJg",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Task",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "todonna",
+      "classes": [
+        {
+          "shortname": "task",
+          "name": "Task",
+          "description": "A to-do or shopping list item.",
+          "properties": [
+            {
+              "shortname": "done",
+              "name": "Done",
+              "datatype": "https://atomicdata.dev/datatypes/boolean",
+              "description": "Whether the task is done."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "webmarks",
@@ -480,7 +522,43 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://webmarks.pondersource.com/atomic/webmarks-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-U5NNkoPeluVn3MIf9lwdCOlHjjVYaHzw6gf/h19P6zlR4MIU3oqrYVjSJMW3WvZS",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Bookmark",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bookmarks"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bookmarks",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "webmarks",
+      "classes": [
+        {
+          "shortname": "bookmark",
+          "name": "Bookmark",
+          "description": "A saved link.",
+          "properties": [
+            {
+              "shortname": "url",
+              "name": "URL",
+              "datatype": "https://atomicdata.dev/datatypes/uri",
+              "description": "The bookmarked page."
+            },
+            {
+              "shortname": "notes",
+              "name": "Notes",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "What you wrote about the page."
+            },
+            {
+              "shortname": "tags",
+              "name": "Tags",
+              "datatype": "https://atomicdata.dev/datatypes/string",
+              "description": "Tags, separated by commas."
+            },
+            {
+              "shortname": "created-at",
+              "name": "Created",
+              "datatype": "https://atomicdata.dev/datatypes/timestamp",
+              "description": "When this was saved."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "sharesome",
@@ -496,7 +574,30 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://sharesome.pondersource.com/atomic/sharesome-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-fPnJMZe0ZZcMNlRx81nLoa5wu22CnRHFjD62Nk6ytYQsvAatF8AFwgt88OEWEIZM",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Share",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Shares"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Shares",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "sharesome",
+      "classes": [
+        {
+          "shortname": "share",
+          "name": "Share",
+          "description": "A file you share.",
+          "properties": [
+            {
+              "shortname": "file",
+              "name": "File",
+              "datatype": "https://atomicdata.dev/datatypes/atomicURL",
+              "description": "The shared file."
+            }
+          ],
+          "constraints": {
+            "file": {
+              "class": "https://atomicdata.dev/classes/File"
+            }
+          }
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "umai",
@@ -512,7 +613,43 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://umai.pondersource.com/atomic/umai-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-wIuR8grtdYLSW/hX+AmDSp1YQLEOXnvh7AVDD45tC7LR34Gw/i8Cf8xsnOPn0XWO",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Recipe",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Recipes"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Recipes",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "umai",
+      "classes": [
+        {
+          "shortname": "recipe",
+          "name": "Recipe",
+          "description": "A recipe in your cookbook.",
+          "properties": [
+            {
+              "shortname": "summary",
+              "name": "Description",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "What the dish is."
+            },
+            {
+              "shortname": "recipe-yield",
+              "name": "Servings",
+              "datatype": "https://atomicdata.dev/datatypes/string",
+              "description": "How much the recipe makes, for example \"4 servings\"."
+            },
+            {
+              "shortname": "recipe-ingredient",
+              "name": "Ingredients",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "One ingredient per line."
+            },
+            {
+              "shortname": "recipe-instructions",
+              "name": "Instructions",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "One step per line, in order."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "inspektor",
@@ -544,7 +681,31 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://media-kraken.pondersource.com/atomic/media-kraken-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-xQCSkBhViLiUjdJYb0xhrCYWwIb1R/a8bZNQb8orHHG0kWeN9wRhz/y+AxV5AN4R",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Movie",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Movies"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Movies",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "media-kraken",
+      "classes": [
+        {
+          "shortname": "movie",
+          "name": "Movie",
+          "description": "A movie you watched or want to watch.",
+          "properties": [
+            {
+              "shortname": "release-year",
+              "name": "Release year",
+              "datatype": "https://atomicdata.dev/datatypes/integer",
+              "description": "The year the movie came out."
+            },
+            {
+              "shortname": "watched-at",
+              "name": "Watched",
+              "datatype": "https://atomicdata.dev/datatypes/timestamp",
+              "description": "When you watched it. Empty while it is on the watch-later list."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "focus",
@@ -560,7 +721,58 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/solid-focus/e67e008283ce62338472cdea4f29a590989107e5/atomic/focus-0.2.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-go3IoNTCsBziQWXsJjbi5xzE5YNQnl1REBeiVNtJvkPJCn1e0X4ym/P4cncUd5Uu",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Task",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "focus",
+      "classes": [
+        {
+          "shortname": "task",
+          "name": "Task",
+          "description": "A Focus task, or the list or workspace that holds tasks.",
+          "properties": [
+            {
+              "shortname": "kind",
+              "name": "Kind",
+              "datatype": "https://atomicdata.dev/datatypes/string",
+              "description": "Whether the row is a task, a list or a workspace."
+            },
+            {
+              "shortname": "notes",
+              "name": "Notes",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "Details of the task."
+            },
+            {
+              "shortname": "priority",
+              "name": "Priority",
+              "datatype": "https://atomicdata.dev/datatypes/integer",
+              "description": "The iCalendar priority: 1 is the highest, 9 the lowest, 0 is none."
+            },
+            {
+              "shortname": "due-date",
+              "name": "Due",
+              "datatype": "https://atomicdata.dev/datatypes/date",
+              "description": "The day the task is due."
+            },
+            {
+              "shortname": "completed-at",
+              "name": "Completed",
+              "datatype": "https://atomicdata.dev/datatypes/timestamp",
+              "description": "When the task was completed. Empty while it is open."
+            }
+          ],
+          "constraints": {
+            "kind": {
+              "enum": ["task", "list", "workspace"]
+            },
+            "priority": {
+              "minimum": 0,
+              "maximum": 9
+            }
+          }
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "inbox-rs",
@@ -576,7 +788,63 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://inbox-rs.pondersource.com/atomic/inbox-rs-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-TRuLu4c1y7je3BlJ1QW5RaM7Cc6OTBUEkbyfZgxBNlnznTvKRa4VCEzkVXwLBIOL",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Item",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Items"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Items",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "inbox-rs",
+      "classes": [
+        {
+          "shortname": "item",
+          "name": "Item",
+          "description": "A link, note or file in your inbox.",
+          "properties": [
+            {
+              "shortname": "kind",
+              "name": "Kind",
+              "datatype": "https://atomicdata.dev/datatypes/string",
+              "description": "Whether the item is a bookmark, a note or a document."
+            },
+            {
+              "shortname": "url",
+              "name": "URL",
+              "datatype": "https://atomicdata.dev/datatypes/uri",
+              "description": "The saved page."
+            },
+            {
+              "shortname": "body",
+              "name": "Note",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "The text of the item."
+            },
+            {
+              "shortname": "file",
+              "name": "File",
+              "datatype": "https://atomicdata.dev/datatypes/atomicURL",
+              "description": "The attached file."
+            },
+            {
+              "shortname": "archived",
+              "name": "Archived",
+              "datatype": "https://atomicdata.dev/datatypes/boolean",
+              "description": "Whether the item is out of the inbox."
+            },
+            {
+              "shortname": "created-at",
+              "name": "Created",
+              "datatype": "https://atomicdata.dev/datatypes/timestamp",
+              "description": "When this was saved."
+            }
+          ],
+          "constraints": {
+            "kind": {
+              "enum": ["bookmark", "note", "document"]
+            },
+            "file": {
+              "class": "https://atomicdata.dev/classes/File"
+            }
+          }
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "hyperdraft",
@@ -592,7 +860,25 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://hyperdraft.pondersource.com/atomic/hyperdraft-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-BakDMg231F3BKOql0S7LyFf1Oog9uoj496FshxkHbInQY55YVlzYWMadcS0mzpIR",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Note",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Notes"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Notes",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "hyperdraft",
+      "classes": [
+        {
+          "shortname": "note",
+          "name": "Note",
+          "description": "A note that can link to other notes.",
+          "properties": [
+            {
+              "shortname": "body",
+              "name": "Note",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "The text, with [[links]] to other notes by title."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "savr",
@@ -608,7 +894,43 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://savr.pondersource.com/atomic/savr-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-KEfRiwRqVSRBeGK1ZupETAQOg0swo7G/7H+8U4eOsGToQ4l0HJNtJlRx7m1fh3XZ",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Article",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Articles"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Articles",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "savr",
+      "classes": [
+        {
+          "shortname": "article",
+          "name": "Article",
+          "description": "An article to read later.",
+          "properties": [
+            {
+              "shortname": "url",
+              "name": "URL",
+              "datatype": "https://atomicdata.dev/datatypes/uri",
+              "description": "Where the article is from."
+            },
+            {
+              "shortname": "body",
+              "name": "Article text",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "The saved text."
+            },
+            {
+              "shortname": "read",
+              "name": "Read",
+              "datatype": "https://atomicdata.dev/datatypes/boolean",
+              "description": "Whether you have read it."
+            },
+            {
+              "shortname": "created-at",
+              "name": "Created",
+              "datatype": "https://atomicdata.dev/datatypes/timestamp",
+              "description": "When this was saved."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "marco",
@@ -624,7 +946,53 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://marco.pondersource.com/atomic/marco-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-Y4RtK/b0O9t+kaCCfjHRp09uw0kQ6/yEbhPkVS9yBDFlTSxD88I/p/5Sj34Ha3QB",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Place",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Places"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Places",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "marco",
+      "classes": [
+        {
+          "shortname": "place",
+          "name": "Place",
+          "description": "A saved place on the map.",
+          "properties": [
+            {
+              "shortname": "list",
+              "name": "List",
+              "datatype": "https://atomicdata.dev/datatypes/string",
+              "description": "The list the place is in."
+            },
+            {
+              "shortname": "latitude",
+              "name": "Latitude",
+              "datatype": "https://atomicdata.dev/datatypes/float",
+              "description": "Degrees north, negative for south."
+            },
+            {
+              "shortname": "longitude",
+              "name": "Longitude",
+              "datatype": "https://atomicdata.dev/datatypes/float",
+              "description": "Degrees east, negative for west."
+            },
+            {
+              "shortname": "notes",
+              "name": "Notes",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "What you wrote about the place."
+            }
+          ],
+          "constraints": {
+            "latitude": {
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "solid-memo",
@@ -640,7 +1008,55 @@
     "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/solid-memo/8307f53dd394dfc64e1a3eaa8f790f44f3e3bc2f/atomic/solid-memo-0.1.0.js",
     "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-vraMYo0MbHYwilf15iQuFBdk4j970ygy8f2LKEkJJAat74mTLUUoQJFVcZzvez9+",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Card",
-    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Cards"
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Cards",
+    "https://atomicdata.dev/integrations/properties/app-schema": {
+      "shortname": "solid-memo",
+      "classes": [
+        {
+          "shortname": "card",
+          "name": "Card",
+          "description": "A flashcard. Its name is the front.",
+          "properties": [
+            {
+              "shortname": "back",
+              "name": "Back",
+              "datatype": "https://atomicdata.dev/datatypes/markdown",
+              "description": "The answer."
+            },
+            {
+              "shortname": "deck",
+              "name": "Deck",
+              "datatype": "https://atomicdata.dev/datatypes/string",
+              "description": "The deck the card is in."
+            },
+            {
+              "shortname": "due",
+              "name": "Due",
+              "datatype": "https://atomicdata.dev/datatypes/timestamp",
+              "description": "When the card is next up for review."
+            },
+            {
+              "shortname": "ease-factor",
+              "name": "Ease factor",
+              "datatype": "https://atomicdata.dev/datatypes/float",
+              "description": "How fast the interval grows (SM-2)."
+            },
+            {
+              "shortname": "interval-days",
+              "name": "Interval (days)",
+              "datatype": "https://atomicdata.dev/datatypes/integer",
+              "description": "Days between the last review and the next (SM-2)."
+            },
+            {
+              "shortname": "repetitions",
+              "name": "Repetitions",
+              "datatype": "https://atomicdata.dev/datatypes/integer",
+              "description": "Correct reviews in a row (SM-2)."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "https://atomicdata.dev/properties/localId": "syncables",
