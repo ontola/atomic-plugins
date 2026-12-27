@@ -53,7 +53,8 @@ export function richTextToPlain(value: unknown): string {
   return items(value).map(textOf).join('');
 }
 
-const SPECIAL = /([\\`*_~[\]])/g;
+// `<` only where it may open a tag: `a < b` and `<3` stay as they are.
+const SPECIAL = /([\\`*_~[\]]|<(?![\s\d=]))/g;
 const escapeText = (text: string): string => text.replace(SPECIAL, '\\$1');
 
 /** Whether Markdown cannot hold this value in full. */
@@ -172,7 +173,7 @@ export function markdownToRichText(markdown: string): RichTextItem[] {
       if (
         rest[0] === '\\' &&
         rest.length > 1 &&
-        /[\\`*_~[\]!]/.test(rest[1]!)
+        /[\\`*_~[\]!<]/.test(rest[1]!)
       ) {
         plain += rest[1];
         i += 2;

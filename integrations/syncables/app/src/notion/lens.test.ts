@@ -58,6 +58,24 @@ describe('rich text', () => {
   });
 
   it.each([
+    ['Use <b>this</b>', 'Use \\<b>this\\</b>'],
+    ['a < b, <3 and <= 4', 'a < b, <3 and <= 4'],
+  ])('keeps a tag someone typed text: %j', (typed, expected) => {
+    const markdown = richTextToMarkdown([run(typed)]);
+
+    expect(markdown).toBe(expected);
+    expect(markdownToRichText(markdown).map(item => item.text)).toEqual([
+      { content: typed },
+    ]);
+  });
+
+  it('keeps a tag text when Notion splits it over two runs', () => {
+    expect(richTextToMarkdown([run('a <'), run('b>', { color: 'red' })])).toBe(
+      'a \\<b>',
+    );
+  });
+
+  it.each([
     ['Read this!', 'Read this\\![site](https://example.com/a)'],
     ['A \\!', 'A \\\\\\![site](https://example.com/a)'],
     ['Wow! ', 'Wow! [site](https://example.com/a)'],
