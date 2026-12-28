@@ -91,7 +91,7 @@ const EXTERNAL_MODULE_BASES = Object.freeze({
   savr: 'https://savr.pondersource.com/atomic/',
   marco: 'https://marco.pondersource.com/atomic/',
   'solid-memo':
-    'https://raw.githubusercontent.com/pondersource/solid-memo/8307f53dd394dfc64e1a3eaa8f790f44f3e3bc2f/atomic/',
+    'https://raw.githubusercontent.com/pondersource/solid-memo/6a33fe454d558c914ca88503354ca352fc4fbffb/atomic/',
   webmarks: 'https://webmarks.pondersource.com/atomic/',
 });
 

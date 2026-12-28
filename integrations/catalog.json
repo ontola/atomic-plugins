@@ -636,9 +636,9 @@
     "https://atomicdata.dev/integrations/properties/enabled": true,
     "https://atomicdata.dev/properties/name": "Solid Memo",
     "https://atomicdata.dev/properties/description": "Create flashcards and review them with Solid Memo’s SM-2 scheduler.",
-    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
-    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/solid-memo/8307f53dd394dfc64e1a3eaa8f790f44f3e3bc2f/atomic/solid-memo-0.1.0.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-vraMYo0MbHYwilf15iQuFBdk4j970ygy8f2LKEkJJAat74mTLUUoQJFVcZzvez9+",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.2",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/solid-memo/6a33fe454d558c914ca88503354ca352fc4fbffb/atomic/solid-memo-0.1.2.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-hFru/VtnMLHt/p3ExKj4HSLURW9PBLIxgduj56+X/w3rShB7wUlAlNZNU8nzSXWM",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Card",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Cards"
   },
