@@ -1,0 +1,148 @@
+[
+  {
+    "@id": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "chess",
+    "https://atomicdata.dev/properties/name": "Chess",
+    "https://atomicdata.dev/properties/description": "Chess games. The values follow PGN and FEN, the text formats that chess programs already share.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/chess/v1/class/game"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/chess/v1/property/game-white",
+      "https://atomicdata.dev/chess/v1/property/game-black",
+      "https://atomicdata.dev/chess/v1/property/game-moves",
+      "https://atomicdata.dev/chess/v1/property/game-result",
+      "https://atomicdata.dev/chess/v1/property/game-start",
+      "https://atomicdata.dev/chess/v1/property/game-side",
+      "https://atomicdata.dev/chess/v1/property/game-id",
+      "https://atomicdata.dev/chess/v1/property/game-started-at",
+      "https://atomicdata.dev/chess/v1/property/game-changed-at"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/class/game",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game",
+    "https://atomicdata.dev/properties/name": "Chess game",
+    "https://atomicdata.dev/properties/description": "A game of chess, or the copy that one player keeps of a game against someone else.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/properties/name"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/chess/v1/property/game-white",
+      "https://atomicdata.dev/chess/v1/property/game-black",
+      "https://atomicdata.dev/chess/v1/property/game-moves",
+      "https://atomicdata.dev/chess/v1/property/game-result",
+      "https://atomicdata.dev/chess/v1/property/game-start",
+      "https://atomicdata.dev/chess/v1/property/game-side",
+      "https://atomicdata.dev/chess/v1/property/game-id",
+      "https://atomicdata.dev/chess/v1/property/game-started-at",
+      "https://atomicdata.dev/chess/v1/property/game-changed-at"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-white",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-white",
+    "https://atomicdata.dev/properties/name": "White",
+    "https://atomicdata.dev/properties/description": "Name of the player with the white pieces, as in the White tag of PGN.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-black",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-black",
+    "https://atomicdata.dev/properties/name": "Black",
+    "https://atomicdata.dev/properties/description": "Name of the player with the black pieces, as in the Black tag of PGN.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-moves",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-moves",
+    "https://atomicdata.dev/properties/name": "Moves",
+    "https://atomicdata.dev/properties/description": "The moves in standard algebraic notation with a space between them, such as \"e4 e5 Nf3\". This is valid PGN movetext without move numbers.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-result",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-result",
+    "https://atomicdata.dev/properties/name": "Result",
+    "https://atomicdata.dev/properties/description": "How the game ended, as in the Result tag of PGN: 1-0, 0-1 or 1/2-1/2, and * for a game that is still going on. A win without checkmate in the moves means that the other player resigned.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-start",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-start",
+    "https://atomicdata.dev/properties/name": "Start position",
+    "https://atomicdata.dev/properties/description": "The position the game started from, in Forsyth-Edwards Notation (FEN). Without it the game started from the usual position.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-side",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-side",
+    "https://atomicdata.dev/properties/name": "Own side",
+    "https://atomicdata.dev/properties/description": "The side of the person who keeps this copy of the game: white or black. Without it the copy is for both sides.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-id",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-id",
+    "https://atomicdata.dev/properties/name": "Game id",
+    "https://atomicdata.dev/properties/description": "The same for the copies that both players keep of one game, so that a move can be matched with the game it is for.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-started-at",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-started-at",
+    "https://atomicdata.dev/properties/name": "Started at",
+    "https://atomicdata.dev/properties/description": "When the game was started, or joined with an invitation, in milliseconds since the Unix epoch.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "https://atomicdata.dev/chess/v1/property/game-changed-at",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/chess/v1",
+    "https://atomicdata.dev/properties/shortname": "game-changed-at",
+    "https://atomicdata.dev/properties/name": "Changed at",
+    "https://atomicdata.dev/properties/description": "When a move, a resignation or an undo last changed the game, in milliseconds since the Unix epoch.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  }
+]
