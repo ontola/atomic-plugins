@@ -83,6 +83,7 @@ import {
 import {
   fileName,
   fileUrls,
+  holdsHostedFile,
   forAtomic,
   fromNotion,
   hasUnknownTag,
@@ -2504,7 +2505,7 @@ export async function syncNotionWorkspace(
         const forFiles =
           state.body?.remote === remote &&
           filesOpen(state.body) &&
-          fileUrls(held.markdown).length > 0 &&
+          holdsHostedFile(held.markdown) &&
           sourceConfigFingerprint(held.markdown) === state.body.hash;
         delete state.bodyFailed;
         delete state.bodyRetry;

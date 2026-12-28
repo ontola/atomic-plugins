@@ -26,6 +26,8 @@
  *
  * `SHOTS=<dir>` also saves screenshots (desktop and 390 px, scale 2).
  *
+ * `E2E_PACKAGE=0.3.0` runs a published version of the package.
+ *
  * `E2E_PROXY=real` puts the integration proxy itself in the place of the
  * mock: its router, PostgreSQL store, OAuth code flow, signatures and key
  * grants, with the catalog `E2E_CATALOG` composed from this checkout's
@@ -47,6 +49,7 @@ import { fixtures } from '../../localthought/fixtures/index.mjs';
 import { mockProxy } from '../../localthought/mock-proxy.mjs';
 import workspace, {
   addDatabase,
+  addLinksDatabase,
 } from '../fixtures/notion-workspace/scenario.mjs';
 import { packagePlugin } from '../app/package.mjs';
 
@@ -259,10 +262,16 @@ if (REAL) {
   closeProxy = () => proxy.close();
 }
 
-const zip = await packagePlugin();
-const version = JSON.parse(
-  readFileSync(join(here, '../app/package.json'), 'utf8'),
-).version;
+// `E2E_PACKAGE=0.3.0` tests a published version instead of this checkout.
+const published = process.env.E2E_PACKAGE;
+const zip = published
+  ? readFileSync(
+      join(here, `../../../packages/syncables/${published}/syncables.zip`),
+    )
+  : await packagePlugin();
+const version =
+  published ??
+  JSON.parse(readFileSync(join(here, '../app/package.json'), 'utf8')).version;
 await startServer();
 log('server', ORIGIN, 'proxy', PROXY, 'store', store);
 
@@ -388,7 +397,21 @@ const principal = await until('the account page', () => {
 log('account', principal);
 
 // A new account syncs once in the frame; wait for that to end.
-await frame.getByText(/Last synced/).waitFor({ timeout: 180_000 });
+// The server may ask first whether the app may contact another server.
+await until(
+  'the first sync',
+  async () => {
+    const allow = dialog.getByRole('button', { name: 'Allow', exact: true });
+
+    if (await allow.isVisible()) {
+      log('asked:', (await dialog.innerText()).replace(/\s+/g, ' '));
+      await allow.click();
+    }
+
+    return frame.getByText(/Last synced/).isVisible();
+  },
+  { timeout: 180_000 },
+);
 const toggle = frame.locator('[data-background-toggle]');
 await toggle.waitFor({ timeout: 30_000 });
 check('the account page offers background sync', await toggle.isVisible());
@@ -535,6 +558,7 @@ log('browser closed');
 // 1. A database added in Notion becomes a table with rows and content.
 const requestsBefore = notion.calls.length;
 addDatabase(notion, 'ds-notes', 'Notes', 30, { id: 'ds-projects', count: 4 });
+addLinksDatabase(notion);
 // One page with a picture, linked from outside Notion: the link is kept as
 // it is. (A file Notion hosts is copied into Atomic; this server refuses to
 // fetch from a local host, so that path is tested in atomic-server and in
@@ -558,10 +582,41 @@ check(
     'https://atomicdata.dev/classes/DocumentV2',
   ) && (await body(note7.subject)).includes('Notes for item 7 of Notes.'),
 );
+// A server that saves only what is on servers the person was shown keeps a
+// link to the picture; an older one keeps the picture.
 check(
-  '1. a picture in the page is in the document',
-  (await body(note7.subject)).includes(`![A chart](${PICTURE})`),
+  '1. a picture in the page is in the document, or a link to it',
+  (await body(note7.subject)).includes(`[A chart](${PICTURE})`),
+  await body(note7.subject),
 );
+const links = await table('Links');
+log('result', JSON.stringify(state.result));
+for (const name of [
+  // 0.3.0 wrote these two as Markdown images, which such a server refuses.
+  ...(published === '0.3.0' ? [] : ['Exclamation', 'Tag']),
+  'Address',
+  'File',
+  'Body',
+])
+  check(
+    `1. a row that names another server is saved: ${name}`,
+    !!links?.rows.get(name),
+  );
+
+for (const [name, row] of links?.rows ?? []) {
+  const values = row.getPropVals();
+  log(
+    `  ${name}`,
+    JSON.stringify(
+      (values instanceof Map
+        ? [...values.values()]
+        : Object.values(values)
+      ).filter(value => /example\.com|pictures|notion\.so/.test(String(value))),
+    ),
+    JSON.stringify(await body(row.subject)),
+  );
+}
+
 const projects = await table('Projects');
 const cells = note7.getPropVals();
 const linked = (
