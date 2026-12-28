@@ -521,7 +521,12 @@ async function table(name) {
 const idle = async () => {
   const state = await background('state');
 
-  return !state.running && !state.queued && state.lastSucceededAt
+  // `busy`: a run that was killed still holds the account for a moment, so
+  // this one did nothing and the next interval goes on.
+  return !state.running &&
+    !state.queued &&
+    state.lastSucceededAt &&
+    !state.result?.busy
     ? state
     : undefined;
 };
