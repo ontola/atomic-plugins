@@ -483,6 +483,22 @@
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bookmarks"
   },
   {
+    "https://atomicdata.dev/properties/localId": "poddit",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "poddit",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Poddit",
+    "https://atomicdata.dev/properties/description": "Keep a simple list of bookmarks in your Atomic drive.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://poddit.pondersource.com/atomic/poddit-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-2Z2OC5UJMrQzn7FT5f0GDTn5vu6F6BtBMNBQWfi87heXCl+er3+Zl+O+KrT35K3j",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Bookmark",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bookmarks"
+  },
+  {
     "https://atomicdata.dev/properties/localId": "sharesome",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"

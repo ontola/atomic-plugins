@@ -93,6 +93,7 @@ const EXTERNAL_MODULE_BASES = Object.freeze({
   'solid-memo':
     'https://raw.githubusercontent.com/pondersource/solid-memo/8307f53dd394dfc64e1a3eaa8f790f44f3e3bc2f/atomic/',
   webmarks: 'https://webmarks.pondersource.com/atomic/',
+  poddit: 'https://poddit.pondersource.com/atomic/',
 });
 
 export const hasExternalModule = id => Object.hasOwn(EXTERNAL_MODULE_BASES, id);
