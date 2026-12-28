@@ -15,6 +15,7 @@ import {
   atomic,
   build,
   check,
+  domainProblems,
   freshnessProblems,
   gateProblems,
   generate,
@@ -308,6 +309,21 @@ test('the shared build preserves independently generated Syncables files and che
     assert.deepEqual(check({ base: dir, published: 'main' }), []);
     put(dir, path, '{}\n');
     assert.match(publishedProblems('main', dir).join('\n'), /was changed/);
+  }));
+
+test('a domain brings only terms under its own URL', () =>
+  using({}, dir => {
+    const home = 'https://atomicdata.dev/cooking/v1';
+    const publish = (...subjects) =>
+      put(
+        dir,
+        'ontology/cooking/v1/cooking.json',
+        JSON.stringify(subjects.map(subject => ({ '@id': subject }))),
+      );
+    publish(home, `${home}/class/recipe`, 'atomic:prop:00');
+    assert.deepEqual(check({ base: dir, published: 'main' }), []);
+    publish(`${home}0/class/recipe`, 'https://atomicdata.dev/properties/name');
+    assert.equal(domainProblems(dir).length, 2);
   }));
 
 test('freshness: an edited generated file or a stray term file is reported', () =>

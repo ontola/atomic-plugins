@@ -635,14 +635,15 @@ function filesUnder(dir, base) {
   return found.sort();
 }
 
-// Syncables has a separate generator and freshness check in Overlays CI, and
-// education/v1 is copied from the atomic-education repo. The shared
-// published-file checks still cover both.
+// `ontology/<domain>/v<N>/` holds the terms published at atomicdata.dev. They
+// are not built here: Syncables has a separate generator and freshness check in
+// Overlays CI, education/v1 is copied from the atomic-education repo, and a
+// drive app brings its own. The shared published-file checks cover them all.
+const PUBLISHED_ELSEWHERE = new RegExp(`^${TERMS_DIR}/[a-z0-9-]+/v\\d+/`);
+
 function sharedTermPaths(base) {
   return filesUnder(resolve(base, TERMS_DIR), base).filter(
-    path =>
-      !path.startsWith(`${TERMS_DIR}/syncables/v1/`) &&
-      !path.startsWith(`${TERMS_DIR}/education/v1/`),
+    path => !PUBLISHED_ELSEWHERE.test(path),
   );
 }
 
@@ -694,6 +695,34 @@ export function freshnessProblems(base = root) {
       problems.push(
         `${path}: ${TERMS_DIR}/ holds only the build's files (term files v<N>, classes/, properties/, and the lens catalog lenses/)`,
       );
+
+  return problems;
+}
+
+/**
+ * Terms in `ontology/<domain>/v<N>/` with another URL than that folder has at
+ * atomicdata.dev. Merging publishes them there for good, so a term may not
+ * take a name that belongs to someone else. A property can also be a hash.
+ */
+export function domainProblems(base = root) {
+  const problems = [];
+
+  for (const path of filesUnder(resolve(base, TERMS_DIR), base)) {
+    if (!PUBLISHED_ELSEWHERE.test(path) || path.endsWith('/index.json'))
+      continue;
+    const [, domain, version] = path.split('/');
+    const home = `https://atomicdata.dev/${domain}/${version}`;
+
+    for (const { '@id': subject } of [
+      JSON.parse(readFileSync(resolve(base, path), 'utf8')),
+    ].flat())
+      if (
+        subject !== home &&
+        !subject?.startsWith(`${home}/`) &&
+        !subject?.startsWith('atomic:prop:')
+      )
+        problems.push(`${path}: ${subject} is not under ${home}/`);
+  }
 
   return problems;
 }
@@ -1022,7 +1051,7 @@ export function check({ base = root, published } = {}) {
   problems.push(
     ...implementationProblems(readLensSource(base), base, publishedLensNames),
   );
-  problems.push(...freshnessProblems(base));
+  problems.push(...freshnessProblems(base), ...domainProblems(base));
   if (published) problems.push(...publishedProblems(published, base));
   problems.push(...literalProblems(base), ...gateProblems(base));
 

@@ -1,14 +1,14 @@
 # syncables-publish
 
-Pushes the term files of Syncables (`ontology/syncables/v1`) and Atomic
-Education (`ontology/education/v1`) to an AtomicServer, add-only, from `.github/workflows/syncables-ontology-atomic.yml`.
+Pushes the term files in `ontology/<domain>/v<N>` (Syncables, Atomic Education and
+any drive app that brings new types) to an AtomicServer, add-only, from `.github/workflows/syncables-ontology-atomic.yml`.
 
 ```sh
 npm ci
 ATOMIC_SERVER_URL=https://atomicdata.dev \
 ATOMIC_PARENT=<folder subject> \
 ATOMIC_AGENT_SECRET=<secret> \
-  node publish.mjs ../../../ontology/syncables/v1 ../../../ontology/education/v1 [--dry-run]
+  node publish.mjs ../../../ontology/*/v*/ [--dry-run]
 node --test
 ```
 

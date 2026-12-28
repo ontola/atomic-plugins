@@ -23,6 +23,8 @@ import {
   check,
   hasExternalModule,
   integrityOf,
+  manifestPath,
+  manifestUrl,
   modulePath,
   moduleUrl,
   readCatalog,
@@ -31,6 +33,7 @@ import {
   terms,
   write,
 } from './apps.mjs';
+import { parseAppManifest } from './app-manifest.mjs';
 import {
   APP_IDS,
   appBase,
@@ -342,11 +345,11 @@ test('write builds a mapped app from its own folder', () =>
     assert.deepEqual(await check({ base }), []);
   }));
 
-test('apps/ holds only <id>/<version>/ui.js', () =>
+test('apps/ holds only <id>/<version>/ui.js and app.json', () =>
   using({}, async base => {
     writeFileSync(join(base, 'apps/gamma/notes.txt'), 'x');
     assert.deepEqual(await check({ base }), [
-      'apps/gamma/notes.txt: apps/ holds only apps/<id>/<version>/ui.js (see integrations/README.md, "Publishing a drive app")',
+      'apps/gamma/notes.txt: apps/ holds only apps/<id>/<version>/ui.js and app.json (see integrations/README.md, "Publishing a drive app")',
     ]);
   }));
 
@@ -401,154 +404,211 @@ test('a published version file may not change or disappear', () =>
     );
   }));
 
-const datatype = name => `https://atomicdata.dev/datatypes/${name}`;
+const P = 'https://atomicdata.dev/properties/';
+const COOKING = 'https://atomicdata.dev/cooking/v1';
+const RECIPE = `${COOKING}/class/recipe`;
+const MEAL = `${COOKING}/class/meal`;
 
-/** A valid `app-schema`, with `rowClass` over its class. */
-const schemaWith = (rowClass = {}) => ({
-  shortname: 'recipes',
-  classes: [
-    {
-      shortname: 'recipe',
-      properties: [
-        {
-          shortname: 'servings',
-          name: 'Servings',
-          datatype: datatype('integer'),
-        },
-        { shortname: 'steps', datatype: datatype('markdown') },
-      ],
-      requires: ['servings'],
-      constraints: { servings: { minimum: 1 } },
-      ...rowClass,
-    },
-  ],
-});
+const TABLE = { name: 'Recipes', rowClass: RECIPE };
+const RECIPES = { schemaVersion: 1, tables: { recipes: TABLE } };
+const MEALS = {
+  schemaVersion: 1,
+  tables: { recipes: TABLE, meals: { name: 'Meals', rowClass: MEAL } },
+};
 
-const setSchema = (base, schema) => {
+/** Adds the types to the repository, as the pull request of an app does. */
+const addTerms = (base, columns = [`${COOKING}/property/servings`]) => {
+  const folder = join(base, 'ontology/cooking/v1');
+  const classOf = subject => ({
+    '@id': subject,
+    [`${P}isA`]: ['https://atomicdata.dev/classes/Class'],
+    [`${P}recommends`]: columns,
+  });
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(
+    join(folder, 'cooking.json'),
+    JSON.stringify([
+      classOf(RECIPE),
+      classOf(MEAL),
+      {
+        '@id': `${COOKING}/property/servings`,
+        [`${P}datatype`]: 'https://atomicdata.dev/datatypes/integer',
+      },
+    ]),
+  );
+};
+
+/** The app's source has `manifest`, as an author would write it. */
+const setManifest = (base, manifest) =>
+  writeFileSync(
+    join(base, 'integrations/gamma/app/app.json'),
+    JSON.stringify(manifest),
+  );
+
+/** Moves the app to `version`, not released yet. */
+const bump = (base, version) => {
+  writeFileSync(
+    join(base, 'integrations/gamma/package.json'),
+    JSON.stringify({ name: '@x/gamma', version }),
+  );
   const catalog = readCatalog(base);
-  catalog[1][terms.schema] = schema;
+  catalog[1][terms.version] = version;
   writeFileSync(
     join(base, 'integrations/catalog.json'),
     JSON.stringify(catalog, null, 2),
   );
 };
 
-test('app-schema is optional, and must be one the host accepts', () =>
+test('a manifest must be one the host accepts', () => {
+  const read = manifest => parseAppManifest(JSON.stringify(manifest));
+  const table = (values, key = 'recipes') => ({
+    ...RECIPES,
+    tables: { [key]: { ...TABLE, ...values } },
+  });
+  read(MEALS);
+
+  for (const [manifest, expected] of [
+    [null, /must be an object/],
+    [{ ...RECIPES, schemaVersion: 2 }, /`schemaVersion` 1/],
+    [{ ...RECIPES, tables: {} }, /one to 8 `tables`/],
+    [table({}, 'constructor'), /invalid table key "constructor"/],
+    [table({ name: '' }), /'recipes' needs a name/],
+    [table({ rowClass: 'recipe' }), /https URL of a published class/],
+    [table({ rowClass: undefined }), /https URL of a published class/],
+    [table({ name: 'x'.repeat(65 * 1024) }), /64 KiB/],
+  ])
+    assert.throws(() => read(manifest), expected);
+});
+
+test('the types of a manifest are in the same change, or published', () =>
   using({}, async base => {
-    const problem = async schema => {
-      setSchema(base, schema);
-      const problems = await check({ base });
-      assert.ok(problems.length < 2, problems.join('\n'));
+    setManifest(base, RECIPES);
+    await write({ base });
+    const online = new Map();
+    const fetchModule = async url =>
+      Response.json(online.get(url) ?? {}, {
+        status: online.has(url) ? 200 : 404,
+      });
+    const problems = () => check({ base, fetchModule });
 
-      return problems[0];
-    };
+    assert.deepEqual(await problems(), [
+      `gamma: app-manifest: table 'recipes': ${RECIPE} is not a published class, and not one in ontology/<domain>/v<N>`,
+    ]);
+    addTerms(base);
+    assert.deepEqual(await problems(), []);
 
-    const property = (shortname, type = 'string') => ({
-      shortname,
-      datatype: datatype(type),
-    });
-    const many = length =>
-      Array.from({ length }, (_, i) => property(`column-${i}`));
-    const bare = { requires: undefined, constraints: undefined };
-
-    assert.equal(await problem(schemaWith()), undefined);
-    assert.equal(
-      await problem({
-        ...schemaWith({ recommends: ['source'] }),
-        properties: [property('source', 'uri')],
-      }),
-      undefined,
-    );
-    assert.equal(
-      await problem(schemaWith({ ...bare, properties: many(50) })),
-      undefined,
-    );
-
-    for (const [schema, expected] of [
-      [null, /must be an object with `classes`/],
-      ['{}', /must be an object with `classes`/],
-      [{ shortname: 'x', classes: [] }, /has 0 classes/],
-      [
-        { classes: [...schemaWith().classes, { shortname: 'other' }] },
-        /has 2 classes/,
-      ],
-      [schemaWith({ shortname: 'Recipe' }), /invalid class shortname "Recipe"/],
-      [
-        schemaWith({ properties: [property('prepTime')] }),
-        /invalid property shortname "prepTime"/,
-      ],
-      [
-        schemaWith({ properties: [property('servings', 'number')] }),
-        /unknown datatype .*number" for 'servings'/,
-      ],
-      [
-        schemaWith({ properties: [property('name')] }),
-        /every row already has a 'name'/,
-      ],
-      [
-        schemaWith({
-          properties: [property('servings'), property('servings', 'float')],
-        }),
-        /'servings' is declared with two datatypes/,
-      ],
-      [
-        schemaWith({ ...bare, properties: many(51) }),
-        /has 51 properties, at most 50/,
-      ],
-      [schemaWith({ description: 'x'.repeat(65 * 1024) }), /64 KiB/],
-      [schemaWith({ name: 3 }), /are text/],
-      [schemaWith({ requires: ['time'] }), /"time" is not a declared property/],
-      [
-        schemaWith({ recommends: ['time'] }),
-        /"time" is not a declared property/,
-      ],
-      [
-        schemaWith({ recommends: ['servings'] }),
-        /both required and recommended/,
-      ],
-      [
-        schemaWith({ constraints: { time: { minimum: 1 } } }),
-        /a constraint on 'time'/,
-      ],
-      [
-        schemaWith({ constraints: { servings: { min: 1 } } }),
-        /unknown keyword 'min'/,
-      ],
-      [
-        schemaWith({ constraints: { servings: { minimum: '1' } } }),
-        /invalid `minimum` "1"/,
-      ],
-      [
-        schemaWith({ constraints: { steps: { items: { type: 'text' } } } }),
-        /invalid `type` "text"/,
-      ],
-      [
-        schemaWith({ constraints: { steps: { class: 'step' } } }),
-        /names class 'step'/,
-      ],
-    ])
-      assert.match(await problem(schema), expected);
+    // It can use terms that are there already, but not a bare hash.
+    const due = 'https://atomicdata.dev/task/v1/due-date';
+    addTerms(base, [due]);
+    assert.match((await problems()).join(), /due-date is not a published prop/);
+    online.set(due, { [`${P}datatype`]: 'date' });
+    assert.deepEqual(await problems(), []);
+    addTerms(base, ['atomic:prop:00']);
+    assert.match((await problems()).join(), /atomic:prop:00 is not a publ/);
   }));
 
-test('a column keeps the datatype it was published with', () =>
+test('write releases the manifest with the module, and check pins it', () =>
   using({}, async base => {
-    setSchema(base, schemaWith());
+    addTerms(base);
     const main = commitAsMain(base);
+    setManifest(base, MEALS);
+    const [unreleased] = await check({ base });
+    assert.match(unreleased, /app\.json is not in the catalog; run/);
+    // 1.2.3 is out without one, and stays as it is.
+    await assert.rejects(
+      write({ base, published: main }),
+      /published at main with another app\.json, or without one/,
+    );
+
+    bump(base, '1.3.0');
+    await write({ base, published: main });
+    const [, entry] = readCatalog(base);
+    assert.equal(entry[terms.manifest], manifestUrl('gamma', '1.3.0'));
     assert.deepEqual(await check({ base, published: main }), []);
 
-    // Leaving a column out, or adding one, is fine.
-    const properties = [
-      { shortname: 'servings', datatype: datatype('integer') },
-      { shortname: 'time', datatype: datatype('integer') },
-    ];
-    setSchema(base, schemaWith({ properties }));
-    assert.deepEqual(await check({ base, published: main }), []);
+    const file = join(base, manifestPath('gamma', '1.3.0'));
+    writeFileSync(file, JSON.stringify(RECIPES));
+    assert.match((await check({ base }))[0], /the catalog pins sha384-/);
+    rmSync(file);
+    assert.match((await check({ base }))[0], /app\.json is not committed/);
 
-    properties[0].datatype = datatype('string');
-    setSchema(base, schemaWith({ properties }));
-    assert.deepEqual(await check({ base, published: main }), [
-      `gamma: app-schema: column 'servings' is integer at ${main} and string here. A column keeps its datatype: add one with another shortname.`,
+    setManifest(base, { ...RECIPES, tables: {} });
+    await assert.rejects(write({ base }), /one to 8 `tables`/);
+  }));
+
+test('a new version keeps the first table of the last', () =>
+  using({}, async base => {
+    addTerms(base);
+    setManifest(base, MEALS);
+    await write({ base });
+    const main = commitAsMain(base);
+    bump(base, '1.3.0');
+
+    const changes = async manifest => {
+      setManifest(base, manifest);
+      await write({ base, published: main });
+
+      return check({ base, published: main });
+    };
+
+    assert.deepEqual(await changes(RECIPES), []);
+    const { recipes, meals } = MEALS.tables;
+    assert.deepEqual(await changes({ ...MEALS, tables: { meals, recipes } }), [
+      `gamma: app-manifest, compared with ${main}: the first table was 'recipes' and is 'meals' here. Keep it first.`,
     ]);
+  }));
+
+test('an app with its own releases has its manifest there too', () =>
+  using({}, async base => {
+    addTerms(base);
+    const at = version =>
+      `https://litewrite.pondersource.com/atomic/litewrite-${version}`;
+    const files = new Map();
+    const release = (version, manifest) => {
+      const text = JSON.stringify(manifest);
+      files.set(`${at(version)}.js`, TEXT);
+      files.set(`${at(version)}.json`, text);
+      writeFileSync(
+        join(base, 'integrations/catalog.json'),
+        JSON.stringify([
+          {
+            [terms.shortname]: 'litewrite',
+            [terms.version]: version,
+            [terms.module]: `${at(version)}.js`,
+            [terms.integrity]: integrityOf(TEXT),
+            [terms.manifest]: `${at(version)}.json`,
+            [terms.manifestIntegrity]: integrityOf(text),
+          },
+        ]),
+      );
+    };
+    const fetchModule = async url =>
+      new Response(files.get(url), {
+        status: files.has(url) ? 200 : 404,
+        headers: { 'access-control-allow-origin': '*' },
+      });
+
+    release('0.1.0', RECIPES);
+    assert.deepEqual(await check({ base, fetchModule }), []);
+    const main = commitAsMain(base);
+
+    release('0.2.0', {
+      ...MEALS,
+      tables: { meals: MEALS.tables.meals },
+    });
+    const [changed] = await check({ base, fetchModule, published: main });
+    assert.match(changed, /the first table was 'recipes'/);
+
+    files.set(`${at('0.2.0')}.json`, '{}');
+    assert.match(
+      (await check({ base, fetchModule }))[0],
+      /litewrite: app-manifest: .* the catalog pins/,
+    );
+    release('0.2.0', { ...RECIPES, tables: {} });
+    assert.match(
+      (await check({ base, fetchModule }))[0],
+      /litewrite: app-manifest: needs one to 8/,
+    );
   }));
 
 test('a branch behind main is told to merge, not to restore what main published since', () =>

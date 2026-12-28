@@ -736,7 +736,7 @@ jobs:
             fi
           }
           # The catalog is served byte for byte, except that each drive app's
-          # `app-module` has its GitHub Pages prefix replaced by the
+          # `app-module` and `app-manifest` have their GitHub Pages prefix replaced by the
           # dev-server's own origin (dev-server.mjs localCatalog), which then
           # serves the committed apps/ files under the same paths, and that a
           # drive app entry (one with `app-module`) may be served with
@@ -744,7 +744,7 @@ jobs:
           # (DEV_SERVER_ENABLE_APPS, which serve.mjs sets for the lanes, so an
           # e2e can install an app that is published but not yet launched).
           # Nothing else may differ.
-          sed -E 's#("https://atomicdata\.dev/integrations/properties/app-module": ")https://ontola\.github\.io/atomic-plugins/#\1http://localhost:'"$dev"'/#g' \
+          sed -E 's#("https://atomicdata\.dev/integrations/properties/app-(module|manifest)": ")https://ontola\.github\.io/atomic-plugins/#\1http://localhost:'"$dev"'/#g' \
             integrations/catalog.json > "$RUNNER_TEMP/expected-catalog.json"
           curl -sf "http://localhost:$dev/integrations/catalog.json" > "$RUNNER_TEMP/served-catalog.json"
           node --input-type=module - "$RUNNER_TEMP/expected-catalog.json" "$RUNNER_TEMP/served-catalog.json" <<'JS'
@@ -777,7 +777,7 @@ jobs:
           for plugin in integrations/*/plugin.js; do
             check "/$plugin" < "$plugin"
           done
-          for module in apps/*/*/ui.js; do
+          for module in apps/*/*/ui.js apps/*/*/app.json; do
             [ -e "$module" ] || continue
             check "/$module" < "$module"
           done
