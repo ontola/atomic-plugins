@@ -1,0 +1,153 @@
+[
+  {
+    "@id": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "address-book",
+    "https://atomicdata.dev/properties/name": "Address book",
+    "https://atomicdata.dev/properties/description": "People and organizations, and how to reach them. Names follow vCard. Email address and company are the ones of the contact vocabulary (https://atomicdata.dev/contact/v1).",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/address-book/v1/class/contact"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/address-book/v1/property/other-emails",
+      "https://atomicdata.dev/address-book/v1/property/phone",
+      "https://atomicdata.dev/address-book/v1/property/other-phones",
+      "https://atomicdata.dev/address-book/v1/property/role",
+      "https://atomicdata.dev/address-book/v1/property/address",
+      "https://atomicdata.dev/address-book/v1/property/birthday",
+      "https://atomicdata.dev/address-book/v1/property/note",
+      "https://atomicdata.dev/address-book/v1/property/image",
+      "https://atomicdata.dev/address-book/v1/property/web-id"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/class/contact",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "contact",
+    "https://atomicdata.dev/properties/name": "Contact",
+    "https://atomicdata.dev/properties/description": "A person or organization in an address book. Only the name is required, so a contact can have just a phone number. Unlike https://atomicdata.dev/classes/Contact it is not an invite. Maps to vCard Individual.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/properties/name"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/contact/v1/email",
+      "https://atomicdata.dev/address-book/v1/property/other-emails",
+      "https://atomicdata.dev/address-book/v1/property/phone",
+      "https://atomicdata.dev/address-book/v1/property/other-phones",
+      "https://atomicdata.dev/contact/v1/company",
+      "https://atomicdata.dev/address-book/v1/property/role",
+      "https://atomicdata.dev/address-book/v1/property/address",
+      "https://atomicdata.dev/address-book/v1/property/birthday",
+      "https://atomicdata.dev/address-book/v1/property/note",
+      "https://atomicdata.dev/address-book/v1/property/image",
+      "https://atomicdata.dev/property/url",
+      "https://atomicdata.dev/address-book/v1/property/web-id",
+      "https://atomicdata.dev/properties/tags",
+      "https://atomicdata.dev/properties/createdAt"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/other-emails",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "other-emails",
+    "https://atomicdata.dev/properties/name": "Other email addresses",
+    "https://atomicdata.dev/properties/description": "Email addresses besides the one in Email, one per line. Maps to vCard hasEmail, one value per line.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/phone",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "phone",
+    "https://atomicdata.dev/properties/name": "Phone",
+    "https://atomicdata.dev/properties/description": "The phone number to try first, as the person wrote it, preferably with the country code. Maps to vCard hasTelephone.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/other-phones",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "other-phones",
+    "https://atomicdata.dev/properties/name": "Other phone numbers",
+    "https://atomicdata.dev/properties/description": "Phone numbers besides the one in Phone, one per line. Maps to vCard hasTelephone, one value per line.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/role",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "role",
+    "https://atomicdata.dev/properties/name": "Role",
+    "https://atomicdata.dev/properties/description": "What the person does in the company. Maps to vCard role.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/address",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "address",
+    "https://atomicdata.dev/properties/name": "Address",
+    "https://atomicdata.dev/properties/description": "Postal address as on an envelope, with line breaks. Maps to a formatted vCard address (LABEL).",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/birthday",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "birthday",
+    "https://atomicdata.dev/properties/name": "Birthday",
+    "https://atomicdata.dev/properties/description": "Date of birth. Leave it out when the year is not known. Maps to vCard bday.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/note",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "note",
+    "https://atomicdata.dev/properties/name": "Note",
+    "https://atomicdata.dev/properties/description": "Private remarks about the contact. Maps to vCard note.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/image",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "image",
+    "https://atomicdata.dev/properties/name": "Picture",
+    "https://atomicdata.dev/properties/description": "Address of a picture on the web. Maps to vCard hasPhoto.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/address-book/v1/property/web-id",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/address-book/v1",
+    "https://atomicdata.dev/properties/shortname": "web-id",
+    "https://atomicdata.dev/properties/name": "WebID",
+    "https://atomicdata.dev/properties/description": "Address that identifies the person on the web, such as a Solid WebID. Used to share something with them, so it is not the address of a website.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]
