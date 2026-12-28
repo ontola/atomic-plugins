@@ -1,0 +1,331 @@
+[
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "film-tv",
+    "https://atomicdata.dev/properties/name": "Film and TV",
+    "https://atomicdata.dev/properties/description": "Films, TV series and what someone watched. Names follow schema.org. A season points to its series and an episode to its season, so that adding one does not change the other.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/film-tv/v1/class/movie",
+      "https://atomicdata.dev/film-tv/v1/class/tv-series",
+      "https://atomicdata.dev/film-tv/v1/class/tv-season",
+      "https://atomicdata.dev/film-tv/v1/class/tv-episode",
+      "https://atomicdata.dev/film-tv/v1/class/watch-action"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/film-tv/v1/property/date-published",
+      "https://atomicdata.dev/film-tv/v1/property/release-year",
+      "https://atomicdata.dev/film-tv/v1/property/start-date",
+      "https://atomicdata.dev/film-tv/v1/property/end-date",
+      "https://atomicdata.dev/film-tv/v1/property/image",
+      "https://atomicdata.dev/film-tv/v1/property/same-as",
+      "https://atomicdata.dev/film-tv/v1/property/part-of-series",
+      "https://atomicdata.dev/film-tv/v1/property/season-number",
+      "https://atomicdata.dev/film-tv/v1/property/part-of-season",
+      "https://atomicdata.dev/film-tv/v1/property/episode-number",
+      "https://atomicdata.dev/film-tv/v1/property/object",
+      "https://atomicdata.dev/film-tv/v1/property/action-status",
+      "https://atomicdata.dev/film-tv/v1/property/start-time",
+      "https://atomicdata.dev/film-tv/v1/property/end-time"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/class/movie",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "movie",
+    "https://atomicdata.dev/properties/name": "Movie",
+    "https://atomicdata.dev/properties/description": "A film. Maps to schema.org Movie.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/properties/name"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/properties/description",
+      "https://atomicdata.dev/film-tv/v1/property/date-published",
+      "https://atomicdata.dev/film-tv/v1/property/release-year",
+      "https://atomicdata.dev/film-tv/v1/property/image",
+      "https://atomicdata.dev/film-tv/v1/property/same-as",
+      "https://atomicdata.dev/properties/createdAt"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/class/tv-series",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "tv-series",
+    "https://atomicdata.dev/properties/name": "TV series",
+    "https://atomicdata.dev/properties/description": "A series of episodes. Maps to schema.org TVSeries.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/properties/name"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/properties/description",
+      "https://atomicdata.dev/film-tv/v1/property/start-date",
+      "https://atomicdata.dev/film-tv/v1/property/end-date",
+      "https://atomicdata.dev/film-tv/v1/property/image",
+      "https://atomicdata.dev/film-tv/v1/property/same-as",
+      "https://atomicdata.dev/properties/createdAt"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/class/tv-season",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "tv-season",
+    "https://atomicdata.dev/properties/name": "TV season",
+    "https://atomicdata.dev/properties/description": "One season of a series. Maps to schema.org TVSeason.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/film-tv/v1/property/part-of-series",
+      "https://atomicdata.dev/film-tv/v1/property/season-number"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/properties/name"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/class/tv-episode",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "tv-episode",
+    "https://atomicdata.dev/properties/name": "TV episode",
+    "https://atomicdata.dev/properties/description": "One episode of a season. Maps to schema.org TVEpisode.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/properties/name",
+      "https://atomicdata.dev/film-tv/v1/property/part-of-season"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/film-tv/v1/property/episode-number",
+      "https://atomicdata.dev/film-tv/v1/property/date-published",
+      "https://atomicdata.dev/properties/description"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/class/watch-action",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "watch-action",
+    "https://atomicdata.dev/properties/name": "Watch action",
+    "https://atomicdata.dev/properties/description": "That someone watched, watches or wants to watch something. Private data of that person. For a film or an episode, one without a status means that it was watched. Maps to schema.org WatchAction.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/film-tv/v1/property/object"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/film-tv/v1/property/action-status",
+      "https://atomicdata.dev/film-tv/v1/property/start-time",
+      "https://atomicdata.dev/film-tv/v1/property/end-time",
+      "https://atomicdata.dev/properties/createdAt"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/date-published",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "date-published",
+    "https://atomicdata.dev/properties/name": "Release date",
+    "https://atomicdata.dev/properties/description": "When the film or episode first came out. Maps to schema.org datePublished.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/release-year",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "release-year",
+    "https://atomicdata.dev/properties/name": "Release year",
+    "https://atomicdata.dev/properties/description": "The year a film came out. Only for when the release date is not known.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/start-date",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "start-date",
+    "https://atomicdata.dev/properties/name": "First aired",
+    "https://atomicdata.dev/properties/description": "When the first episode aired. Maps to schema.org startDate.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/end-date",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "end-date",
+    "https://atomicdata.dev/properties/name": "Last aired",
+    "https://atomicdata.dev/properties/description": "When the last episode aired. Absent while the series runs. Maps to schema.org endDate.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/image",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "image",
+    "https://atomicdata.dev/properties/name": "Picture",
+    "https://atomicdata.dev/properties/description": "Address of a poster or other picture on the web. Maps to schema.org image.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/same-as",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "same-as",
+    "https://atomicdata.dev/properties/name": "Same as",
+    "https://atomicdata.dev/properties/description": "Addresses of pages about the same film or series, such as those of IMDb and TMDB, as a JSON array of strings. Maps to schema.org sameAs.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/part-of-series",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "part-of-series",
+    "https://atomicdata.dev/properties/name": "Series",
+    "https://atomicdata.dev/properties/description": "The series this season belongs to. Maps to schema.org partOfSeries, the inverse of containsSeason.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/film-tv/v1/class/tv-series"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/season-number",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "season-number",
+    "https://atomicdata.dev/properties/name": "Season number",
+    "https://atomicdata.dev/properties/description": "Position of the season in its series. Maps to schema.org seasonNumber.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/part-of-season",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "part-of-season",
+    "https://atomicdata.dev/properties/name": "Season",
+    "https://atomicdata.dev/properties/description": "The season this episode belongs to. Maps to schema.org partOfSeason, the inverse of episode.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/film-tv/v1/class/tv-season"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/episode-number",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "episode-number",
+    "https://atomicdata.dev/properties/name": "Episode number",
+    "https://atomicdata.dev/properties/description": "Position of the episode in its season. Maps to schema.org episodeNumber.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/object",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "object",
+    "https://atomicdata.dev/properties/name": "What",
+    "https://atomicdata.dev/properties/description": "What was watched: a movie, a TV series or a TV episode. Maps to schema.org object.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/action-status",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property",
+      "https://atomicdata.dev/classes/SelectProperty"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "action-status",
+    "https://atomicdata.dev/properties/name": "Status",
+    "https://atomicdata.dev/properties/description": "How far the person is. Maps to schema.org actionStatus: PotentialActionStatus, ActiveActionStatus, CompletedActionStatus and FailedActionStatus, in this order.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/resourceArray",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/classes/Tag",
+    "https://atomicdata.dev/properties/allowsOnly": [
+      "https://atomicdata.dev/film-tv/v1/value/action-status-potential",
+      "https://atomicdata.dev/film-tv/v1/value/action-status-active",
+      "https://atomicdata.dev/film-tv/v1/value/action-status-completed",
+      "https://atomicdata.dev/film-tv/v1/value/action-status-failed"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/start-time",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "start-time",
+    "https://atomicdata.dev/properties/name": "Started at",
+    "https://atomicdata.dev/properties/description": "When the person started watching, milliseconds since the Unix epoch. Maps to schema.org startTime.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/property/end-time",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
+    "https://atomicdata.dev/properties/shortname": "end-time",
+    "https://atomicdata.dev/properties/name": "Watched at",
+    "https://atomicdata.dev/properties/description": "When the person finished watching, milliseconds since the Unix epoch. Maps to schema.org endTime.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/value/action-status-potential",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1/property/action-status",
+    "https://atomicdata.dev/properties/shortname": "potential",
+    "https://atomicdata.dev/properties/name": "To watch"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/value/action-status-active",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1/property/action-status",
+    "https://atomicdata.dev/properties/shortname": "active",
+    "https://atomicdata.dev/properties/name": "Watching"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/value/action-status-completed",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1/property/action-status",
+    "https://atomicdata.dev/properties/shortname": "completed",
+    "https://atomicdata.dev/properties/name": "Watched"
+  },
+  {
+    "@id": "https://atomicdata.dev/film-tv/v1/value/action-status-failed",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1/property/action-status",
+    "https://atomicdata.dev/properties/shortname": "failed",
+    "https://atomicdata.dev/properties/name": "Stopped"
+  }
+]

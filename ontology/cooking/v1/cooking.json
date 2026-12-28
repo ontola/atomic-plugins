@@ -1,0 +1,126 @@
+[
+  {
+    "@id": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "cooking",
+    "https://atomicdata.dev/properties/name": "Cooking",
+    "https://atomicdata.dev/properties/description": "Recipes. Names follow schema.org Recipe.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/cooking/v1/class/recipe"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/cooking/v1/property/recipe-ingredient",
+      "https://atomicdata.dev/cooking/v1/property/recipe-instructions",
+      "https://atomicdata.dev/cooking/v1/property/recipe-yield",
+      "https://atomicdata.dev/cooking/v1/property/prep-time",
+      "https://atomicdata.dev/cooking/v1/property/cook-time",
+      "https://atomicdata.dev/cooking/v1/property/total-time",
+      "https://atomicdata.dev/cooking/v1/property/image"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/class/recipe",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "recipe",
+    "https://atomicdata.dev/properties/name": "Recipe",
+    "https://atomicdata.dev/properties/description": "Instructions for making a dish. Maps to schema.org Recipe.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/properties/name"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/properties/description",
+      "https://atomicdata.dev/cooking/v1/property/recipe-ingredient",
+      "https://atomicdata.dev/cooking/v1/property/recipe-instructions",
+      "https://atomicdata.dev/cooking/v1/property/recipe-yield",
+      "https://atomicdata.dev/cooking/v1/property/prep-time",
+      "https://atomicdata.dev/cooking/v1/property/cook-time",
+      "https://atomicdata.dev/cooking/v1/property/total-time",
+      "https://atomicdata.dev/cooking/v1/property/image",
+      "https://atomicdata.dev/property/url",
+      "https://atomicdata.dev/properties/tags",
+      "https://atomicdata.dev/properties/createdAt"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/property/recipe-ingredient",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "recipe-ingredient",
+    "https://atomicdata.dev/properties/name": "Ingredients",
+    "https://atomicdata.dev/properties/description": "The ingredients with their amounts, one per line. Maps to schema.org recipeIngredient, one value per line.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/property/recipe-instructions",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "recipe-instructions",
+    "https://atomicdata.dev/properties/name": "Instructions",
+    "https://atomicdata.dev/properties/description": "The steps in order, one per line. Maps to schema.org recipeInstructions, a HowToStep per line whose position is the line number.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/property/recipe-yield",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "recipe-yield",
+    "https://atomicdata.dev/properties/name": "Yield",
+    "https://atomicdata.dev/properties/description": "What the recipe makes, for example 4 servings. Maps to schema.org recipeYield.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/property/prep-time",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "prep-time",
+    "https://atomicdata.dev/properties/name": "Preparation time",
+    "https://atomicdata.dev/properties/description": "Time to prepare, preferably as an ISO 8601 duration such as PT30M. A view shows other text as it is. Maps to schema.org prepTime.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/property/cook-time",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "cook-time",
+    "https://atomicdata.dev/properties/name": "Cooking time",
+    "https://atomicdata.dev/properties/description": "Time to cook, written as preparation time is. Maps to schema.org cookTime.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/property/total-time",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "total-time",
+    "https://atomicdata.dev/properties/name": "Total time",
+    "https://atomicdata.dev/properties/description": "Time from start to finish, written as preparation time is. Maps to schema.org totalTime.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/cooking/v1/property/image",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/cooking/v1",
+    "https://atomicdata.dev/properties/shortname": "image",
+    "https://atomicdata.dev/properties/name": "Picture",
+    "https://atomicdata.dev/properties/description": "Address of a picture on the web. Maps to schema.org image.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  }
+]

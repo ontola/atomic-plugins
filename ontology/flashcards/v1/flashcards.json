@@ -1,0 +1,622 @@
+[
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "flashcards",
+    "https://atomicdata.dev/properties/name": "Flashcards",
+    "https://atomicdata.dev/properties/description": "Decks of flashcards, and how well someone remembers each card. Fields follow the Solid Memo vocabulary (https://solid-memo.com/ns/vocab/v1.ttl). Use the language tag und for text whose language is not known.",
+    "https://atomicdata.dev/properties/classes": [
+      "https://atomicdata.dev/flashcards/v1/class/flashcard-deck",
+      "https://atomicdata.dev/flashcards/v1/class/flashcard",
+      "https://atomicdata.dev/flashcards/v1/class/review-state",
+      "https://atomicdata.dev/flashcards/v1/class/answer"
+    ],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/flashcards/v1/property/title",
+      "https://atomicdata.dev/flashcards/v1/property/study-direction",
+      "https://atomicdata.dev/flashcards/v1/property/new-cards-per-day",
+      "https://atomicdata.dev/flashcards/v1/property/max-reviews-per-day",
+      "https://atomicdata.dev/flashcards/v1/property/deck",
+      "https://atomicdata.dev/flashcards/v1/property/front",
+      "https://atomicdata.dev/flashcards/v1/property/back",
+      "https://atomicdata.dev/flashcards/v1/property/front-image",
+      "https://atomicdata.dev/flashcards/v1/property/back-image",
+      "https://atomicdata.dev/flashcards/v1/property/front-image-description",
+      "https://atomicdata.dev/flashcards/v1/property/back-image-description",
+      "https://atomicdata.dev/flashcards/v1/property/front-label",
+      "https://atomicdata.dev/flashcards/v1/property/back-label",
+      "https://atomicdata.dev/flashcards/v1/property/front-note",
+      "https://atomicdata.dev/flashcards/v1/property/back-note",
+      "https://atomicdata.dev/flashcards/v1/property/distractors",
+      "https://atomicdata.dev/flashcards/v1/property/text-format",
+      "https://atomicdata.dev/flashcards/v1/property/retired",
+      "https://atomicdata.dev/flashcards/v1/property/card",
+      "https://atomicdata.dev/flashcards/v1/property/review-direction",
+      "https://atomicdata.dev/flashcards/v1/property/scheduler",
+      "https://atomicdata.dev/flashcards/v1/property/due",
+      "https://atomicdata.dev/flashcards/v1/property/interval-days",
+      "https://atomicdata.dev/flashcards/v1/property/repetitions",
+      "https://atomicdata.dev/flashcards/v1/property/ease-factor",
+      "https://atomicdata.dev/flashcards/v1/property/stability",
+      "https://atomicdata.dev/flashcards/v1/property/difficulty",
+      "https://atomicdata.dev/flashcards/v1/property/first-reviewed-at",
+      "https://atomicdata.dev/flashcards/v1/property/last-reviewed-at",
+      "https://atomicdata.dev/flashcards/v1/property/answered-at",
+      "https://atomicdata.dev/flashcards/v1/property/grade",
+      "https://atomicdata.dev/flashcards/v1/property/prior-interval-days",
+      "https://atomicdata.dev/flashcards/v1/property/next-interval-days"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/class/flashcard-deck",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "flashcard-deck",
+    "https://atomicdata.dev/properties/name": "Flashcard deck",
+    "https://atomicdata.dev/properties/description": "A set of flashcards that are studied together. Maps to solid-memo Deck.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/properties/name"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/flashcards/v1/property/title",
+      "https://atomicdata.dev/properties/description",
+      "https://atomicdata.dev/properties/language",
+      "https://atomicdata.dev/flashcards/v1/property/study-direction",
+      "https://atomicdata.dev/flashcards/v1/property/new-cards-per-day",
+      "https://atomicdata.dev/flashcards/v1/property/max-reviews-per-day",
+      "https://atomicdata.dev/properties/tags",
+      "https://atomicdata.dev/properties/createdAt"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/class/flashcard",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "flashcard",
+    "https://atomicdata.dev/properties/name": "Flashcard",
+    "https://atomicdata.dev/properties/description": "A card with a question on the front and the answer on the back. Each side has a text, a picture or both. Maps to solid-memo Card.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/flashcards/v1/property/deck"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/flashcards/v1/property/front",
+      "https://atomicdata.dev/flashcards/v1/property/back",
+      "https://atomicdata.dev/flashcards/v1/property/front-image",
+      "https://atomicdata.dev/flashcards/v1/property/back-image",
+      "https://atomicdata.dev/flashcards/v1/property/front-image-description",
+      "https://atomicdata.dev/flashcards/v1/property/back-image-description",
+      "https://atomicdata.dev/flashcards/v1/property/front-label",
+      "https://atomicdata.dev/flashcards/v1/property/back-label",
+      "https://atomicdata.dev/flashcards/v1/property/front-note",
+      "https://atomicdata.dev/flashcards/v1/property/back-note",
+      "https://atomicdata.dev/flashcards/v1/property/distractors",
+      "https://atomicdata.dev/flashcards/v1/property/text-format",
+      "https://atomicdata.dev/flashcards/v1/property/retired",
+      "https://atomicdata.dev/properties/tags",
+      "https://atomicdata.dev/properties/createdAt"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/class/review-state",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "review-state",
+    "https://atomicdata.dev/properties/name": "Review state",
+    "https://atomicdata.dev/properties/description": "When one person should see one card again, in one direction. Private data of that person. Maps to solid-memo ReviewState.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/flashcards/v1/property/card",
+      "https://atomicdata.dev/flashcards/v1/property/review-direction"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/flashcards/v1/property/scheduler",
+      "https://atomicdata.dev/flashcards/v1/property/due",
+      "https://atomicdata.dev/flashcards/v1/property/interval-days",
+      "https://atomicdata.dev/flashcards/v1/property/repetitions",
+      "https://atomicdata.dev/flashcards/v1/property/ease-factor",
+      "https://atomicdata.dev/flashcards/v1/property/stability",
+      "https://atomicdata.dev/flashcards/v1/property/difficulty",
+      "https://atomicdata.dev/flashcards/v1/property/first-reviewed-at",
+      "https://atomicdata.dev/flashcards/v1/property/last-reviewed-at"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/class/answer",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Class"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "answer",
+    "https://atomicdata.dev/properties/name": "Answer",
+    "https://atomicdata.dev/properties/description": "One answer that a person gave to one card. Added while studying and never edited. Private data of that person. Maps to solid-memo Answer.",
+    "https://atomicdata.dev/properties/requires": [
+      "https://atomicdata.dev/flashcards/v1/property/card",
+      "https://atomicdata.dev/flashcards/v1/property/answered-at",
+      "https://atomicdata.dev/flashcards/v1/property/grade"
+    ],
+    "https://atomicdata.dev/properties/recommends": [
+      "https://atomicdata.dev/flashcards/v1/property/review-direction",
+      "https://atomicdata.dev/flashcards/v1/property/scheduler",
+      "https://atomicdata.dev/flashcards/v1/property/prior-interval-days",
+      "https://atomicdata.dev/flashcards/v1/property/next-interval-days"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/title",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "title",
+    "https://atomicdata.dev/properties/name": "Title",
+    "https://atomicdata.dev/properties/description": "The title of the deck in several languages. The name holds one of them. Maps to dcterms title.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/study-direction",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property",
+      "https://atomicdata.dev/classes/SelectProperty"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "study-direction",
+    "https://atomicdata.dev/properties/name": "Study direction",
+    "https://atomicdata.dev/properties/description": "Which side is asked. Maps to solid-memo studyDirection.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/resourceArray",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/classes/Tag",
+    "https://atomicdata.dev/properties/allowsOnly": [
+      "https://atomicdata.dev/flashcards/v1/value/study-direction-front-to-back",
+      "https://atomicdata.dev/flashcards/v1/value/study-direction-back-to-front",
+      "https://atomicdata.dev/flashcards/v1/value/study-direction-bidirectional"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/new-cards-per-day",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "new-cards-per-day",
+    "https://atomicdata.dev/properties/name": "New cards per day",
+    "https://atomicdata.dev/properties/description": "The most new cards of this deck in a day. Maps to solid-memo deckNewCardsPerDay.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/max-reviews-per-day",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "max-reviews-per-day",
+    "https://atomicdata.dev/properties/name": "Reviews per day",
+    "https://atomicdata.dev/properties/description": "The most reviews of this deck in a day. Maps to solid-memo deckMaxReviewsPerDay.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/deck",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "deck",
+    "https://atomicdata.dev/properties/name": "Deck",
+    "https://atomicdata.dev/properties/description": "The deck that the card belongs to.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/flashcards/v1/class/flashcard-deck"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/front",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "front",
+    "https://atomicdata.dev/properties/name": "Front",
+    "https://atomicdata.dev/properties/description": "The text on the front. Maps to solid-memo front.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/back",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "back",
+    "https://atomicdata.dev/properties/name": "Back",
+    "https://atomicdata.dev/properties/description": "The text on the back. Maps to solid-memo back.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/front-image",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "front-image",
+    "https://atomicdata.dev/properties/name": "Front picture",
+    "https://atomicdata.dev/properties/description": "Address of the picture on the front. Maps to solid-memo frontImage.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/back-image",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "back-image",
+    "https://atomicdata.dev/properties/name": "Back picture",
+    "https://atomicdata.dev/properties/description": "Address of the picture on the back. Maps to solid-memo backImage.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/string"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/front-image-description",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "front-image-description",
+    "https://atomicdata.dev/properties/name": "Front picture description",
+    "https://atomicdata.dev/properties/description": "What the picture on the front shows, for who can not see it. Maps to solid-memo frontImageDescription.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/back-image-description",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "back-image-description",
+    "https://atomicdata.dev/properties/name": "Back picture description",
+    "https://atomicdata.dev/properties/description": "What the picture on the back shows, for who can not see it. Maps to solid-memo backImageDescription.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/front-label",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "front-label",
+    "https://atomicdata.dev/properties/name": "Front label",
+    "https://atomicdata.dev/properties/description": "What kind of thing the front is, shown above it. Maps to solid-memo frontLabel.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/back-label",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "back-label",
+    "https://atomicdata.dev/properties/name": "Back label",
+    "https://atomicdata.dev/properties/description": "How the answer relates to the front, shown above the back. Maps to solid-memo backLabel.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/front-note",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "front-note",
+    "https://atomicdata.dev/properties/name": "Front note",
+    "https://atomicdata.dev/properties/description": "A note under the front, shown once the answer is revealed. Maps to solid-memo frontNote.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/back-note",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "back-note",
+    "https://atomicdata.dev/properties/name": "Back note",
+    "https://atomicdata.dev/properties/description": "A note under the back. Maps to solid-memo backNote.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/localizedText"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/distractors",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "distractors",
+    "https://atomicdata.dev/properties/name": "Wrong answers",
+    "https://atomicdata.dev/properties/description": "For a multiple-choice card, the wrong options: a JSON array of objects from language tag to text. Maps to solid-memo distractor.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/json"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/text-format",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property",
+      "https://atomicdata.dev/classes/SelectProperty"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "text-format",
+    "https://atomicdata.dev/properties/name": "Text format",
+    "https://atomicdata.dev/properties/description": "How the texts of the card are written. Absent: plain. Maps to solid-memo textFormat.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/resourceArray",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/classes/Tag",
+    "https://atomicdata.dev/properties/allowsOnly": [
+      "https://atomicdata.dev/flashcards/v1/value/text-format-plain",
+      "https://atomicdata.dev/flashcards/v1/value/text-format-markdown"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/retired",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "retired",
+    "https://atomicdata.dev/properties/name": "Retired",
+    "https://atomicdata.dev/properties/description": "True for a card that is kept but not studied any more. Maps to owl deprecated.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/boolean"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/card",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "card",
+    "https://atomicdata.dev/properties/name": "Card",
+    "https://atomicdata.dev/properties/description": "The card this is about. Maps to solid-memo reviewOf and answeredCard.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/atomicURL",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/flashcards/v1/class/flashcard"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/review-direction",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property",
+      "https://atomicdata.dev/classes/SelectProperty"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "review-direction",
+    "https://atomicdata.dev/properties/name": "Asked",
+    "https://atomicdata.dev/properties/description": "Which side was asked. Maps to solid-memo reviewDirection and answeredDirection.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/resourceArray",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/classes/Tag",
+    "https://atomicdata.dev/properties/allowsOnly": [
+      "https://atomicdata.dev/flashcards/v1/value/review-direction-front-to-back",
+      "https://atomicdata.dev/flashcards/v1/value/review-direction-back-to-front"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/scheduler",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property",
+      "https://atomicdata.dev/classes/SelectProperty"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "scheduler",
+    "https://atomicdata.dev/properties/name": "Scheduler",
+    "https://atomicdata.dev/properties/description": "The method that the numbers belong to. Absent: SM-2. Maps to solid-memo scheduler.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/resourceArray",
+    "https://atomicdata.dev/properties/classtype": "https://atomicdata.dev/classes/Tag",
+    "https://atomicdata.dev/properties/allowsOnly": [
+      "https://atomicdata.dev/flashcards/v1/value/scheduler-sm2",
+      "https://atomicdata.dev/flashcards/v1/value/scheduler-fsrs6"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/due",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "due",
+    "https://atomicdata.dev/properties/name": "Due",
+    "https://atomicdata.dev/properties/description": "The day on which the card should be asked again. Maps to solid-memo due.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/interval-days",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "interval-days",
+    "https://atomicdata.dev/properties/name": "Interval",
+    "https://atomicdata.dev/properties/description": "Days between the last review and the next. Maps to solid-memo intervalDays.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/repetitions",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "repetitions",
+    "https://atomicdata.dev/properties/name": "Repetitions",
+    "https://atomicdata.dev/properties/description": "How many times in a row the card was remembered. Maps to solid-memo repetitions.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/ease-factor",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "ease-factor",
+    "https://atomicdata.dev/properties/name": "Ease factor",
+    "https://atomicdata.dev/properties/description": "SM-2 only: how easy the card is. Maps to solid-memo easeFactor.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/float"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/stability",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "stability",
+    "https://atomicdata.dev/properties/name": "Stability",
+    "https://atomicdata.dev/properties/description": "FSRS only: days until the chance of remembering the card is 90%. Maps to solid-memo stability.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/float"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/difficulty",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "difficulty",
+    "https://atomicdata.dev/properties/name": "Difficulty",
+    "https://atomicdata.dev/properties/description": "FSRS only: how hard the card is, from 1 to 10. Maps to solid-memo difficulty.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/float"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/first-reviewed-at",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "first-reviewed-at",
+    "https://atomicdata.dev/properties/name": "First review",
+    "https://atomicdata.dev/properties/description": "Milliseconds since the Unix epoch. Maps to solid-memo firstReviewedAt.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/last-reviewed-at",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "last-reviewed-at",
+    "https://atomicdata.dev/properties/name": "Last review",
+    "https://atomicdata.dev/properties/description": "Milliseconds since the Unix epoch. Maps to solid-memo lastReviewedAt.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/answered-at",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "answered-at",
+    "https://atomicdata.dev/properties/name": "Answered at",
+    "https://atomicdata.dev/properties/description": "Milliseconds since the Unix epoch. Maps to solid-memo answeredAt.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/grade",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "grade",
+    "https://atomicdata.dev/properties/name": "Grade",
+    "https://atomicdata.dev/properties/description": "How well the answer was known, from 0 (not at all) to 5 (easily). Maps to solid-memo grade.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/prior-interval-days",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "prior-interval-days",
+    "https://atomicdata.dev/properties/name": "Interval before",
+    "https://atomicdata.dev/properties/description": "Days between reviews before this answer. Maps to solid-memo priorIntervalDays.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/property/next-interval-days",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1",
+    "https://atomicdata.dev/properties/shortname": "next-interval-days",
+    "https://atomicdata.dev/properties/name": "Interval after",
+    "https://atomicdata.dev/properties/description": "Days until the next review after this answer. Maps to solid-memo nextIntervalDays.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/integer"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/study-direction-front-to-back",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/study-direction",
+    "https://atomicdata.dev/properties/shortname": "front-to-back",
+    "https://atomicdata.dev/properties/name": "Front to back"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/study-direction-back-to-front",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/study-direction",
+    "https://atomicdata.dev/properties/shortname": "back-to-front",
+    "https://atomicdata.dev/properties/name": "Back to front"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/study-direction-bidirectional",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/study-direction",
+    "https://atomicdata.dev/properties/shortname": "bidirectional",
+    "https://atomicdata.dev/properties/name": "Both ways"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/text-format-plain",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/text-format",
+    "https://atomicdata.dev/properties/shortname": "plain",
+    "https://atomicdata.dev/properties/name": "Plain text"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/text-format-markdown",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/text-format",
+    "https://atomicdata.dev/properties/shortname": "markdown",
+    "https://atomicdata.dev/properties/name": "Markdown"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/review-direction-front-to-back",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/review-direction",
+    "https://atomicdata.dev/properties/shortname": "front-to-back",
+    "https://atomicdata.dev/properties/name": "Front to back"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/review-direction-back-to-front",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/review-direction",
+    "https://atomicdata.dev/properties/shortname": "back-to-front",
+    "https://atomicdata.dev/properties/name": "Back to front"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/scheduler-sm2",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/scheduler",
+    "https://atomicdata.dev/properties/shortname": "sm2",
+    "https://atomicdata.dev/properties/name": "SM-2"
+  },
+  {
+    "@id": "https://atomicdata.dev/flashcards/v1/value/scheduler-fsrs6",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Tag"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/flashcards/v1/property/scheduler",
+    "https://atomicdata.dev/properties/shortname": "fsrs6",
+    "https://atomicdata.dev/properties/name": "FSRS-6"
+  }
+]
