@@ -564,6 +564,7 @@ test('an app with its own releases has its manifest there too', () =>
     const at = version =>
       `https://litewrite.pondersource.com/atomic/litewrite-${version}`;
     const files = new Map();
+
     const release = (version, manifest) => {
       const text = JSON.stringify(manifest);
       files.set(`${at(version)}.js`, TEXT);
@@ -582,6 +583,7 @@ test('an app with its own releases has its manifest there too', () =>
         ]),
       );
     };
+
     const fetchModule = async url =>
       new Response(files.get(url), {
         status: files.has(url) ? 200 : 404,

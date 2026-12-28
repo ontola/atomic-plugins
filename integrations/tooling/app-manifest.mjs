@@ -133,6 +133,7 @@ export async function missingTypes(manifest, terms, get = fetch) {
       return undefined;
     }
   };
+
   const problems = [];
 
   for (const [key, { rowClass }] of Object.entries(manifest.tables)) {
