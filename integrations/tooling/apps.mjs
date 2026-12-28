@@ -77,6 +77,10 @@ const MODULE_PATH =
 
 /** Versioned releases built and tested in each app's source repository. */
 const EXTERNAL_MODULE_BASES = Object.freeze({
+  contacts:
+    'https://raw.githubusercontent.com/pondersource/contacts/41c841723e9b72d947c94da323e903fea523233d/atomic/',
+  'personal-calendar':
+    'https://raw.githubusercontent.com/pondersource/calendar/cb695a665147524c2885475f37128377455681dd/atomic/',
   litewrite: 'https://litewrite.pondersource.com/atomic/',
   todonna:
     'https://raw.githubusercontent.com/pondersource/todonna/2326c60da93694178bb5eb2c3e14500c2018061c/atomic/',
@@ -95,9 +99,14 @@ const EXTERNAL_MODULE_BASES = Object.freeze({
   webmarks: 'https://webmarks.pondersource.com/atomic/',
 });
 
+/** The app's name in its own repository, where another entry has that id. */
+const EXTERNAL_MODULE_NAMES = Object.freeze({
+  'personal-calendar': 'calendar',
+});
+
 export const hasExternalModule = id => Object.hasOwn(EXTERNAL_MODULE_BASES, id);
 const externalModuleUrl = (id, version) =>
-  `${EXTERNAL_MODULE_BASES[id]}${id}-${version}.js`;
+  `${EXTERNAL_MODULE_BASES[id]}${EXTERNAL_MODULE_NAMES[id] ?? id}-${version}.js`;
 
 /**
  * Apps built and versioned in their own repository, whose module is committed
