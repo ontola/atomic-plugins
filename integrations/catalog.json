@@ -494,7 +494,7 @@
     "https://atomicdata.dev/properties/description": "Keep a simple list of bookmarks in your Atomic drive.",
     "https://atomicdata.dev/integrations/properties/version": "0.1.0",
     "https://atomicdata.dev/integrations/properties/app-module": "https://poddit.pondersource.com/atomic/poddit-0.1.0.js",
-    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-2Z2OC5UJMrQzn7FT5f0GDTn5vu6F6BtBMNBQWfi87heXCl+er3+Zl+O+KrT35K3j",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-3Pd+toA9dByVqUWFhfh12l+oZPMISLH2pQZM2eHcLbwYEl6HlxDvoyZStVs8OnSg",
     "https://atomicdata.dev/integrations/properties/app-row-name": "Bookmark",
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Bookmarks"
   },
