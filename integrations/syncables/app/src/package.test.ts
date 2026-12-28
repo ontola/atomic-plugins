@@ -49,6 +49,15 @@ describe('the Syncables package', () => {
     ]);
   });
 
+  it('names the hosts a background run may copy files from', () => {
+    const hosts: string[] = pluginJson().background.importHosts;
+
+    expect(hosts).toContain('prod-files-secure.s3.us-west-2.amazonaws.com');
+    // The server refuses the package for anything but a plain host name.
+    for (const host of hosts)
+      expect(new URL(`https://${host}/`).host).toBe(host);
+  });
+
   it('zips plugin.json and ui.js, with no plugin.wasm', () => {
     const zip = storedZip([
       ['plugin.json', JSON.stringify(pluginJson())],

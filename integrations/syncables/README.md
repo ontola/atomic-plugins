@@ -219,6 +219,14 @@ POST` on the collection), and for a run without the write choice the server
 - **Content that failed** (a page Notion could not serve) is tried again by
   the ordinary runs, after 15 minutes and then at doubling intervals up to a
   day; a full run tries at once.
+- **Files.** A background run downloads only from the hosts `plugin.json`
+  names in `background.importHosts`: the one where Notion keeps uploads. A
+  file elsewhere (a link in a files column) is copied when someone syncs from
+  the page. A page whose file could not be copied keeps Notion's link and is
+  tried again like content that failed; a files column at the next full run.
+  An atomic-server that has background runs but not this field (0.42.3 to
+  0.42.6) refuses the package, so 0.3.1 must not be published before a server
+  that knows it is released.
 - **Edits made in Atomic** are sent by a background run only when the
   person ticked the second choice. Without it the run reads, keeps the edits
   and says how many wait; they go out when someone syncs from the page. Looking for edits is part of a table's
@@ -311,3 +319,4 @@ node integrations/tooling/packages.mjs write syncables  # packages/syncables/<ve
 `packages/syncables/0.1.0/syncables.zip` was 262,902 bytes on 20 Dec 2026.
 `packages/syncables/0.3.0/syncables.zip` (with the Notion workspace sync, and
 syncables bundled from source) was 323,365 bytes on 23 Dec 2026.
+`packages/syncables/0.3.1/syncables.zip` was 324,074 bytes on 28 Dec 2026.

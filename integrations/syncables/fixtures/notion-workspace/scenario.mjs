@@ -68,6 +68,77 @@ export function addDatabase(notion, id, title, count, related) {
     );
 }
 
+/** A data source whose pages name other servers, each in another way. */
+export function addLinksDatabase(notion) {
+  const there = 'https://pictures.example';
+  const text = (content, url) => ({
+    type: 'text',
+    text: { content, link: url ? { url } : null },
+    plain_text: content,
+    annotations: {},
+    href: url ?? null,
+  });
+  const external = name => ({
+    name,
+    type: 'external',
+    external: { url: `${there}/${name}` },
+  });
+  notion.addDataSource('ds-links', 'Links', {
+    Name: { id: 'title', type: 'title', title: {} },
+    Note: { id: 'links-note', type: 'rich_text', rich_text: {} },
+    Site: { id: 'links-site', type: 'url', url: {} },
+    Attachments: { id: 'links-files', type: 'files', files: {} },
+    Owner: { id: 'links-owner', type: 'people', people: {} },
+  });
+
+  const add = (name, { note = [], site = null, files = [], ...page }, body) =>
+    Object.assign(
+      notion.addPage(
+        `links-${name.toLowerCase()}`,
+        { type: 'data_source_id', data_source_id: 'ds-links' },
+        {
+          Name: { id: 'title', type: 'title', title: richText(name) },
+          Note: { id: 'links-note', type: 'rich_text', rich_text: note },
+          Site: { id: 'links-site', type: 'url', url: site },
+          Attachments: { id: 'links-files', type: 'files', files },
+          Owner: {
+            id: 'links-owner',
+            type: 'people',
+            people: [
+              {
+                object: 'user',
+                id: 'user-bo',
+                type: 'person',
+                name: 'Bo Example',
+                avatar_url: `${there}/bo.png`,
+              },
+            ],
+            has_more: false,
+          },
+        },
+        body ?? `Notes for ${name}.\n`,
+      ),
+      page,
+    );
+
+  add('Exclamation', {
+    note: [text('Read this!'), text('the site', 'https://example.com/a')],
+  });
+  add('Tag', { note: [text(`Use <img src="${there}/a.png"> here`)] });
+  add('Address', {
+    note: [text('See '), text('the site', 'https://example.com/b')],
+    site: 'https://example.com/c',
+    icon: external('icon.png'),
+    cover: external('cover.png'),
+  });
+  add('File', { files: [external('brief.pdf')] });
+  add(
+    'Body',
+    {},
+    `Before.\n\n<callout icon="💡">\n\tMind ![this](${there}/b.png)\n</callout>\n\n![Hosted](https://prod-files-secure.s3.us-west-2.amazonaws.com/ws/none/none.png?X-Amz-Signature=none)\n\n[A link](https://example.com/d)\n`,
+  );
+}
+
 function seed(notion) {
   notion.users.push({
     object: 'user',

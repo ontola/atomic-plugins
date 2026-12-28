@@ -463,9 +463,8 @@ describe('a first sync', () => {
 
     expect(row.get(P + 'parent')).toBe(drive.one('Tasks', C + 'Table').subject);
     expect(row.hasClasses(schema.classes['syncable-record']!)).toBe(true);
-    expect(row.get(schema.properties['syncable-open-target']!)).toBe(
-      'https://www.notion.so/task-1',
-    );
+    // That term names a resource in the drive, not a page at Notion.
+    expect(row.get(schema.properties['syncable-open-target']!)).toBeUndefined();
     expect(value('Notes')).toBe('Some **bold**');
     expect(value('Estimate')).toBe(3.5);
     expect(value('Finished')).toBe(true);
@@ -1062,6 +1061,91 @@ describe('edits made in Atomic', () => {
     expect(drive.bodies.get(drive.one('Write the plan').subject)).toContain(
       'https://drive.example/download/',
     );
+  });
+
+  /** Files are refused, as by a host that was not allowed to contact Notion's. */
+  function refuseFiles(drive: FakeStore) {
+    const files = drive.store.files!;
+    const importFromUrl = files.importFromUrl;
+
+    files.importFromUrl = async () => {
+      throw Object.assign(new Error('has to be allowed first'), {
+        code: 'forbidden',
+      });
+    };
+
+    return () => {
+      files.importFromUrl = importFromUrl;
+    };
+  }
+
+  it('copies the files of a page later when the host refused them at first', async () => {
+    const { drive, sync } = setup();
+    const allow = refuseFiles(drive);
+    const first = await sync();
+    const page = drive.one('Write the plan').subject;
+    expect(first.warnings.join(' ')).toMatch(/has to be allowed first/);
+    expect(drive.bodies.get(page)).toContain('amazonaws.com');
+
+    // Not on every run, and a body that got no file is not written again.
+    expect((await sync()).bodies).toBe(0);
+    expect((await sync()).bodies).toBe(0);
+    expect((await sync()).bodies).toBe(0);
+
+    allow();
+    for (let run = 0; run < 6; run++) await sync();
+    expect(drive.bodies.get(page)).toContain('https://drive.example/download/');
+    expect(drive.bodies.get(page)).not.toContain('amazonaws.com');
+    expect((await sync({ full: true })).bodies).toBe(0);
+  });
+
+  it.each([
+    ['images', '!['],
+    ['links', '['],
+  ])(
+    'copies the files of a page that 0.3.0 stored without them, as %s, and leaves its other pages alone',
+    async (_name, kept) => {
+      const { drive, sync } = setup();
+      const allow = refuseFiles(drive);
+      const documents = drive.store.documents!;
+      const setMarkdown = documents.setMarkdown;
+      // A server may keep a link in the place of an image from elsewhere.
+      documents.setMarkdown = (subject, markdown, ...rest) =>
+        setMarkdown(subject, markdown.replaceAll('![', kept), ...rest);
+      await sync();
+      allow();
+
+      // 0.3.0 kept no note of a file it could not copy.
+      for (const values of drive.resources.values())
+        for (const [property, value] of values)
+          if ((value as Loose | undefined)?.body?.files) {
+            const { bodyFailed: _f, bodyRetry: _r, ...state } = value as Loose;
+            const { files: _, ...body } = state.body;
+            values.set(property, { ...state, body });
+          }
+
+      const page = drive.one('Write the plan').subject;
+      expect(drive.bodies.get(page)).toContain('amazonaws.com');
+      documents.setMarkdown = setMarkdown;
+      expect((await sync()).bodies).toBe(1);
+      expect(drive.bodies.get(page)).toContain(
+        'https://drive.example/download/',
+      );
+      expect((await sync()).bodies).toBe(0);
+    },
+  );
+
+  it('keeps an edit made in a page that still misses its files', async () => {
+    const { drive, sync } = setup();
+    const allow = refuseFiles(drive);
+    await sync();
+    const page = drive.one('Write the plan').subject;
+    drive.bodies.set(page, 'Typed in Atomic.\n');
+
+    allow();
+    await sync({ full: true });
+    for (let run = 0; run < 6; run++) await sync();
+    expect(drive.bodies.get(page)).toBe('Typed in Atomic.\n');
   });
 
   it('never replaces content that held blocks it could not read', async () => {

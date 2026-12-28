@@ -146,6 +146,16 @@ export function fileUrls(markdown: string): string[] {
   return [...found];
 }
 
+/**
+ * Whether a stored document still points at a file Notion hosts: as an image,
+ * or as the link a server may keep in its place.
+ */
+export const holdsHostedFile = (markdown: string): boolean =>
+  fileUrls(markdown).length > 0 ||
+  [...markdown.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].some(match =>
+    /[?&;]X-Amz-(?:Signature|Expires)=/.test(match[1]!),
+  );
+
 /** The Markdown with each URL of `replacements` (as written in it) replaced. */
 export function rewriteUrls(
   markdown: string,
