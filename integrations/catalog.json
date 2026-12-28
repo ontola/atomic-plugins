@@ -467,6 +467,38 @@
     "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Tasks"
   },
   {
+    "https://atomicdata.dev/properties/localId": "contacts",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "contacts",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Contacts",
+    "https://atomicdata.dev/properties/description": "Keep an address book in your Atomic drive: names, emails, phone numbers and notes.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/contacts/41c841723e9b72d947c94da323e903fea523233d/atomic/contacts-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-vnP/AjVirGsV9wn7A4tzwRvVIn1L6lvtrGd18tAHoLHjsV4cbILxf2qs0DQDNBdt",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Contact",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Contacts"
+  },
+  {
+    "https://atomicdata.dev/properties/localId": "personal-calendar",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
+    ],
+    "https://atomicdata.dev/properties/shortname": "personal-calendar",
+    "https://atomicdata.dev/integrations/properties/experimental": true,
+    "https://atomicdata.dev/integrations/properties/enabled": true,
+    "https://atomicdata.dev/properties/name": "Calendar",
+    "https://atomicdata.dev/properties/description": "Keep your own events in your Atomic drive, in a month view with an agenda of the day.",
+    "https://atomicdata.dev/integrations/properties/version": "0.1.0",
+    "https://atomicdata.dev/integrations/properties/app-module": "https://raw.githubusercontent.com/pondersource/calendar/cb695a665147524c2885475f37128377455681dd/atomic/calendar-0.1.0.js",
+    "https://atomicdata.dev/integrations/properties/app-module-integrity": "sha384-j9YkKY9CxTScjKvRYSaTiWHQuGtiRMvhPTZwqDHVl8DRkUHqXcanJHYO3rEbfTnx",
+    "https://atomicdata.dev/integrations/properties/app-row-name": "Event",
+    "https://atomicdata.dev/integrations/properties/app-row-name-plural": "Events"
+  },
+  {
     "https://atomicdata.dev/properties/localId": "webmarks",
     "https://atomicdata.dev/properties/isA": [
       "https://atomicdata.dev/integrations/classes/PluginCatalogEntry"
