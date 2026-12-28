@@ -169,7 +169,7 @@
     "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/film-tv/v1",
     "https://atomicdata.dev/properties/shortname": "end-date",
     "https://atomicdata.dev/properties/name": "Last aired",
-    "https://atomicdata.dev/properties/description": "When the last episode aired. Absent while the series runs. Maps to schema.org endDate.",
+    "https://atomicdata.dev/properties/description": "When the most recent episode aired. Apps also fill this in while a series still runs, so it does not say that the series has ended. Maps to schema.org endDate.",
     "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/date"
   },
   {
