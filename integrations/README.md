@@ -350,7 +350,8 @@ drive app entry has no spec that reads its version.
   the host's rules), is not the file `app-manifest-integrity` pins, or differs
   from the `app.json` in the app's folder;
 - a type or column in a manifest is neither published nor in
-  `ontology/<domain>/v<N>/`;
+  `ontology/<domain>/v<N>/` (not looked up again for a manifest that is in the
+  catalog at `<ref>`);
 - a fresh build of `integrations/<id>/app/` differs from the committed file
   for the current version (not for `HOSTED_APPS`), including after an atomic-server pin bump that
   changes esbuild's output (the fix is a new version once the old one is on
@@ -358,7 +359,7 @@ drive app entry has no spec that reads its version.
 - anything under `apps/` is not an `<id>/<version>/ui.js` or `app.json` file;
 - with `--published <ref>`: a file under `apps/` at `<ref>` was changed or
   deleted, or an entry's manifest has another first table than the one in the
-  catalog at `<ref>`. CI passes `--published origin/main` on pull requests and in the
+  catalog at `<ref>`, or is gone. CI passes `--published origin/main` on pull requests and in the
   merge queue. Locally it defaults to `origin/main` when that ref exists.
 
 Builds pin esbuild's `absWorkingDir` to the repository root, so the bytes do

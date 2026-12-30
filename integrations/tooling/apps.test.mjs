@@ -505,6 +505,12 @@ test('the types of a manifest are in the same change, or published', () =>
     assert.deepEqual(await problems(), []);
     addTerms(base, ['atomic:prop:00']);
     assert.match((await problems()).join(), /atomic:prop:00 is not a publ/);
+
+    // What is on main was checked before, so it needs no network.
+    addTerms(base, [due]);
+    const main = commitAsMain(base);
+    online.clear();
+    assert.deepEqual(await check({ base, published: main, fetchModule }), []);
   }));
 
 test('write releases the manifest with the module, and check pins it', () =>
@@ -556,6 +562,13 @@ test('a new version keeps the first table of the last', () =>
     assert.deepEqual(await changes({ ...MEALS, tables: { meals, recipes } }), [
       `gamma: app-manifest, compared with ${main}: the first table was 'recipes' and is 'meals' here. Keep it first.`,
     ]);
+
+    rmSync(join(base, 'integrations/gamma/app/app.json'));
+    await write({ base, published: main });
+    assert.match(
+      (await check({ base, published: main })).join(),
+      /gamma: has an app-manifest at .* and none here/,
+    );
   }));
 
 test('an app with its own releases has its manifest there too', () =>

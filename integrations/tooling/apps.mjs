@@ -584,20 +584,26 @@ export function publishedFileProblems(
   return problems;
 }
 
+/** The app entries of the catalog at `ref`, by shortname. */
+function publishedEntries(ref, base) {
+  const path = 'integrations/catalog.json';
+  if (!ref || !inTree(ref, path, base)) return new Map();
+
+  return new Map(
+    appEntries(JSON.parse(git(base, ['show', `${ref}:${path}`]))).map(entry => [
+      entry[terms.shortname],
+      entry,
+    ]),
+  );
+}
+
 /**
  * What a manifest changed since the catalog at `ref` that no update may
  * change (`changedTables`). The manifests are read from this repository, or
  * downloaded when the app publishes them itself.
  */
 export async function manifestChanges(ref, base = root, fetchModule = fetch) {
-  const path = 'integrations/catalog.json';
-  if (!inTree(ref, path, base)) return [];
-  const published = new Map(
-    appEntries(JSON.parse(git(base, ['show', `${ref}:${path}`]))).map(entry => [
-      entry[terms.shortname],
-      entry,
-    ]),
-  );
+  const published = publishedEntries(ref, base);
   const problems = [];
 
   const read = async (entry, treeish) => {
@@ -614,7 +620,15 @@ export async function manifestChanges(ref, base = root, fetchModule = fetch) {
   for (const entry of appEntries(readCatalog(base))) {
     const id = entry[terms.shortname];
     const before = published.get(id);
-    if (!before?.[terms.manifest] || !entry[terms.manifest]) continue;
+    if (!before?.[terms.manifest]) continue;
+
+    if (!entry[terms.manifest]) {
+      problems.push(
+        `${id}: has an app-manifest at ${ref} and none here. A new install would get one table without columns. Keep the manifest.`,
+      );
+      continue;
+    }
+
     if (before[terms.manifestIntegrity] === entry[terms.manifestIntegrity])
       continue;
 
@@ -694,8 +708,9 @@ async function typeProblems(entry, text, base, fetchModule) {
   );
 }
 
-/** Check the published release of an app that hosts its own files. */
-async function checkExternalRelease(entry, base, fetchModule) {
+/** Check the published release of an app that hosts its own files, and the
+ *  types in its manifest when `newTypes`. */
+async function checkExternalRelease(entry, base, fetchModule, newTypes) {
   const id = entry[terms.shortname];
   const problems = [];
 
@@ -709,7 +724,8 @@ async function checkExternalRelease(entry, base, fetchModule) {
 
   try {
     const text = await fetchExternal(manifestOf(entry), fetchModule);
-    problems.push(...(await typeProblems(entry, text, base, fetchModule)));
+    if (newTypes)
+      problems.push(...(await typeProblems(entry, text, base, fetchModule)));
   } catch (error) {
     problems.push(`${id}: app-manifest: ${error.message}`);
   }
@@ -730,19 +746,28 @@ export async function check({
   fetchModule = fetch,
 } = {}) {
   const problems = [];
+  const before = publishedEntries(published, base);
 
   for (const entry of appEntries(readCatalog(base))) {
     const found = staticProblems(entry, base);
     problems.push(...found);
     if (found.length) continue;
     const id = entry[terms.shortname];
+    // A published type never changes, so those of a manifest that is on main
+    // were checked before. Asking again would fail every pull request while
+    // atomicdata.dev is down.
+    const newTypes =
+      entry[terms.manifestIntegrity] !==
+      before.get(id)?.[terms.manifestIntegrity];
 
     if (hasExternalModule(id)) {
-      problems.push(...(await checkExternalRelease(entry, base, fetchModule)));
+      problems.push(
+        ...(await checkExternalRelease(entry, base, fetchModule, newTypes)),
+      );
       continue;
     }
 
-    if (entry[terms.manifest]) {
+    if (entry[terms.manifest] && newTypes) {
       const file = manifestPath(id, entry[terms.version]);
       const text = readFileSync(resolve(base, file), 'utf8');
       problems.push(...(await typeProblems(entry, text, base, fetchModule)));
