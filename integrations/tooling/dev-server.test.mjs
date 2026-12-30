@@ -159,6 +159,7 @@ test('serves committed drive app modules where Pages does, and points the catalo
       join(base, 'apps/gamma/1.0.0/ui.js'),
       'export async function view() {}',
     );
+    writeFileSync(join(base, 'apps/gamma/1.0.0/app.json'), '{}');
     writeFileSync(
       join(base, 'integrations/catalog.json'),
       JSON.stringify([
@@ -168,6 +169,8 @@ test('serves committed drive app modules where Pages does, and points the catalo
           [`${APP}app-module`]:
             'https://ontola.github.io/atomic-plugins/apps/gamma/1.0.0/ui.js',
           [`${APP}app-module-integrity`]: 'sha384-pinned',
+          [`${APP}app-manifest`]:
+            'https://ontola.github.io/atomic-plugins/apps/gamma/1.0.0/app.json',
         },
         {
           'https://atomicdata.dev/properties/shortname': 'elsewhere',
@@ -180,10 +183,13 @@ test('serves committed drive app modules where Pages does, and points the catalo
       const served = await (
         await fetch(`${devUrl}/integrations/catalog.json`)
       ).text();
-      // Byte for byte the committed file, apart from the one URL prefix.
+      // Byte for byte the committed file, apart from the URL prefix.
       assert.equal(
         served,
-        readFileSync(join(base, 'integrations/catalog.json'), 'utf8').replace(
+        readFileSync(
+          join(base, 'integrations/catalog.json'),
+          'utf8',
+        ).replaceAll(
           '"https://ontola.github.io/atomic-plugins/apps/',
           `"${devUrl}/apps/`,
         ),
@@ -203,6 +209,9 @@ test('serves committed drive app modules where Pages does, and points the catalo
       assert.equal(module.headers.get('access-control-allow-origin'), '*');
       assert.equal(module.headers.get('content-type'), 'text/javascript');
       assert.equal(await module.text(), 'export async function view() {}');
+
+      const manifest = await fetch(entry[`${APP}app-manifest`]);
+      assert.equal(await manifest.text(), '{}');
 
       for (const missing of [
         '/apps/gamma/2.0.0/ui.js',

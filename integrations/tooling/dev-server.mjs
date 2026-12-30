@@ -75,15 +75,15 @@ const ENABLED = 'https://atomicdata.dev/integrations/properties/enabled';
 
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 
-/** An `app-module` value that starts with the Pages base, as it is written. */
+/** An `app-module` or `app-manifest` value that starts with the Pages base, as it is written. */
 const PAGES_MODULE = new RegExp(
-  `("${escapeRegExp(terms.module)}"\\s*:\\s*")${escapeRegExp(PAGES_BASE)}`,
+  `("(?:${escapeRegExp(terms.module)}|${escapeRegExp(terms.manifest)})"\\s*:\\s*")${escapeRegExp(PAGES_BASE)}`,
   'g',
 );
 
 /**
- * The catalog with each drive app's `app-module` moved from GitHub Pages
- * (`PAGES_BASE`) to this server, which serves the same committed file at the
+ * The catalog with each drive app's `app-module` and `app-manifest` moved from
+ * GitHub Pages (`PAGES_BASE`) to this server, which serves the same committed file at the
  * same path. It is a textual rewrite of just that URL prefix: every other byte
  * of the file is served as committed (CI's hosting-surface check compares
  * them), and the integrity hash is left alone, so the host still refuses a
@@ -158,13 +158,13 @@ export function enableAppEntries(text, enable) {
 }
 
 /**
- * A committed drive app module (`apps/<id>/<version>/ui.js`) for a request
- * path, or undefined. The pattern admits no `/` or leading `.` in a segment,
- * so the path cannot leave apps/.
+ * A committed drive app module or manifest (`ui.js` or `app.json` in
+ * `apps/<id>/<version>/`) for a request path, or undefined. The pattern admits
+ * no `/` or leading `.` in a segment, so the path cannot leave apps/.
  */
 export function appModuleFile(path, base = root) {
   if (
-    !/^\/apps\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z][0-9A-Za-z.+-]*\/ui\.js$/.test(
+    !/^\/apps\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z][0-9A-Za-z.+-]*\/(?:ui\.js|app\.json)$/.test(
       path,
     )
   )

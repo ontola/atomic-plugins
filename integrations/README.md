@@ -245,7 +245,8 @@ enclosing plugin's `package.json` is not read for it.
 | `app-module`                          | `https://ontola.github.io/atomic-plugins/apps/<id>/<version>/ui.js`: the built module for exactly that version. Not `pluginUrl`, which links to source. |
 | `app-module-integrity`                | `sha384-…` (Subresource Integrity) of those bytes.                                                                                                      |
 | `app-row-name`, `app-row-name-plural` | Optional names for the app's table rows.                                                                                                                |
-| `app-schema`                          | The columns of the rows, optional (below).                                                                                                              |
+| `app-manifest`                        | `https://ontola.github.io/atomic-plugins/apps/<id>/<version>/app.json`: the app's tables and the types of their rows, optional (below).                 |
+| `app-manifest-integrity`              | `sha384-…` of those bytes. Required with `app-manifest`.                                                                                                |
 
 The host (atomic-server#1689, merged to `develop` in batch #1699 on
 2026-09-24, and in the current `.atomic-server-ref` pin) lists these entries under **Catalog** on the
@@ -259,15 +260,43 @@ version is newer than the installed one it offers **Update to <version>**,
 which replaces only the entry point's source (`updateApp`), so rows, schema,
 identity and rights stay. It never offers a downgrade.
 
-Give `app-schema` when a row holds more than a name. It is an ontology with
-exactly one class, the class of the app's rows, and the host makes its
-properties the typed columns of the app's table, on install and on update. An
-app that puts JSON in `description` instead has rows that the table cannot
-show, filter or sort, and when two people edit one row the last save wins. A
-host from before `app-schema` ignores it, so the app must check that a column
-is there (`store.getColumns`). The format, the limits and what an update may
-change are in atomic-server's
-[Give the rows columns](https://github.com/ontola/atomic-server/blob/develop/docs/src/plugins/publishing-apps.md#give-the-rows-columns).
+Give the app a manifest when it has more than one table, or when a row holds
+more than a name. Write it as `app.json` in the app's folder; `apps.mjs write`
+releases it next to the module and links to it from the entry. It names the
+app's tables and the published class of the rows of each, and the host makes
+the tables under the app, on install and on update. An app that puts JSON in
+`description` instead has rows that the table cannot show, filter or sort, and
+when two people edit one row the last save wins. A host from before app
+manifests ignores it and makes one table without columns, so the app must check
+what is there. The format, the limits and what an update may change are in
+atomic-server's
+[Declare your tables](https://github.com/ontola/atomic-server/blob/develop/docs/src/plugins/publishing-apps.md#declare-your-tables).
+An app that publishes its own releases puts it beside its module, with
+`.json` in place of `.js`.
+
+##### The types an app uses
+
+The class and the properties of a row have the same URL in every drive, so
+that apps and drives can read each other's rows. First look for ones that are
+there: Atomic's own, such as `https://atomicdata.dev/class/Bookmark` and the
+properties of `https://atomicdata.dev/task/v1`, and those in
+[`ontology/`](../ontology). Only what is missing is new, and it comes in the
+same pull request as the catalog entry:
+
+1. Pick a domain, not the name of the app: `cooking`, not `recipes-by-anna`.
+   Put the terms in `ontology/<domain>/v1/<domain>.json`, as
+   `ontology/education/v1/education.json` does: an Ontology at
+   `https://atomicdata.dev/<domain>/v1`, with its classes and properties under
+   that URL. A class can list properties of another ontology.
+2. Name those classes in `app.json`. `apps.mjs check` accepts a type that is
+   published, or that is in this change.
+3. Review the terms as if they can't be changed, because they can't: after the
+   merge a term is never edited or removed. A mistake becomes a new term.
+4. Merging publishes them to atomicdata.dev, with the workflow "Ontologies to
+   AtomicServer". That takes a few minutes, and the catalog entry can be live
+   before it. Until the terms are there, a host says that the app's types are
+   not available yet, and installs or updates nothing. If the workflow fails,
+   nobody can install the app, so check that it is green after merging.
 
 The module is committed to this repository at `apps/<id>/<version>/ui.js`.
 GitHub Pages publishes `main` from the repository root (legacy build, with
@@ -303,7 +332,7 @@ To release a new version of an app built in this repository:
 node integrations/tooling/apps.mjs write <id>
 # 3. confirm, as CI's shared checks do
 node integrations/tooling/apps.mjs check --published origin/main
-# 4. commit apps/<id>/<version>/ui.js with the catalog change
+# 4. commit apps/<id>/<version>/ with the catalog change
 ```
 
 The lane e2e specs need no edit for a version bump: each reads its app's
@@ -317,16 +346,20 @@ drive app entry has no spec that reads its version.
 - an entry's `app-module` is not the Pages URL of `apps/<id>/<version>/ui.js`,
   or that file is not committed;
 - the committed file's sha384 is not `app-module-integrity`;
-- an entry's `app-schema` is one the host refuses (`tooling/app-schema.mjs`
-  has the host's rules);
+- an entry's manifest is one the host refuses (`tooling/app-manifest.mjs` has
+  the host's rules), is not the file `app-manifest-integrity` pins, or differs
+  from the `app.json` in the app's folder;
+- a type or column in a manifest is neither published nor in
+  `ontology/<domain>/v<N>/` (not looked up again for a manifest that is in the
+  catalog at `<ref>`);
 - a fresh build of `integrations/<id>/app/` differs from the committed file
   for the current version (not for `HOSTED_APPS`), including after an atomic-server pin bump that
   changes esbuild's output (the fix is a new version once the old one is on
   `main`);
-- anything under `apps/` is not an `<id>/<version>/ui.js` file;
+- anything under `apps/` is not an `<id>/<version>/ui.js` or `app.json` file;
 - with `--published <ref>`: a file under `apps/` at `<ref>` was changed or
-  deleted, or a column in an entry's `app-schema` has another datatype than in
-  the catalog at `<ref>`. CI passes `--published origin/main` on pull requests and in the
+  deleted, or an entry's manifest has another first table than the one in the
+  catalog at `<ref>`, or is gone. CI passes `--published origin/main` on pull requests and in the
   merge queue. Locally it defaults to `origin/main` when that ref exists.
 
 Builds pin esbuild's `absWorkingDir` to the repository root, so the bytes do

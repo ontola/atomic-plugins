@@ -15,6 +15,11 @@
  *
  *   https://ontola.github.io/atomic-plugins/apps/<shortname>/<version>/ui.js
  *
+ * An app that declares its tables has a manifest next to its
+ * module (`app-manifest.mjs`): `app.json` in the app's folder, committed as
+ * `apps/<shortname>/<version>/app.json`, and pinned by the entry in
+ * `app-manifest` and `app-manifest-integrity`.
+ *
  * Every released version stays at its own URL. A version file that is on
  * `main` is never changed or deleted, which `check --published` enforces; a
  * changed build needs a new version. Pages itself is mutable, which is why
@@ -37,7 +42,12 @@
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { changedColumns, checkAppSchema } from './app-schema.mjs';
+import {
+  changedTables,
+  missingTypes,
+  parseAppManifest,
+  repositoryTerms,
+} from './app-manifest.mjs';
 import { installMissing } from './deps.mjs';
 import {
   existsSync,
@@ -60,7 +70,8 @@ export const terms = {
   version: `${P}version`,
   module: `${P}app-module`,
   integrity: `${P}app-module-integrity`,
-  schema: `${P}app-schema`,
+  manifest: `${P}app-manifest`,
+  manifestIntegrity: `${P}app-manifest-integrity`,
 };
 
 /** Where GitHub Pages serves this repository's `main` (root folder). */
@@ -71,9 +82,15 @@ export const modulePath = (id, version) => `apps/${id}/${version}/ui.js`;
 export const moduleUrl = (id, version) =>
   `${PAGES_BASE}${modulePath(id, version)}`;
 
-/** `apps/<id>/<version>/ui.js` and nothing else lives under apps/. */
+/** The committed manifest of one app version, next to its module. */
+export const manifestPath = (id, version) => `apps/${id}/${version}/app.json`;
+export const manifestUrl = (id, version) =>
+  `${PAGES_BASE}${manifestPath(id, version)}`;
+
+/** `apps/<id>/<version>/ui.js`, maybe its `app.json`, and nothing else lives
+ *  under apps/. */
 const MODULE_PATH =
-  /^apps\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z][0-9A-Za-z.+-]*\/ui\.js$/;
+  /^apps\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z][0-9A-Za-z.+-]*\/(?:ui\.js|app\.json)$/;
 
 /** Versioned releases built and tested in each app's source repository. */
 const EXTERNAL_MODULE_BASES = Object.freeze({
@@ -98,6 +115,8 @@ const EXTERNAL_MODULE_BASES = Object.freeze({
 export const hasExternalModule = id => Object.hasOwn(EXTERNAL_MODULE_BASES, id);
 const externalModuleUrl = (id, version) =>
   `${EXTERNAL_MODULE_BASES[id]}${id}-${version}.js`;
+const externalManifestUrl = (id, version) =>
+  `${EXTERNAL_MODULE_BASES[id]}${id}-${version}.json`;
 
 /**
  * Apps built and versioned in their own repository, whose module is committed
@@ -190,9 +209,68 @@ export function versionFile(id, base = root) {
   return undefined;
 }
 
+/** Where an entry's `app-manifest` has to be. */
+const expectedManifestUrl = (id, version) =>
+  hasExternalModule(id)
+    ? externalManifestUrl(id, version)
+    : manifestUrl(id, version);
+
+/** The `app.json` that an app built here is released with, if it has one. */
+function manifestSource(id, base) {
+  if (hasExternalModule(id) || isHostedApp(id)) return undefined;
+  const file = resolve(base, appFolder(id), 'app.json');
+
+  return existsSync(file) ? readFileSync(file) : undefined;
+}
+
+/** What is wrong with an entry's manifest, without downloading anything. */
+function manifestProblems(entry, base) {
+  const id = entry[terms.shortname];
+  const version = entry[terms.version];
+  const url = entry[terms.manifest];
+  const pinned = entry[terms.manifestIntegrity];
+  const source = manifestSource(id, base);
+  const fix = isHostedApp(id)
+    ? `release it from the app's own repository`
+    : `run \`node integrations/tooling/apps.mjs write ${id}\``;
+
+  if (url === undefined && pinned === undefined)
+    return source
+      ? [`${id}: ${appFolder(id)}/app.json is not in the catalog; ${fix}`]
+      : [];
+  if (url !== expectedManifestUrl(id, version))
+    return [
+      `${id}: app-manifest is ${url}, expected ${expectedManifestUrl(id, version)}`,
+    ];
+  if (!/^sha384-[A-Za-z0-9+/]+={0,2}$/.test(pinned ?? ''))
+    return [`${id}: app-manifest-integrity must be a sha384 SRI hash`];
+  if (hasExternalModule(id)) return [];
+
+  const path = manifestPath(id, version);
+  const file = resolve(base, path);
+  if (!existsSync(file)) return [`${id}: ${path} is not committed; ${fix}`];
+  const bytes = readFileSync(file);
+  if (integrityOf(bytes) !== pinned)
+    return [
+      `${id}: ${path} is ${integrityOf(bytes)}, the catalog pins ${pinned}`,
+    ];
+  if (!isHostedApp(id) && !source?.equals(bytes))
+    return [
+      `${id}: ${path} is not the same as ${appFolder(id)}/app.json. If it is on main, bump the version; then ${fix}`,
+    ];
+
+  try {
+    parseAppManifest(bytes.toString('utf8'));
+  } catch (error) {
+    return [`${id}: ${path}: ${error.message}`];
+  }
+
+  return [];
+}
+
 /**
  * Everything about one app entry that does not need a build: the fields are
- * there, `app-schema` is one the host accepts when it is given, the version
+ * there, its manifest is one the host accepts when it has one, the version
  * matches the folder's version file (`versionFile`), the
  * URL is the Pages one for that version, the committed module exists and its
  * hash is the pinned integrity, and the app's folder (`appFolder`) has a
@@ -210,13 +288,8 @@ export function staticProblems(entry, base = root) {
   if (!/^sha384-[A-Za-z0-9+/]+={0,2}$/.test(entry[terms.integrity] ?? ''))
     problems.push(`${id}: app-module-integrity must be a sha384 SRI hash`);
 
-  if (entry[terms.schema] !== undefined) {
-    try {
-      checkAppSchema(entry[terms.schema]);
-    } catch (error) {
-      problems.push(`${id}: app-schema: ${error.message}`);
-    }
-  }
+  if (typeof version === 'string' && version)
+    problems.push(...manifestProblems(entry, base));
 
   if (hasExternalModule(id)) {
     if (typeof version === 'string' && version) {
@@ -511,60 +584,160 @@ export function publishedFileProblems(
   return problems;
 }
 
-/**
- * Columns whose datatype changed since the catalog at `ref`. A host refuses
- * that update, because the rows people have hold values of the old datatype.
- */
-export function schemaProblems(ref, base = root) {
+/** The app entries of the catalog at `ref`, by shortname. */
+function publishedEntries(ref, base) {
   const path = 'integrations/catalog.json';
-  if (!inTree(ref, path, base)) return [];
-  const published = new Map(
+  if (!ref || !inTree(ref, path, base)) return new Map();
+
+  return new Map(
     appEntries(JSON.parse(git(base, ['show', `${ref}:${path}`]))).map(entry => [
       entry[terms.shortname],
-      entry[terms.schema],
+      entry,
     ]),
   );
-
-  return appEntries(readCatalog(base)).flatMap(entry => {
-    const id = entry[terms.shortname];
-
-    return changedColumns(published.get(id), entry[terms.schema]).map(
-      ({ name, before, now }) =>
-        `${id}: app-schema: column '${name}' is ${before} at ${ref} and ${now} here. A column keeps its datatype: add one with another shortname.`,
-    );
-  });
 }
 
-/** Check the published release without following a redirect to another origin. */
-async function checkExternalRelease(entry, fetchModule) {
-  const id = entry[terms.shortname];
-  const url = entry[terms.module];
+/**
+ * What a manifest changed since the catalog at `ref` that no update may
+ * change (`changedTables`). The manifests are read from this repository, or
+ * downloaded when the app publishes them itself.
+ */
+export async function manifestChanges(ref, base = root, fetchModule = fetch) {
+  const published = publishedEntries(ref, base);
+  const problems = [];
+
+  const read = async (entry, treeish) => {
+    const id = entry[terms.shortname];
+    if (hasExternalModule(id))
+      return fetchExternal(manifestOf(entry), fetchModule);
+    const file = manifestPath(id, entry[terms.version]);
+
+    return treeish
+      ? git(base, ['show', `${treeish}:${file}`])
+      : readFileSync(resolve(base, file), 'utf8');
+  };
+
+  for (const entry of appEntries(readCatalog(base))) {
+    const id = entry[terms.shortname];
+    const before = published.get(id);
+    if (!before?.[terms.manifest]) continue;
+
+    if (!entry[terms.manifest]) {
+      problems.push(
+        `${id}: has an app-manifest at ${ref} and none here. A new install would get one table without columns. Keep the manifest.`,
+      );
+      continue;
+    }
+
+    if (before[terms.manifestIntegrity] === entry[terms.manifestIntegrity])
+      continue;
+
+    try {
+      const then = parseAppManifest(await read(before, ref));
+      const now = parseAppManifest(await read(entry));
+      problems.push(
+        ...changedTables(then, now).map(
+          change => `${id}: app-manifest, compared with ${ref}: ${change}.`,
+        ),
+      );
+    } catch (error) {
+      problems.push(
+        `${id}: could not compare app-manifest with ${ref}: ${error.message}`,
+      );
+    }
+  }
+
+  return problems;
+}
+
+const moduleOf = entry => ({
+  url: entry[terms.module],
+  integrity: entry[terms.integrity],
+  limit: 4 * 1024 * 1024,
+  limitName: "Atomic's 4 MiB bundle limit",
+});
+const manifestOf = entry => ({
+  url: entry[terms.manifest],
+  integrity: entry[terms.manifestIntegrity],
+  limit: 64 * 1024,
+  limitName: "Atomic's 64 KiB manifest limit",
+});
+
+/** Downloads a published file without following a redirect to another origin,
+ *  and throws unless it is the one the catalog pins. */
+async function fetchExternal({ url, integrity, limit, limitName }, get) {
+  let response;
+  let text;
 
   try {
-    const response = await fetchModule(url, {
+    response = await get(url, {
       redirect: 'error',
       signal: AbortSignal.timeout(15_000),
       headers: { Origin: 'https://atomic.place' },
     });
-    if (!response.ok) return `${id}: ${url} returned HTTP ${response.status}`;
-    if (response.headers.get('access-control-allow-origin') !== '*')
-      return `${id}: ${url} must allow downloads from any Atomic host`;
-    const text = await response.text();
-    if (Buffer.byteLength(text) > 4 * 1024 * 1024)
-      return `${id}: ${url} exceeds Atomic's 4 MiB bundle limit`;
-    const actual = integrityOf(text);
-    if (actual !== entry[terms.integrity])
-      return `${id}: ${url} is ${actual}, the catalog pins ${entry[terms.integrity]}`;
+    text = response.ok ? await response.text() : '';
   } catch (error) {
-    return `${id}: could not fetch ${url}: ${error.message}`;
+    throw new Error(`could not fetch ${url}: ${error.message}`, {
+      cause: error,
+    });
   }
+
+  if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
+  if (response.headers.get('access-control-allow-origin') !== '*')
+    throw new Error(`${url} must allow downloads from any Atomic host`);
+  if (Buffer.byteLength(text) > limit)
+    throw new Error(`${url} exceeds ${limitName}`);
+  const actual = integrityOf(text);
+  if (actual !== integrity)
+    throw new Error(`${url} is ${actual}, the catalog pins ${integrity}`);
+
+  return text;
+}
+
+/** What of the types in an entry's manifest is not published, nor will be by
+ *  merging this. */
+async function typeProblems(entry, text, base, fetchModule) {
+  const missing = await missingTypes(
+    parseAppManifest(text),
+    repositoryTerms(base),
+    fetchModule,
+  );
+
+  return missing.map(
+    problem => `${entry[terms.shortname]}: app-manifest: ${problem}`,
+  );
+}
+
+/** Check the published release of an app that hosts its own files, and the
+ *  types in its manifest when `newTypes`. */
+async function checkExternalRelease(entry, base, fetchModule, newTypes) {
+  const id = entry[terms.shortname];
+  const problems = [];
+
+  try {
+    await fetchExternal(moduleOf(entry), fetchModule);
+  } catch (error) {
+    problems.push(`${id}: ${error.message}`);
+  }
+
+  if (entry[terms.manifest] === undefined) return problems;
+
+  try {
+    const text = await fetchExternal(manifestOf(entry), fetchModule);
+    if (newTypes)
+      problems.push(...(await typeProblems(entry, text, base, fetchModule)));
+  } catch (error) {
+    problems.push(`${id}: app-manifest: ${error.message}`);
+  }
+
+  return problems;
 }
 
 /**
  * All problems with the apps: per entry, `staticProblems` and a fresh build
  * that must equal the committed module (not for `HOSTED_APPS`); the shape of everything under apps/;
  * and, when `published` names a ref, that none of its version files changed
- * and no column of `app-schema` got another datatype.
+ * and no manifest changed what an update may not change.
  */
 export async function check({
   base = root,
@@ -573,17 +746,31 @@ export async function check({
   fetchModule = fetch,
 } = {}) {
   const problems = [];
+  const before = publishedEntries(published, base);
 
   for (const entry of appEntries(readCatalog(base))) {
     const found = staticProblems(entry, base);
     problems.push(...found);
     if (found.length) continue;
     const id = entry[terms.shortname];
+    // A published type never changes, so those of a manifest that is on main
+    // were checked before. Asking again would fail every pull request while
+    // atomicdata.dev is down.
+    const newTypes =
+      entry[terms.manifestIntegrity] !==
+      before.get(id)?.[terms.manifestIntegrity];
 
     if (hasExternalModule(id)) {
-      const problem = await checkExternalRelease(entry, fetchModule);
-      if (problem) problems.push(problem);
+      problems.push(
+        ...(await checkExternalRelease(entry, base, fetchModule, newTypes)),
+      );
       continue;
+    }
+
+    if (entry[terms.manifest] && newTypes) {
+      const file = manifestPath(id, entry[terms.version]);
+      const text = readFileSync(resolve(base, file), 'utf8');
+      problems.push(...(await typeProblems(entry, text, base, fetchModule)));
     }
 
     if (isHostedApp(id)) continue;
@@ -601,13 +788,13 @@ export async function check({
   for (const path of committedModules(base))
     if (!MODULE_PATH.test(path))
       problems.push(
-        `${path}: apps/ holds only apps/<id>/<version>/ui.js (see integrations/README.md, "Publishing a drive app")`,
+        `${path}: apps/ holds only apps/<id>/<version>/ui.js and app.json (see integrations/README.md, "Publishing a drive app")`,
       );
 
   if (published)
     problems.push(
       ...publishedProblems(published, base),
-      ...schemaProblems(published, base),
+      ...(await manifestChanges(published, base, fetchModule)),
     );
 
   return problems;
@@ -646,17 +833,44 @@ export async function write({
         `${id}: ${path} is published at ${published} with different bytes. ` +
           `Bump the version in ${versionFile(id, base)} and catalog.json first.`,
       );
-    builds.push({ entry, id, version, path, ...built });
+    const manifest = manifestSource(id, base);
+    const manifestFile = manifestPath(id, version);
+    if (manifest) parseAppManifest(manifest.toString('utf8'));
+    // Also a version that was published without one: its files are complete.
+    if (blob && onMain.get(manifestFile) !== (manifest && blobId(manifest)))
+      throw new Error(
+        `${id}: ${path} is published at ${published} with another app.json, or without one. ` +
+          `Bump the version in ${versionFile(id, base)} and catalog.json first.`,
+      );
+    builds.push({ entry, id, version, path, manifest, manifestFile, ...built });
   }
 
   if (only && !builds.length)
     throw new Error(`${only} is not an app entry in catalog.json`);
 
-  for (const { entry, id, version, path, bytes, integrity } of builds) {
+  for (const {
+    entry,
+    id,
+    version,
+    path,
+    bytes,
+    integrity,
+    manifest,
+    manifestFile,
+  } of builds) {
     mkdirSync(dirname(resolve(base, path)), { recursive: true });
     writeFileSync(resolve(base, path), bytes);
     entry[terms.module] = moduleUrl(id, version);
     entry[terms.integrity] = integrity;
+
+    if (manifest) {
+      writeFileSync(resolve(base, manifestFile), manifest);
+      entry[terms.manifest] = manifestUrl(id, version);
+      entry[terms.manifestIntegrity] = integrityOf(manifest);
+    } else {
+      delete entry[terms.manifest];
+      delete entry[terms.manifestIntegrity];
+    }
   }
 
   writeFileSync(catalogPath(base), `${JSON.stringify(catalog, null, 2)}\n`);

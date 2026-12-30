@@ -1,10 +1,10 @@
 name: Ontologies to AtomicServer
 
-# Pushes the term files of Syncables (ontology/syncables/) and Atomic Education
-# (ontology/education/) to an AtomicServer,
+# Pushes the term files in ontology/<domain>/v<N>/ to an AtomicServer: those of
+# Syncables, Atomic Education and any drive app that brings new types. It is
 # add-only: a term whose subject is unused there is created, a term that is
-# already there must equal the file or the run fails, and nothing on the
-# server is changed or deleted. See overlays/scripts/syncables-publish/.
+# already there must equal the file or the run fails, and nothing on the server
+# is changed or deleted. See overlays/scripts/syncables-publish/.
 #
 # The target comes from the job's GitHub Environment, never from repo-level
 # secrets:
@@ -22,8 +22,7 @@ on:
     branches:
       - main
     paths:
-      - ontology/syncables/**
-      - ontology/education/**
+      - ontology/*/v*/**
       - overlays/scripts/syncables-publish/**
       - .github/workflows/syncables-ontology-atomic.yml
   workflow_dispatch:
@@ -61,4 +60,4 @@ jobs:
             echo "::notice::This environment has no target configured; nothing is published."
             exit 0
           fi
-          node publish.mjs ../../../ontology/syncables/v1 ../../../ontology/education/v1
+          node publish.mjs ../../../ontology/*/v*/
