@@ -1,0 +1,38 @@
+[
+  {
+    "@id": "https://atomicdata.dev/metadata/v1",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/class/ontology"
+    ],
+    "https://atomicdata.dev/properties/shortname": "metadata",
+    "https://atomicdata.dev/properties/name": "Metadata",
+    "https://atomicdata.dev/properties/description": "Properties that any resource can have next to the ones its class lists. They keep what was known about something before it was saved in Atomic. For the time it was made, use https://atomicdata.dev/properties/createdAt.",
+    "https://atomicdata.dev/properties/classes": [],
+    "https://atomicdata.dev/properties/properties": [
+      "https://atomicdata.dev/metadata/v1/property/last-edited",
+      "https://atomicdata.dev/metadata/v1/property/creator"
+    ]
+  },
+  {
+    "@id": "https://atomicdata.dev/metadata/v1/property/last-edited",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/metadata/v1",
+    "https://atomicdata.dev/properties/shortname": "last-edited",
+    "https://atomicdata.dev/properties/name": "Last edited",
+    "https://atomicdata.dev/properties/description": "When a person last changed the content, as recorded by the app they used. Moving or converting something does not change it. Maps to schema.org dateModified and Dublin Core modified.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/timestamp"
+  },
+  {
+    "@id": "https://atomicdata.dev/metadata/v1/property/creator",
+    "https://atomicdata.dev/properties/isA": [
+      "https://atomicdata.dev/classes/Property"
+    ],
+    "https://atomicdata.dev/properties/parent": "https://atomicdata.dev/metadata/v1",
+    "https://atomicdata.dev/properties/shortname": "creator",
+    "https://atomicdata.dev/properties/name": "Creator",
+    "https://atomicdata.dev/properties/description": "Web address of the person who made this, such as a WebID. This can be someone else than the agent that saved it in Atomic. Maps to Dublin Core creator.",
+    "https://atomicdata.dev/properties/datatype": "https://atomicdata.dev/datatypes/uri"
+  }
+]
